@@ -9,6 +9,7 @@
 Official benchmark, dataset, evaluation toolkit, and generation code for **ERUnderstand**.
 
 - Paper: [arXiv:2607.24707](https://arxiv.org/abs/2607.24707) · [PDF](https://arxiv.org/pdf/2607.24707) · [repo copy](2607.24707v1.pdf)
+- Dataset: [huggingface.co/datasets/salinaria/ERUnderstand](https://huggingface.co/datasets/salinaria/ERUnderstand)
 - Authors: Ali Ansari, Yasmin Mohammadi, Farnoush Nili, Parsa Esmaeilkhani, Longin Jan Latecki, Eduard Dragut
 - Related releases: [Text2EER](https://github.com/salinaria/Text2EER) · [SeeTheFlow](https://github.com/salinaria/SeeTheFlow)
 
