@@ -1,0 +1,130 @@
+{
+    "entities": {
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "parola"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [],
+            "weak": false
+        },
+        "PostareBlog": {
+            "attributes": [
+                "id_postare",
+                "titlu",
+                "continut",
+                "data_postata"
+            ],
+            "primary_keys": [
+                "id_postare"
+            ],
+            "derived": [
+                "aprecieri"
+            ],
+            "weak": false
+        },
+        "Comentariu": {
+            "attributes": [
+                "id_comentariu",
+                "text",
+                "data_comentariu",
+                "id_utilizator",
+                "id_postare"
+            ],
+            "primary_keys": [
+                "id_comentariu"
+            ],
+            "composite": {},
+            "weak": true
+        },
+        "Categorie": {
+            "attributes": [
+                "id_categorie",
+                "nume",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_categorie"
+            ],
+            "weak": false
+        },
+        "SetareSite": {
+            "attributes": [
+                "id_setare",
+                "nume_site",
+                "tema",
+                "limba"
+            ],
+            "primary_keys": [
+                "id_setare"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Utilizator",
+                "PostareBlog"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "scrie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Comentariu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "posteaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comentariu",
+                "PostareBlog"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "seReferaLa",
+            "weak": true
+        },
+        {
+            "entities": [
+                "PostareBlog",
+                "Categorie"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "categorizatIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PostareBlog",
+                "SetareSite"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "apartineDe",
+            "weak": false
+        }
+    ]
+}

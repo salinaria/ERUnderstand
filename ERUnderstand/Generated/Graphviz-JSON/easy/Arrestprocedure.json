@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Suspect": {
+            "attributes": [
+                "suspect_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "suspect_id"
+            ],
+            "weak": false
+        },
+        "Crime": {
+            "attributes": [
+                "crime_id",
+                "type",
+                "location",
+                "date"
+            ],
+            "primary_keys": [
+                "crime_id"
+            ],
+            "weak": false
+        },
+        "Arrest": {
+            "attributes": [
+                "arrest_id",
+                "arrest_date",
+                "arrest_location",
+                "warrant_id"
+            ],
+            "primary_keys": [
+                "arrest_id"
+            ],
+            "weak": true,
+            "identifying_relationship": "Performs"
+        },
+        "Officer": {
+            "attributes": [
+                "officer_id",
+                "badge_number",
+                "precinct"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Suspect",
+                "Crime"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Commits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Officer",
+                "Arrest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Suspect",
+                "Arrest",
+                "Crime"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Involves",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Officer",
+                "Crime"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "Investigates",
+            "weak": false
+        }
+    ]
+}

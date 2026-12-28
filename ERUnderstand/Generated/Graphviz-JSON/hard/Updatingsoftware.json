@@ -1,0 +1,210 @@
+{
+    "entities": {
+        "Software": {
+            "attributes": [
+                "software_id",
+                "name",
+                "version",
+                "description"
+            ],
+            "primary_keys": [
+                "software_id"
+            ],
+            "weak": false
+        },
+        "Update": {
+            "attributes": [
+                "update_id",
+                "version",
+                "release_date",
+                "file_size",
+                "type"
+            ],
+            "primary_keys": [
+                "update_id"
+            ],
+            "derived": [
+                "installation_time"
+            ],
+            "weak": true
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "account_type"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "OperatingSystem": {
+            "attributes": [
+                "os_id",
+                "name",
+                "version",
+                "architecture"
+            ],
+            "primary_keys": [
+                "os_id"
+            ],
+            "weak": false
+        },
+        "Hardware": {
+            "attributes": [
+                "hardware_id",
+                "cpu_type",
+                "ram_size",
+                "storage_size"
+            ],
+            "primary_keys": [
+                "hardware_id"
+            ],
+            "weak": false
+        },
+        "BugReport": {
+            "attributes": [
+                "report_id",
+                "report_date",
+                "description",
+                "severity"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": false
+        },
+        "FeatureRequest": {
+            "attributes": [
+                "request_id",
+                "request_date",
+                "description",
+                "priority"
+            ],
+            "primary_keys": [
+                "request_id"
+            ],
+            "weak": false
+        },
+        "Compatibility": {
+            "attributes": [
+                "id",
+                "notes"
+            ],
+            "primary_keys": [
+                "id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Software",
+                "Update"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_updates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Software"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Update",
+                "User"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "installs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OperatingSystem",
+                "Hardware"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "runs_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Software",
+                "OperatingSystem",
+                "Hardware"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "is_compatible_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "BugReport"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "reports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "FeatureRequest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Update",
+                "OperatingSystem",
+                "Compatibility"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,165 @@
+{
+    "entities": {
+        "Closet": {
+            "attributes": [
+                "closet_id",
+                "location",
+                "size"
+            ],
+            "primary_keys": [
+                "closet_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "color",
+                "size"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "ClothingType": {
+            "attributes": [
+                "type_id",
+                "type_name"
+            ],
+            "primary_keys": [
+                "type_id"
+            ],
+            "weak": false
+        },
+        "Material": {
+            "attributes": [
+                "material_id",
+                "material_name"
+            ],
+            "primary_keys": [
+                "material_id"
+            ],
+            "weak": false
+        },
+        "Color": {
+            "attributes": [
+                "color_id",
+                "color_name",
+                "hex_code"
+            ],
+            "primary_keys": [
+                "color_id"
+            ],
+            "weak": false
+        },
+        "Season": {
+            "attributes": [
+                "season_id",
+                "season_name"
+            ],
+            "primary_keys": [
+                "season_id"
+            ],
+            "weak": false
+        },
+        "Outfit": {
+            "attributes": [
+                "outfit_id",
+                "name",
+                "occasion"
+            ],
+            "primary_keys": [
+                "outfit_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Item",
+                "ClothingType"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_a",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Material"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "made_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Color"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "has_color",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Closet"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "stored_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Outfit",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Season"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "worn_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Outfit",
+                "Season"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "worn_in",
+            "weak": false
+        }
+    ]
+}

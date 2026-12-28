@@ -1,0 +1,158 @@
+{
+    "entities": {
+        "Bank": {
+            "attributes": [
+                "Code",
+                "Bname"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Code"
+            ]
+        },
+        "Branch": {
+            "attributes": [
+                "Bcode",
+                "location"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Bcode"
+            ]
+        },
+        "Account": {
+            "attributes": [
+                "acc_no",
+                "type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "acc_no"
+            ]
+        },
+        "Loan": {
+            "attributes": [
+                "loan_no",
+                "amount"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "loan_no"
+            ]
+        },
+        "Employee": {
+            "attributes": [
+                "Eid",
+                "Salary"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Eid"
+            ]
+        },
+        "Customer": {
+            "attributes": [
+                "Cid",
+                "DOB",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Cid"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Has",
+            "entities": [
+                "Bank",
+                "Branch"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Maintains",
+            "entities": [
+                "Branch",
+                "Account"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Customer",
+                "Account"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Provides",
+            "entities": [
+                "Branch",
+                "Loan"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Avails",
+            "entities": [
+                "Customer",
+                "Loan"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Works in",
+            "entities": [
+                "Employee",
+                "Branch"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Contains",
+            "entities": [
+                "Branch",
+                "Customer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

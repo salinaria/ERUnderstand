@@ -1,0 +1,220 @@
+{
+    "entities": {
+        "Incident": {
+            "attributes": [
+                "incident_id",
+                "incident_type",
+                "incident_date",
+                "location"
+            ],
+            "primary_keys": [
+                "incident_id"
+            ],
+            "weak": false
+        },
+        "Victim": {
+            "attributes": [
+                "victim_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "victim_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Suspect": {
+            "attributes": [
+                "suspect_id",
+                "name",
+                "address",
+                "date_of_birth",
+                "alias"
+            ],
+            "primary_keys": [
+                "suspect_id"
+            ],
+            "multivalued": [
+                "alias"
+            ],
+            "weak": false
+        },
+        "Officer": {
+            "attributes": [
+                "officer_id",
+                "badge_number",
+                "rank",
+                "name"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [
+                "witness_id",
+                "name",
+                "address",
+                "phone_number",
+                "statement"
+            ],
+            "primary_keys": [
+                "witness_id"
+            ],
+            "weak": false
+        },
+        "Evidence": {
+            "attributes": [
+                "evidence_id",
+                "description",
+                "collection_date",
+                "collection_location",
+                "incident_id"
+            ],
+            "primary_keys": [
+                "evidence_id"
+            ],
+            "weak": true
+        },
+        "Vehicle": {
+            "attributes": [
+                "license_plate",
+                "make",
+                "model",
+                "year",
+                "owner_id"
+            ],
+            "primary_keys": [
+                "license_plate"
+            ],
+            "weak": false
+        },
+        "CaseFile": {
+            "attributes": [
+                "case_id",
+                "date_opened",
+                "status",
+                "date_closed"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "derived": [
+                "date_closed"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Incident",
+                "Victim"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "InvolvesVictim",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Suspect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "InvolvesSuspect",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Officer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "AssignedTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Witness"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ObservedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "CaseFile"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "RelatedTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Evidence",
+                "Incident"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "CollectedFor",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Suspect",
+                "Vehicle",
+                "Incident"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "UsedIn",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Suspect",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Owns",
+            "weak": false
+        }
+    ]
+}

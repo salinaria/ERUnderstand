@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Citizen": {
+            "attributes": [
+                "citizen_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "citizen_id"
+            ],
+            "weak": false
+        },
+        "Issue": {
+            "attributes": [
+                "issue_id",
+                "description",
+                "topic"
+            ],
+            "primary_keys": [
+                "issue_id"
+            ],
+            "weak": false
+        },
+        "CouncilMember": {
+            "attributes": [
+                "member_id",
+                "name",
+                "district"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Citizen",
+                "Issue"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Raises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CouncilMember",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Issue"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Discusses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CouncilMember",
+                "Issue"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Votes_on",
+            "weak": false
+        }
+    ]
+}

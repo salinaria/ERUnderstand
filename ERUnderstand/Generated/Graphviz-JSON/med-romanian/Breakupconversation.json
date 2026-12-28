@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "stare_emoțională"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "numere_de_telefon"
+            ],
+            "weak": false
+        },
+        "Motiv": {
+            "attributes": [
+                "id_motiv",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_motiv"
+            ],
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locație",
+                "adresa",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_locație"
+            ],
+            "weak": false
+        },
+        "Conversație": {
+            "attributes": [
+                "id_conversație",
+                "dată",
+                "oră",
+                "ton_general"
+            ],
+            "primary_keys": [
+                "id_conversație"
+            ],
+            "composite": {
+                "durată": [
+                    "ore",
+                    "minute"
+                ]
+            },
+            "weak": true
+        },
+        "Mesaj": {
+            "attributes": [
+                "id_mesaj",
+                "text",
+                "marcă_temporală",
+                "sentiment"
+            ],
+            "primary_keys": [
+                "id_mesaj"
+            ],
+            "derived": [
+                "lungime"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Motiv"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "furnizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Conversație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conversație",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are_loc_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conversație",
+                "Mesaj"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conversație",
+                "Motiv",
+                "Persoană"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "DespărțireImplică",
+            "weak": false
+        }
+    ]
+}

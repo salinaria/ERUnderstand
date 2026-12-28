@@ -1,0 +1,190 @@
+{
+    "entities": {
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location",
+                "attendance"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "name",
+                "club_origin"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "position",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "name",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "weak": false
+        },
+        "Try": {
+            "attributes": [
+                "try_id",
+                "time",
+                "point_value"
+            ],
+            "primary_keys": [
+                "try_id"
+            ],
+            "weak": true
+        },
+        "Penalty": {
+            "attributes": [
+                "penalty_id",
+                "time",
+                "reason"
+            ],
+            "primary_keys": [
+                "penalty_id"
+            ],
+            "weak": true
+        },
+        "Card": {
+            "attributes": [
+                "card_id",
+                "type",
+                "time",
+                "reason"
+            ],
+            "primary_keys": [
+                "card_id"
+            ],
+            "weak": true
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "industry"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false,
+            "multivalued": [
+                "contact_phone"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Match",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "PlaysIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Referee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "OfficiatedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Player"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "HasPlayer",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Try"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ScoresTry",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Penalty"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "CommitsPenalty",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Card"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ReceivesCard",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "SponsoredBy",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,191 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Spouse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Plaintiff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Defendant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Lawyer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PlaintiffLawyer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DefendantLawyer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Child": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MinorChild": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AdultChild": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CourtOfficial": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ExpertWitness": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FinancialExpert": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Psychologist": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Mediator": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GuardianAdLitem": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CourtReporter": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Bailiff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Spouse"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "Plaintiff",
+                "Defendant"
+            ],
+            "rel_name": "IsA-Spouse",
+            "superclass": "Spouse"
+        },
+        {
+            "subclasses": [
+                "Lawyer"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "PlaintiffLawyer",
+                "DefendantLawyer"
+            ],
+            "rel_name": "IsA-Lawyer",
+            "superclass": "Lawyer"
+        },
+        {
+            "subclasses": [
+                "Child"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "MinorChild",
+                "AdultChild"
+            ],
+            "rel_name": "IsA-Child",
+            "superclass": "Child"
+        },
+        {
+            "subclasses": [
+                "Judge",
+                "CourtOfficial",
+                "CourtReporter",
+                "Bailiff"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "Witness"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "ExpertWitness"
+            ],
+            "rel_name": "IsA-Witness",
+            "superclass": "Witness"
+        },
+        {
+            "subclasses": [
+                "FinancialExpert",
+                "Psychologist"
+            ],
+            "rel_name": "IsA-ExpertWitness",
+            "superclass": "ExpertWitness"
+        },
+        {
+            "subclasses": [
+                "Mediator",
+                "GuardianAdLitem"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        }
+    ]
+}

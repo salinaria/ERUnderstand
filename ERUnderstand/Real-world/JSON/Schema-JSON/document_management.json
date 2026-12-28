@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "Roles": {
+      "attributes": [
+        "role_code",
+        "role_description"
+      ],
+      "primary_keys": [
+        "role_code"
+      ],
+      "weak": false
+    },
+    "Users": {
+      "attributes": [
+        "user_id",
+        "role_code",
+        "user_name",
+        "user_login",
+        "password"
+      ],
+      "primary_keys": [
+        "user_id"
+      ],
+      "weak": false
+    },
+    "Document_Structures": {
+      "attributes": [
+        "document_structure_code",
+        "parent_document_structure_code",
+        "document_structure_description"
+      ],
+      "primary_keys": [
+        "document_structure_code"
+      ],
+      "weak": false
+    },
+    "Functional_Areas": {
+      "attributes": [
+        "functional_area_code",
+        "parent_functional_area_code",
+        "functional_area_description"
+      ],
+      "primary_keys": [
+        "functional_area_code"
+      ],
+      "weak": false
+    },
+    "Images": {
+      "attributes": [
+        "image_id",
+        "image_alt_text",
+        "image_name",
+        "image_url"
+      ],
+      "primary_keys": [
+        "image_id"
+      ],
+      "weak": false
+    },
+    "Documents": {
+      "attributes": [
+        "document_code",
+        "document_structure_code",
+        "document_type_code",
+        "access_count",
+        "document_name"
+      ],
+      "primary_keys": [
+        "document_code"
+      ],
+      "weak": false
+    },
+    "Document_Functional_Areas": {
+      "attributes": [
+        "document_code",
+        "functional_area_code"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Document_Sections": {
+      "attributes": [
+        "section_id",
+        "document_code",
+        "section_sequence",
+        "section_code",
+        "section_title"
+      ],
+      "primary_keys": [
+        "section_id"
+      ],
+      "weak": false
+    },
+    "Document_Sections_Images": {
+      "attributes": [
+        "section_id",
+        "image_id"
+      ],
+      "primary_keys": [
+        "section_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Users",
+        "Roles"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "role_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents",
+        "Document_Structures"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "document_structure_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document_Functional_Areas",
+        "Functional_Areas"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "functional_area_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document_Functional_Areas",
+        "Documents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "document_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document_Sections",
+        "Documents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "document_code_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document_Sections_Images",
+        "Images"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "image_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document_Sections_Images",
+        "Document_Sections"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "section_id",
+      "weak": false
+    }
+  ]
+}

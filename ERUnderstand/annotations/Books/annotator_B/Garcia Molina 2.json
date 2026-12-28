@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "Movies": {
+      "attributes": [
+        "title",
+        "year",
+        "length",
+        "filmType"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "title",
+        "year"
+      ]
+    },
+    "Stars": {
+      "attributes": [
+        "addr"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Studios": {
+      "attributes": [
+        "Name",
+        "addr"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Name"
+      ]
+    },
+    "Contracts": {
+      "attributes": [
+        "Salary"
+      ],
+      "weak": true,
+      "primary_keys": []
+    }
+  },
+  "relationships": [
+    {
+      "name": "Star_of",
+      "entities": [
+        "Stars",
+        "Contracts"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "M"
+      ],
+      "weak": true
+    },
+    {
+      "name": "Studio_of",
+      "entities": [
+        "Studios",
+        "Contracts"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "M"
+      ],
+      "weak": true
+    },
+    {
+      "name": "Movie_of",
+      "entities": [
+        "Movies",
+        "Contracts"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": true
+    }
+  ]
+}

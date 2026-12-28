@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "Trial": {
+      "attributes": [
+        "trialNo",
+        "date",
+        "type",
+        "case_number"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Person": {
+      "attributes": [
+        "personID",
+        "name",
+        "address",
+        "date_of_birth"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Witness": {
+      "attributes": [
+        "witnessNo",
+        "testimony"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "credibility_score"
+      ],
+      "weak": true
+    },
+    "Evidence": {
+      "attributes": [
+        "evidenceNo",
+        "description",
+        "type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Charge": {
+      "attributes": [
+        "charge_no",
+        "description",
+        "severity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Trial",
+        "Person"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "involves",
+      "weak": false
+    },
+    {
+      "subclasses": [
+        "Witness"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Person"
+    },
+    {
+      "entities": [
+        "Trial",
+        "Evidence"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "presented_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trial",
+        "Charge"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Witness",
+        "Trial"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "testifies_in",
+      "weak": true
+    }
+  ]
+}

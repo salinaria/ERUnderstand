@@ -1,0 +1,202 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "email",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "name",
+                "email",
+                "department",
+                "rank"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "title",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Classroom": {
+            "attributes": [
+                "room_number",
+                "capacity"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Textbook": {
+            "attributes": [
+                "ISBN",
+                "title",
+                "author"
+            ],
+            "primary_keys": [
+                "ISBN"
+            ],
+            "weak": false
+        },
+        "Assignment": {
+            "attributes": [
+                "assignment_id",
+                "title",
+                "due_date",
+                "points"
+            ],
+            "primary_keys": [
+                "assignment_id"
+            ],
+            "weak": true
+        },
+        "Language": {
+            "attributes": [
+                "language_code",
+                "language_name",
+                "proficiency_levels"
+            ],
+            "primary_keys": [
+                "language_code"
+            ],
+            "multivalued": [
+                "proficiency_levels"
+            ],
+            "weak": false
+        },
+        "Grade": {
+            "attributes": [
+                "student_id",
+                "course_id",
+                "grade_value"
+            ],
+            "primary_keys": [
+                "student_id",
+                "course_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Course",
+                "Grade"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Classroom"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Textbook"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Assignment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Language"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "taught_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Language"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "studies",
+            "weak": false
+        }
+    ]
+}

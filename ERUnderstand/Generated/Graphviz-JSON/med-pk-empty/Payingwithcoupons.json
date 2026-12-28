@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer#",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Coupon": {
+      "attributes": [
+        "coupon_code",
+        "discount_amount",
+        "expiry_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "productID",
+        "product_name",
+        "price"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Transaction": {
+      "attributes": [
+        "transactionNo",
+        "date",
+        "total_amount"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "total_amount"
+      ],
+      "weak": false
+    },
+    "Store": {
+      "attributes": [
+        "store_no",
+        "location",
+        "store_name"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "location": [
+          "address",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Transaction"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transaction",
+        "Product"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transaction",
+        "Coupon"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "applies",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product",
+        "Store"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "available_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transaction",
+        "Customer",
+        "Store"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "processed_at",
+      "weak": false
+    }
+  ]
+}

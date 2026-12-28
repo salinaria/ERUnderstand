@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "user#",
+        "username",
+        "registration_date"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Post": {
+      "attributes": [
+        "post_no",
+        "content",
+        "timestamp"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Comment": {
+      "attributes": [
+        "commentNo",
+        "text",
+        "comment_date",
+        "post_id",
+        "user_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Hashtag": {
+      "attributes": [
+        "hashtag_no",
+        "tag_name"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "trending_score"
+      ]
+    },
+    "Reaction": {
+      "attributes": [
+        "reactionNo",
+        "type",
+        "reaction_date",
+        "user_id",
+        "post_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Post"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Post",
+        "Hashtag"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Comment",
+        "Post"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "writes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "User",
+        "Reaction"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "gives",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Post",
+        "Comment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": true
+    }
+  ]
+}

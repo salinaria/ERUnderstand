@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "regions": {
+      "attributes": [
+        "REGION_ID",
+        "REGION_NAME"
+      ],
+      "primary_keys": [
+        "REGION_ID"
+      ],
+      "weak": false
+    },
+    "countries": {
+      "attributes": [
+        "COUNTRY_ID",
+        "COUNTRY_NAME",
+        "REGION_ID"
+      ],
+      "primary_keys": [
+        "COUNTRY_ID"
+      ],
+      "weak": false
+    },
+    "departments": {
+      "attributes": [
+        "DEPARTMENT_ID",
+        "DEPARTMENT_NAME",
+        "MANAGER_ID",
+        "LOCATION_ID"
+      ],
+      "primary_keys": [
+        "DEPARTMENT_ID"
+      ],
+      "weak": false
+    },
+    "jobs": {
+      "attributes": [
+        "JOB_ID",
+        "JOB_TITLE",
+        "MIN_SALARY",
+        "MAX_SALARY"
+      ],
+      "primary_keys": [
+        "JOB_ID"
+      ],
+      "weak": false
+    },
+    "employees": {
+      "attributes": [
+        "EMPLOYEE_ID",
+        "FIRST_NAME",
+        "LAST_NAME",
+        "EMAIL",
+        "PHONE_NUMBER",
+        "HIRE_DATE",
+        "JOB_ID",
+        "SALARY",
+        "COMMISSION_PCT",
+        "MANAGER_ID",
+        "DEPARTMENT_ID"
+      ],
+      "primary_keys": [
+        "EMPLOYEE_ID"
+      ],
+      "weak": false
+    },
+    "job_history": {
+      "attributes": [
+        "EMPLOYEE_ID",
+        "START_DATE",
+        "END_DATE",
+        "JOB_ID",
+        "DEPARTMENT_ID"
+      ],
+      "primary_keys": [
+        "EMPLOYEE_ID"
+      ],
+      "weak": false
+    },
+    "locations": {
+      "attributes": [
+        "LOCATION_ID",
+        "STREET_ADDRESS",
+        "POSTAL_CODE",
+        "CITY",
+        "STATE_PROVINCE",
+        "COUNTRY_ID"
+      ],
+      "primary_keys": [
+        "LOCATION_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "countries",
+        "regions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "REGION_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "employees",
+        "jobs"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "JOB_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "employees",
+        "departments"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DEPARTMENT_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "job_history",
+        "jobs"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "JOB_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "job_history",
+        "departments"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DEPARTMENT_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "job_history",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "EMPLOYEE_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "locations",
+        "countries"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "COUNTRY_ID",
+      "weak": false
+    }
+  ]
+}

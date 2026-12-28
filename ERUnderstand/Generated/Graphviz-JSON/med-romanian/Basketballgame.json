@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Echipă": {
+            "attributes": [
+                "id_echipă",
+                "nume_echipă",
+                "oraș"
+            ],
+            "primary_keys": [
+                "id_echipă"
+            ],
+            "weak": false
+        },
+        "Jucător": {
+            "attributes": [
+                "id_jucător",
+                "nume_jucător",
+                "număr_tricou",
+                "poziție"
+            ],
+            "primary_keys": [
+                "id_jucător"
+            ],
+            "multivalued": [
+                "premii"
+            ],
+            "weak": false,
+            "composite": {
+                "nume_jucător": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Meci": {
+            "attributes": [
+                "id_meci",
+                "dată",
+                "locație",
+                "prezență"
+            ],
+            "primary_keys": [
+                "id_meci"
+            ],
+            "weak": false,
+            "derived": [
+                "sfert"
+            ]
+        },
+        "Statistică": {
+            "attributes": [
+                "id_statistică",
+                "puncte",
+                "recuperări",
+                "pase_decisive",
+                "minute_jucate"
+            ],
+            "primary_keys": [
+                "id_statistică"
+            ],
+            "weak": true
+        },
+        "Oficial": {
+            "attributes": [
+                "id_oficial",
+                "nume_oficial",
+                "experiență"
+            ],
+            "primary_keys": [
+                "id_oficial"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Jucător",
+                "Echipă"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "joacă_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Echipă",
+                "Meci"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Jucător",
+                "Meci",
+                "Statistică"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "generează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Oficial",
+                "Meci"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "arbitrează",
+            "weak": false
+        }
+    ]
+}

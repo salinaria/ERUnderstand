@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "Ref_Document_Types": {
+      "attributes": [
+        "Document_Type_Code",
+        "Document_Type_Name",
+        "Document_Type_Description"
+      ],
+      "primary_keys": [
+        "Document_Type_Code"
+      ],
+      "weak": false
+    },
+    "Ref_Calendar": {
+      "attributes": [
+        "Calendar_Date",
+        "Day_Number"
+      ],
+      "primary_keys": [
+        "Calendar_Date"
+      ],
+      "weak": false
+    },
+    "Ref_Locations": {
+      "attributes": [
+        "Location_Code",
+        "Location_Name",
+        "Location_Description"
+      ],
+      "primary_keys": [
+        "Location_Code"
+      ],
+      "weak": false
+    },
+    "Roles": {
+      "attributes": [
+        "Role_Code",
+        "Role_Name",
+        "Role_Description"
+      ],
+      "primary_keys": [
+        "Role_Code"
+      ],
+      "weak": false
+    },
+    "All_Documents": {
+      "attributes": [
+        "Document_ID",
+        "Date_Stored",
+        "Document_Type_Code",
+        "Document_Name",
+        "Document_Description",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Document_ID"
+      ],
+      "weak": false
+    },
+    "Employees": {
+      "attributes": [
+        "Employee_ID",
+        "Role_Code",
+        "Employee_Name",
+        "Gender_MFU",
+        "Date_of_Birth",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Employee_ID"
+      ],
+      "weak": false
+    },
+    "Document_Locations": {
+      "attributes": [
+        "Document_ID",
+        "Location_Code",
+        "Date_in_Location_From",
+        "Date_in_Locaton_To"
+      ],
+      "primary_keys": [
+        "Document_ID"
+      ],
+      "weak": false
+    },
+    "Documents_to_be_Destroyed": {
+      "attributes": [
+        "Document_ID",
+        "Destruction_Authorised_by_Employee_ID",
+        "Destroyed_by_Employee_ID",
+        "Planned_Destruction_Date",
+        "Actual_Destruction_Date",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Document_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "All_Documents",
+        "Ref_Calendar"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Date_Stored",
+      "weak": false
+    },
+    {
+      "entities": [
+        "All_Documents",
+        "Ref_Document_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Document_Type_Code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employees",
+        "Roles"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Role_Code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document_Locations",
+        "All_Documents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Document_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document_Locations",
+        "Ref_Calendar"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Date_in_Locaton_To",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document_Locations",
+        "Ref_Calendar"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Date_in_Location_From",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document_Locations",
+        "Ref_Locations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Location_Code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents_to_be_Destroyed",
+        "All_Documents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Document_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents_to_be_Destroyed",
+        "Ref_Calendar"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Actual_Destruction_Date",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents_to_be_Destroyed",
+        "Ref_Calendar"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Planned_Destruction_Date",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents_to_be_Destroyed",
+        "Employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Destruction_Authorised_by_Employee_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents_to_be_Destroyed",
+        "Employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Destroyed_by_Employee_ID",
+      "weak": false
+    }
+  ]
+}

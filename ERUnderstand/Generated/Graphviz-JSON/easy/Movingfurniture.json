@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Furniture": {
+            "attributes": [
+                "furniture_id",
+                "description",
+                "value"
+            ],
+            "primary_keys": [
+                "furniture_id"
+            ],
+            "weak": false
+        },
+        "MovingTruck": {
+            "attributes": [
+                "truck_id",
+                "capacity",
+                "availability"
+            ],
+            "primary_keys": [
+                "truck_id"
+            ],
+            "weak": false
+        },
+        "MoveOrder": {
+            "attributes": [
+                "order_id",
+                "date",
+                "destination_address",
+                "estimated_cost"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "MoveOrder"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": true
+        },
+        {
+            "entities": [
+                "MoveOrder",
+                "Furniture"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "MoveOrder",
+                "MovingTruck"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Furniture"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        }
+    ]
+}

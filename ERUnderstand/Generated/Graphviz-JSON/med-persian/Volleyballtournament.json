@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "تیم": {
+            "attributes": [
+                "شناسه_تیم",
+                "نام_تیم",
+                "شهر"
+            ],
+            "primary_keys": [
+                "شناسه_تیم"
+            ],
+            "weak": false
+        },
+        "بازیکن": {
+            "attributes": [
+                "شناسه_بازیکن",
+                "نام_بازیکن",
+                "موقعیت",
+                "تاریخ_تولد"
+            ],
+            "primary_keys": [
+                "شناسه_بازیکن"
+            ],
+            "composite": {
+                "نام_بازیکن": [
+                    "نام_اول",
+                    "نام_خانوادگی"
+                ]
+            },
+            "weak": false
+        },
+        "بازی": {
+            "attributes": [
+                "شناسه_بازی",
+                "تاریخ",
+                "مکان",
+                "زمان_شروع",
+                "زمان_پایان"
+            ],
+            "primary_keys": [
+                "شناسه_بازی"
+            ],
+            "derived": [
+                "مدت"
+            ],
+            "weak": false
+        },
+        "تورنمنت": {
+            "attributes": [
+                "شناسه_تورنمنت",
+                "نام_تورنمنت",
+                "تاریخ_شروع",
+                "تاریخ_پایان"
+            ],
+            "primary_keys": [
+                "شناسه_تورنمنت"
+            ],
+            "multivalued": [
+                "حامی"
+            ],
+            "weak": false
+        },
+        "ست": {
+            "attributes": [
+                "شماره_ست",
+                "امتیاز_تیم1",
+                "امتیاز_تیم2"
+            ],
+            "primary_keys": [
+                "شماره_ست"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "بازیکن",
+                "تیم"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "بازی_برای",
+            "weak": false
+        },
+        {
+            "entities": [
+                "تیم",
+                "بازی"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شرکت_در",
+            "weak": false
+        },
+        {
+            "entities": [
+                "بازی",
+                "ست"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل_است",
+            "weak": true,
+            "identifying_relationship": true
+        },
+        {
+            "entities": [
+                "تورنمنت",
+                "تیم"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "تورنمنت",
+                "بازی"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        }
+    ]
+}

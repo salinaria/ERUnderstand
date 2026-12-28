@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Participant": {
+            "attributes": [
+                "id_participant",
+                "nume",
+                "numar_de_telefon"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "multivalued": [
+                "numar_de_telefon"
+            ],
+            "weak": false
+        },
+        "Instructor": {
+            "attributes": [
+                "id_instructor",
+                "nivel_certificare"
+            ],
+            "primary_keys": [
+                "id_instructor"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Clasa_CPR": {
+            "attributes": [
+                "id_clasa",
+                "data",
+                "locatie",
+                "durata"
+            ],
+            "primary_keys": [
+                "id_clasa"
+            ],
+            "derived": [
+                "locuri_disponibile"
+            ],
+            "weak": false
+        },
+        "Certificare": {
+            "attributes": [
+                "id_certificare",
+                "tip",
+                "data_de_expirare"
+            ],
+            "primary_keys": [
+                "id_certificare"
+            ],
+            "weak": false
+        },
+        "Evaluare": {
+            "attributes": [
+                "id_evaluare",
+                "scor",
+                "comentarii",
+                "id_clasa"
+            ],
+            "primary_keys": [
+                "id_evaluare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participant",
+                "Clasa_CPR"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Instructor",
+                "Clasa_CPR"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "preda",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Clasa_CPR",
+                "Certificare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "necesita",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Evaluare",
+                "Clasa_CPR"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "primeste",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Participant",
+                "Certificare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "detine",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "SSN",
+                "Birth_date",
+                "Address"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Minit",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        },
+        "Secretary": {
+            "attributes": [
+                "Typing_speed"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Technician": {
+            "attributes": [
+                "Tgrade"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Engineer": {
+            "attributes": [
+                "Eng_type"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Manager": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Salaried_Employee": {
+            "attributes": [
+                "Salary"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Hourly_Employee": {
+            "attributes": [
+                "Pay_scale"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Project": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Trade_union": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Manages",
+            "entities": [
+                "Manager",
+                "Project"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Belongs_to",
+            "entities": [
+                "Hourly_Employee",
+                "Trade_union"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA-Employee",
+            "subclasses": null,
+            "superclass": "Employee"
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Salaried_Employee",
+            "subclasses": [
+                "Hourly_Employee",
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Manager",
+            "subclasses": [
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Salaried_Employee",
+            "subclasses": [
+                "Hourly_Employee",
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Secretary",
+            "subclasses": [
+                "Technician",
+                "Engineer",
+                "Employee"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "Applicant": {
+      "attributes": [
+        "application_no",
+        "given_name",
+        "family_name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "given_name",
+          "middle_name",
+          "family_name"
+        ]
+      }
+    },
+    "Passport": {
+      "attributes": [
+        "passport_number",
+        "issue_date",
+        "expiry_date",
+        "issuing_country"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "valid_for_years"
+      ],
+      "weak": false
+    },
+    "ApplicationForm": {
+      "attributes": [
+        "form_number",
+        "submission_date",
+        "form_type",
+        "fee_amount"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "SupportingDocument": {
+      "attributes": [
+        "documentID",
+        "document_type",
+        "issue_date",
+        "issuing_authority"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Address": {
+      "attributes": [
+        "address#",
+        "street_address",
+        "city",
+        "state",
+        "postal_code",
+        "country"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Applicant",
+        "ApplicationForm"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "submits",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ApplicationForm",
+        "SupportingDocument"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Applicant",
+        "Passport"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "holds",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Applicant",
+        "Address"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "resides_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Applicant",
+        "SupportingDocument",
+        "Address"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "provides",
+      "weak": true
+    }
+  ]
+}

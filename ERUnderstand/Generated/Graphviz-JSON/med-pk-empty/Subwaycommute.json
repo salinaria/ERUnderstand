@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Passenger": {
+      "attributes": [
+        "passenger_no",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Station": {
+      "attributes": [
+        "station_no",
+        "station_name",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Train": {
+      "attributes": [
+        "train_no",
+        "capacity",
+        "line"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Ride": {
+      "attributes": [
+        "rideID",
+        "start_time",
+        "end_time",
+        "fare"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "fare"
+      ],
+      "weak": true
+    },
+    "Route": {
+      "attributes": [
+        "routeID",
+        "origin",
+        "destination",
+        "distance"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "origin": [
+          "station_id",
+          "time"
+        ],
+        "destination": [
+          "station_id",
+          "time"
+        ]
+      },
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Passenger",
+        "Ride"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "takes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Ride",
+        "Train"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "occurs_on",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Train",
+        "Route"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "follows",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Route",
+        "Station"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "stops_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Passenger",
+        "Station"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    }
+  ]
+}

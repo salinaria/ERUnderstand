@@ -1,0 +1,86 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Laundry_Load": {
+            "attributes": [
+                "load_id",
+                "color",
+                "weight"
+            ],
+            "primary_keys": [
+                "load_id"
+            ],
+            "weak": false
+        },
+        "Washing_Machine": {
+            "attributes": [
+                "machine_id",
+                "model",
+                "capacity"
+            ],
+            "primary_keys": [
+                "machine_id"
+            ],
+            "weak": false
+        },
+        "Detergent": {
+            "attributes": [
+                "detergent_id",
+                "brand",
+                "type",
+                "amount"
+            ],
+            "primary_keys": [
+                "detergent_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Laundry_Load"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Laundry_Load",
+                "Washing_Machine"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_washed_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Laundry_Load",
+                "Detergent"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        }
+    ]
+}

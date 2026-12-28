@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "building": {
+      "attributes": [
+        "building_id",
+        "Name",
+        "Street_address",
+        "Years_as_tallest",
+        "Height_feet",
+        "Floors"
+      ],
+      "primary_keys": [
+        "building_id"
+      ],
+      "weak": false
+    },
+    "Institution": {
+      "attributes": [
+        "Institution_id",
+        "Institution",
+        "Location",
+        "Founded",
+        "Type",
+        "Enrollment",
+        "Team",
+        "Primary_Conference",
+        "building_id"
+      ],
+      "primary_keys": [
+        "Institution_id"
+      ],
+      "weak": false
+    },
+    "protein": {
+      "attributes": [
+        "common_name",
+        "protein_name",
+        "divergence_from_human_lineage",
+        "accession_number",
+        "sequence_length",
+        "sequence_identity_to_human_protein",
+        "Institution_id"
+      ],
+      "primary_keys": [
+        "common_name"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Institution",
+        "building"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "building_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "protein",
+        "Institution"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Institution_id",
+      "weak": false
+    }
+  ]
+}

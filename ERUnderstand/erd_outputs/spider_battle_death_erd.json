@@ -1,0 +1,125 @@
+{
+  "entities": [
+    {
+      "name": "battle",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "bulgarian_commander",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "latin_commander",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "result",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ship",
+      "attributes": [
+        {
+          "name": "lost_in_battle",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "tonnage",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ship_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "disposition_of_ship",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "death",
+      "attributes": [
+        {
+          "name": "caused_by_ship_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "killed",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "injured",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "ship",
+      "source_key": "lost_in_battle",
+      "target_entity": "battle",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "death",
+      "source_key": "caused_by_ship_id",
+      "target_entity": "ship",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

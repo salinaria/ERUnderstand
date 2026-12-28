@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "userID",
+        "username",
+        "password_hash",
+        "status"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Call": {
+      "attributes": [
+        "call_no",
+        "start_time",
+        "end_time",
+        "call_type"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Message": {
+      "attributes": [
+        "messageNo",
+        "timestamp",
+        "content"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Device": {
+      "attributes": [
+        "device#",
+        "device_type",
+        "model",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Recording": {
+      "attributes": [
+        "recording#",
+        "file_path",
+        "resolution"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "resolution": [
+          "width",
+          "height"
+        ]
+      },
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Call"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Call",
+        "Message"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": true
+    },
+    {
+      "entities": [
+        "User",
+        "Device"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Call",
+        "Recording"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "entities": [
+        "User",
+        "Call",
+        "Device"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "N"
+      ],
+      "name": "takes_place_with",
+      "weak": true
+    }
+  ]
+}

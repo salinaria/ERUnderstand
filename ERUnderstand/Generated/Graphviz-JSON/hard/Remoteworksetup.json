@@ -1,0 +1,188 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "email",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "description",
+                "due_date",
+                "priority"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "start_date",
+                "end_date",
+                "status"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "type",
+                "model",
+                "serial_number"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "PerformanceReview": {
+            "attributes": [
+                "review_id",
+                "review_date",
+                "reviewer_id",
+                "rating",
+                "comments"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date_time",
+                "duration",
+                "platform",
+                "agenda"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Task",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Equipment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "PerformanceReview"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Employee"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "works_on",
+            "weak": false
+        }
+    ]
+}

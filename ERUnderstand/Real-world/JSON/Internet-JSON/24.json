@@ -1,0 +1,128 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "Cus_ID",
+                "Cus_name",
+                "Cus_address",
+                "Cus_Mobile-No",
+                "Gender",
+                "DOB",
+                "Cus_Email"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Staff": {
+            "attributes": [
+                "Staff_id",
+                "Staff_name",
+                "Staff_mobile_no"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Account": {
+            "attributes": [
+                "Username",
+                "Password",
+                "Account_ID",
+                "Account_Amount",
+                "Trans_Limit",
+                "Secure_Word"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Transaction": {
+            "attributes": [
+                "Transaction_ID",
+                "Date",
+                "Receiver_Account",
+                "Receiver_Name",
+                "Amount",
+                "Transaction_Type"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Payment": {
+            "attributes": [
+                "Payment_ID",
+                "Payment_Type",
+                "Payment_Amount",
+                "Biller_Amount",
+                "Biller_Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Manages",
+            "entities": [
+                "Customer",
+                "Account"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Login",
+            "entities": [
+                "Customer",
+                "Account"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Make",
+            "entities": [
+                "Account",
+                "Transaction"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Make",
+            "entities": [
+                "Account",
+                "Payment"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Manage_by",
+            "entities": [
+                "Staff",
+                "Customer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

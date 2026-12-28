@@ -1,0 +1,187 @@
+{
+    "entities": {
+        "Company": {
+            "attributes": [
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Customer": {
+            "attributes": [
+                "Name",
+                "E-mail",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Item": {
+            "attributes": [
+                "Name",
+                "Price"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Order": {
+            "attributes": [
+                "Order Number"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Shopping Cart": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Credit Card": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "E-Commerce": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Shipping": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Produces",
+            "entities": [
+                "Company",
+                "Item"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "1..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Orders",
+            "entities": [
+                "Customer",
+                "Item"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "0..*",
+                "1..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Contains",
+            "entities": [
+                "Order",
+                "Item"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "1..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Contains",
+            "entities": [
+                "Shopping Cart",
+                "Item"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "1..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Customer",
+                "Credit Card"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Verifies",
+            "entities": [
+                "Credit Card",
+                "Credit Card"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Processes",
+            "entities": [
+                "E-Commerce",
+                "Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Creates",
+            "entities": [
+                "Order",
+                "Shopping Cart"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "1..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Ships item",
+            "entities": [
+                "Shipping",
+                "Customer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Forwards Order",
+            "entities": [
+                "Shipping",
+                "E-Commerce"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

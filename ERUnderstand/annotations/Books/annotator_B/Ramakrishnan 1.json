@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "Name"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Hourly_wages": {
+      "attributes": [
+        "Hours_worked",
+        "Hourly_wages"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Contract_Emps": {
+      "attributes": [
+        "Contradicted",
+        "pilot_attr_598_1"
+      ],
+      "weak": false,
+      "primary_keys": []
+    }
+  },
+  "relationships": [
+    {
+      "name": "Hourly_wages_IsA_Employee",
+      "entities": [
+        "Hourly_wages",
+        "Employee"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Contract_Emps_IsA_Employee",
+      "entities": [
+        "Contract_Emps",
+        "Employee"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "M"
+      ],
+      "weak": false
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "Contract_Emps",
+      "subclasses": [
+        "Employee"
+      ]
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "Hourly_wages",
+      "subclasses": [
+        "Employee"
+      ]
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "Contract_Emps",
+      "subclasses": [
+        "Employee"
+      ]
+    }
+  ]
+}

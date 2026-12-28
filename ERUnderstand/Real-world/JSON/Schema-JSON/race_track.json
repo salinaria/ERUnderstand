@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "race": {
+      "attributes": [
+        "Race_ID",
+        "Name",
+        "Class",
+        "Date",
+        "Track_ID"
+      ],
+      "primary_keys": [
+        "Race_ID"
+      ],
+      "weak": false
+    },
+    "track": {
+      "attributes": [
+        "Track_ID",
+        "Name",
+        "Location",
+        "Seating",
+        "Year_Opened"
+      ],
+      "primary_keys": [
+        "Track_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "race",
+        "track"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Track_ID",
+      "weak": false
+    }
+  ]
+}

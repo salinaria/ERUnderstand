@@ -1,0 +1,202 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Car": {
+            "attributes": [
+                "VIN",
+                "model",
+                "make",
+                "year",
+                "color",
+                "list_price"
+            ],
+            "primary_keys": [
+                "VIN"
+            ],
+            "weak": false
+        },
+        "Dealership": {
+            "attributes": [
+                "dealership_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "dealership_id"
+            ],
+            "weak": false
+        },
+        "Salesperson": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "salary",
+                "commission_rate"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Loan": {
+            "attributes": [
+                "loan_id",
+                "amount",
+                "interest_rate",
+                "term_months",
+                "approval_date"
+            ],
+            "primary_keys": [
+                "loan_id"
+            ],
+            "weak": true
+        },
+        "InsurancePolicy": {
+            "attributes": [
+                "policy_id",
+                "provider",
+                "coverage_type",
+                "premium"
+            ],
+            "primary_keys": [
+                "policy_id"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true,
+            "derived": [
+                "balance_remaining"
+            ]
+        },
+        "Warranty": {
+            "attributes": [
+                "warranty_id",
+                "coverage_duration",
+                "deductible"
+            ],
+            "primary_keys": [
+                "warranty_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Car"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Purchases",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Loan"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Applies_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Loan",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Consists_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Car",
+                "Dealership"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Stocks",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Salesperson",
+                "Customer",
+                "Car"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Sells",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Car",
+                "Warranty"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Car",
+                "InsurancePolicy"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Covered_By",
+            "weak": true
+        }
+    ]
+}

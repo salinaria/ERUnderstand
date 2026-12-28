@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Document": {
+      "attributes": [
+        "documentID",
+        "title",
+        "date_created",
+        "file_size"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "FileCabinet": {
+      "attributes": [
+        "cabinetNo",
+        "location",
+        "capacity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Folder": {
+      "attributes": [
+        "folder_no",
+        "label"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "date_last_accessed"
+      ],
+      "weak": true
+    },
+    "User": {
+      "attributes": [
+        "userNo",
+        "username",
+        "password",
+        "role"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Keyword": {
+      "attributes": [
+        "keywordNo",
+        "word"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Document",
+        "Folder"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contained_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Folder",
+        "FileCabinet"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "stored_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Document"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document",
+        "Keyword"
+      ],
+      "cardinality": [
+        "M",
+        "N"
+      ],
+      "name": "associated_with",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "FileCabinet"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "manages",
+      "weak": false
+    }
+  ]
+}

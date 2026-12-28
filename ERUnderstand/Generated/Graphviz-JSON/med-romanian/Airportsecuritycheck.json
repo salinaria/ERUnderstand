@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Pasager": {
+            "attributes": [
+                "id_pasager",
+                "nume",
+                "nationalitate"
+            ],
+            "primary_keys": [
+                "id_pasager"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Bagaj": {
+            "attributes": [
+                "id_bagaj",
+                "greutate",
+                "descriere_conținut"
+            ],
+            "primary_keys": [
+                "id_bagaj"
+            ],
+            "derived": [
+                "valoare_declarata"
+            ],
+            "weak": false
+        },
+        "Personal_de_Securitate": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "grad"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Punct_de_Control": {
+            "attributes": [
+                "id_punct_de_control",
+                "locație",
+                "stare_echipament"
+            ],
+            "primary_keys": [
+                "id_punct_de_control"
+            ],
+            "weak": false
+        },
+        "Zbor": {
+            "attributes": [
+                "număr_zbor",
+                "oră_plecare",
+                "oră_sosire",
+                "destinație"
+            ],
+            "primary_keys": [
+                "număr_zbor"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pasager",
+                "Bagaj"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "transportă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pasager",
+                "Punct_de_Control"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "trece_prin",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Personal_de_Securitate",
+                "Punct_de_Control"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "monitorizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Personal_de_Securitate",
+                "Pasager",
+                "Bagaj"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "inspectează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pasager",
+                "Zbor"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "îmbarcă",
+            "weak": false
+        }
+    ]
+}

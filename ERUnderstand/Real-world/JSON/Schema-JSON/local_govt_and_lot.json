@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "Customers": {
+      "attributes": [
+        "customer_id",
+        "customer_details"
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "weak": false
+    },
+    "Properties": {
+      "attributes": [
+        "property_id",
+        "property_type_code",
+        "property_address",
+        "other_details"
+      ],
+      "primary_keys": [
+        "property_id"
+      ],
+      "weak": false
+    },
+    "Residents": {
+      "attributes": [
+        "resident_id",
+        "property_id",
+        "date_moved_in",
+        "date_moved_out",
+        "other_details"
+      ],
+      "primary_keys": [
+        "resident_id"
+      ],
+      "weak": false
+    },
+    "Organizations": {
+      "attributes": [
+        "organization_id",
+        "parent_organization_id",
+        "organization_details"
+      ],
+      "primary_keys": [
+        "organization_id"
+      ],
+      "weak": false
+    },
+    "Services": {
+      "attributes": [
+        "service_id",
+        "organization_id",
+        "service_type_code",
+        "service_details"
+      ],
+      "primary_keys": [
+        "service_id"
+      ],
+      "weak": false
+    },
+    "Residents_Services": {
+      "attributes": [
+        "resident_id",
+        "service_id",
+        "date_moved_in",
+        "property_id",
+        "date_requested",
+        "date_provided",
+        "other_details"
+      ],
+      "primary_keys": [
+        "resident_id"
+      ],
+      "weak": false
+    },
+    "Things": {
+      "attributes": [
+        "thing_id",
+        "organization_id",
+        "Type_of_Thing_Code",
+        "service_type_code",
+        "service_details"
+      ],
+      "primary_keys": [
+        "thing_id"
+      ],
+      "weak": false
+    },
+    "Customer_Events": {
+      "attributes": [
+        "Customer_Event_ID",
+        "customer_id",
+        "date_moved_in",
+        "property_id",
+        "resident_id",
+        "thing_id"
+      ],
+      "primary_keys": [
+        "Customer_Event_ID"
+      ],
+      "weak": false
+    },
+    "Customer_Event_Notes": {
+      "attributes": [
+        "Customer_Event_Note_ID",
+        "Customer_Event_ID",
+        "service_type_code",
+        "resident_id",
+        "property_id",
+        "date_moved_in"
+      ],
+      "primary_keys": [
+        "Customer_Event_Note_ID"
+      ],
+      "weak": false
+    },
+    "Timed_Status_of_Things": {
+      "attributes": [
+        "thing_id",
+        "Date_and_Date",
+        "Status_of_Thing_Code"
+      ],
+      "primary_keys": [
+        "thing_id"
+      ],
+      "weak": false
+    },
+    "Timed_Locations_of_Things": {
+      "attributes": [
+        "thing_id",
+        "Date_and_Time",
+        "Location_Code"
+      ],
+      "primary_keys": [
+        "thing_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Residents",
+        "Properties"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "property_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Services",
+        "Organizations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "organization_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Residents_Services",
+        "Residents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "resident_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Residents_Services",
+        "Residents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "property_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Residents_Services",
+        "Residents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "date_moved_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Residents_Services",
+        "Services"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "service_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Things",
+        "Organizations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "organization_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Events",
+        "Residents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "resident_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Events",
+        "Residents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "property_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Events",
+        "Residents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "date_moved_in_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Events",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Events",
+        "Things"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "thing_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Event_Notes",
+        "Customer_Events"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Customer_Event_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Timed_Status_of_Things",
+        "Things"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "thing_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Timed_Locations_of_Things",
+        "Things"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "thing_id_3",
+      "weak": false
+    }
+  ]
+}

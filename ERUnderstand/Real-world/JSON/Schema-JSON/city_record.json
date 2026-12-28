@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "city": {
+      "attributes": [
+        "City_ID",
+        "City",
+        "Hanzi",
+        "Hanyu_Pinyin",
+        "Regional_Population",
+        "GDP"
+      ],
+      "primary_keys": [
+        "City_ID"
+      ],
+      "weak": false
+    },
+    "match": {
+      "attributes": [
+        "Match_ID",
+        "Date",
+        "Venue",
+        "Score",
+        "Result",
+        "Competition"
+      ],
+      "primary_keys": [
+        "Match_ID"
+      ],
+      "weak": false
+    },
+    "temperature": {
+      "attributes": [
+        "City_ID",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "primary_keys": [
+        "City_ID"
+      ],
+      "weak": false
+    },
+    "hosting_city": {
+      "attributes": [
+        "Year",
+        "Match_ID",
+        "Host_City"
+      ],
+      "primary_keys": [
+        "Year"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "temperature",
+        "city"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "City_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "hosting_city",
+        "match"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Match_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "hosting_city",
+        "city"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Host_City",
+      "weak": false
+    }
+  ]
+}

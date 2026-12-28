@@ -1,0 +1,164 @@
+{
+  "entities": [
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "LName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Major",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Advisor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Restaurant",
+      "attributes": [
+        {
+          "name": "ResID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "ResName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Rating",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Type_Of_Restaurant",
+      "attributes": [
+        {
+          "name": "ResID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "ResTypeID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Restaurant_Type",
+      "attributes": [
+        {
+          "name": "ResTypeID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "ResTypeName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ResTypeDescription",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Visits_Restaurant",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "ResID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Time",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Spent",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Type_Of_Restaurant",
+      "source_key": "ResTypeID",
+      "target_entity": "Restaurant_Type",
+      "target_key": "ResTypeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Type_Of_Restaurant",
+      "source_key": "ResID",
+      "target_entity": "Restaurant",
+      "target_key": "ResID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Visits_Restaurant",
+      "source_key": "ResID",
+      "target_entity": "Restaurant",
+      "target_key": "ResID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Visits_Restaurant",
+      "source_key": "StuID",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    }
+  ]
+}

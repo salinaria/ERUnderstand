@@ -1,0 +1,68 @@
+{
+  "entities": [
+    {
+      "name": "Manufacturers",
+      "attributes": [
+        {
+          "name": "Code",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Headquarter",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Founder",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Revenue",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "Code",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Manufacturer",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Products",
+      "source_key": "Manufacturer",
+      "target_entity": "Manufacturers",
+      "target_key": "Code",
+      "type": "foreign_key"
+    }
+  ]
+}

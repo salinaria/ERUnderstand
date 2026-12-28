@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "Runner": {
+      "attributes": [
+        "runner_no",
+        "first_name",
+        "last_name",
+        "birthdate",
+        "gender"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "derived": [
+        "age"
+      ],
+      "weak": false
+    },
+    "Marathon": {
+      "attributes": [
+        "marathon_no",
+        "name",
+        "city",
+        "date",
+        "time"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Sponsor": {
+      "attributes": [
+        "sponsorNo",
+        "name",
+        "industry"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "RaceResult": {
+      "attributes": [
+        "runnerNo",
+        "marathon_no",
+        "finish_time",
+        "placement"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Team": {
+      "attributes": [
+        "team_no",
+        "team_name",
+        "coach_name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Runner",
+        "Marathon",
+        "RaceResult"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Sponsor",
+        "Marathon"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "sponsors",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Runner",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "runs_for",
+      "weak": false
+    }
+  ]
+}

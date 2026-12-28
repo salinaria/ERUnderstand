@@ -1,0 +1,263 @@
+{
+    "entities": {
+        "Procedure": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DentalCleaning": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PreventiveProcedure": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TherapeuticProcedure": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ScalingAndRootPlaning": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Polishing": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FluorideTreatment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Patient": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ChildPatient": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AdultPatient": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SeniorPatient": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DentalProfessional": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Dentist": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DentalHygienist": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DentalAssistant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HandInstrument": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PoweredInstrument": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Scaler": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "UltrasonicScaler": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Curette": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Material": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ProphylaxisPaste": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FluorideGel": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "OralCavityArea": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Tooth": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Gingiva": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Tongue": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Palate": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "OralHygieneAid": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Toothbrush": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Floss": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "DentalCleaning"
+            ],
+            "rel_name": "IsA-Procedure",
+            "superclass": "Procedure"
+        },
+        {
+            "subclasses": [
+                "PreventiveProcedure",
+                "TherapeuticProcedure"
+            ],
+            "rel_name": "IsA-ProcedureTypes",
+            "superclass": "Procedure"
+        },
+        {
+            "subclasses": [
+                "ScalingAndRootPlaning"
+            ],
+            "rel_name": "IsA-TherapeuticProcedure",
+            "superclass": "TherapeuticProcedure"
+        },
+        {
+            "subclasses": [
+                "Polishing",
+                "FluorideTreatment"
+            ],
+            "rel_name": "IsA-PreventiveProcedure",
+            "superclass": "PreventiveProcedure"
+        },
+        {
+            "subclasses": [
+                "ChildPatient",
+                "AdultPatient",
+                "SeniorPatient"
+            ],
+            "rel_name": "IsA-PatientAge",
+            "superclass": "Patient"
+        },
+        {
+            "subclasses": [
+                "Dentist",
+                "DentalHygienist",
+                "DentalAssistant"
+            ],
+            "rel_name": "IsA-DentalProfessionalTypes",
+            "superclass": "DentalProfessional"
+        },
+        {
+            "subclasses": [
+                "HandInstrument",
+                "PoweredInstrument"
+            ],
+            "rel_name": "IsA-EquipmentTypes",
+            "superclass": "Equipment"
+        },
+        {
+            "subclasses": [
+                "Scaler",
+                "Curette"
+            ],
+            "rel_name": "IsA-HandInstrument",
+            "superclass": "HandInstrument"
+        },
+        {
+            "subclasses": [
+                "UltrasonicScaler"
+            ],
+            "rel_name": "IsA-PoweredInstrument",
+            "superclass": "PoweredInstrument"
+        },
+        {
+            "subclasses": [
+                "ProphylaxisPaste",
+                "FluorideGel"
+            ],
+            "rel_name": "IsA-MaterialTypes",
+            "superclass": "Material"
+        },
+        {
+            "subclasses": [
+                "Tooth",
+                "Gingiva",
+                "Tongue",
+                "Palate"
+            ],
+            "rel_name": "IsA-OralCavityAreaTypes",
+            "superclass": "OralCavityArea"
+        },
+        {
+            "subclasses": [
+                "Toothbrush",
+                "Floss"
+            ],
+            "rel_name": "IsA-OralHygieneAidTypes",
+            "superclass": "OralHygieneAid"
+        }
+    ]
+}

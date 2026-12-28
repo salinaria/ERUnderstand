@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "name",
+                "date_joined"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email",
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Device": {
+            "attributes": [
+                "device_id",
+                "device_name",
+                "operating_system",
+                "location"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "weak": false
+        },
+        "Command": {
+            "attributes": [
+                "command_id",
+                "command_text",
+                "execution_time"
+            ],
+            "primary_keys": [
+                "command_id"
+            ],
+            "weak": false,
+            "derived": [
+                "date"
+            ]
+        },
+        "Service": {
+            "attributes": [
+                "service_id",
+                "service_name",
+                "api_endpoint",
+                "service_category"
+            ],
+            "primary_keys": [
+                "service_id"
+            ],
+            "weak": false
+        },
+        "Log": {
+            "attributes": [
+                "log_id",
+                "timestamp",
+                "status",
+                "error_message",
+                "command_id"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Command"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "issues",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Command",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Command",
+                "Log"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Device",
+                "Service",
+                "User"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "manages",
+            "weak": false
+        }
+    ]
+}

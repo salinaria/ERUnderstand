@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Graduate": {
+            "attributes": [
+                "graduate_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "graduate_id"
+            ],
+            "weak": false
+        },
+        "Ceremony": {
+            "attributes": [
+                "ceremony_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "ceremony_id"
+            ],
+            "weak": false
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "relationship"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": true
+        },
+        "Speaker": {
+            "attributes": [
+                "speaker_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "speaker_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Graduate",
+                "Ceremony"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Graduate"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Invited_by",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Speaker",
+                "Ceremony"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Speaks_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Graduate",
+                "Ceremony",
+                "Speaker"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Honored_by",
+            "weak": false
+        }
+    ]
+}

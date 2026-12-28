@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Technician": {
+            "attributes": [
+                "technician_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "technician_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Printer": {
+            "attributes": [
+                "serial_number",
+                "model",
+                "location"
+            ],
+            "primary_keys": [
+                "serial_number"
+            ],
+            "weak": false
+        },
+        "Problem": {
+            "attributes": [
+                "problem_id",
+                "description",
+                "date_reported"
+            ],
+            "primary_keys": [
+                "problem_id"
+            ],
+            "weak": false,
+            "derived": [
+                "resolution_time"
+            ]
+        },
+        "Repair": {
+            "attributes": [
+                "repair_id",
+                "date_repaired",
+                "description"
+            ],
+            "primary_keys": [
+                "repair_id"
+            ],
+            "weak": true
+        },
+        "Part": {
+            "attributes": [
+                "part_number",
+                "name",
+                "cost"
+            ],
+            "primary_keys": [
+                "part_number"
+            ],
+            "multivalued": [
+                "supplier"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Technician",
+                "Printer"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "maintains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Printer",
+                "Problem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "experiences",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Technician",
+                "Repair",
+                "Problem"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "performs",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Repair",
+                "Part"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Repair",
+                "Problem"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "addresses",
+            "weak": false
+        }
+    ]
+}

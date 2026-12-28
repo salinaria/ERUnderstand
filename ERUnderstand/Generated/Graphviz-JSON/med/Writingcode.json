@@ -1,0 +1,140 @@
+{
+    "entities": {
+        "Developer": {
+            "attributes": [
+                "developer_id",
+                "name",
+                "experience_years"
+            ],
+            "primary_keys": [
+                "developer_id"
+            ],
+            "multivalued": [
+                "programming_languages"
+            ],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "CodeRepository": {
+            "attributes": [
+                "repository_id",
+                "url",
+                "creation_date",
+                "last_commit_date"
+            ],
+            "primary_keys": [
+                "repository_id"
+            ],
+            "weak": false
+        },
+        "Bug": {
+            "attributes": [
+                "bug_id",
+                "description",
+                "severity",
+                "report_date"
+            ],
+            "primary_keys": [
+                "bug_id"
+            ],
+            "composite": {
+                "reporter": [
+                    "reporter_name",
+                    "reporter_contact"
+                ]
+            },
+            "weak": true
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "title",
+                "description",
+                "status",
+                "priority"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Developer",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "works_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "CodeRepository"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bug",
+                "Developer"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bug",
+                "Task",
+                "Developer"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "resolves",
+            "weak": true
+        }
+    ]
+}

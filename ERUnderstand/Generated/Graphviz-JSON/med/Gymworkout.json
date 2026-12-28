@@ -1,0 +1,154 @@
+{
+    "entities": {
+        "Member": {
+            "attributes": [
+                "member_id",
+                "first_name",
+                "last_name",
+                "join_date"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Workout": {
+            "attributes": [
+                "workout_id",
+                "name",
+                "duration",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "workout_id"
+            ],
+            "weak": false
+        },
+        "Exercise": {
+            "attributes": [
+                "exercise_id",
+                "name",
+                "sets",
+                "reps",
+                "description"
+            ],
+            "primary_keys": [
+                "exercise_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "name",
+                "type",
+                "condition"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "Goal": {
+            "attributes": [
+                "goal_id",
+                "description",
+                "start_date",
+                "end_date",
+                "status"
+            ],
+            "primary_keys": [
+                "goal_id"
+            ],
+            "derived": [
+                "days_remaining"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "date",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Member",
+                "Workout"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Workout",
+                "Exercise"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Exercise",
+                "Equipment"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Member",
+                "Goal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sets",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Member",
+                "Workout",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "completes",
+            "weak": true
+        }
+    ]
+}

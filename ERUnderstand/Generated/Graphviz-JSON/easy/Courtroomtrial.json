@@ -1,0 +1,105 @@
+{
+    "entities": {
+        "Trial": {
+            "attributes": [
+                "TrialID",
+                "Date",
+                "Location"
+            ],
+            "primary_keys": [
+                "TrialID"
+            ],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [
+                "PersonID",
+                "Name",
+                "Address"
+            ],
+            "primary_keys": [
+                "PersonID"
+            ],
+            "weak": false
+        },
+        "Charge": {
+            "attributes": [
+                "ChargeID",
+                "Description",
+                "Severity"
+            ],
+            "primary_keys": [
+                "ChargeID"
+            ],
+            "weak": false
+        },
+        "Testimony": {
+            "attributes": [
+                "TestimonyID",
+                "Content",
+                "DateGiven",
+                "PersonID",
+                "TrialID"
+            ],
+            "primary_keys": [
+                "TestimonyID"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Trial",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involves",
+            "attributes": [
+                "Role"
+            ],
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Charge"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Concerns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Testimony",
+                "Trial"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Gives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Testimony",
+                "Trial"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Partof",
+            "weak": false
+        }
+    ]
+}

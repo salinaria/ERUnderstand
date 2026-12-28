@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "numar_telefon",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oraș",
+                    "stat",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "descriere",
+                "preț",
+                "dimensiune"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "weak": false
+        },
+        "Cumpărare": {
+            "attributes": [
+                "id_cumpărare",
+                "dată",
+                "sumă_totală"
+            ],
+            "primary_keys": [
+                "id_cumpărare"
+            ],
+            "derived": [
+                "sumă_totală"
+            ],
+            "weak": false
+        },
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "poziție"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "weak": false
+        },
+        "Recenzie": {
+            "attributes": [
+                "id_recenzie",
+                "scor",
+                "comentariu",
+                "id_cumpărare"
+            ],
+            "primary_keys": [
+                "id_recenzie"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Cumpărare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cumpărare",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Cumpărare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "asistă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "scrie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cumpărare",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "bazat_pe",
+            "weak": true
+        }
+    ]
+}

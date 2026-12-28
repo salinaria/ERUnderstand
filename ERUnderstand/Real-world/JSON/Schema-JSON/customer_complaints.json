@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "Staff": {
+      "attributes": [
+        "staff_id",
+        "gender",
+        "first_name",
+        "last_name",
+        "email_address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "staff_id"
+      ],
+      "weak": false
+    },
+    "Customers": {
+      "attributes": [
+        "customer_id",
+        "customer_type_code",
+        "address_line_1",
+        "address_line_2",
+        "town_city",
+        "state",
+        "email_address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "weak": false
+    },
+    "Products": {
+      "attributes": [
+        "product_id",
+        "parent_product_id",
+        "product_category_code",
+        "date_product_first_available",
+        "date_product_discontinued",
+        "product_name",
+        "product_description",
+        "product_price"
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "weak": false
+    },
+    "Complaints": {
+      "attributes": [
+        "complaint_id",
+        "product_id",
+        "customer_id",
+        "complaint_outcome_code",
+        "complaint_status_code",
+        "complaint_type_code",
+        "date_complaint_raised",
+        "date_complaint_closed",
+        "staff_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Complaints",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Complaints",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Complaints",
+        "Staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "staff_id",
+      "weak": false
+    }
+  ]
+}

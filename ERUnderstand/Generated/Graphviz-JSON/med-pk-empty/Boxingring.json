@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Boxer": {
+      "attributes": [
+        "boxerID",
+        "name",
+        "weight",
+        "reach"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "nickname"
+      ],
+      "weak": false,
+      "composite": {
+        "birthdate": [
+          "birth_day",
+          "birth_month",
+          "birth_year"
+        ]
+      }
+    },
+    "Match": {
+      "attributes": [
+        "matchNo",
+        "date",
+        "location",
+        "rounds",
+        "result"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Round": {
+      "attributes": [
+        "match_no",
+        "round_number",
+        "knockdowns",
+        "fouls"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Referee": {
+      "attributes": [
+        "refereeID",
+        "name",
+        "experience"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Gym": {
+      "attributes": [
+        "gym#",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Trainer": {
+      "attributes": [
+        "trainerID",
+        "name",
+        "specialty"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Boxer",
+        "Match"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Referee",
+        "Match"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "officiates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Boxer",
+        "Gym"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "trains_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Round"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "consists_of",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Boxer",
+        "Trainer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "is_trained_by",
+      "weak": false
+    }
+  ]
+}

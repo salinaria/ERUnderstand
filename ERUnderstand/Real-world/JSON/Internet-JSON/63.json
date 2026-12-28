@@ -1,0 +1,174 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "Email_id",
+                "Password",
+                "Contactno",
+                "City",
+                "State",
+                "Country",
+                "Gender",
+                "DOB",
+                "Age"
+            ],
+            "composite": {
+                "Name": [
+                    "FirstName",
+                    "LastName"
+                ]
+            },
+            "weak": false,
+            "primary_keys": []
+        },
+        "User Profile": {
+            "attributes": [
+                "Email_id",
+                "Senior School",
+                "College",
+                "Gender",
+                "University",
+                "DOB",
+                "Country",
+                "Work Profile",
+                "Age",
+                "About you",
+                "Hobby",
+                "Interests",
+                "Skills",
+                "State",
+                "High School",
+                "City",
+                "Contactno"
+            ],
+            "composite": {
+                "Name": [
+                    "FirstName",
+                    "LastName"
+                ]
+            },
+            "weak": false,
+            "primary_keys": []
+        },
+        "Friends": {
+            "attributes": [
+                "Tr_id",
+                "Email_id",
+                "F_email",
+                "Approval_Status",
+                "ReqRes_Details"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Testimonial": {
+            "attributes": [
+                "Tr_id",
+                "Email_id",
+                "F_email",
+                "Testimonial",
+                "Like_Status",
+                "Posting_Time"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Status": {
+            "attributes": [
+                "Tr_id",
+                "Email_id",
+                "Update Status",
+                "Posting_Time"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Photos": {
+            "attributes": [
+                "Tr_id",
+                "Email_id",
+                "Photo",
+                "Caption",
+                "Upload_time",
+                "Like status",
+                "IsProfile Photo"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Scrap": {
+            "attributes": [
+                "Tr_id",
+                "Email_id",
+                "Femail",
+                "Scrap",
+                "Like_status",
+                "Posting_Time"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "hasOne",
+            "entities": [
+                "User",
+                "User Profile"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "hasMany",
+            "entities": [
+                "User",
+                "Friends"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "hasMany",
+            "entities": [
+                "User",
+                "Testimonial"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "hasMany",
+            "entities": [
+                "User",
+                "Status"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "hasMany",
+            "entities": [
+                "User",
+                "Photos"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "hasMany",
+            "entities": [
+                "User",
+                "Scrap"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

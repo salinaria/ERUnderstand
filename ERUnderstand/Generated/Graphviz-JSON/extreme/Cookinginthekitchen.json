@@ -1,0 +1,483 @@
+{
+    "entities": {
+        "Ingredient": {
+            "attributes": [
+                "ingredient_id",
+                "ingredient_name",
+                "quantity_on_hand",
+                "unit_of_measure"
+            ],
+            "primary_keys": [
+                "ingredient_id"
+            ],
+            "weak": false
+        },
+        "Recipe": {
+            "attributes": [
+                "recipe_id",
+                "recipe_name",
+                "instructions",
+                "prep_time",
+                "cook_time",
+                "total_calories"
+            ],
+            "primary_keys": [
+                "recipe_id"
+            ],
+            "derived": [
+                "total_time"
+            ],
+            "weak": false
+        },
+        "Utensil": {
+            "attributes": [
+                "utensil_id",
+                "utensil_name",
+                "material"
+            ],
+            "primary_keys": [
+                "utensil_id"
+            ],
+            "weak": false
+        },
+        "Appliance": {
+            "attributes": [
+                "appliance_id",
+                "appliance_name",
+                "power_consumption"
+            ],
+            "primary_keys": [
+                "appliance_id"
+            ],
+            "weak": false
+        },
+        "Cook": {
+            "attributes": [
+                "cook_id",
+                "cook_name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "cook_id"
+            ],
+            "weak": false
+        },
+        "Meal": {
+            "attributes": [
+                "meal_id",
+                "meal_name",
+                "meal_date",
+                "meal_time"
+            ],
+            "primary_keys": [
+                "meal_id"
+            ],
+            "weak": false
+        },
+        "Spice": {
+            "attributes": [
+                "spice_id",
+                "spice_name",
+                "origin"
+            ],
+            "primary_keys": [
+                "spice_id"
+            ],
+            "weak": false
+        },
+        "Dish": {
+            "attributes": [
+                "dish_id",
+                "dish_name",
+                "presentation"
+            ],
+            "primary_keys": [
+                "dish_id"
+            ],
+            "weak": false
+        },
+        "Measurement": {
+            "attributes": [
+                "measurement_id",
+                "amount",
+                "unit"
+            ],
+            "primary_keys": [
+                "measurement_id"
+            ],
+            "weak": true
+        },
+        "GroceryList": {
+            "attributes": [
+                "list_id",
+                "list_name",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "list_id"
+            ],
+            "weak": false
+        },
+        "ShoppingItem": {
+            "attributes": [
+                "item_id",
+                "quantity",
+                "checked"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": true
+        },
+        "Pantry": {
+            "attributes": [
+                "pantry_id",
+                "location"
+            ],
+            "primary_keys": [
+                "pantry_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "Supplier": {
+            "attributes": [
+                "supplier_id",
+                "supplier_name",
+                "contact_info"
+            ],
+            "primary_keys": [
+                "supplier_id"
+            ],
+            "weak": false
+        },
+        "Cut": {
+            "attributes": [
+                "cut_id",
+                "cut_type"
+            ],
+            "primary_keys": [
+                "cut_id"
+            ],
+            "weak": false
+        },
+        "Source": {
+            "attributes": [
+                "source_id",
+                "source_name"
+            ],
+            "primary_keys": [
+                "source_id"
+            ],
+            "weak": false
+        },
+        "Vegetable": {
+            "attributes": [
+                "veg_id",
+                "veg_name",
+                "color"
+            ],
+            "primary_keys": [
+                "veg_id"
+            ],
+            "weak": false
+        },
+        "Fruit": {
+            "attributes": [
+                "fruit_id",
+                "fruit_name",
+                "sweetness"
+            ],
+            "primary_keys": [
+                "fruit_id"
+            ],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "customer_name",
+                "customer_address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Recipe",
+                "Ingredient",
+                "Measurement"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Utensil"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Appliance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cook",
+                "Recipe"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cook",
+                "Meal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prepares",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meal",
+                "Dish"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ingredient",
+                "Spice"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "GroceryList",
+                "ShoppingItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Ingredient",
+                "Pantry"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "stored_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Supplier"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "placed_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ingredient",
+                "Supplier"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "supplied_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ingredient",
+                "Cut"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "needs_cut",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ingredient",
+                "Source"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sourced_from",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Vegetable",
+                "Fruit"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Ingredient"
+        },
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Meal",
+                "Customer"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "eats",
+            "weak": false
+        },
+        {
+            "entities": [
+                "GroceryList",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ShoppingItem",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "represents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Review",
+                "Recipe"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "relates_to",
+            "weak": false
+        }
+    ]
+}

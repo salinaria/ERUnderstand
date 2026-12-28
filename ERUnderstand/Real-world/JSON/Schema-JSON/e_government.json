@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "Addresses": {
+      "attributes": [
+        "address_id",
+        "line_1_number_building",
+        "town_city",
+        "zip_postcode",
+        "state_province_county",
+        "country"
+      ],
+      "primary_keys": [
+        "address_id"
+      ],
+      "weak": false
+    },
+    "Services": {
+      "attributes": [
+        "service_id",
+        "service_type_code",
+        "service_name",
+        "service_descriptio"
+      ],
+      "primary_keys": [
+        "service_id"
+      ],
+      "weak": false
+    },
+    "Forms": {
+      "attributes": [
+        "form_id",
+        "form_type_code",
+        "service_id",
+        "form_number",
+        "form_name",
+        "form_description"
+      ],
+      "primary_keys": [
+        "form_id"
+      ],
+      "weak": false
+    },
+    "Individuals": {
+      "attributes": [
+        "individual_id",
+        "individual_first_name",
+        "individual_middle_name",
+        "inidividual_phone",
+        "individual_email",
+        "individual_address",
+        "individual_last_name"
+      ],
+      "primary_keys": [
+        "individual_id"
+      ],
+      "weak": false
+    },
+    "Organizations": {
+      "attributes": [
+        "organization_id",
+        "date_formed",
+        "organization_name",
+        "uk_vat_number"
+      ],
+      "primary_keys": [
+        "organization_id"
+      ],
+      "weak": false
+    },
+    "Parties": {
+      "attributes": [
+        "party_id",
+        "payment_method_code",
+        "party_phone",
+        "party_email"
+      ],
+      "primary_keys": [
+        "party_id"
+      ],
+      "weak": false
+    },
+    "Organization_Contact_Individuals": {
+      "attributes": [
+        "individual_id",
+        "organization_id",
+        "date_contact_from",
+        "date_contact_to"
+      ],
+      "primary_keys": [
+        "individual_id"
+      ],
+      "weak": false
+    },
+    "Party_Addresses": {
+      "attributes": [
+        "party_id",
+        "address_id",
+        "date_address_from",
+        "address_type_code",
+        "date_address_to"
+      ],
+      "primary_keys": [
+        "party_id"
+      ],
+      "weak": false
+    },
+    "Party_Forms": {
+      "attributes": [
+        "party_id",
+        "form_id",
+        "date_completion_started",
+        "form_status_code",
+        "date_fully_completed"
+      ],
+      "primary_keys": [
+        "party_id"
+      ],
+      "weak": false
+    },
+    "Party_Services": {
+      "attributes": [
+        "booking_id",
+        "customer_id",
+        "service_id",
+        "service_datetime",
+        "booking_made_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Forms",
+        "Services"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "service_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Organization_Contact_Individuals",
+        "Individuals"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "individual_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Organization_Contact_Individuals",
+        "Organizations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "organization_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Party_Addresses",
+        "Parties"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "party_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Party_Addresses",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Party_Forms",
+        "Forms"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "form_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Party_Forms",
+        "Parties"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "party_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Party_Services",
+        "Parties"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Party_Services",
+        "Services"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "service_id_2",
+      "weak": false
+    }
+  ]
+}

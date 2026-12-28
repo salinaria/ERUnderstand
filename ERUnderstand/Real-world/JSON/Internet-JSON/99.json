@@ -1,0 +1,284 @@
+{
+    "entities": {
+        "ATM Machine": {
+            "attributes": [
+                "ATM_id",
+                "ATM_name",
+                "ATM_address",
+                "ATM_BankName",
+                "ATM_Branch"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ATM_id"
+            ]
+        },
+        "ATM Technician": {
+            "attributes": [
+                "T_id",
+                "T_name",
+                "T_address",
+                "T_phone"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "T_id"
+            ]
+        },
+        "Operator": {
+            "attributes": [
+                "Operator_id",
+                "Operator_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Operator_id"
+            ]
+        },
+        "Card": {
+            "attributes": [
+                "Card_No",
+                "Card_type",
+                "Card_CVV",
+                "Card_Balance",
+                "Card_BankName",
+                "Card_expiryDate"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Card_No"
+            ]
+        },
+        "Customer": {
+            "attributes": [
+                "C_id",
+                "C_address",
+                "C_phone"
+            ],
+            "composite": {
+                "C_name": [
+                    "FirstName",
+                    "MiddleName",
+                    "LastName"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "C_id"
+            ]
+        },
+        "Transaction": {
+            "attributes": [
+                "Transaction_id",
+                "Transaction_time",
+                "Transaction_status",
+                "Transaction_type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Transaction_id"
+            ]
+        },
+        "Bank": {
+            "attributes": [
+                "Bank_ID",
+                "Bank_name",
+                "Bank_address",
+                "IPSC_Code"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Bank_code"
+            ]
+        },
+        "Branch": {
+            "attributes": [
+                "Branch_id",
+                "Branch_name",
+                "Branch_location"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Branch_id"
+            ]
+        },
+        "Account": {
+            "attributes": [
+                "Acc_type",
+                "Acc_number"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Acc_number"
+            ]
+        },
+        "Savings": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "DEEMAT": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Current": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Deposit": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Withdraw": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Inquiry": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Transfer": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "MAINTAINS",
+            "entities": [
+                "ATM Technician",
+                "ATM Machine"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "0..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "OPERATES",
+            "entities": [
+                "Operator",
+                "ATM Machine"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "INSERTED",
+            "entities": [
+                "ATM Machine",
+                "Card"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "USES",
+            "entities": [
+                "Customer",
+                "Card"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "PERFORMS",
+            "entities": [
+                "Customer",
+                "Transaction",
+                "Card"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1..N",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "BELONGS",
+            "entities": [
+                "ATM MACHINE",
+                "Bank"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "HAS",
+            "entities": [
+                "Bank",
+                "Branch"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "HOLDS",
+            "entities": [
+                "Customer",
+                "Account"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "ISA",
+            "entities": [
+                "Account",
+                "Savings",
+                "DEEMAT",
+                "Current"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "ISA",
+            "entities": [
+                "Transaction",
+                "Deposit",
+                "Inquiry",
+                "Transfer",
+                "Withdraw"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

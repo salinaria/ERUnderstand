@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Jucător": {
+            "attributes": [
+                "id_jucator",
+                "prenume",
+                "nume_de_familie",
+                "data_nasterii",
+                "tara"
+            ],
+            "primary_keys": [
+                "id_jucator"
+            ],
+            "multivalued": [
+                "mana_dominanta"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Meci": {
+            "attributes": [
+                "id_meci",
+                "data",
+                "locatie",
+                "nume_turneu"
+            ],
+            "primary_keys": [
+                "id_meci"
+            ],
+            "weak": false
+        },
+        "Set": {
+            "attributes": [
+                "numar_set",
+                "scor_jucator1",
+                "scor_jucator2"
+            ],
+            "primary_keys": [
+                "id_meci",
+                "numar_set"
+            ],
+            "weak": true
+        },
+        "Arbitru": {
+            "attributes": [
+                "id_arbitru",
+                "nume_arbitru",
+                "ani_experienta"
+            ],
+            "primary_keys": [
+                "id_arbitru"
+            ],
+            "weak": false
+        },
+        "Punct": {
+            "attributes": [
+                "numar_punct",
+                "jucator_serviciu",
+                "castigator"
+            ],
+            "primary_keys": [
+                "id_meci",
+                "numar_set",
+                "numar_punct"
+            ],
+            "weak": true,
+            "derived": [
+                "durata_meci"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Jucător",
+                "Meci"
+            ],
+            "cardinality": [
+                "2",
+                "N"
+            ],
+            "name": "joaca_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meci",
+                "Set"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contine",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Arbitru",
+                "Meci"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "oficiaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Set",
+                "Punct"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Meci",
+                "Set",
+                "Punct"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "descrie",
+            "weak": true,
+            "ternary": true
+        }
+    ]
+}

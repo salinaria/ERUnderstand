@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Chat formula": {
+            "attributes": [
+                "Formula number",
+                "Content",
+                "Remarks"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Login information": {
+            "attributes": [
+                "Login number",
+                "Login IP",
+                "Login port",
+                "Login status",
+                "Login time"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "User": {
+            "attributes": [
+                "Account",
+                "Password",
+                "Gender",
+                "Nick name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Group information": {
+            "attributes": [
+                "Group number",
+                "Group namer",
+                "Creation time"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Chat Record": {
+            "attributes": [
+                "Record number",
+                "Sender",
+                "Receiver",
+                "Sending time"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Chat content": {
+            "attributes": [
+                "Information Number",
+                "Content",
+                "Font type",
+                "Font color",
+                "Font size"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Friends": {
+            "attributes": [
+                "Dating date",
+                "Online or not"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "correspond",
+            "entities": [
+                "Chat formula",
+                "Chat Record"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Own",
+            "entities": [
+                "User",
+                "Login information"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Own",
+            "entities": [
+                "User",
+                "Chat Record"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Own",
+            "entities": [
+                "User",
+                "Group information"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Own",
+            "entities": [
+                "User",
+                "Friends"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "correspond",
+            "entities": [
+                "Chat Record",
+                "Chat content"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

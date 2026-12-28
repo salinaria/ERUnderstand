@@ -1,0 +1,146 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresă",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Donație": {
+            "attributes": [
+                "id_donatie",
+                "dată_primită",
+                "nume_donator",
+                "valoare_estimată"
+            ],
+            "primary_keys": [
+                "id_donatie"
+            ],
+            "derived": [
+                "valoare_estimată"
+            ],
+            "weak": false
+        },
+        "Articol": {
+            "attributes": [
+                "id_articol",
+                "descriere",
+                "categorie",
+                "stare",
+                "preț"
+            ],
+            "primary_keys": [
+                "id_articol"
+            ],
+            "weak": true
+        },
+        "Achiziție": {
+            "attributes": [
+                "id_achiziție",
+                "dată_achiziție",
+                "sumă_totală"
+            ],
+            "primary_keys": [
+                "id_achiziție"
+            ],
+            "weak": false
+        },
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "poziție",
+                "salariu_orar",
+                "ore_lucrate"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "weak": false,
+            "derived": [
+                "salariu_săptămânal"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Achiziție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Achiziție",
+                "Articol"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donație",
+                "Articol"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Articol",
+                "Angajat",
+                "Achiziție"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "procesează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Donație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "înregistrează",
+            "weak": false
+        }
+    ]
+}

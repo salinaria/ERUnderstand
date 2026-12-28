@@ -1,0 +1,162 @@
+{
+  "entities": [
+    {
+      "name": "routes",
+      "attributes": [
+        {
+          "name": "rid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "dst_apid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "dst_ap",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "src_apid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "src_ap",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "alid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "airline",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "codeshare",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "airports",
+      "attributes": [
+        {
+          "name": "apid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "elevation",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "iata",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "icao",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "airlines",
+      "attributes": [
+        {
+          "name": "alid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "iata",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "icao",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "callsign",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "active",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "routes",
+      "source_key": "alid",
+      "target_entity": "airlines",
+      "target_key": "alid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "routes",
+      "source_key": "src_apid",
+      "target_entity": "airports",
+      "target_key": "apid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "routes",
+      "source_key": "dst_apid",
+      "target_entity": "airports",
+      "target_key": "apid",
+      "type": "foreign_key"
+    }
+  ]
+}

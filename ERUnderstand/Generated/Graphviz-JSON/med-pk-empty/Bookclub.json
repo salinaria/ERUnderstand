@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Member": {
+      "attributes": [
+        "memberNo",
+        "join_date",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Book": {
+      "attributes": [
+        "ISBN",
+        "title",
+        "author",
+        "publication_year"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "age"
+      ],
+      "weak": false
+    },
+    "Meeting": {
+      "attributes": [
+        "meeting#",
+        "date",
+        "time",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Discussion": {
+      "attributes": [
+        "discussion_no",
+        "topic",
+        "summary"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Review": {
+      "attributes": [
+        "reviewNo",
+        "rating",
+        "comment"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "rating": [
+          "stars",
+          "thumbs_up"
+        ]
+      },
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Member",
+        "Book"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Reads",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Book"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Features",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Discussion",
+        "Book"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "Involves",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Member",
+        "Review",
+        "Book"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "Writes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Member"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Attends",
+      "weak": false
+    }
+  ]
+}

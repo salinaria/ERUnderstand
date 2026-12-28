@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Hearing": {
+      "attributes": [
+        "hearing_no",
+        "date",
+        "location"
+      ],
+      "primary_keys": [
+        "hearing_no"
+      ],
+      "weak": false
+    },
+    "Participant": {
+      "attributes": [
+        "participantNo",
+        "name",
+        "affiliation"
+      ],
+      "primary_keys": [
+        "participantNo"
+      ],
+      "multivalued": [
+        "contact_info"
+      ],
+      "weak": false
+    },
+    "Topic": {
+      "attributes": [
+        "topic#",
+        "description"
+      ],
+      "primary_keys": [
+        "topic#"
+      ],
+      "weak": false
+    },
+    "Organization": {
+      "attributes": [
+        "orgID",
+        "name",
+        "address"
+      ],
+      "primary_keys": [
+        "orgID"
+      ],
+      "weak": false
+    },
+    "Comment": {
+      "attributes": [
+        "commentID",
+        "content",
+        "timestamp",
+        "participant_id",
+        "hearing_id"
+      ],
+      "primary_keys": [
+        "commentID"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Hearing",
+        "Topic"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Addresses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participant",
+        "Comment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Provides",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participant",
+        "Organization"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Represents",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Comment",
+        "Hearing",
+        "Participant"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "Submitted_at",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Hearing",
+        "Organization"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Hosts",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade_level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Assembly": {
+            "attributes": [
+                "assembly_id",
+                "date",
+                "theme"
+            ],
+            "primary_keys": [
+                "assembly_id"
+            ],
+            "weak": false
+        },
+        "Performance": {
+            "attributes": [
+                "performance_id",
+                "type",
+                "description"
+            ],
+            "primary_keys": [
+                "performance_id"
+            ],
+            "weak": false
+        },
+        "Attendance": {
+            "attributes": [
+                "assembly_id",
+                "student_id",
+                "attendance_status"
+            ],
+            "primary_keys": [
+                "assembly_id",
+                "student_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Attendance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Assembly",
+                "Attendance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "recordedIn",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Assembly",
+                "Performance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Performance",
+                "Student"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "performedBy",
+            "weak": false
+        }
+    ]
+}

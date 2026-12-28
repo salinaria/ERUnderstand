@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "دانشجو": {
+            "attributes": [
+                "شناسه_دانشجو",
+                "نام",
+                "رشته_تحصیلی"
+            ],
+            "primary_keys": [
+                "شناسه_دانشجو"
+            ],
+            "multivalued": [
+                "ایمیل"
+            ],
+            "weak": false
+        },
+        "امتحان": {
+            "attributes": [
+                "شناسه_امتحان",
+                "تاریخ_امتحان",
+                "نمرات_کل"
+            ],
+            "primary_keys": [
+                "شناسه_امتحان"
+            ],
+            "weak": false
+        },
+        "سؤال": {
+            "attributes": [
+                "شناسه_سؤال",
+                "متن_سؤال",
+                "نمرات"
+            ],
+            "primary_keys": [
+                "شناسه_سؤال"
+            ],
+            "weak": false
+        },
+        "پاسخ": {
+            "attributes": [
+                "شناسه_پاسخ",
+                "متن_پاسخ",
+                "امتیاز"
+            ],
+            "primary_keys": [
+                "شناسه_پاسخ"
+            ],
+            "weak": true
+        },
+        "دوره": {
+            "attributes": [
+                "شناسه_دوره",
+                "نام_دوره",
+                "واحدهای_اعتباری"
+            ],
+            "primary_keys": [
+                "شناسه_دوره"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "دانشجو",
+                "امتحان"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "شرکت",
+            "weak": false
+        },
+        {
+            "entities": [
+                "امتحان",
+                "سؤال"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "دانشجو",
+                "پاسخ",
+                "سؤال"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "پاسخ_ها",
+            "weak": false
+        },
+        {
+            "entities": [
+                "پاسخ",
+                "سؤال"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "مرتبط",
+            "weak": false
+        },
+        {
+            "entities": [
+                "دوره",
+                "امتحان"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل_است",
+            "weak": false
+        }
+    ]
+}

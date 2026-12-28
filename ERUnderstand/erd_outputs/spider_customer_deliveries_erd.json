@@ -1,0 +1,431 @@
+{
+  "entities": [
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "address_details",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "zip_postcode",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_province_county",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "payment_method",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_email",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_became_customer",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Regular_Orders",
+      "attributes": [
+        {
+          "name": "regular_order_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "distributer_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Regular_Order_Products",
+      "attributes": [
+        {
+          "name": "regular_order_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Actual_Orders",
+      "attributes": [
+        {
+          "name": "actual_order_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "order_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "regular_order_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "actual_order_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Actual_Order_Products",
+      "attributes": [
+        {
+          "name": "actual_order_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Addresses",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "address_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_to",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Delivery_Routes",
+      "attributes": [
+        {
+          "name": "route_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "route_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_route_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Delivery_Route_Locations",
+      "attributes": [
+        {
+          "name": "location_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "route_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "location_address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "location_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Trucks",
+      "attributes": [
+        {
+          "name": "truck_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "truck_licence_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "truck_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "attributes": [
+        {
+          "name": "employee_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "employee_address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "employee_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "employee_phone",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Order_Deliveries",
+      "attributes": [
+        {
+          "name": "location_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "actual_order_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "delivery_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "driver_employee_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "truck_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "delivery_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Regular_Orders",
+      "source_key": "distributer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Regular_Order_Products",
+      "source_key": "regular_order_id",
+      "target_entity": "Regular_Orders",
+      "target_key": "regular_order_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Regular_Order_Products",
+      "source_key": "product_id",
+      "target_entity": "Products",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Actual_Orders",
+      "source_key": "regular_order_id",
+      "target_entity": "Regular_Orders",
+      "target_key": "regular_order_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Actual_Order_Products",
+      "source_key": "actual_order_id",
+      "target_entity": "Actual_Orders",
+      "target_key": "actual_order_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Actual_Order_Products",
+      "source_key": "product_id",
+      "target_entity": "Products",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Addresses",
+      "source_key": "address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Addresses",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Delivery_Route_Locations",
+      "source_key": "route_id",
+      "target_entity": "Delivery_Routes",
+      "target_key": "route_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Delivery_Route_Locations",
+      "source_key": "location_address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Employees",
+      "source_key": "employee_address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Deliveries",
+      "source_key": "driver_employee_id",
+      "target_entity": "Employees",
+      "target_key": "employee_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Deliveries",
+      "source_key": "location_code",
+      "target_entity": "Delivery_Route_Locations",
+      "target_key": "location_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Deliveries",
+      "source_key": "actual_order_id",
+      "target_entity": "Actual_Orders",
+      "target_key": "actual_order_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Deliveries",
+      "source_key": "truck_id",
+      "target_entity": "Trucks",
+      "target_key": "truck_id",
+      "type": "foreign_key"
+    }
+  ]
+}

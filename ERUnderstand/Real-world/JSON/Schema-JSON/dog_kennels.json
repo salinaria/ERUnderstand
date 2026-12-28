@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "Breeds": {
+      "attributes": [
+        "breed_code",
+        "breed_name"
+      ],
+      "primary_keys": [
+        "breed_code"
+      ],
+      "weak": false
+    },
+    "Charges": {
+      "attributes": [
+        "charge_id",
+        "charge_type",
+        "charge_amount"
+      ],
+      "primary_keys": [
+        "charge_id"
+      ],
+      "weak": false
+    },
+    "Sizes": {
+      "attributes": [
+        "size_code",
+        "size_description"
+      ],
+      "primary_keys": [
+        "size_code"
+      ],
+      "weak": false
+    },
+    "Treatment_Types": {
+      "attributes": [
+        "treatment_type_code",
+        "treatment_type_description"
+      ],
+      "primary_keys": [
+        "treatment_type_code"
+      ],
+      "weak": false
+    },
+    "Owners": {
+      "attributes": [
+        "owner_id",
+        "first_name",
+        "last_name",
+        "street",
+        "city",
+        "state",
+        "zip_code",
+        "email_address",
+        "home_phone",
+        "cell_number"
+      ],
+      "primary_keys": [
+        "owner_id"
+      ],
+      "weak": false
+    },
+    "Dogs": {
+      "attributes": [
+        "dog_id",
+        "owner_id",
+        "abandoned_yn",
+        "breed_code",
+        "size_code",
+        "name",
+        "age",
+        "date_of_birth",
+        "gender",
+        "weight",
+        "date_arrived",
+        "date_adopted",
+        "date_departed"
+      ],
+      "primary_keys": [
+        "dog_id"
+      ],
+      "weak": false
+    },
+    "Professionals": {
+      "attributes": [
+        "professional_id",
+        "role_code",
+        "first_name",
+        "street",
+        "city",
+        "state",
+        "zip_code",
+        "last_name",
+        "email_address",
+        "home_phone",
+        "cell_number"
+      ],
+      "primary_keys": [
+        "professional_id"
+      ],
+      "weak": false
+    },
+    "Treatments": {
+      "attributes": [
+        "treatment_id",
+        "dog_id",
+        "professional_id",
+        "treatment_type_code",
+        "date_of_treatment",
+        "cost_of_treatment"
+      ],
+      "primary_keys": [
+        "treatment_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Dogs",
+        "Owners"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "owner_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dogs",
+        "Owners"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "owner_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dogs",
+        "Sizes"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "size_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dogs",
+        "Breeds"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "breed_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Treatments",
+        "Dogs"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dog_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Treatments",
+        "Professionals"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "professional_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Treatments",
+        "Treatment_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "treatment_type_code",
+      "weak": false
+    }
+  ]
+}

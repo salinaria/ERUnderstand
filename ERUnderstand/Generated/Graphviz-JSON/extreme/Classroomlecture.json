@@ -1,0 +1,491 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "major",
+                "enrollment_date"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "GPA"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "department",
+                "rank"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "middle_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "course_name",
+                "credits",
+                "description"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Semester": {
+            "attributes": [
+                "semester_id",
+                "term",
+                "year",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "semester_id"
+            ],
+            "weak": false
+        },
+        "Classroom": {
+            "attributes": [
+                "classroom_id",
+                "capacity",
+                "room_type"
+            ],
+            "primary_keys": [
+                "classroom_id"
+            ],
+            "weak": false
+        },
+        "Lecture": {
+            "attributes": [
+                "lecture_id",
+                "date",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "lecture_id"
+            ],
+            "weak": true
+        },
+        "Textbook": {
+            "attributes": [
+                "textbook_id",
+                "title",
+                "author",
+                "ISBN"
+            ],
+            "primary_keys": [
+                "textbook_id"
+            ],
+            "weak": false
+        },
+        "Assignment": {
+            "attributes": [
+                "assignment_id",
+                "title",
+                "due_date",
+                "points_possible"
+            ],
+            "primary_keys": [
+                "assignment_id"
+            ],
+            "weak": false
+        },
+        "Submission": {
+            "attributes": [
+                "submission_id",
+                "submission_date",
+                "grade"
+            ],
+            "primary_keys": [
+                "submission_id"
+            ],
+            "weak": true
+        },
+        "Office": {
+            "attributes": [
+                "office_id",
+                "location",
+                "phone_extension"
+            ],
+            "primary_keys": [
+                "office_id"
+            ],
+            "weak": false
+        },
+        "Building": {
+            "attributes": [
+                "building_id",
+                "building_name",
+                "num_floors"
+            ],
+            "primary_keys": [
+                "building_id"
+            ],
+            "weak": false
+        },
+        "Grade": {
+            "attributes": [
+                "grade_id",
+                "letter_grade",
+                "numeric_grade"
+            ],
+            "primary_keys": [
+                "grade_id"
+            ],
+            "weak": true
+        },
+        "TeachingAssistant": {
+            "attributes": [
+                "ta_id",
+                "responsibilities"
+            ],
+            "primary_keys": [
+                "ta_id"
+            ],
+            "weak": false
+        },
+        "Exam": {
+            "attributes": [
+                "exam_id",
+                "exam_date",
+                "exam_type",
+                "total_points"
+            ],
+            "primary_keys": [
+                "exam_id"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "topic_description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "department_head"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "Major": {
+            "attributes": [
+                "major_id",
+                "major_name",
+                "description"
+            ],
+            "primary_keys": [
+                "major_id"
+            ],
+            "weak": false
+        },
+        "Prerequisite": {
+            "attributes": [
+                "prereq_id"
+            ],
+            "primary_keys": [
+                "prereq_id"
+            ],
+            "weak": true
+        },
+        "University": {
+            "attributes": [
+                "university_id",
+                "university_name",
+                "location"
+            ],
+            "primary_keys": [
+                "university_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Course",
+                "Semester"
+            ],
+            "cardinality": [
+                "N",
+                "M",
+                "1"
+            ],
+            "name": "enrolls_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Course",
+                "Semester"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lecture",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Course",
+                "Textbook"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Assignment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "completes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Submission"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "submits",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Office"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "holds_office_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Classroom",
+                "Semester"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "held_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Classroom",
+                "Building"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "located_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Grade",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "TeachingAssistant",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "assists",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Exam"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lecture",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Major"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "majors_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Prerequisite"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Department",
+                "University"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_a",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_a",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TeachingAssistant",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_a",
+            "weak": false
+        }
+    ]
+}

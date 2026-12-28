@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Tourist": {
+      "attributes": [
+        "touristNo",
+        "name",
+        "nationality"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "country"
+        ]
+      }
+    },
+    "Sight": {
+      "attributes": [
+        "sight_no",
+        "sight_name",
+        "description",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "TourGuide": {
+      "attributes": [
+        "guideID",
+        "guide_name",
+        "language"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Hotel": {
+      "attributes": [
+        "hotelNo",
+        "hotel_name",
+        "address",
+        "rating"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Booking": {
+      "attributes": [
+        "booking_no",
+        "start_date",
+        "end_date",
+        "number_of_guests"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "total_cost"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Tourist",
+        "Sight"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "visits",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tourist",
+        "TourGuide",
+        "Sight"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "N"
+      ],
+      "name": "guided_tour",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tourist",
+        "Hotel",
+        "Booking"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "reserves",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Hotel",
+        "Sight"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "is_near",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Booking",
+        "Hotel"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "for_hotel",
+      "weak": true
+    }
+  ]
+}

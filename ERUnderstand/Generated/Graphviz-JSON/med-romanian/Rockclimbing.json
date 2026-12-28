@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Alpinist": {
+            "attributes": [
+                "id_alpinist",
+                "nume",
+                "nivel_de_experiență"
+            ],
+            "primary_keys": [
+                "id_alpinist"
+            ],
+            "multivalued": [
+                "numar_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Traseu": {
+            "attributes": [
+                "id_traseu",
+                "nume",
+                "dificultate",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_traseu"
+            ],
+            "weak": false
+        },
+        "Sala_de_Alpinism": {
+            "attributes": [
+                "id_sala_de_alpinism",
+                "nume",
+                "locație",
+                "ore_deschidere"
+            ],
+            "primary_keys": [
+                "id_sala_de_alpinism"
+            ],
+            "weak": false
+        },
+        "Echipament": {
+            "attributes": [
+                "id_echipament",
+                "nume",
+                "tip",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_echipament"
+            ],
+            "weak": false
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "dată",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Alpinist",
+                "Traseu"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Încercări",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Alpinist",
+                "Sala_de_Alpinism",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Alpinist",
+                "Echipament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Alpinist",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Participă_La",
+            "weak": true
+        }
+    ]
+}

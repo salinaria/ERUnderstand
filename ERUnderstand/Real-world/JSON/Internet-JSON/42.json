@@ -1,0 +1,171 @@
+{
+    "entities": {
+        "Product": {
+            "attributes": [
+                "prodid",
+                "price",
+                "prodcatgry",
+                "prodname",
+                "image",
+                "proddescr"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "prodid"
+            ]
+        },
+        "Stock": {
+            "attributes": [
+                "stock_id",
+                "prodid",
+                "quantity",
+                "date"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "stock_id"
+            ]
+        },
+        "Delivery": {
+            "attributes": [
+                "delvid",
+                "date",
+                "prodid",
+                "quantity",
+                "custnme"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "delvid"
+            ]
+        },
+        "Order": {
+            "attributes": [
+                "customer",
+                "payment",
+                "orderdate",
+                "orderid",
+                "compnyme",
+                "quantity",
+                "prodid",
+                "prodname",
+                "deliveid"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "orderid"
+            ]
+        },
+        "Invoice": {
+            "attributes": [
+                "invoiceID",
+                "prcttotl",
+                "unitprce",
+                "quantity",
+                "date",
+                "prodid"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "invoiceID"
+            ]
+        },
+        "Customer": {
+            "attributes": [
+                "custid",
+                "password",
+                "phone",
+                "regdate",
+                "invoiceid",
+                "adress",
+                "email",
+                "username"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "custid"
+            ]
+        },
+        "Autoriz staff": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Address",
+                "Compname"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "has",
+            "entities": [
+                "Product",
+                "Stock"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,N",
+                "1,N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "autorize",
+            "entities": [
+                "Autoriz staff",
+                "Product",
+                "Delivery"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,N",
+                "1,N",
+                "1,N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "contains",
+            "entities": [
+                "Order",
+                "Delivery"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,N",
+                "1,N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "pay",
+            "entities": [
+                "Invoice",
+                "Customer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,N",
+                "1,N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "make",
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,N",
+                "1,N"
+            ],
+            "weak": false
+        }
+    ]
+}

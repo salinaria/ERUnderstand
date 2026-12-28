@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "College": {
+      "attributes": [
+        "cName",
+        "state",
+        "enr"
+      ],
+      "primary_keys": [
+        "cName"
+      ],
+      "weak": false
+    },
+    "Player": {
+      "attributes": [
+        "pID",
+        "pName",
+        "yCard",
+        "HS"
+      ],
+      "primary_keys": [
+        "pID"
+      ],
+      "weak": false
+    },
+    "Tryout": {
+      "attributes": [
+        "pID",
+        "cName",
+        "pPos",
+        "decision"
+      ],
+      "primary_keys": [
+        "pID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Tryout",
+        "College"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "cName",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tryout",
+        "Player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "pID",
+      "weak": false
+    }
+  ]
+}

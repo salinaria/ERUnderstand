@@ -1,0 +1,139 @@
+{
+  "entities": [
+    {
+      "name": "program",
+      "attributes": [
+        {
+          "name": "Program_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Origin",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Launch",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Owner",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "channel",
+      "attributes": [
+        {
+          "name": "Channel_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Owner",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Share_in_percent",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Rating_in_percent",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "broadcast",
+      "attributes": [
+        {
+          "name": "Channel_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Program_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Time_of_day",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "broadcast_share",
+      "attributes": [
+        {
+          "name": "Channel_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Program_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Share_in_percent",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "broadcast",
+      "source_key": "Program_ID",
+      "target_entity": "program",
+      "target_key": "Program_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "broadcast",
+      "source_key": "Channel_ID",
+      "target_entity": "channel",
+      "target_key": "Channel_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "broadcast_share",
+      "source_key": "Program_ID",
+      "target_entity": "program",
+      "target_key": "Program_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "broadcast_share",
+      "source_key": "Channel_ID",
+      "target_entity": "channel",
+      "target_key": "Channel_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

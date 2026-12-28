@@ -1,0 +1,200 @@
+{
+    "entities": {
+        "Armory": {
+            "attributes": [
+                "Identification number",
+                "Required Security Clearance"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Officer": {
+            "attributes": [
+                "Rank"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Barracks": {
+            "attributes": [
+                "Name",
+                "Size",
+                "Capacity"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Soldier": {
+            "attributes": [
+                "SSN",
+                "Name",
+                "Height",
+                "Weight",
+                "Security Clearance"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Civilian": {
+            "attributes": [
+                "SSN",
+                "Name",
+                "Employee Type"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Equipment": {
+            "attributes": [
+                "Serial Number",
+                "Weight",
+                "Type",
+                "Required License"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Engineer": {
+            "attributes": [
+                "Specialty"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Division": {
+            "attributes": [
+                "Name",
+                "Responsibilities"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Ration": {
+            "attributes": [
+                "Type",
+                "Iventory ID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Armory Management",
+            "entities": [
+                "Armory",
+                "Officer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Barracks Management",
+            "entities": [
+                "Officer",
+                "Barracks"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Barracks Maintenance",
+            "entities": [
+                "Barracks",
+                "Civilian"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "LivesIn",
+            "entities": [
+                "Soldier",
+                "Barracks"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "BelongsTo",
+            "entities": [
+                "Soldier",
+                "Division"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Stores",
+            "entities": [
+                "Armory",
+                "Equipment"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Equipment Maintenance",
+            "entities": [
+                "Equipment",
+                "Engineer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Assigned to",
+            "entities": [
+                "Division",
+                "Equipment"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Ration Assignment",
+            "entities": [
+                "Division",
+                "Ration"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

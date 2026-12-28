@@ -1,0 +1,199 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "date_of_birth",
+                "nationality"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "passport_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "middle_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Passport": {
+            "attributes": [
+                "passport_number",
+                "issue_date",
+                "expiry_date",
+                "issuing_country"
+            ],
+            "primary_keys": [
+                "passport_number"
+            ],
+            "weak": false
+        },
+        "Visa": {
+            "attributes": [
+                "visa_number",
+                "issue_date",
+                "expiry_date",
+                "visa_type"
+            ],
+            "primary_keys": [
+                "visa_number"
+            ],
+            "weak": true
+        },
+        "Country": {
+            "attributes": [
+                "country_code",
+                "country_name"
+            ],
+            "primary_keys": [
+                "country_code"
+            ],
+            "weak": false
+        },
+        "BorderCrossing": {
+            "attributes": [
+                "crossing_id",
+                "date_time",
+                "mode_of_transport",
+                "reason"
+            ],
+            "primary_keys": [
+                "crossing_id"
+            ],
+            "weak": false
+        },
+        "ImmigrationOfficer": {
+            "attributes": [
+                "officer_id",
+                "badge_number",
+                "rank"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        },
+        "TravelDocumentCheck": {
+            "attributes": [
+                "check_id",
+                "check_time",
+                "outcome"
+            ],
+            "primary_keys": [
+                "check_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Passport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "possesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passport",
+                "Visa"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Country",
+                "Passport"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "issues",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "BorderCrossing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "crosses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BorderCrossing",
+                "Country",
+                "Country"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "connects",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ImmigrationOfficer",
+                "BorderCrossing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ImmigrationOfficer",
+                "TravelDocumentCheck",
+                "BorderCrossing"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "performs",
+            "weak": true
+        },
+        {
+            "entities": [
+                "BorderCrossing",
+                "TravelDocumentCheck"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "necessitates",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume",
+                "data_alaturarii"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "adresa_email",
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Dispozitiv": {
+            "attributes": [
+                "id_dispozitiv",
+                "nume_dispozitiv",
+                "sistem_de_operare",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_dispozitiv"
+            ],
+            "weak": false
+        },
+        "Comandă": {
+            "attributes": [
+                "id_comanda",
+                "text_comanda",
+                "timp_executie"
+            ],
+            "primary_keys": [
+                "id_comanda"
+            ],
+            "weak": false,
+            "derived": [
+                "data"
+            ]
+        },
+        "Serviciu": {
+            "attributes": [
+                "id_serviciu",
+                "nume_serviciu",
+                "endpoint_API",
+                "categorie_serviciu"
+            ],
+            "primary_keys": [
+                "id_serviciu"
+            ],
+            "weak": false
+        },
+        "Jurnal": {
+            "attributes": [
+                "id_jurnal",
+                "marcă_temporală",
+                "stare",
+                "mesaj_eroare",
+                "id_comanda"
+            ],
+            "primary_keys": [
+                "id_jurnal"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Utilizator",
+                "Dispozitiv"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Comandă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "emite",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Serviciu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Jurnal"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Dispozitiv",
+                "Serviciu",
+                "Utilizator"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "gestionează",
+            "weak": false
+        }
+    ]
+}

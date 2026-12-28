@@ -1,0 +1,209 @@
+{
+    "entities": {
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "time",
+                "description"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "DJ": {
+            "attributes": [
+                "dj_id",
+                "stage_name",
+                "genre"
+            ],
+            "primary_keys": [
+                "dj_id"
+            ],
+            "multivalued": [
+                "contact_email"
+            ],
+            "weak": false
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "age"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_id",
+                "price",
+                "type"
+            ],
+            "primary_keys": [
+                "ticket_id"
+            ],
+            "weak": false
+        },
+        "Venue": {
+            "attributes": [
+                "venue_id",
+                "name",
+                "address",
+                "capacity"
+            ],
+            "primary_keys": [
+                "venue_id"
+            ],
+            "weak": false
+        },
+        "Drink": {
+            "attributes": [
+                "drink_id",
+                "name",
+                "price",
+                "isAlcoholic"
+            ],
+            "primary_keys": [
+                "drink_id"
+            ],
+            "weak": false
+        },
+        "Purchase": {
+            "attributes": [
+                "purchase_id",
+                "purchase_date",
+                "purchase_time"
+            ],
+            "primary_keys": [
+                "purchase_id"
+            ],
+            "derived": [
+                "total_amount"
+            ],
+            "weak": true
+        },
+        "Security": {
+            "attributes": [
+                "security_id",
+                "name",
+                "badge_number"
+            ],
+            "primary_keys": [
+                "security_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Event",
+                "DJ"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "buys",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Venue"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Guest"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "made_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Drink"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Event",
+                "Drink",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "sold_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Security"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "guarded_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "VIP",
+                "Guest"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "VIP"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Guest"
+        }
+    ]
+}

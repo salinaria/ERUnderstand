@@ -1,0 +1,144 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "location"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "position",
+                "date_of_birth",
+                "team_id"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location",
+                "score"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Try": {
+            "attributes": [
+                "try_id",
+                "time",
+                "player_id",
+                "match_id"
+            ],
+            "primary_keys": [
+                "try_id"
+            ],
+            "weak": true
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "name",
+                "experience"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "weak": false
+        },
+        "Penalty": {
+            "attributes": [
+                "penalty_id",
+                "time",
+                "player_id",
+                "match_id",
+                "reason"
+            ],
+            "primary_keys": [
+                "penalty_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Team",
+                "Player"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Referee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Try"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Match",
+                "Penalty"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        }
+    ]
+}

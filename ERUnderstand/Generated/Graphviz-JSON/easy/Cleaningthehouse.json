@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Room": {
+            "attributes": [
+                "room_id",
+                "room_type",
+                "size"
+            ],
+            "primary_keys": [
+                "room_id"
+            ],
+            "weak": false
+        },
+        "CleaningTask": {
+            "attributes": [
+                "task_id",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        },
+        "CleaningSupply": {
+            "attributes": [
+                "supply_id",
+                "supply_name",
+                "quantity"
+            ],
+            "primary_keys": [
+                "supply_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Cleans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Room",
+                "CleaningTask"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CleaningTask",
+                "CleaningSupply"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "CleaningTask",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Assigns",
+            "weak": false
+        }
+    ]
+}

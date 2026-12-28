@@ -1,0 +1,108 @@
+{
+    "entities": {
+        "Echipă": {
+            "attributes": [
+                "id_echipă",
+                "nume_echipă",
+                "locație",
+                "victorii",
+                "înfrângeri"
+            ],
+            "primary_keys": [
+                "id_echipă"
+            ],
+            "weak": false
+        },
+        "Jucător": {
+            "attributes": [
+                "id_jucător",
+                "nume",
+                "poziție",
+                "data_nașterii",
+                "medie_batai"
+            ],
+            "primary_keys": [
+                "id_jucător"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "multivalued": [
+                "poreclă"
+            ],
+            "derived": [
+                "vârstă"
+            ],
+            "weak": false
+        },
+        "Meci": {
+            "attributes": [
+                "id_meci",
+                "dată",
+                "locație",
+                "prezență"
+            ],
+            "primary_keys": [
+                "id_meci"
+            ],
+            "weak": false
+        },
+        "LaBata": {
+            "attributes": [
+                "id_meci",
+                "id_jucător",
+                "număr_la_bata",
+                "rezultat"
+            ],
+            "primary_keys": [
+                "id_meci",
+                "id_jucător",
+                "număr_la_bata"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Jucător",
+                "Echipă"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "joacă_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Echipă",
+                "Meci"
+            ],
+            "cardinality": [
+                "2",
+                "1"
+            ],
+            "name": "concurează_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meci",
+                "Jucător",
+                "LaBata"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "are",
+            "weak": true
+        }
+    ]
+}

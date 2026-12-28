@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Band": {
+            "attributes": [
+                "band_id",
+                "band_name",
+                "genre"
+            ],
+            "primary_keys": [
+                "band_id"
+            ],
+            "weak": false
+        },
+        "Venue": {
+            "attributes": [
+                "venue_id",
+                "venue_name",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "venue_id"
+            ],
+            "weak": false
+        },
+        "Attendee": {
+            "attributes": [
+                "attendee_id",
+                "attendee_name",
+                "age"
+            ],
+            "primary_keys": [
+                "attendee_id"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_number",
+                "price",
+                "seat_number",
+                "venue_id"
+            ],
+            "primary_keys": [
+                "ticket_number"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Band",
+                "Venue"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plays_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attendee",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ticket",
+                "Venue"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "allocated_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Band",
+                "Venue",
+                "Attendee"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "performs_for",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,169 @@
+{
+    "entities": {
+        "Părinte": {
+            "attributes": [
+                "id_părinte",
+                "prenume",
+                "nume_de_familie",
+                "număr_de_telefon",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_părinte"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Copil": {
+            "attributes": [
+                "id_copil",
+                "prenume",
+                "nume_de_familie",
+                "dată_de_naștere",
+                "alergii"
+            ],
+            "primary_keys": [
+                "id_copil"
+            ],
+            "derived": [
+                "vârstă"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Bonă": {
+            "attributes": [
+                "id_bonă",
+                "prenume",
+                "nume_de_familie",
+                "vârstă",
+                "tarif_orar",
+                "disponibilitate"
+            ],
+            "primary_keys": [
+                "id_bonă"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Rezervare": {
+            "attributes": [
+                "id_rezervare",
+                "dată",
+                "oră_început",
+                "oră_sfârșit",
+                "locație",
+                "sumă_plată"
+            ],
+            "primary_keys": [
+                "id_rezervare"
+            ],
+            "weak": true
+        },
+        "Recenzie": {
+            "attributes": [
+                "id_recenzie",
+                "evaluare",
+                "comentariu"
+            ],
+            "primary_keys": [
+                "id_recenzie"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Părinte",
+                "Copil"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Are",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bonă",
+                "Rezervare",
+                "Copil"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Oferă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Părinte"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Aranjează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bonă",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Primește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Părinte",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Dă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Rezultă_în",
+            "weak": true
+        }
+    ]
+}

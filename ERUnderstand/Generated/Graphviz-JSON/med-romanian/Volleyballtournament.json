@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Echipă": {
+            "attributes": [
+                "id_echipă",
+                "nume_echipă",
+                "oraș"
+            ],
+            "primary_keys": [
+                "id_echipă"
+            ],
+            "weak": false
+        },
+        "Jucător": {
+            "attributes": [
+                "id_jucător",
+                "nume_jucător",
+                "poziție",
+                "data_nașterii"
+            ],
+            "primary_keys": [
+                "id_jucător"
+            ],
+            "composite": {
+                "nume_jucător": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Joc": {
+            "attributes": [
+                "id_joc",
+                "data",
+                "locație",
+                "ora_începerii",
+                "ora_sfârșitului"
+            ],
+            "primary_keys": [
+                "id_joc"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Turneu": {
+            "attributes": [
+                "id_turneu",
+                "nume_turneu",
+                "data_începerii",
+                "data_sfârșitului"
+            ],
+            "primary_keys": [
+                "id_turneu"
+            ],
+            "multivalued": [
+                "sponsor"
+            ],
+            "weak": false
+        },
+        "Set": {
+            "attributes": [
+                "numar_set",
+                "scor_echipa1",
+                "scor_echipa2"
+            ],
+            "primary_keys": [
+                "numar_set"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Jucător",
+                "Echipă"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "joacă_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Echipă",
+                "Joc"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Joc",
+                "Set"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "constă_din",
+            "weak": true,
+            "identifying_relationship": true
+        },
+        {
+            "entities": [
+                "Turneu",
+                "Echipă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prezintă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Turneu",
+                "Joc"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        }
+    ]
+}

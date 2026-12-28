@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "studentID",
+        "name",
+        "major"
+      ],
+      "primary_keys": [
+        "studentID"
+      ],
+      "derived": [
+        "age"
+      ],
+      "weak": false
+    },
+    "Lecture": {
+      "attributes": [
+        "lectureNo",
+        "date",
+        "time"
+      ],
+      "primary_keys": [
+        "lectureNo"
+      ],
+      "weak": false
+    },
+    "Teacher": {
+      "attributes": [
+        "teacher_no",
+        "name",
+        "department"
+      ],
+      "primary_keys": [
+        "teacher_no"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Course": {
+      "attributes": [
+        "courseNo",
+        "title",
+        "credits"
+      ],
+      "primary_keys": [
+        "courseNo"
+      ],
+      "weak": false
+    },
+    "Attendance": {
+      "attributes": [
+        "student#",
+        "lectureID",
+        "status"
+      ],
+      "primary_keys": [
+        "student#",
+        "lectureID"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Attendance"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "records",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student",
+        "Course"
+      ],
+      "cardinality": [
+        "N",
+        "M"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Teacher",
+        "Course"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Course",
+        "Lecture"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lecture",
+        "Attendance"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "is_recorded_in",
+      "weak": true
+    }
+  ]
+}

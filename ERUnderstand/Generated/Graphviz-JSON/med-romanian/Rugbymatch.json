@@ -1,0 +1,144 @@
+{
+    "entities": {
+        "Echipă": {
+            "attributes": [
+                "id_echipă",
+                "nume_echipă",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_echipă"
+            ],
+            "weak": false
+        },
+        "Jucător": {
+            "attributes": [
+                "id_jucător",
+                "nume",
+                "poziție",
+                "data_nașterii",
+                "id_echipă"
+            ],
+            "primary_keys": [
+                "id_jucător"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Meci": {
+            "attributes": [
+                "id_meci",
+                "dată",
+                "locație",
+                "scor"
+            ],
+            "primary_keys": [
+                "id_meci"
+            ],
+            "weak": false
+        },
+        "Eseu": {
+            "attributes": [
+                "id_eseu",
+                "timp",
+                "id_jucător",
+                "id_meci"
+            ],
+            "primary_keys": [
+                "id_eseu"
+            ],
+            "weak": true
+        },
+        "Arbitru": {
+            "attributes": [
+                "id_arbitru",
+                "nume",
+                "experiență"
+            ],
+            "primary_keys": [
+                "id_arbitru"
+            ],
+            "weak": false
+        },
+        "Penalizare": {
+            "attributes": [
+                "id_penalizare",
+                "timp",
+                "id_jucător",
+                "id_meci",
+                "motiv"
+            ],
+            "primary_keys": [
+                "id_penalizare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Echipă",
+                "Jucător"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "joacă_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Echipă",
+                "Meci"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meci",
+                "Arbitru"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "atribuit_către",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meci",
+                "Eseu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Meci",
+                "Penalizare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": true
+        }
+    ]
+}

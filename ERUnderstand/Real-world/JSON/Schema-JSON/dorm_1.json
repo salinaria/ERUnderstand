@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "primary_keys": [
+        "StuID"
+      ],
+      "weak": false
+    },
+    "Dorm": {
+      "attributes": [
+        "dormid",
+        "dorm_name",
+        "student_capacity",
+        "gender"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Dorm_amenity": {
+      "attributes": [
+        "amenid",
+        "amenity_name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Has_amenity": {
+      "attributes": [
+        "dormid",
+        "amenid"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Lives_in": {
+      "attributes": [
+        "stuid",
+        "dormid",
+        "room_number"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Has_amenity",
+        "Dorm_amenity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "amenid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Has_amenity",
+        "Dorm"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dormid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lives_in",
+        "Dorm"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dormid_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lives_in",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "stuid",
+      "weak": false
+    }
+  ]
+}

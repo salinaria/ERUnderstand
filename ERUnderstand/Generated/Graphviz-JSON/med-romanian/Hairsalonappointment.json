@@ -1,0 +1,143 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Stilist": {
+            "attributes": [
+                "id_stilist",
+                "nume",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_stilist"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Programare": {
+            "attributes": [
+                "id_programare",
+                "data",
+                "ora",
+                "pret"
+            ],
+            "primary_keys": [
+                "id_programare"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": false
+        },
+        "Serviciu": {
+            "attributes": [
+                "id_serviciu",
+                "nume",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_serviciu"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume",
+                "marca",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "rezerva",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stilist",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Serviciu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Produs"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "utilizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stilist",
+                "Client",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "programeaza",
+            "weak": false
+        }
+    ]
+}

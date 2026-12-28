@@ -1,0 +1,130 @@
+{
+    "entities": {
+        "شهادت": {
+            "attributes": [
+                "شناسه_شهادت",
+                "تاریخ",
+                "مکان",
+                "نام_پرونده"
+            ],
+            "primary_keys": [
+                "شناسه_شهادت"
+            ],
+            "weak": false
+        },
+        "شاهد": {
+            "attributes": [
+                "شناسه_شاهد",
+                "نام",
+                "آدرس"
+            ],
+            "primary_keys": [
+                "شناسه_شاهد"
+            ],
+            "multivalued": [
+                "شماره_تلفن"
+            ],
+            "weak": false
+        },
+        "وکیل": {
+            "attributes": [
+                "شناسه_وکیل",
+                "نام",
+                "شماره_بار",
+                "نام_فرد"
+            ],
+            "primary_keys": [
+                "شناسه_وکیل"
+            ],
+            "weak": false
+        },
+        "سؤال": {
+            "attributes": [
+                "شناسه_سؤال",
+                "متن",
+                "موضوع"
+            ],
+            "primary_keys": [
+                "شناسه_سؤال"
+            ],
+            "weak": true
+        },
+        "پاسخ": {
+            "attributes": [
+                "شناسه_پاسخ",
+                "متن"
+            ],
+            "primary_keys": [
+                "شناسه_پاسخ"
+            ],
+            "derived": [
+                "احساس"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "شهادت",
+                "شاهد"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "درگیر",
+            "weak": false
+        },
+        {
+            "entities": [
+                "شهادت",
+                "وکیل"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "انجام",
+            "weak": false
+        },
+        {
+            "entities": [
+                "شاهد",
+                "سؤال",
+                "پاسخ"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "پاسخ_به",
+            "weak": true
+        },
+        {
+            "entities": [
+                "شهادت",
+                "سؤال"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "سؤال",
+                "پاسخ"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "دارد",
+            "weak": true
+        }
+    ]
+}

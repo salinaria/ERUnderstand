@@ -1,0 +1,147 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "SSN",
+                "Bdate",
+                "Address",
+                "Salary",
+                "Sex"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Minit",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        },
+        "Department": {
+            "attributes": [
+                "Name",
+                "Number",
+                "Locations"
+            ],
+            "derived": [
+                "Number_of_employees"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Number",
+                "Name"
+            ]
+        },
+        "Dependent": {
+            "attributes": [
+                "Name",
+                "Sex",
+                "Birth_date",
+                "Relationship"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Name"
+            ]
+        },
+        "Project": {
+            "attributes": [
+                "Name",
+                "Number",
+                "Location"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Number",
+                "Name"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Works_for",
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Manages",
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "attributes": [
+                "Start_date"
+            ],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Supervision",
+            "entities": [
+                "Employee",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Dependents_Of",
+            "entities": [
+                "Employee",
+                "Dependent"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        },
+        {
+            "name": "Works_On",
+            "entities": [
+                "Employee",
+                "Project"
+            ],
+            "attributes": [
+                "Hours"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Controls",
+            "entities": [
+                "Department",
+                "Project"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

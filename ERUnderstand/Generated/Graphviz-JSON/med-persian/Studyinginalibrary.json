@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "عضو": {
+            "attributes": [
+                "شناسه_عضو",
+                "نام",
+                "آدرس"
+            ],
+            "primary_keys": [
+                "شناسه_عضو"
+            ],
+            "multivalued": [
+                "شماره_تلفن"
+            ],
+            "weak": false
+        },
+        "کتاب": {
+            "attributes": [
+                "شناسه_کتاب",
+                "عنوان",
+                "نویسنده",
+                "شابک"
+            ],
+            "primary_keys": [
+                "شناسه_کتاب"
+            ],
+            "derived": [
+                "سال_انتشار"
+            ],
+            "weak": false
+        },
+        "کتابخانه": {
+            "attributes": [
+                "شناسه_کتابخانه",
+                "نام",
+                "مکان"
+            ],
+            "primary_keys": [
+                "شناسه_کتابخانه"
+            ],
+            "weak": false
+        },
+        "میز": {
+            "attributes": [
+                "شناسه_میز",
+                "شماره_میز"
+            ],
+            "primary_keys": [
+                "شناسه_میز"
+            ],
+            "composite": {
+                "dimension": [
+                    "عرض",
+                    "ارتفاع"
+                ]
+            },
+            "weak": true
+        },
+        "رزرو": {
+            "attributes": [
+                "شناسه_رزرو",
+                "تاریخ"
+            ],
+            "primary_keys": [
+                "شناسه_رزرو"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "عضو",
+                "کتاب"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "قرض",
+            "weak": false
+        },
+        {
+            "entities": [
+                "عضو",
+                "رزرو"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "انجام",
+            "weak": false
+        },
+        {
+            "entities": [
+                "کتابخانه",
+                "کتاب"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "کتابخانه",
+                "میز"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "دارا",
+            "weak": false
+        },
+        {
+            "entities": [
+                "رزرو",
+                "میز",
+                "عضو"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "رزرو_می_کند",
+            "weak": true
+        }
+    ]
+}

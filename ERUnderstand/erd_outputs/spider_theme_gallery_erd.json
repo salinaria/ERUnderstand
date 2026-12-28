@@ -1,0 +1,100 @@
+{
+  "entities": [
+    {
+      "name": "artist",
+      "attributes": [
+        {
+          "name": "Artist_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year_Join",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "exhibition",
+      "attributes": [
+        {
+          "name": "Exhibition_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Theme",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Artist_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Ticket_Price",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "exhibition_record",
+      "attributes": [
+        {
+          "name": "Exhibition_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Attendance",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "exhibition",
+      "source_key": "Artist_ID",
+      "target_entity": "artist",
+      "target_key": "Artist_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "exhibition_record",
+      "source_key": "Exhibition_ID",
+      "target_entity": "exhibition",
+      "target_key": "Exhibition_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

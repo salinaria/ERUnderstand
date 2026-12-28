@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "employee": {
+      "attributes": [
+        "Employee_ID",
+        "Name",
+        "Age",
+        "City"
+      ],
+      "primary_keys": [
+        "Employee_ID"
+      ],
+      "weak": false
+    },
+    "shop": {
+      "attributes": [
+        "Shop_ID",
+        "Name",
+        "Location",
+        "District",
+        "Number_products",
+        "Manager_name"
+      ],
+      "primary_keys": [
+        "Shop_ID"
+      ],
+      "weak": false
+    },
+    "hiring": {
+      "attributes": [
+        "Shop_ID",
+        "Employee_ID",
+        "Start_from",
+        "Is_full_time"
+      ],
+      "primary_keys": [
+        "Employee_ID"
+      ],
+      "weak": false
+    },
+    "evaluation": {
+      "attributes": [
+        "Employee_ID",
+        "Year_awarded",
+        "Bonus"
+      ],
+      "primary_keys": [
+        "Employee_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "hiring",
+        "employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Employee_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "hiring",
+        "shop"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Shop_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "evaluation",
+        "employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Employee_ID_2",
+      "weak": false
+    }
+  ]
+}

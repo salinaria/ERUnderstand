@@ -1,0 +1,84 @@
+{
+  "entities": [
+    {
+      "name": "Highschooler",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "grade",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Friend",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "friend_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Likes",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "liked_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Friend",
+      "source_key": "friend_id",
+      "target_entity": "Highschooler",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Friend",
+      "source_key": "student_id",
+      "target_entity": "Highschooler",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Likes",
+      "source_key": "student_id",
+      "target_entity": "Highschooler",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Likes",
+      "source_key": "liked_id",
+      "target_entity": "Highschooler",
+      "target_key": "ID",
+      "type": "foreign_key"
+    }
+  ]
+}

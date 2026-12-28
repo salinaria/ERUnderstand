@@ -1,0 +1,143 @@
+{
+    "entities": {
+        "مشتری": {
+            "attributes": [
+                "شناسه_مشتری",
+                "نام",
+                "شماره_تلفن"
+            ],
+            "primary_keys": [
+                "شناسه_مشتری"
+            ],
+            "multivalued": [
+                "ایمیل"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "نام_اولی",
+                    "نام_خانوادگی"
+                ]
+            }
+        },
+        "آرایشگر": {
+            "attributes": [
+                "شناسه_آرایشگر",
+                "نام",
+                "تخصص"
+            ],
+            "primary_keys": [
+                "شناسه_آرایشگر"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "نام_اولی",
+                    "نام_خانوادگی"
+                ]
+            }
+        },
+        "نوبت": {
+            "attributes": [
+                "شناسه_نوبت",
+                "تاریخ",
+                "زمان",
+                "قیمت"
+            ],
+            "primary_keys": [
+                "شناسه_نوبت"
+            ],
+            "derived": [
+                "مدت"
+            ],
+            "weak": false
+        },
+        "خدمات": {
+            "attributes": [
+                "شناسه_خدمات",
+                "نام",
+                "توصیف"
+            ],
+            "primary_keys": [
+                "شناسه_خدمات"
+            ],
+            "weak": false
+        },
+        "محصول": {
+            "attributes": [
+                "شناسه_محصول",
+                "نام",
+                "برند",
+                "مقدار"
+            ],
+            "primary_keys": [
+                "شناسه_محصول"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "مشتری",
+                "نوبت"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "رزرو",
+            "weak": false
+        },
+        {
+            "entities": [
+                "آرایشگر",
+                "نوبت"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "انجام",
+            "weak": false
+        },
+        {
+            "entities": [
+                "نوبت",
+                "خدمات"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "نوبت",
+                "محصول"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "استفاده",
+            "weak": false
+        },
+        {
+            "entities": [
+                "آرایشگر",
+                "مشتری",
+                "نوبت"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "زمان‌بندی",
+            "weak": false
+        }
+    ]
+}

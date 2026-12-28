@@ -1,0 +1,204 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "P_ID",
+                "name",
+                "sex",
+                "address"
+            ],
+            "composite": {
+                "P_details": [
+                    "date_admitted",
+                    "date_discharged"
+                ]
+            },
+            "derived": [
+                "contact_no"
+            ],
+            "multivalued": [
+                "contact_no"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "P_ID"
+            ]
+        },
+        "Doctor": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Trainee": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Permanent": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Rooms": {
+            "attributes": [
+                "rooms_id",
+                "period"
+            ],
+            "multivalued": [
+                "room type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "rooms_id"
+            ]
+        },
+        "Medicine": {
+            "attributes": [
+                "price",
+                "code",
+                "quantity"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Treatment": {
+            "attributes": [],
+            "weak": true,
+            "primary_keys": []
+        },
+        "Employee": {
+            "attributes": [
+                "EID",
+                "salary",
+                "E_address",
+                "sex",
+                "NID",
+                "history"
+            ],
+            "multivalued": [
+                "E_name",
+                "contact num"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "EID"
+            ]
+        },
+        "Record": {
+            "attributes": [
+                "record_no",
+                "patient_id",
+                "appointment",
+                "discription"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Nurse": {
+            "attributes": [],
+            "weak": true,
+            "primary_keys": []
+        },
+        "Receptionist": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "bill",
+            "entities": [
+                "Treatment",
+                "Patient",
+                "Medicine"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "assigned",
+            "entities": [
+                "Patient",
+                "Rooms"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "attends",
+            "entities": [
+                "Patient",
+                "Doctor"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "governs",
+            "entities": [
+                "Rooms",
+                "Nurse"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "maintains",
+            "entities": [
+                "Receptionist",
+                "Record"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1..*"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Employee",
+            "subclasses": [
+                "Doctor",
+                "Receptionist",
+                "Nurse"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Doctor",
+            "subclasses": [
+                "Trainee",
+                "visiting",
+                "Permanent"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Employee",
+            "subclasses": [
+                "Doctor",
+                "Receptionist",
+                "Nurse"
+            ]
+        }
+    ]
+}

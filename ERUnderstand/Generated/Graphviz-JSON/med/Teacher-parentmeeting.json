@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "subject_taught"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "weak": false
+        },
+        "Parent": {
+            "attributes": [
+                "parent_id",
+                "email"
+            ],
+            "primary_keys": [
+                "parent_id"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "grade_level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date_time",
+                "topic"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Teacher",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Parent",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "parent_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Teacher",
+                "Parent",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "schedules",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Teacher",
+                "Parent",
+                "Student"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

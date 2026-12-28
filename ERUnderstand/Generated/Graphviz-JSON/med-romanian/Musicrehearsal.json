@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Muzician": {
+            "attributes": [
+                "ID_Muzician",
+                "nume",
+                "instrument"
+            ],
+            "primary_keys": [
+                "ID_Muzician"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "SpațiuDeRepetiție": {
+            "attributes": [
+                "ID_Spațiu",
+                "adresă",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "ID_Spațiu"
+            ],
+            "weak": false
+        },
+        "Cântec": {
+            "attributes": [
+                "ID_Cântec",
+                "titlu",
+                "compozitor"
+            ],
+            "primary_keys": [
+                "ID_Cântec"
+            ],
+            "weak": false
+        },
+        "Secțiune": {
+            "attributes": [
+                "ID_Secțiune",
+                "nume",
+                "ora_inceput",
+                "ora_sfarsit"
+            ],
+            "primary_keys": [
+                "ID_Secțiune"
+            ],
+            "composite": {
+                "timp": [
+                    "ora_inceput",
+                    "ora_sfarsit"
+                ]
+            },
+            "weak": true
+        },
+        "Prezență": {
+            "attributes": [
+                "ID_Prezență",
+                "dată"
+            ],
+            "primary_keys": [
+                "ID_Prezență"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Muzician",
+                "SpațiuDeRepetiție"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Muzician",
+                "Cântec"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "interpretează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cântec",
+                "Secțiune"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SpațiuDeRepetiție",
+                "Secțiune"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are_loc_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prezență",
+                "Secțiune",
+                "Muzician"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "înregistrează",
+            "weak": true
+        }
+    ]
+}

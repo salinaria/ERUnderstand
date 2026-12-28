@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Înotător": {
+            "attributes": [
+                "id_înotător",
+                "nume",
+                "data_nașterii",
+                "naționalitate"
+            ],
+            "primary_keys": [
+                "id_înotător"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Antrenor": {
+            "attributes": [
+                "id_antrenor",
+                "nume",
+                "expertiză"
+            ],
+            "primary_keys": [
+                "id_antrenor"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "tip_eveniment",
+                "distanță",
+                "stil"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "weak": false
+        },
+        "Competiție": {
+            "attributes": [
+                "id_competiție",
+                "nume",
+                "locație",
+                "data_început",
+                "data_sfârșit"
+            ],
+            "primary_keys": [
+                "id_competiție"
+            ],
+            "weak": false
+        },
+        "Performanță": {
+            "attributes": [
+                "id_înotător",
+                "id_eveniment",
+                "id_competiție",
+                "timp",
+                "clasament"
+            ],
+            "primary_keys": [
+                "id_înotător",
+                "id_eveniment",
+                "id_competiție"
+            ],
+            "derived": [
+                "viteză"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Înotător",
+                "Antrenor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "antrenat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Înotător",
+                "Performanță",
+                "Eveniment",
+                "Competiție"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participă_la",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Înotător",
+                "Competiție"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Performanță",
+                "Înotător"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "realizează",
+            "weak": false
+        }
+    ]
+}

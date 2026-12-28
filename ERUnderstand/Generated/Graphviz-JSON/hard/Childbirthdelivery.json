@@ -1,0 +1,195 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Obstetrician": {
+            "attributes": [
+                "doctor_id",
+                "specialty",
+                "clinic_address"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "weak": false
+        },
+        "Midwife": {
+            "attributes": [
+                "midwife_id",
+                "years_of_experience",
+                "certification_level"
+            ],
+            "primary_keys": [
+                "midwife_id"
+            ],
+            "weak": false
+        },
+        "Delivery": {
+            "attributes": [
+                "delivery_id",
+                "delivery_date",
+                "delivery_time",
+                "delivery_method",
+                "location",
+                "gestational_age_at_birth"
+            ],
+            "primary_keys": [
+                "delivery_id"
+            ],
+            "weak": true
+        },
+        "Baby": {
+            "attributes": [
+                "baby_id",
+                "birth_weight",
+                "apgar_score",
+                "sex",
+                "birth_order"
+            ],
+            "primary_keys": [
+                "baby_id"
+            ],
+            "weak": false
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "medication_name",
+                "dosage"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Complication": {
+            "attributes": [
+                "complication_id",
+                "complication_name",
+                "severity"
+            ],
+            "primary_keys": [
+                "complication_id"
+            ],
+            "weak": true
+        },
+        "Hospital": {
+            "attributes": [
+                "hospital_id",
+                "hospital_name",
+                "address"
+            ],
+            "primary_keys": [
+                "hospital_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Delivery",
+                "Patient"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "involves",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Delivery",
+                "Obstetrician"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "supervised_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Delivery",
+                "Midwife"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assisted_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Delivery",
+                "Baby"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "results_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Delivery",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Delivery",
+                "Complication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "suffers_from",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Delivery",
+                "Hospital"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Obstetrician",
+                "Midwife"
+            ],
+            "rel_name": "IsA",
+            "superclass": "HealthcareProvider"
+        }
+    ]
+}

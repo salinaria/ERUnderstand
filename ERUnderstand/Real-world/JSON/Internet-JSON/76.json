@@ -1,0 +1,165 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "Medical history",
+                "Drug history"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Patient Account": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Procedure": {
+            "attributes": [
+                "Fee",
+                "Procedure Code"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Physician": {
+            "attributes": [
+                "Name",
+                "Specialty",
+                "Claim Number"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Insurance Company": {
+            "attributes": [
+                "Name",
+                "Address",
+                "Claim Policy"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Insurance Claim": {
+            "attributes": [
+                "Claim Number"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Patient Bill": {
+            "attributes": [
+                "Name",
+                "Specialty",
+                "Claim Number"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "has",
+            "entities": [
+                "Patient",
+                "Patient Account"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "1..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "undergoes",
+            "entities": [
+                "Patient",
+                "Procedure"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "orders",
+            "entities": [
+                "Physician",
+                "Procedure"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Patient",
+                "Insurance Company"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..*",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "reimburse",
+            "entities": [
+                "Patient Account",
+                "Insurance Company"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..*",
+                "1..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Sent to",
+            "entities": [
+                "Insurance Claim",
+                "Insurance Company"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Lists",
+            "entities": [
+                "Procedure",
+                "Patient Bill"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "generates",
+            "entities": [
+                "Patient Bill",
+                "Insurance Claim"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "1..1"
+            ],
+            "weak": false
+        }
+    ]
+}

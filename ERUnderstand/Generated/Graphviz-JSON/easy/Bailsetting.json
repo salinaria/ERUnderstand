@@ -1,0 +1,110 @@
+{
+    "entities": {
+        "Defendant": {
+            "attributes": [
+                "defendant_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "defendant_id"
+            ],
+            "weak": false
+        },
+        "Charge": {
+            "attributes": [
+                "charge_id",
+                "description",
+                "severity"
+            ],
+            "primary_keys": [
+                "charge_id"
+            ],
+            "weak": false
+        },
+        "BailCondition": {
+            "attributes": [
+                "condition_id",
+                "description"
+            ],
+            "primary_keys": [
+                "condition_id"
+            ],
+            "weak": false
+        },
+        "BailHearing": {
+            "attributes": [
+                "hearing_id",
+                "date",
+                "time",
+                "bail_amount"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "weak": false
+        },
+        "Case": {
+            "attributes": [
+                "case_id",
+                "date_filed"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Defendant",
+                "Charge",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Faces",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defendant",
+                "BailHearing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BailHearing",
+                "BailCondition"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Imposes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Defendant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involves",
+            "weak": false
+        }
+    ]
+}

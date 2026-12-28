@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Casă": {
+            "attributes": [
+                "id_casă",
+                "adresă",
+                "numar_camere"
+            ],
+            "primary_keys": [
+                "id_casă"
+            ],
+            "weak": false
+        },
+        "Cameră": {
+            "attributes": [
+                "id_cameră",
+                "tip_cameră",
+                "dimensiune",
+                "id_casă"
+            ],
+            "primary_keys": [
+                "id_cameră"
+            ],
+            "weak": true,
+            "derived": [
+                "nivel_curățenie"
+            ]
+        },
+        "SarcinăCurățenie": {
+            "attributes": [
+                "id_sarcină",
+                "descriere",
+                "frecvență",
+                "prioritate"
+            ],
+            "primary_keys": [
+                "id_sarcină"
+            ],
+            "multivalued": [
+                "furnizări_necesare"
+            ],
+            "weak": false
+        },
+        "Curățitor": {
+            "attributes": [
+                "id_curățitor",
+                "nume",
+                "rată_orară"
+            ],
+            "primary_keys": [
+                "id_curățitor"
+            ],
+            "composite": {
+                "informații_de_contact": [
+                    "număr_de_telefon",
+                    "adresa_email"
+                ]
+            },
+            "weak": false
+        },
+        "ProgramCurățenie": {
+            "attributes": [
+                "id_program",
+                "dată",
+                "timp",
+                "id_cameră",
+                "id_sarcină"
+            ],
+            "primary_keys": [
+                "id_program"
+            ],
+            "weak": true
+        },
+        "AprovizionareCurățenie": {
+            "attributes": [
+                "id_aprovizionare",
+                "nume",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_aprovizionare"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Cameră",
+                "SarcinăCurățenie",
+                "Curățitor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "atribuită_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Casă",
+                "Cameră"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SarcinăCurățenie",
+                "AprovizionareCurățenie"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "necesită",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cameră",
+                "ProgramCurățenie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "programată_pentru",
+            "weak": true
+        }
+    ]
+}

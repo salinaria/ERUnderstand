@@ -1,0 +1,185 @@
+{
+    "entities": {
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "first_name",
+                "last_name",
+                "gender",
+                "age"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "date",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "derived": [
+                "available_spots"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "match_time",
+                "match_quality"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Rating": {
+            "attributes": [
+                "rating_id",
+                "score",
+                "feedback"
+            ],
+            "primary_keys": [
+                "rating_id"
+            ],
+            "weak": false
+        },
+        "Criterion": {
+            "attributes": [
+                "criterion_id",
+                "description",
+                "weight"
+            ],
+            "primary_keys": [
+                "criterion_id"
+            ],
+            "weak": false
+        },
+        "Preference": {
+            "attributes": [
+                "preference_id",
+                "importance",
+                "value"
+            ],
+            "primary_keys": [
+                "preference_id"
+            ],
+            "weak": false
+        },
+        "EventOrganizer": {
+            "attributes": [
+                "organizer_id",
+                "name"
+            ],
+            "primary_keys": [
+                "organizer_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participant",
+                "Session"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Preference",
+                "Criterion"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "specifies",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Participant"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Match",
+                "Rating"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "gives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Criterion",
+                "Rating"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "based_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "EventOrganizer"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "organized_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "hosts",
+            "weak": false
+        }
+    ]
+}

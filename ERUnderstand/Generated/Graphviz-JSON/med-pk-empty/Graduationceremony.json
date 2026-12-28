@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Graduate": {
+      "attributes": [
+        "graduate_no",
+        "name",
+        "email",
+        "graduation_year"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Ceremony": {
+      "attributes": [
+        "ceremonyNo",
+        "date",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Guest": {
+      "attributes": [
+        "guestNo",
+        "name",
+        "relationship"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Award": {
+      "attributes": [
+        "awardID",
+        "name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Speaker": {
+      "attributes": [
+        "speaker#",
+        "name",
+        "affiliation",
+        "speech_title"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Graduate",
+        "Ceremony"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Graduate",
+        "Guest",
+        "Ceremony"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "attends_with",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Graduate",
+        "Award"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "receives",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Speaker",
+        "Ceremony"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "speaks_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Guest",
+        "Ceremony"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "attends",
+      "weak": false
+    }
+  ]
+}

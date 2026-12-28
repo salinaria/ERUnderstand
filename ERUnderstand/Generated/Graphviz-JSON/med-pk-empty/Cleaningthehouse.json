@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "House": {
+      "attributes": [
+        "house_no",
+        "address",
+        "num_rooms"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Room": {
+      "attributes": [
+        "roomNo",
+        "room_type",
+        "size",
+        "house_id"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "cleanliness_level"
+      ]
+    },
+    "CleaningTask": {
+      "attributes": [
+        "task_no",
+        "description",
+        "frequency",
+        "priority"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "supplies_needed"
+      ],
+      "weak": false
+    },
+    "Cleaner": {
+      "attributes": [
+        "cleanerID",
+        "name",
+        "hourly_rate"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "contact_info": [
+          "phone_number",
+          "email"
+        ]
+      },
+      "weak": false
+    },
+    "CleaningSchedule": {
+      "attributes": [
+        "scheduleNo",
+        "date",
+        "time",
+        "room_id",
+        "task_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "CleaningSupply": {
+      "attributes": [
+        "supplyNo",
+        "name",
+        "quantity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Room",
+        "CleaningTask",
+        "Cleaner"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "House",
+        "Room"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CleaningTask",
+        "CleaningSupply"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "requires",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Room",
+        "CleaningSchedule"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "scheduled_for",
+      "weak": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "captain": {
+      "attributes": [
+        "Captain_ID",
+        "Name",
+        "Ship_ID",
+        "age",
+        "Class",
+        "Rank"
+      ],
+      "primary_keys": [
+        "Captain_ID"
+      ],
+      "weak": false
+    },
+    "Ship": {
+      "attributes": [
+        "Ship_ID",
+        "Name",
+        "Type",
+        "Built_Year",
+        "Class",
+        "Flag"
+      ],
+      "primary_keys": [
+        "Ship_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "captain",
+        "Ship"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Ship_ID",
+      "weak": false
+    }
+  ]
+}

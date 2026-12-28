@@ -1,0 +1,504 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major",
+                "enrollment_date"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "gpa"
+            ],
+            "weak": false
+        },
+        "Professor": {
+            "attributes": [
+                "professor_id",
+                "name",
+                "department",
+                "rank"
+            ],
+            "primary_keys": [
+                "professor_id"
+            ],
+            "multivalued": [
+                "expertise"
+            ],
+            "weak": false
+        },
+        "Thesis": {
+            "attributes": [
+                "thesis_id",
+                "title",
+                "abstract",
+                "submission_date"
+            ],
+            "primary_keys": [
+                "thesis_id"
+            ],
+            "weak": false
+        },
+        "ThesisDefense": {
+            "attributes": [
+                "defense_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "defense_id"
+            ],
+            "weak": false
+        },
+        "CommitteeMember": {
+            "attributes": [
+                "member_id",
+                "name",
+                "affiliation"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "weak": false
+        },
+        "Evaluation": {
+            "attributes": [
+                "evaluation_id",
+                "content",
+                "score"
+            ],
+            "primary_keys": [
+                "evaluation_id"
+            ],
+            "weak": true
+        },
+        "Presentation": {
+            "attributes": [
+                "presentation_id",
+                "duration",
+                "slides_url"
+            ],
+            "primary_keys": [
+                "presentation_id"
+            ],
+            "weak": true
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "type"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": true
+        },
+        "Answer": {
+            "attributes": [
+                "answer_id",
+                "text"
+            ],
+            "primary_keys": [
+                "answer_id"
+            ],
+            "weak": true
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "file_name",
+                "upload_date"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Version": {
+            "attributes": [
+                "version_number",
+                "upload_date",
+                "document_id"
+            ],
+            "primary_keys": [
+                "version_number",
+                "document_id"
+            ],
+            "weak": true
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "comment",
+                "date"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        },
+        "University": {
+            "attributes": [
+                "university_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "university_id"
+            ],
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "name",
+                "university_id"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "Grant": {
+            "attributes": [
+                "grant_id",
+                "name",
+                "amount"
+            ],
+            "primary_keys": [
+                "grant_id"
+            ],
+            "weak": false
+        },
+        "Publication": {
+            "attributes": [
+                "publication_id",
+                "title",
+                "journal"
+            ],
+            "primary_keys": [
+                "publication_id"
+            ],
+            "weak": false
+        },
+        "Conference": {
+            "attributes": [
+                "conference_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "conference_id"
+            ],
+            "weak": false
+        },
+        "PresentationSlide": {
+            "attributes": [
+                "slide_number",
+                "content",
+                "presentation_id"
+            ],
+            "primary_keys": [
+                "slide_number",
+                "presentation_id"
+            ],
+            "weak": true
+        },
+        "Room": {
+            "attributes": [
+                "room_number",
+                "capacity",
+                "location"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Grade": {
+            "attributes": [
+                "student_id",
+                "thesis_id",
+                "grade"
+            ],
+            "primary_keys": [
+                "student_id",
+                "thesis_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Thesis"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Thesis",
+                "Professor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_supervised_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Thesis",
+                "ThesisDefense"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_defended_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ThesisDefense",
+                "CommitteeMember"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_evaluated_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CommitteeMember",
+                "Evaluation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "gives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "ThesisDefense",
+                "Presentation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Presentation",
+                "PresentationSlide"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "CommitteeMember",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "asks",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Question",
+                "Answer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Answer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "provides",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Thesis",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "Version"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Version",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "CommitteeMember",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "gives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Professor",
+                "University"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "works_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Professor",
+                "Department"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Thesis",
+                "Grant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_funded_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Thesis",
+                "Publication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "results_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Publication",
+                "Conference"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_presented_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ThesisDefense",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_held_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Thesis",
+                "Grade"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Professor",
+                "ThesisDefense"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        }
+    ]
+}

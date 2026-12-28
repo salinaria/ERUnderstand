@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "Document_Types": {
+      "attributes": [
+        "document_type_code",
+        "document_description"
+      ],
+      "primary_keys": [
+        "document_type_code"
+      ],
+      "weak": false
+    },
+    "Documents": {
+      "attributes": [
+        "document_id",
+        "document_type_code",
+        "grant_id",
+        "sent_date",
+        "response_received_date",
+        "other_details"
+      ],
+      "primary_keys": [
+        "document_id"
+      ],
+      "weak": false
+    },
+    "Grants": {
+      "attributes": [
+        "grant_id",
+        "organisation_id",
+        "grant_amount",
+        "grant_start_date",
+        "grant_end_date",
+        "other_details"
+      ],
+      "primary_keys": [
+        "grant_id"
+      ],
+      "weak": false
+    },
+    "Organisation_Types": {
+      "attributes": [
+        "organisation_type",
+        "organisation_type_description"
+      ],
+      "primary_keys": [
+        "organisation_type"
+      ],
+      "weak": false
+    },
+    "Organisations": {
+      "attributes": [
+        "organisation_id",
+        "organisation_type",
+        "organisation_details"
+      ],
+      "primary_keys": [
+        "organisation_id"
+      ],
+      "weak": false
+    },
+    "Project_Outcomes": {
+      "attributes": [
+        "project_id",
+        "outcome_code",
+        "outcome_details"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Project_Staff": {
+      "attributes": [
+        "staff_id",
+        "project_id",
+        "role_code",
+        "date_from",
+        "date_to",
+        "other_details"
+      ],
+      "primary_keys": [
+        "staff_id"
+      ],
+      "weak": false
+    },
+    "Projects": {
+      "attributes": [
+        "project_id",
+        "organisation_id",
+        "project_details"
+      ],
+      "primary_keys": [
+        "project_id"
+      ],
+      "weak": false
+    },
+    "Research_Outcomes": {
+      "attributes": [
+        "outcome_code",
+        "outcome_description"
+      ],
+      "primary_keys": [
+        "outcome_code"
+      ],
+      "weak": false
+    },
+    "Research_Staff": {
+      "attributes": [
+        "staff_id",
+        "employer_organisation_id",
+        "staff_details"
+      ],
+      "primary_keys": [
+        "staff_id"
+      ],
+      "weak": false
+    },
+    "Staff_Roles": {
+      "attributes": [
+        "role_code",
+        "role_description"
+      ],
+      "primary_keys": [
+        "role_code"
+      ],
+      "weak": false
+    },
+    "Tasks": {
+      "attributes": [
+        "task_id",
+        "project_id",
+        "task_details",
+        "eg Agree Objectives"
+      ],
+      "primary_keys": [
+        "task_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Documents",
+        "Grants"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "grant_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents",
+        "Document_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "document_type_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Grants",
+        "Organisations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "organisation_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Organisations",
+        "Organisation_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "organisation_type",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project_Outcomes",
+        "Research_Outcomes"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "outcome_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project_Outcomes",
+        "Projects"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "project_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project_Staff",
+        "Staff_Roles"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "role_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project_Staff",
+        "Projects"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "project_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Projects",
+        "Organisations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "organisation_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Research_Staff",
+        "Organisations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "employer_organisation_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tasks",
+        "Projects"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "project_id_3",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Client": {
+      "attributes": [
+        "client_no",
+        "name",
+        "address",
+        "contact_person"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Document": {
+      "attributes": [
+        "document#",
+        "document_type",
+        "upload_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Task": {
+      "attributes": [
+        "task#",
+        "description",
+        "due_date",
+        "status"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "User": {
+      "attributes": [
+        "userNo",
+        "username",
+        "password",
+        "role"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Verification": {
+      "attributes": [
+        "verificationID",
+        "result",
+        "notes",
+        "timestamp"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "risk_score"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Client",
+        "Document"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "requires",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Task",
+        "Client",
+        "User"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "assigns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document",
+        "Verification"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "undergoes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Task",
+        "Verification"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "triggers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Client",
+        "User"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "managed_by",
+      "weak": false
+    }
+  ]
+}

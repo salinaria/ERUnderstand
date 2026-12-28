@@ -1,0 +1,66 @@
+{
+    "entities": {
+        "Doctors": {
+            "attributes": [
+                "Name",
+                "Address"
+            ],
+            "multivalued": [
+                "Specialization",
+                "Qualification"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name"
+            ]
+        },
+        "Patients": {
+            "attributes": [
+                "Type",
+                "Details"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Type"
+            ]
+        },
+        "Tests": {
+            "attributes": [
+                "Type",
+                "description"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Type"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Treats",
+            "entities": [
+                "Doctors",
+                "Patients"
+            ],
+            "attributes": [
+                "Disease",
+                "Treatment"
+            ],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Log",
+            "entities": [
+                "Patients",
+                "Tests"
+            ],
+            "attributes": [
+                "Report",
+                "Date"
+            ],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

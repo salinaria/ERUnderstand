@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "genre": {
+      "attributes": [
+        "g_name",
+        "rating",
+        "most_popular_in"
+      ],
+      "primary_keys": [
+        "g_name"
+      ],
+      "weak": false
+    },
+    "artist": {
+      "attributes": [
+        "artist_name",
+        "country",
+        "gender",
+        "preferred_genre"
+      ],
+      "primary_keys": [
+        "artist_name"
+      ],
+      "weak": false
+    },
+    "files": {
+      "attributes": [
+        "f_id",
+        "artist_name",
+        "file_size",
+        "duration",
+        "formats"
+      ],
+      "primary_keys": [
+        "f_id"
+      ],
+      "weak": false
+    },
+    "song": {
+      "attributes": [
+        "song_name",
+        "artist_name",
+        "country",
+        "f_id",
+        "genre_is",
+        "rating",
+        "languages",
+        "releasedate",
+        "resolution"
+      ],
+      "primary_keys": [
+        "song_name"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "artist",
+        "genre"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "preferred_genre",
+      "weak": false
+    },
+    {
+      "entities": [
+        "files",
+        "artist"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "artist_name",
+      "weak": false
+    },
+    {
+      "entities": [
+        "song",
+        "genre"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "genre_is",
+      "weak": false
+    },
+    {
+      "entities": [
+        "song",
+        "files"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "f_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "song",
+        "artist"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "artist_name_2",
+      "weak": false
+    }
+  ]
+}

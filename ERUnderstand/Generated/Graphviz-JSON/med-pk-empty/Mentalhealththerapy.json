@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patientID",
+        "name",
+        "date_of_birth",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Therapist": {
+      "attributes": [
+        "therapistNo",
+        "name",
+        "license_number",
+        "specialization"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Appointment": {
+      "attributes": [
+        "appointment#",
+        "date",
+        "time",
+        "notes",
+        "patient_id",
+        "therapist_id"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": true
+    },
+    "Diagnosis": {
+      "attributes": [
+        "diagnosis_code",
+        "diagnosis_name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Medication": {
+      "attributes": [
+        "medication_no",
+        "name",
+        "dosage",
+        "instructions"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "schedules",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Therapist",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "conducts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Diagnosis"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Medication",
+        "Therapist"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "prescribes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Diagnosis"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "results_in",
+      "weak": false
+    }
+  ]
+}

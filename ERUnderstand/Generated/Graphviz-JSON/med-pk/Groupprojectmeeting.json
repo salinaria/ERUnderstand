@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "ProjectGroup": {
+      "attributes": [
+        "group#",
+        "name",
+        "topic"
+      ],
+      "primary_keys": [
+        "group#"
+      ],
+      "weak": false
+    },
+    "Student": {
+      "attributes": [
+        "studentNo",
+        "major"
+      ],
+      "primary_keys": [
+        "studentNo"
+      ],
+      "multivalued": [
+        "skills"
+      ],
+      "weak": false
+    },
+    "Meeting": {
+      "attributes": [
+        "meeting#",
+        "date",
+        "start_time",
+        "end_time",
+        "location"
+      ],
+      "primary_keys": [
+        "meeting#"
+      ],
+      "composite": {
+        "time": [
+          "start_time",
+          "end_time"
+        ]
+      },
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Task": {
+      "attributes": [
+        "taskNo",
+        "description",
+        "due_date",
+        "status"
+      ],
+      "primary_keys": [
+        "taskNo"
+      ],
+      "weak": true
+    },
+    "Contribution": {
+      "attributes": [
+        "contributionNo",
+        "hours_spent"
+      ],
+      "primary_keys": [
+        "contributionNo"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "ProjectGroup"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProjectGroup",
+        "Meeting"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "organizes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Task"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student",
+        "Task",
+        "Meeting"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "assigns",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Student",
+        "Task",
+        "Contribution"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "creates_contribution",
+      "weak": true
+    }
+  ]
+}

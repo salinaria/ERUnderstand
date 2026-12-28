@@ -1,0 +1,129 @@
+{
+    "entities": {
+        "دانشجو": {
+            "attributes": [
+                "شناسه_دانشجو",
+                "نام",
+                "سطح_درجه"
+            ],
+            "primary_keys": [
+                "شناسه_دانشجو"
+            ],
+            "weak": false
+        },
+        "تامین": {
+            "attributes": [
+                "شناسه_تامین",
+                "نام",
+                "توصیف",
+                "قیمت"
+            ],
+            "primary_keys": [
+                "شناسه_تامین"
+            ],
+            "weak": false
+        },
+        "دسته": {
+            "attributes": [
+                "شناسه_دسته",
+                "نام"
+            ],
+            "primary_keys": [
+                "شناسه_دسته"
+            ],
+            "weak": false
+        },
+        "خرید": {
+            "attributes": [
+                "شناسه_خرید",
+                "تاریخ",
+                "مبلغ_کل"
+            ],
+            "primary_keys": [
+                "شناسه_خرید"
+            ],
+            "composite": {
+                "address": [
+                    "خیابان",
+                    "شهر",
+                    "کد_پستی"
+                ]
+            },
+            "weak": false
+        },
+        "سبدخرید": {
+            "attributes": [
+                "شناسه_سبد"
+            ],
+            "primary_keys": [
+                "شناسه_سبد"
+            ],
+            "derived": [
+                "تعداد_آیتم‌ها"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "دانشجو",
+                "خرید"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "انجام",
+            "weak": false
+        },
+        {
+            "entities": [
+                "تامین",
+                "دسته"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "متعلق_به",
+            "weak": false
+        },
+        {
+            "entities": [
+                "خرید",
+                "تامین"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "دانشجو",
+                "سبدخرید"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "مالک",
+            "weak": false
+        },
+        {
+            "entities": [
+                "سبدخرید",
+                "تامین"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "حاوی",
+            "weak": false
+        }
+    ]
+}

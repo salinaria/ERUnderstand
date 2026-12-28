@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employee#",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "RemoteWorkAgreement": {
+      "attributes": [
+        "agreement_no",
+        "start_date",
+        "end_date",
+        "employee_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Technology": {
+      "attributes": [
+        "technology#",
+        "name",
+        "version"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "compatible_os"
+      ],
+      "weak": false
+    },
+    "Workspace": {
+      "attributes": [
+        "workspace_no",
+        "location",
+        "setup_type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PerformanceReview": {
+      "attributes": [
+        "review_no",
+        "review_date",
+        "rating",
+        "employee_id"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "time_since_last_review"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "RemoteWorkAgreement"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "Technology"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Workspace"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "utilizes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PerformanceReview",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "conducts",
+      "weak": true
+    }
+  ]
+}

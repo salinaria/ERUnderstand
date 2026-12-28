@@ -1,0 +1,251 @@
+{
+    "entities": {
+        "Skater": {
+            "attributes": [
+                "skater_id",
+                "name",
+                "date_of_birth",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "skater_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Instructor": {
+            "attributes": [
+                "instructor_id",
+                "years_of_experience",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "instructor_id"
+            ],
+            "weak": false
+        },
+        "Lesson": {
+            "attributes": [
+                "lesson_id",
+                "date",
+                "time",
+                "duration"
+            ],
+            "primary_keys": [
+                "lesson_id"
+            ],
+            "weak": false
+        },
+        "IceRink": {
+            "attributes": [
+                "rink_id",
+                "name",
+                "address",
+                "capacity"
+            ],
+            "primary_keys": [
+                "rink_id"
+            ],
+            "weak": false
+        },
+        "Skate": {
+            "attributes": [
+                "skate_id",
+                "size",
+                "brand",
+                "type"
+            ],
+            "primary_keys": [
+                "skate_id"
+            ],
+            "weak": false
+        },
+        "Rental": {
+            "attributes": [
+                "rental_id",
+                "rental_date",
+                "return_date",
+                "rental_fee"
+            ],
+            "primary_keys": [
+                "rental_id"
+            ],
+            "weak": true,
+            "derived": [
+                "rental_fee"
+            ]
+        },
+        "Membership": {
+            "attributes": [
+                "membership_id",
+                "start_date",
+                "end_date",
+                "membership_type"
+            ],
+            "primary_keys": [
+                "membership_id"
+            ],
+            "weak": false
+        },
+        "Competition": {
+            "attributes": [
+                "competition_id",
+                "name",
+                "date"
+            ],
+            "primary_keys": [
+                "competition_id"
+            ],
+            "weak": false
+        },
+        "Routine": {
+            "attributes": [
+                "routine_id",
+                "name",
+                "duration"
+            ],
+            "primary_keys": [
+                "routine_id"
+            ],
+            "weak": false
+        },
+        "Choreographer": {
+            "attributes": [
+                "choreographer_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "choreographer_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Skater",
+                "Lesson"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "takes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Instructor",
+                "Lesson"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "IceRink",
+                "Lesson"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "held_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Skater",
+                "Skate",
+                "Rental"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "rents",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Skater",
+                "Membership"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "holds",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Instructor"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Skater"
+        },
+        {
+            "entities": [
+                "Skater",
+                "Competition"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Choreographer",
+                "Routine"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Skater",
+                "Routine"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Routine",
+                "Competition"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "performed_at",
+            "weak": false
+        }
+    ]
+}

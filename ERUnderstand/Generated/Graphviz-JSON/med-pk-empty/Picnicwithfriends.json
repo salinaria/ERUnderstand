@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "person#",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "FoodItem": {
+      "attributes": [
+        "itemID",
+        "name",
+        "quantity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location#",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Game": {
+      "attributes": [
+        "game_no",
+        "name",
+        "rules"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Contribution": {
+      "attributes": [
+        "contributionNo",
+        "description",
+        "cost"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "FoodItem"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "brings",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Location"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "attends_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Game"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "plays",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Contribution"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Person",
+        "FoodItem",
+        "Location"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "organizes_with",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,1904 @@
+{
+  "entities": {
+    "BusinessEntity": {
+      "attributes": [
+        "BusinessEntityID",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Person": {
+      "attributes": [
+        "BusinessEntityID",
+        "PersonType",
+        "Title",
+        "Suffix",
+        "EmailPromotion",
+        "AdditionalContactInfo",
+        "Demographics",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "StateProvince": {
+      "attributes": [
+        "StateProvinceID",
+        "StateProvinceCode",
+        "CountryRegionCode",
+        "TerritoryID",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Address": {
+      "attributes": [
+        "AddressID",
+        "AddressLine1",
+        "AddressLine2",
+        "City",
+        "StateProvinceID",
+        "PostalCode",
+        "SpatialLocation",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "AddressType": {
+      "attributes": [
+        "AddressTypeID",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "BusinessEntityAddress": {
+      "attributes": [
+        "BusinessEntityID",
+        "AddressID",
+        "AddressTypeID",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ContactType": {
+      "attributes": [
+        "ContactTypeID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "BusinessEntityContact": {
+      "attributes": [
+        "BusinessEntityID",
+        "PersonID",
+        "ContactTypeID",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "EmailAddress": {
+      "attributes": [
+        "BusinessEntityID",
+        "EmailAddressID",
+        "EmailAddress",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Password": {
+      "attributes": [
+        "BusinessEntityID",
+        "PasswordHash",
+        "PasswordSalt",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PhoneNumberType": {
+      "attributes": [
+        "PhoneNumberTypeID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PersonPhone": {
+      "attributes": [
+        "BusinessEntityID",
+        "PhoneNumberTypeID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "CountryRegion": {
+      "attributes": [
+        "CountryRegionCode",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Department": {
+      "attributes": [
+        "DepartmentID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Employee": {
+      "attributes": [
+        "BusinessEntityID",
+        "NationalIDNumber",
+        "LoginID",
+        "Org",
+        "OrganizationLevel",
+        "JobTitle",
+        "BirthDate",
+        "MaritalStatus",
+        "Gender",
+        "HireDate",
+        "VacationHours",
+        "SickLeaveHours",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "EmployeeDepartmentHistory": {
+      "attributes": [
+        "BusinessEntityID",
+        "DepartmentID",
+        "ShiftID",
+        "StartDate",
+        "EndDate",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "EmployeePayHistory": {
+      "attributes": [
+        "BusinessEntityID",
+        "RateChangeDate",
+        "Rate",
+        "PayFrequency",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "JobCandidate": {
+      "attributes": [
+        "JobCandidateID",
+        "BusinessEntityID",
+        "Resume",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Shift": {
+      "attributes": [
+        "ShiftID",
+        "StartTime",
+        "EndTime",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "BillOfMaterials": {
+      "attributes": [
+        "BillOfMaterialsID",
+        "ProductAssemblyID",
+        "ComponentID",
+        "StartDate",
+        "EndDate",
+        "UnitMeasureCode",
+        "BOMLevel",
+        "PerAssemblyQty",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Culture": {
+      "attributes": [
+        "CultureID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Document": {
+      "attributes": [
+        "Doc",
+        "DocumentLevel",
+        "Title",
+        "Owner",
+        "FileName",
+        "FileExtension",
+        "Revision",
+        "ChangeNumber",
+        "Status",
+        "DocumentSummary",
+        "Document",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductCategory": {
+      "attributes": [
+        "ProductCategoryID",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductSubcategory": {
+      "attributes": [
+        "ProductSubcategoryID",
+        "ProductCategoryID",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductModel": {
+      "attributes": [
+        "ProductModelID",
+        "CatalogDescription",
+        "Instructions",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "ProductID",
+        "ProductNumber",
+        "Color",
+        "SafetyStockLevel",
+        "ReorderPoint",
+        "StandardCost",
+        "ListPrice",
+        "Size",
+        "SizeUnitMeasureCode",
+        "WeightUnitMeasureCode",
+        "Weight",
+        "DaysToManufacture",
+        "ProductLine",
+        "Class",
+        "Style",
+        "ProductSubcategoryID",
+        "ProductModelID",
+        "SellStartDate",
+        "SellEndDate",
+        "DiscontinuedDate",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductCostHistory": {
+      "attributes": [
+        "ProductID",
+        "StartDate",
+        "EndDate",
+        "StandardCost",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductDescription": {
+      "attributes": [
+        "ProductDescriptionID",
+        "Description",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductDocument": {
+      "attributes": [
+        "ProductID",
+        "Doc",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "LocationID",
+        "CostRate",
+        "Availability",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductInventory": {
+      "attributes": [
+        "ProductID",
+        "LocationID",
+        "Shelf",
+        "Bin",
+        "Quantity",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductListPriceHistory": {
+      "attributes": [
+        "ProductID",
+        "StartDate",
+        "EndDate",
+        "ListPrice",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Illustration": {
+      "attributes": [
+        "IllustrationID",
+        "Diagram",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductModelIllustration": {
+      "attributes": [
+        "ProductModelID",
+        "IllustrationID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductModelProductDescriptionCulture": {
+      "attributes": [
+        "ProductModelID",
+        "ProductDescriptionID",
+        "CultureID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductPhoto": {
+      "attributes": [
+        "ProductPhotoID",
+        "ThumbNailPhoto",
+        "ThumbnailPhotoFileName",
+        "LargePhoto",
+        "LargePhotoFileName",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductProductPhoto": {
+      "attributes": [
+        "ProductID",
+        "ProductPhotoID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductReview": {
+      "attributes": [
+        "ProductReviewID",
+        "ProductID",
+        "ReviewDate",
+        "EmailAddress",
+        "Rating",
+        "Comments",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ScrapReason": {
+      "attributes": [
+        "ScrapReasonID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "TransactionHistory": {
+      "attributes": [
+        "TransactionID",
+        "ProductID",
+        "ReferenceOrderID",
+        "ReferenceOrderLineID",
+        "TransactionDate",
+        "TransactionType",
+        "Quantity",
+        "ActualCost",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "TransactionHistoryArchive": {
+      "attributes": [
+        "TransactionID",
+        "ProductID",
+        "ReferenceOrderID",
+        "ReferenceOrderLineID",
+        "TransactionDate",
+        "TransactionType",
+        "Quantity",
+        "ActualCost",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "UnitMeasure": {
+      "attributes": [
+        "UnitMeasureCode",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "WorkOrder": {
+      "attributes": [
+        "WorkOrderID",
+        "ProductID",
+        "OrderQty",
+        "StockedQty",
+        "ScrappedQty",
+        "StartDate",
+        "EndDate",
+        "DueDate",
+        "ScrapReasonID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "WorkOrderRouting": {
+      "attributes": [
+        "WorkOrderID",
+        "ProductID",
+        "OperationSequence",
+        "LocationID",
+        "ScheduledStartDate",
+        "ScheduledEndDate",
+        "ActualStartDate",
+        "ActualEndDate",
+        "ActualResourceHrs",
+        "PlannedCost",
+        "ActualCost",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ProductVendor": {
+      "attributes": [
+        "ProductID",
+        "BusinessEntityID",
+        "AverageLeadTime",
+        "StandardPrice",
+        "LastReceiptCost",
+        "LastReceiptDate",
+        "MinOrderQty",
+        "MaxOrderQty",
+        "OnOrderQty",
+        "UnitMeasureCode",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PurchaseOrderDetail": {
+      "attributes": [
+        "PurchaseOrderID",
+        "PurchaseOrderDetailID",
+        "DueDate",
+        "OrderQty",
+        "ProductID",
+        "UnitPrice",
+        "LineTotal",
+        "ReceivedQty",
+        "RejectedQty",
+        "StockedQty",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PurchaseOrderHeader": {
+      "attributes": [
+        "PurchaseOrderID",
+        "RevisionNumber",
+        "Status",
+        "EmployeeID",
+        "VendorID",
+        "ShipMethodID",
+        "OrderDate",
+        "ShipDate",
+        "SubTotal",
+        "TaxAmt",
+        "Freight",
+        "TotalDue",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ShipMethod": {
+      "attributes": [
+        "ShipMethodID",
+        "ShipBase",
+        "ShipRate",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Vendor": {
+      "attributes": [
+        "BusinessEntityID",
+        "CreditRating",
+        "PurchasingWebServiceURL",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "CountryRegionCurrency": {
+      "attributes": [
+        "CountryRegionCode",
+        "CurrencyCode",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "CreditCard": {
+      "attributes": [
+        "CreditCardID",
+        "CardType",
+        "CardNumber",
+        "ExpMonth",
+        "ExpYear",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Currency": {
+      "attributes": [
+        "CurrencyCode",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "CurrencyRate": {
+      "attributes": [
+        "CurrencyRateID",
+        "CurrencyRateDate",
+        "FromCurrencyCode",
+        "ToCurrencyCode",
+        "AverageRate",
+        "EndOfDayRate",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Customer": {
+      "attributes": [
+        "CustomerID",
+        "PersonID",
+        "StoreID",
+        "TerritoryID",
+        "AccountNumber",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PersonCreditCard": {
+      "attributes": [
+        "BusinessEntityID",
+        "CreditCardID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SalesOrderDetail": {
+      "attributes": [
+        "SalesOrderID",
+        "SalesOrderDetailID",
+        "CarrierTrackingNumber",
+        "OrderQty",
+        "ProductID",
+        "SpecialOfferID",
+        "UnitPrice",
+        "UnitPriceDiscount",
+        "LineTotal",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SalesOrderHeader": {
+      "attributes": [
+        "SalesOrderID",
+        "RevisionNumber",
+        "OrderDate",
+        "DueDate",
+        "ShipDate",
+        "Status",
+        "SalesOrderNumber",
+        "CustomerID",
+        "SalesPersonID",
+        "TerritoryID",
+        "BillToAddressID",
+        "ShipToAddressID",
+        "ShipMethodID",
+        "CreditCardID",
+        "CreditCardApprovalCode",
+        "CurrencyRateID",
+        "SubTotal",
+        "TaxAmt",
+        "Freight",
+        "TotalDue",
+        "Comment",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SalesOrderHeaderSalesReason": {
+      "attributes": [
+        "SalesOrderID",
+        "SalesReasonID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SalesPerson": {
+      "attributes": [
+        "BusinessEntityID",
+        "TerritoryID",
+        "SalesQuota",
+        "Bonus",
+        "CommissionPct",
+        "SalesYTD",
+        "SalesLastYear",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SalesPersonQuotaHistory": {
+      "attributes": [
+        "BusinessEntityID",
+        "QuotaDate",
+        "SalesQuota",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SalesReason": {
+      "attributes": [
+        "SalesReasonID",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SalesTaxRate": {
+      "attributes": [
+        "SalesTaxRateID",
+        "StateProvinceID",
+        "TaxType",
+        "TaxRate",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SalesTerritory": {
+      "attributes": [
+        "TerritoryID",
+        "CountryRegionCode",
+        "group",
+        "SalesYTD",
+        "SalesLastYear",
+        "CostYTD",
+        "CostLastYear",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SalesTerritoryHistory": {
+      "attributes": [
+        "BusinessEntityID",
+        "TerritoryID",
+        "StartDate",
+        "EndDate",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ShoppingCartItem": {
+      "attributes": [
+        "ShoppingCartItemID",
+        "ShoppingCartID",
+        "Quantity",
+        "ProductID",
+        "DateCreated",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SpecialOffer": {
+      "attributes": [
+        "SpecialOfferID",
+        "Description",
+        "DiscountPct",
+        "Type",
+        "Category",
+        "StartDate",
+        "EndDate",
+        "MinQty",
+        "MaxQty",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SpecialOfferProduct": {
+      "attributes": [
+        "SpecialOfferID",
+        "ProductID",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Store": {
+      "attributes": [
+        "BusinessEntityID",
+        "SalesPersonID",
+        "Demographics",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Address",
+        "StateProvince"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StateProvinceID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BillOfMaterials",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductAssemblyID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BillOfMaterials",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ComponentID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BillOfMaterials",
+        "UnitMeasure"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "UnitMeasureCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BusinessEntityAddress",
+        "Address"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "AddressID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BusinessEntityAddress",
+        "AddressType"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "AddressTypeID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BusinessEntityAddress",
+        "BusinessEntity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BusinessEntityContact",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PersonID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BusinessEntityContact",
+        "ContactType"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ContactTypeID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BusinessEntityContact",
+        "BusinessEntity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CountryRegionCurrency",
+        "CountryRegion"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CountryRegionCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CountryRegionCurrency",
+        "Currency"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CurrencyCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CurrencyRate",
+        "Currency"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "FromCurrencyCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CurrencyRate",
+        "Currency"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ToCurrencyCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PersonID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer",
+        "Store"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StoreID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer",
+        "SalesTerritory"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "TerritoryID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Owner",
+      "weak": false
+    },
+    {
+      "entities": [
+        "EmailAddress",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "EmployeeDepartmentHistory",
+        "Department"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DepartmentID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "EmployeeDepartmentHistory",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "EmployeeDepartmentHistory",
+        "Shift"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ShiftID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "EmployeePayHistory",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_6",
+      "weak": false
+    },
+    {
+      "entities": [
+        "JobCandidate",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_7",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Password",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_8",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "BusinessEntity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_9",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PersonCreditCard",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_10",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PersonCreditCard",
+        "CreditCard"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CreditCardID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PersonPhone",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_11",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PersonPhone",
+        "PhoneNumberType"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PhoneNumberTypeID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product",
+        "UnitMeasure"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SizeUnitMeasureCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product",
+        "UnitMeasure"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "WeightUnitMeasureCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product",
+        "ProductModel"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductModelID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product",
+        "ProductSubcategory"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductSubcategoryID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductCostHistory",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductDocument",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductDocument",
+        "Document"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DocumentNode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductInventory",
+        "Location"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "LocationID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductInventory",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductListPriceHistory",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductModelIllustration",
+        "ProductModel"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductModelID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductModelIllustration",
+        "Illustration"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "IllustrationID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductModelProductDescriptionCulture",
+        "ProductDescription"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductDescriptionID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductModelProductDescriptionCulture",
+        "Culture"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CultureID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductModelProductDescriptionCulture",
+        "ProductModel"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductModelID_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductProductPhoto",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductProductPhoto",
+        "ProductPhoto"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductPhotoID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductReview",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_6",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductSubcategory",
+        "ProductCategory"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductCategoryID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductVendor",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_7",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductVendor",
+        "UnitMeasure"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "UnitMeasureCode_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProductVendor",
+        "Vendor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_12",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PurchaseOrderDetail",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_8",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PurchaseOrderDetail",
+        "PurchaseOrderHeader"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PurchaseOrderID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PurchaseOrderHeader",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "EmployeeID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PurchaseOrderHeader",
+        "Vendor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "VendorID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PurchaseOrderHeader",
+        "ShipMethod"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ShipMethodID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderDetail",
+        "SalesOrderHeader"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SalesOrderID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeader",
+        "Address"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BillToAddressID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeader",
+        "Address"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ShipToAddressID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeader",
+        "CreditCard"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CreditCardID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeader",
+        "CurrencyRate"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CurrencyRateID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeader",
+        "Customer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CustomerID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeader",
+        "SalesPerson"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SalesPersonID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeader",
+        "ShipMethod"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ShipMethodID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeader",
+        "SalesTerritory"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "TerritoryID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeaderSalesReason",
+        "SalesReason"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SalesReasonID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesOrderHeaderSalesReason",
+        "SalesOrderHeader"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SalesOrderID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesPerson",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_13",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesPerson",
+        "SalesTerritory"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "TerritoryID_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesPersonQuotaHistory",
+        "SalesPerson"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_14",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesTaxRate",
+        "StateProvince"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StateProvinceID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesTerritory",
+        "CountryRegion"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CountryRegionCode_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesTerritoryHistory",
+        "SalesPerson"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_15",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SalesTerritoryHistory",
+        "SalesTerritory"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "TerritoryID_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ShoppingCartItem",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_9",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SpecialOfferProduct",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_10",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SpecialOfferProduct",
+        "SpecialOffer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SpecialOfferID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "StateProvince",
+        "CountryRegion"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CountryRegionCode_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "StateProvince",
+        "SalesTerritory"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "TerritoryID_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Store",
+        "BusinessEntity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_16",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Store",
+        "SalesPerson"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SalesPersonID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "TransactionHistory",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_11",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Vendor",
+        "BusinessEntity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BusinessEntityID_17",
+      "weak": false
+    },
+    {
+      "entities": [
+        "WorkOrder",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ProductID_12",
+      "weak": false
+    },
+    {
+      "entities": [
+        "WorkOrder",
+        "ScrapReason"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ScrapReasonID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "WorkOrderRouting",
+        "Location"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "LocationID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "WorkOrderRouting",
+        "WorkOrder"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "WorkOrderID",
+      "weak": false
+    }
+  ]
+}

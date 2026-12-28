@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Video": {
+            "attributes": [
+                "id_video",
+                "titlu",
+                "durata"
+            ],
+            "primary_keys": [
+                "id_video"
+            ],
+            "weak": false
+        },
+        "Clip": {
+            "attributes": [
+                "id_clip",
+                "timp_start",
+                "timp_sfarsit",
+                "ordine_clip",
+                "efect_aplicat"
+            ],
+            "primary_keys": [
+                "id_clip"
+            ],
+            "composite": {
+                "time_range": [
+                    "timp_start",
+                    "timp_sfarsit"
+                ]
+            },
+            "weak": true
+        },
+        "Efect": {
+            "attributes": [
+                "id_efect",
+                "nume_efect",
+                "parametri_efect"
+            ],
+            "primary_keys": [
+                "id_efect"
+            ],
+            "multivalued": [
+                "parametri_efect"
+            ],
+            "weak": false
+        },
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "parola",
+                "data_alaturare"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "weak": false,
+            "derived": [
+                "numar_video"
+            ]
+        },
+        "Proiect": {
+            "attributes": [
+                "id_proiect",
+                "nume_proiect",
+                "data_creare",
+                "ultima_modificare"
+            ],
+            "primary_keys": [
+                "id_proiect"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Clip",
+                "Video"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "este_parte_din",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Video",
+                "Efect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Proiect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "detine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proiect",
+                "Video"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Proiect",
+                "Video"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "colaboreaza",
+            "weak": false
+        }
+    ]
+}

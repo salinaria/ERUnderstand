@@ -1,0 +1,82 @@
+{
+    "entities": {
+        "Doctor": {
+            "attributes": [
+                "Doctor_ID"
+            ],
+            "composite": {
+                "Name": [
+                    "First",
+                    "Middle",
+                    "Last"
+                ]
+            },
+            "multivalued": [
+                "Qualification",
+                "Specialization"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Doctor_ID"
+            ]
+        },
+        "Patient": {
+            "attributes": [
+                "Patient_ID",
+                "DOB"
+            ],
+            "composite": {
+                "Address": [
+                    "Town/City",
+                    "Locality"
+                ]
+            },
+            "derived": [
+                "Age"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Patient_ID"
+            ]
+        },
+        "Medicine": {
+            "attributes": [
+                "Code",
+                "Price",
+                "Quantity"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Code"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Treats",
+            "entities": [
+                "Doctor",
+                "Patient"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Bill",
+            "entities": [
+                "Patient",
+                "Medicine"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

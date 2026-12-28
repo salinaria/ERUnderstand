@@ -1,0 +1,92 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "email",
+                "address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount",
+                "shipping_address"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "product_name",
+                "description",
+                "price",
+                "stock_quantity"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount",
+                "order_id"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "associated_with",
+            "weak": true
+        }
+    ]
+}

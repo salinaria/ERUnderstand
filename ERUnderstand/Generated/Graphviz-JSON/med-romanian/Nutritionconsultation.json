@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nașterii",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Nutriționist": {
+            "attributes": [
+                "id_nutriționist",
+                "id_angajat",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_nutriționist"
+            ],
+            "weak": false
+        },
+        "Consultație": {
+            "attributes": [
+                "id_consultație",
+                "dată",
+                "oră",
+                "note"
+            ],
+            "primary_keys": [
+                "id_consultație"
+            ],
+            "weak": false
+        },
+        "PlanDeDietă": {
+            "attributes": [
+                "id_plan",
+                "durată",
+                "obiectiv"
+            ],
+            "primary_keys": [
+                "id_plan"
+            ],
+            "weak": false
+        },
+        "Aliment": {
+            "attributes": [
+                "id_aliment",
+                "nume",
+                "calorii_per_porție"
+            ],
+            "primary_keys": [
+                "id_aliment"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Consultație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "programări",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Nutriționist",
+                "Consultație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Consultație",
+                "PlanDeDietă"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PlanDeDietă",
+                "Aliment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pacient",
+                "PlanDeDietă"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "urmează",
+            "weak": false
+        }
+    ]
+}

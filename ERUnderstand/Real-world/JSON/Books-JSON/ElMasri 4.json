@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Secretary": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Technician": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Engineer": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Manager": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Engineering_Manager": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Salaried_Employee": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Hourly_Employee": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "rel_name": "IsA-Employee",
+            "subclasses": null,
+            "superclass": "Employee"
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Manager",
+            "subclasses": [
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Hourly_Employee",
+            "subclasses": [
+                "Salaried_Employee",
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Manager",
+            "subclasses": [
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Secretary",
+            "subclasses": [
+                "Technician",
+                "Engineer",
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Hourly_Employee",
+            "subclasses": [
+                "Salaried_Employee",
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Engineering_Manager",
+            "subclasses": [
+                "Manager",
+                "Engineer",
+                "Salaried_Employee"
+            ]
+        }
+    ]
+}

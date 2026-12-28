@@ -1,0 +1,253 @@
+{
+    "entities": {
+        "Administrator": {
+            "attributes": [
+                "Email",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Email"
+            ]
+        },
+        "User": {
+            "attributes": [
+                "User_ID",
+                "Password"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "User_ID"
+            ]
+        },
+        "Customer": {
+            "attributes": [
+                "Customer Name",
+                "Shopping Info",
+                "Email",
+                "Address",
+                "Phone Number",
+                "Credit card Info"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Shopping cart": {
+            "attributes": [
+                "CartID",
+                "Date added"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "CartID"
+            ]
+        },
+        "Order": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Shopping Info": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Order details": {
+            "attributes": [],
+            "weak": true,
+            "primary_keys": []
+        },
+        "Product": {
+            "attributes": [
+                "Product Id",
+                "Price",
+                "Image",
+                "Product name",
+                "Description"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Product Id"
+            ]
+        },
+        "Product Category": {
+            "attributes": [
+                "categoryID",
+                "category name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "categoryID"
+            ]
+        },
+        "Department": {
+            "attributes": [
+                "DepartmentID",
+                "Name",
+                "Description"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "DepartmentID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Login",
+            "entities": [
+                "User",
+                "Administrator",
+                "Customer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "1..1",
+                "0..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Selects",
+            "entities": [
+                "Customer",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "0..*",
+                "1..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Add Item",
+            "entities": [
+                "Customer",
+                "Shopping cart"
+            ],
+            "attributes": [
+                "Quantity",
+                "Product ID"
+            ],
+            "cardinality": [
+                "1..1",
+                "0..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Delete Item",
+            "entities": [
+                "Customer",
+                "Shopping cart"
+            ],
+            "attributes": [
+                "Quantity",
+                "Product ID"
+            ],
+            "cardinality": [
+                "1..1",
+                "0..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Update Quantity",
+            "entities": [
+                "Customer",
+                "Shopping cart"
+            ],
+            "attributes": [
+                "Quantity",
+                "Product ID"
+            ],
+            "cardinality": [
+                "1..1",
+                "0..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Checkout",
+            "entities": [
+                "Shopping cart",
+                "Customer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "1..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Place",
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "0..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Order",
+                "Shopping Info",
+                "Order details"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "1..1",
+                "1..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Shopping Cart",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..*",
+                "1..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Product Category",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "0..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Department",
+                "Product Category"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "0..*"
+            ],
+            "weak": false
+        }
+    ]
+}

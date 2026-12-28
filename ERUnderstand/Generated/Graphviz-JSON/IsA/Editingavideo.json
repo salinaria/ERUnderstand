@@ -1,0 +1,169 @@
+{
+    "entities": {
+        "Media": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Video": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Audio": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Image": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Sequence": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Clip": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Transition": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Effect": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "VisualEffect": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AudioEffect": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Filter": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ColorCorrection": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TextOverlay": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Title": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Subtitle": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Animation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Keyframe": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SourceMaterial": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RawFootage": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EditedFootage": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Video",
+                "Audio",
+                "Image"
+            ],
+            "rel_name": "IsA-Media",
+            "superclass": "Media"
+        },
+        {
+            "subclasses": [
+                "Clip",
+                "Transition"
+            ],
+            "rel_name": "IsA-Sequence",
+            "superclass": "Sequence"
+        },
+        {
+            "subclasses": [
+                "VisualEffect",
+                "AudioEffect"
+            ],
+            "rel_name": "IsA-Effect",
+            "superclass": "Effect"
+        },
+        {
+            "subclasses": [
+                "Filter",
+                "ColorCorrection"
+            ],
+            "rel_name": "IsA-VisualEffect",
+            "superclass": "VisualEffect"
+        },
+        {
+            "subclasses": [
+                "Title",
+                "Subtitle"
+            ],
+            "rel_name": "IsA-TextOverlay",
+            "superclass": "TextOverlay"
+        },
+        {
+            "subclasses": [
+                "Keyframe"
+            ],
+            "rel_name": "IsA-Animation",
+            "superclass": "Animation"
+        },
+        {
+            "subclasses": [
+                "RawFootage",
+                "EditedFootage"
+            ],
+            "rel_name": "IsA-SourceMaterial",
+            "superclass": "SourceMaterial"
+        },
+        {
+            "subclasses": [
+                "Clip"
+            ],
+            "rel_name": "IsA-Video",
+            "superclass": "Video"
+        }
+    ]
+}

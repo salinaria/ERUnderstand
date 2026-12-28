@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Arest": {
+            "attributes": [
+                "id_arestar",
+                "data_arestar",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_arestar"
+            ],
+            "weak": false
+        },
+        "Suspect": {
+            "attributes": [
+                "id_suspect",
+                "nume",
+                "adresă",
+                "data_nașterii"
+            ],
+            "primary_keys": [
+                "id_suspect"
+            ],
+            "multivalued": [
+                "pseudonim"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Ofițer": {
+            "attributes": [
+                "id_ofițer",
+                "număr_insignă",
+                "grad",
+                "nume"
+            ],
+            "primary_keys": [
+                "id_ofițer"
+            ],
+            "weak": false
+        },
+        "Crimă": {
+            "attributes": [
+                "id_crimă",
+                "tip_crimă",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_crimă"
+            ],
+            "weak": false
+        },
+        "Dovadă": {
+            "attributes": [
+                "id_dovadă",
+                "descriere",
+                "data_colectării",
+                "tip",
+                "id_arestar"
+            ],
+            "primary_keys": [
+                "id_dovadă"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Arest",
+                "Suspect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "implică",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arest",
+                "Ofițer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "condus_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arest",
+                "Crimă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "legat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Crimă",
+                "Suspect"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "comis_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arest",
+                "Dovadă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "colectat",
+            "weak": false
+        }
+    ]
+}

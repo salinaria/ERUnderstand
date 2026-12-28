@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patientID",
+        "name",
+        "date_of_birth",
+        "gender"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Audiologist": {
+      "attributes": [
+        "audiologistNo",
+        "license_number",
+        "clinic_name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "HearingTest": {
+      "attributes": [
+        "testID",
+        "test_date",
+        "test_type",
+        "result"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "age_at_test"
+      ],
+      "weak": false
+    },
+    "Frequency": {
+      "attributes": [
+        "frequency_value",
+        "unit"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Threshold": {
+      "attributes": [
+        "threshold_value",
+        "ear"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "HearingTest"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "undergoes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Audiologist",
+        "HearingTest"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "HearingTest",
+        "Frequency",
+        "Threshold"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "measures",
+      "weak": false
+    },
+    {
+      "entities": [
+        "HearingTest",
+        "Threshold"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": false
+    }
+  ]
+}

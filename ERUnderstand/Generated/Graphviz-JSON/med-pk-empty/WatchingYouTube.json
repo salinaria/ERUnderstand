@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "user_no",
+        "username",
+        "join_date"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "subscribed_channels"
+      ],
+      "weak": false
+    },
+    "Video": {
+      "attributes": [
+        "videoID",
+        "title",
+        "upload_date",
+        "duration"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "views"
+      ],
+      "weak": false
+    },
+    "Channel": {
+      "attributes": [
+        "channel#",
+        "channel_name",
+        "creation_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Playlist": {
+      "attributes": [
+        "playlistNo",
+        "playlist_name",
+        "creation_date",
+        "user_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Comment": {
+      "attributes": [
+        "commentID",
+        "text",
+        "timestamp",
+        "user_id",
+        "video_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Video"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "likes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Channel"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "subscribes_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Channel",
+        "Video"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uploads",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Playlist"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Playlist",
+        "Video"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    }
+  ]
+}

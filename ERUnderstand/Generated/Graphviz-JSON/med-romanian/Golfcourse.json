@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "JucătorDeGolf": {
+            "attributes": [
+                "id_jucător",
+                "nume",
+                "handicap"
+            ],
+            "primary_keys": [
+                "id_jucător"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "derived": [
+                "vârstă"
+            ],
+            "weak": false
+        },
+        "OradeTee": {
+            "attributes": [
+                "id_oră_tee",
+                "dată",
+                "timp",
+                "găuri_jucate"
+            ],
+            "primary_keys": [
+                "id_oră_tee"
+            ],
+            "weak": false
+        },
+        "CâmpDeGolf": {
+            "attributes": [
+                "id_câmp",
+                "nume",
+                "locație",
+                "număr_de_găuri"
+            ],
+            "primary_keys": [
+                "id_câmp"
+            ],
+            "composite": {
+                "locație": [
+                    "adresă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Scor": {
+            "attributes": [
+                "id_oră_tee",
+                "id_jucător",
+                "valoare_scor",
+                "dată"
+            ],
+            "primary_keys": [
+                "id_oră_tee",
+                "id_jucător"
+            ],
+            "weak": true
+        },
+        "Membru": {
+            "attributes": [
+                "id_membru",
+                "tip",
+                "dată_început",
+                "dată_sfârșit",
+                "taxă"
+            ],
+            "primary_keys": [
+                "id_membru"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "JucătorDeGolf",
+                "OradeTee"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "rezervă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "JucătorDeGolf",
+                "Membru"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OradeTee",
+                "CâmpDeGolf"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "are_loc_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "JucătorDeGolf",
+                "OradeTee",
+                "Scor"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "realizează",
+            "weak": true
+        }
+    ]
+}

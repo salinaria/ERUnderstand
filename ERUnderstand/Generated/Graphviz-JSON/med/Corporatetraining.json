@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "employee_name",
+                "job_title"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "employee_name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "TrainingProgram": {
+            "attributes": [
+                "program_id",
+                "program_name",
+                "description"
+            ],
+            "primary_keys": [
+                "program_id"
+            ],
+            "weak": false
+        },
+        "CourseModule": {
+            "attributes": [
+                "module_id",
+                "module_name",
+                "duration"
+            ],
+            "primary_keys": [
+                "module_id"
+            ],
+            "derived": [
+                "cost"
+            ],
+            "weak": true
+        },
+        "Trainer": {
+            "attributes": [
+                "trainer_id",
+                "trainer_name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "trainer_id"
+            ],
+            "multivalued": [
+                "certifications"
+            ],
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "TrainingProgram"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TrainingProgram",
+                "CourseModule"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trainer",
+                "CourseModule"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TrainingProgram",
+                "Department",
+                "Employee"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,217 @@
+{
+    "entities": {
+        "College": {
+            "attributes": [
+                "CName",
+                "COffice",
+                "CPhone"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "CName"
+            ]
+        },
+        "Instructor": {
+            "attributes": [
+                "ID",
+                "Rank",
+                "IName",
+                "IOffice",
+                "IPhone"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Dept": {
+            "attributes": [
+                "Dname",
+                "Dcode",
+                "DOffice",
+                "Dphone"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Dcode",
+                "Dname"
+            ]
+        },
+        "Student": {
+            "attributes": [
+                "SID",
+                "DOB",
+                "Addr",
+                "Phone",
+                "Major"
+            ],
+            "composite": {
+                "SName": [
+                    "Fname",
+                    "Mname",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "SID"
+            ]
+        },
+        "Course": {
+            "attributes": [
+                "CCode",
+                "Ccredits",
+                "CoName",
+                "CDesc",
+                "Level"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "CCode",
+                "CoName"
+            ]
+        },
+        "Section": {
+            "attributes": [
+                "SecID",
+                "SecNo",
+                "Sem",
+                "Year",
+                "DaysTime"
+            ],
+            "composite": {
+                "CRoom": [
+                    "Bldg",
+                    "RoomNo"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "SecID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Dean",
+            "entities": [
+                "College",
+                "Instructor"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "(1,1)",
+                "(0,1)"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Chair",
+            "entities": [
+                "Instructor",
+                "Dept"
+            ],
+            "attributes": [
+                "CStartDate"
+            ],
+            "cardinality": [
+                "(0,1)",
+                "(1,1)"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Employs",
+            "entities": [
+                "Dept",
+                "Instructor"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "(0,N)",
+                "(1,1)"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Admins",
+            "entities": [
+                "College",
+                "Dept"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "(0,N)",
+                "(1,1)"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Offers",
+            "entities": [
+                "Dept",
+                "Course"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "(0,N)",
+                "(1,1)"
+            ],
+            "weak": false
+        },
+        {
+            "name": "SECS",
+            "entities": [
+                "Course",
+                "Section"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "(0,N)",
+                "(1,1)"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Takes",
+            "entities": [
+                "Student",
+                "Section"
+            ],
+            "attributes": [
+                "Grade"
+            ],
+            "cardinality": [
+                "(0,N)",
+                "(5,N)"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Teaches",
+            "entities": [
+                "Instructor",
+                "Section"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "(0,N)",
+                "(1,1)"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Student",
+                "Dept"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "(0,1)",
+                "(0,N)"
+            ],
+            "weak": false
+        }
+    ]
+}

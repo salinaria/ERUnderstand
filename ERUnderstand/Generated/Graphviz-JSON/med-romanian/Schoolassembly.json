@@ -1,0 +1,123 @@
+{
+    "entities": {
+        "Elev": {
+            "attributes": [
+                "id_elev",
+                "nume",
+                "nivel_clasa"
+            ],
+            "primary_keys": [
+                "id_elev"
+            ],
+            "multivalued": [
+                "activități_extracuriculare"
+            ],
+            "weak": false
+        },
+        "Profesor": {
+            "attributes": [
+                "id_profesor",
+                "nume",
+                "materie_predată"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "composite": {
+                "adresa": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Adunare": {
+            "attributes": [
+                "id_adunare",
+                "dată",
+                "temă"
+            ],
+            "primary_keys": [
+                "id_adunare"
+            ],
+            "weak": false
+        },
+        "Spectacol": {
+            "attributes": [
+                "id_spectacol",
+                "tip",
+                "descriere",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_spectacol"
+            ],
+            "weak": false
+        },
+        "Prezență": {
+            "attributes": [
+                "id_adunare",
+                "id_elev",
+                "status_prezență"
+            ],
+            "primary_keys": [
+                "id_adunare",
+                "id_elev"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "Prezență",
+                "Adunare"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Adunare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Spectacol",
+                "Adunare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prezentat_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Elev",
+                "Spectacol"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă_la",
+            "weak": false
+        }
+    ]
+}

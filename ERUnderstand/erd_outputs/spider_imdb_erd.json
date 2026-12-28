@@ -1,0 +1,493 @@
+{
+  "entities": [
+    {
+      "name": "actor",
+      "attributes": [
+        {
+          "name": "aid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "birth_city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "birth_year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "copyright",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "msid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "cid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "cast",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "msid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "aid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "role",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "genre",
+      "attributes": [
+        {
+          "name": "gid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "genre",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "classification",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "msid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "gid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "company",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "director",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "birth_city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "birth_year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "producer",
+      "attributes": [
+        {
+          "name": "pid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "birth_city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "birth_year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "directed_by",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "msid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "did",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "keyword",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "keyword",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "made_by",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "msid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "pid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "movie",
+      "attributes": [
+        {
+          "name": "mid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "release_year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "title_aka",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "budget",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "msid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "kid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "tv_series",
+      "attributes": [
+        {
+          "name": "sid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "release_year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "num_of_seasons",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "num_of_episodes",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "title_aka",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "budget",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "writer",
+      "attributes": [
+        {
+          "name": "wid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "nationality",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "num_of_episodes",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "birth_city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "birth_year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "written_by",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "msid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "wid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "cast",
+      "source_key": "msid",
+      "target_entity": "copyright",
+      "target_key": "msid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "cast",
+      "source_key": "aid",
+      "target_entity": "actor",
+      "target_key": "aid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "classification",
+      "source_key": "msid",
+      "target_entity": "copyright",
+      "target_key": "msid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "classification",
+      "source_key": "gid",
+      "target_entity": "genre",
+      "target_key": "gid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "directed_by",
+      "source_key": "did",
+      "target_entity": "director",
+      "target_key": "did",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "directed_by",
+      "source_key": "msid",
+      "target_entity": "copyright",
+      "target_key": "msid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "made_by",
+      "source_key": "pid",
+      "target_entity": "producer",
+      "target_key": "pid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "made_by",
+      "source_key": "msid",
+      "target_entity": "copyright",
+      "target_key": "msid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "tags",
+      "source_key": "msid",
+      "target_entity": "copyright",
+      "target_key": "msid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "written_by",
+      "source_key": "wid",
+      "target_entity": "writer",
+      "target_key": "wid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "written_by",
+      "source_key": "msid",
+      "target_entity": "copyright",
+      "target_key": "msid",
+      "type": "foreign_key"
+    }
+  ]
+}

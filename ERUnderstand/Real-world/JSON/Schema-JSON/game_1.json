@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "primary_keys": [
+        "StuID"
+      ],
+      "weak": false
+    },
+    "Video_Games": {
+      "attributes": [
+        "GameID",
+        "GName",
+        "GType"
+      ],
+      "primary_keys": [
+        "GameID"
+      ],
+      "weak": false
+    },
+    "Plays_Games": {
+      "attributes": [
+        "StuID",
+        "GameID",
+        "Hours_Played"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SportsInfo": {
+      "attributes": [
+        "StuID",
+        "SportName",
+        "HoursPerWeek",
+        "GamesPlayed",
+        "OnScholarship"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Plays_Games",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StuID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Plays_Games",
+        "Video_Games"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "GameID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SportsInfo",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StuID_2",
+      "weak": false
+    }
+  ]
+}

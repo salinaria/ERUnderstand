@@ -1,0 +1,221 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "ClothingItem": {
+            "attributes": [
+                "item_id",
+                "description",
+                "size",
+                "color",
+                "price"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false,
+            "derived": [
+                "is_available"
+            ]
+        },
+        "FittingRoom": {
+            "attributes": [
+                "room_number",
+                "location"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Attendant": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Outfit": {
+            "attributes": [
+                "outfit_id"
+            ],
+            "primary_keys": [
+                "outfit_id"
+            ],
+            "weak": true
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "rating",
+                "comments"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        },
+        "Mirror": {
+            "attributes": [
+                "mirror_id",
+                "type",
+                "dimensions"
+            ],
+            "primary_keys": [
+                "mirror_id"
+            ],
+            "weak": false
+        },
+        "Sale": {
+            "attributes": [
+                "sale_id",
+                "date"
+            ],
+            "primary_keys": [
+                "sale_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "FittingRoom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "ClothingItem",
+                "FittingRoom"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "tries_on",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Attendant",
+                "FittingRoom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "gives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Outfit",
+                "ClothingItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "comprises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "FittingRoom",
+                "Mirror"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attendant",
+                "Sale"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Sale"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Outfit"
+            ],
+            "rel_name": "IsA",
+            "superclass": "ClothingItem"
+        },
+        {
+            "entities": [
+                "Sale",
+                "ClothingItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        }
+    ]
+}

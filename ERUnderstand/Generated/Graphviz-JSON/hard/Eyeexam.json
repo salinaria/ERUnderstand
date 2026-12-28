@@ -1,0 +1,190 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "specialty",
+                "license_number"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "reason"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "EyeExam": {
+            "attributes": [
+                "exam_id",
+                "visual_acuity",
+                "eye_pressure",
+                "notes",
+                "prescription_date"
+            ],
+            "primary_keys": [
+                "exam_id"
+            ],
+            "weak": true,
+            "derived": [
+                "prescription_expiration_date"
+            ]
+        },
+        "Lens": {
+            "attributes": [
+                "lens_id",
+                "lens_type",
+                "power",
+                "brand"
+            ],
+            "primary_keys": [
+                "lens_id"
+            ],
+            "weak": false
+        },
+        "Frame": {
+            "attributes": [
+                "frame_id",
+                "style",
+                "color",
+                "material",
+                "price"
+            ],
+            "primary_keys": [
+                "frame_id"
+            ],
+            "weak": false
+        },
+        "Insurance": {
+            "attributes": [
+                "insurance_id",
+                "company_name",
+                "policy_number",
+                "coverage_details"
+            ],
+            "primary_keys": [
+                "insurance_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Doctor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "EyeExam"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Insurance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "EyeExam",
+                "Lens"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ResultsIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Frame"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Purchases",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Doctor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "IsAssignedTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Insurance",
+                "Patient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Covers",
+            "weak": false
+        }
+    ]
+}

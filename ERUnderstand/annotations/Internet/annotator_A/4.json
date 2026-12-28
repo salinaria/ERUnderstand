@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Courses": {
+      "attributes": [
+        "Number",
+        "Room"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "Number"
+      ]
+    },
+    "Lab Courses": {
+      "attributes": [
+        "Computer allocation"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Depts": {
+      "attributes": [
+        "Name",
+        "Chair"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "GivenBy",
+      "entities": [
+        "Courses",
+        "Depts"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "many",
+        "one"
+      ],
+      "weak": true
+    }
+  ]
+}

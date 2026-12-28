@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Suvenir": {
+            "attributes": [
+                "id_suvenir",
+                "nume",
+                "descriere",
+                "preț"
+            ],
+            "primary_keys": [
+                "id_suvenir"
+            ],
+            "derived": [
+                "preț_cu_reducere"
+            ],
+            "weak": false
+        },
+        "Categorie": {
+            "attributes": [
+                "id_categorie",
+                "nume_categorie"
+            ],
+            "primary_keys": [
+                "id_categorie"
+            ],
+            "weak": false
+        },
+        "Achiziție": {
+            "attributes": [
+                "id_achiziție",
+                "data_achiziție",
+                "suma_totală"
+            ],
+            "primary_keys": [
+                "id_achiziție"
+            ],
+            "weak": false
+        },
+        "LinieAchiziție": {
+            "attributes": [
+                "id_liniedeachiziție",
+                "cantitate",
+                "total_liniei"
+            ],
+            "primary_keys": [
+                "id_liniedeachiziție"
+            ],
+            "weak": true,
+            "composite": {
+                "discount": [
+                    "procent",
+                    "sumă"
+                ]
+            }
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Achiziție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Achiziție",
+                "LinieAchiziție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "LinieAchiziție",
+                "Suvenir"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "reprezintă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Suvenir",
+                "Categorie"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "aparține_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Achiziție",
+                "Client",
+                "Suvenir"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "implică",
+            "weak": false
+        }
+    ]
+}

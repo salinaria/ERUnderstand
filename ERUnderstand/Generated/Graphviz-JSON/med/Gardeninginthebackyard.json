@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Gardener": {
+            "attributes": [
+                "gardener_id",
+                "name",
+                "gardening_experience"
+            ],
+            "primary_keys": [
+                "gardener_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Plant": {
+            "attributes": [
+                "plant_id",
+                "species",
+                "variety",
+                "watering_frequency"
+            ],
+            "primary_keys": [
+                "plant_id"
+            ],
+            "derived": [
+                "days_until_harvest"
+            ],
+            "weak": false
+        },
+        "Garden_Bed": {
+            "attributes": [
+                "bed_id",
+                "location",
+                "soil_type",
+                "sun_exposure"
+            ],
+            "primary_keys": [
+                "bed_id"
+            ],
+            "weak": false
+        },
+        "Tool": {
+            "attributes": [
+                "tool_id",
+                "tool_type",
+                "condition"
+            ],
+            "primary_keys": [
+                "tool_id"
+            ],
+            "weak": false
+        },
+        "Watering_Log": {
+            "attributes": [
+                "log_id",
+                "date",
+                "quantity",
+                "plant_id"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Gardener",
+                "Garden_Bed"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plant",
+                "Garden_Bed"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "planted_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Gardener",
+                "Plant",
+                "Tool"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plant",
+                "Watering_Log"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "watered",
+            "weak": true
+        }
+    ]
+}

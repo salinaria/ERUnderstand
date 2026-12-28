@@ -1,0 +1,243 @@
+{
+    "entities": {
+        "Event": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Concert": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Performance": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MusicalPerformance": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DancePerformance": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Artist": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Musician": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Dancer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Vocalist": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Instrumentalist": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Band": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Orchestra": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Venue": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Auditorium": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Stage": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "VIP_Ticket": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "General_Admission_Ticket": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AudienceMember": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Staff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SecurityStaff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TechnicalStaff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SoundEngineer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LightingTechnician": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Promoter": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Genre": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RockGenre": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PopGenre": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "JazzGenre": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ClassicalGenre": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Concert"
+            ],
+            "rel_name": "IsA-Event",
+            "superclass": "Event"
+        },
+        {
+            "subclasses": [
+                "MusicalPerformance",
+                "DancePerformance"
+            ],
+            "rel_name": "IsA-Performance",
+            "superclass": "Performance"
+        },
+        {
+            "subclasses": [
+                "Musician",
+                "Dancer"
+            ],
+            "rel_name": "IsA-Artist",
+            "superclass": "Artist"
+        },
+        {
+            "subclasses": [
+                "Vocalist",
+                "Instrumentalist"
+            ],
+            "rel_name": "IsA-Musician",
+            "superclass": "Musician"
+        },
+        {
+            "subclasses": [
+                "Band",
+                "Orchestra"
+            ],
+            "rel_name": "IsA-MusicianGroup",
+            "superclass": "Musician"
+        },
+        {
+            "subclasses": [
+                "Auditorium"
+            ],
+            "rel_name": "IsA-Venue",
+            "superclass": "Venue"
+        },
+        {
+            "subclasses": [
+                "VIP_Ticket",
+                "General_Admission_Ticket"
+            ],
+            "rel_name": "IsA-Ticket",
+            "superclass": "Ticket"
+        },
+        {
+            "subclasses": [
+                "SecurityStaff",
+                "TechnicalStaff",
+                "Promoter",
+                "Volunteer"
+            ],
+            "rel_name": "IsA-Staff",
+            "superclass": "Staff"
+        },
+        {
+            "subclasses": [
+                "SoundEngineer",
+                "LightingTechnician"
+            ],
+            "rel_name": "IsA-TechnicalStaff",
+            "superclass": "TechnicalStaff"
+        },
+        {
+            "subclasses": [
+                "RockGenre",
+                "PopGenre",
+                "JazzGenre",
+                "ClassicalGenre"
+            ],
+            "rel_name": "IsA-Genre",
+            "superclass": "Genre"
+        }
+    ]
+}

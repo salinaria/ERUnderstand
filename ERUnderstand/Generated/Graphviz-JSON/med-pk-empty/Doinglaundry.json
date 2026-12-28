@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "LaundryBasket": {
+      "attributes": [
+        "basketID",
+        "material",
+        "capacity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ClothingItem": {
+      "attributes": [
+        "item_no",
+        "type",
+        "color",
+        "fabric"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "wash_instructions"
+      ]
+    },
+    "WashingMachine": {
+      "attributes": [
+        "machine_no",
+        "model",
+        "capacity",
+        "cycle_type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Detergent": {
+      "attributes": [
+        "detergentID",
+        "brand",
+        "type",
+        "volume"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Dryer": {
+      "attributes": [
+        "dryer#",
+        "model",
+        "capacity",
+        "heat_settings"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Person": {
+      "attributes": [
+        "person_no",
+        "name"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "LaundryBasket",
+        "ClothingItem"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": true
+    },
+    {
+      "entities": [
+        "ClothingItem",
+        "WashingMachine",
+        "Detergent"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "is_washed_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ClothingItem",
+        "Dryer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "is_dried_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "LaundryBasket"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    }
+  ]
+}

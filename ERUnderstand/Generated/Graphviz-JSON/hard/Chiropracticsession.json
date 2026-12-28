@@ -1,0 +1,213 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Chiropractor": {
+            "attributes": [
+                "chiropractor_id",
+                "first_name",
+                "last_name",
+                "license_number"
+            ],
+            "primary_keys": [
+                "chiropractor_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "room_number",
+                "patient_id",
+                "chiropractor_id"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "Treatment": {
+            "attributes": [
+                "treatment_id",
+                "treatment_type",
+                "description",
+                "duration",
+                "cost"
+            ],
+            "primary_keys": [
+                "treatment_id"
+            ],
+            "weak": false
+        },
+        "Diagnosis": {
+            "attributes": [
+                "diagnosis_id",
+                "diagnosis_name",
+                "icd_code"
+            ],
+            "primary_keys": [
+                "diagnosis_id"
+            ],
+            "weak": false
+        },
+        "MedicalHistory": {
+            "attributes": [
+                "history_id",
+                "allergies",
+                "medications",
+                "prior_injuries",
+                "family_history",
+                "patient_id"
+            ],
+            "primary_keys": [
+                "history_id"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "date",
+                "amount",
+                "payment_method",
+                "appointment_id"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true,
+            "derived": [
+                "insurance_coverage"
+            ]
+        },
+        "Insurance": {
+            "attributes": [
+                "insurance_id",
+                "insurance_provider",
+                "policy_number",
+                "group_number"
+            ],
+            "primary_keys": [
+                "insurance_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Appointment",
+                "Patient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Chiropractor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Performed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Treatment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Diagnosis"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Results_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "MedicalHistory"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Insurance"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "CoveredBy",
+            "weak": false
+        }
+    ]
+}

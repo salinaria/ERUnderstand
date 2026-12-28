@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Plant": {
+            "attributes": [
+                "plant_id",
+                "species",
+                "sunlight_needs"
+            ],
+            "primary_keys": [
+                "plant_id"
+            ],
+            "weak": false
+        },
+        "WateringSchedule": {
+            "attributes": [
+                "schedule_id",
+                "frequency",
+                "amount"
+            ],
+            "primary_keys": [
+                "schedule_id"
+            ],
+            "weak": false
+        },
+        "Gardener": {
+            "attributes": [
+                "gardener_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "gardener_id"
+            ],
+            "weak": false
+        },
+        "WateringEvent": {
+            "attributes": [
+                "event_id",
+                "date_time",
+                "schedule_id"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Plant",
+                "WateringSchedule"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Gardener",
+                "Plant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "cares_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Gardener",
+                "WateringSchedule",
+                "Plant"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "determines",
+            "weak": false
+        },
+        {
+            "entities": [
+                "WateringSchedule",
+                "WateringEvent"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "triggers",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume_angajat",
+                "titlu_job"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "nume_angajat": [
+                    "prenume",
+                    "nume"
+                ]
+            },
+            "weak": false
+        },
+        "ProgramDeFormare": {
+            "attributes": [
+                "id_program",
+                "nume_program",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_program"
+            ],
+            "weak": false
+        },
+        "ModulDeCurs": {
+            "attributes": [
+                "id_modul",
+                "nume_modul",
+                "durata"
+            ],
+            "primary_keys": [
+                "id_modul"
+            ],
+            "derived": [
+                "cheltuiala"
+            ],
+            "weak": true
+        },
+        "Formator": {
+            "attributes": [
+                "id_formator",
+                "nume_formator",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_formator"
+            ],
+            "multivalued": [
+                "certificari"
+            ],
+            "weak": false
+        },
+        "Departament": {
+            "attributes": [
+                "id_departament",
+                "nume_departament",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_departament"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "ProgramDeFormare"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ProgramDeFormare",
+                "ModulDeCurs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consta_din",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Formator",
+                "ModulDeCurs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "preda",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Departament"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "lucreaza_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ProgramDeFormare",
+                "Departament",
+                "Angajat"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "sponsorizat_de",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Deținut": {
+            "attributes": [
+                "ID_deținut",
+                "nume",
+                "data_nașterii",
+                "crimă"
+            ],
+            "primary_keys": [
+                "ID_deținut"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Vizitator": {
+            "attributes": [
+                "ID_vizitator",
+                "nume",
+                "relație_cu_deținutul",
+                "adresă"
+            ],
+            "primary_keys": [
+                "ID_vizitator"
+            ],
+            "weak": false,
+            "multivalued": [
+                "număr_de_telefon"
+            ]
+        },
+        "Vizită": {
+            "attributes": [
+                "ID_vizită",
+                "dată",
+                "oră",
+                "durată"
+            ],
+            "primary_keys": [
+                "ID_vizită"
+            ],
+            "weak": true
+        },
+        "Gardian": {
+            "attributes": [
+                "ID_gardian",
+                "nume",
+                "grad"
+            ],
+            "primary_keys": [
+                "ID_gardian"
+            ],
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "ID_locație",
+                "nume",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "ID_locație"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Vizitator",
+                "Vizită"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Programări",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Deținut",
+                "Vizită"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Primește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Deținut",
+                "Vizitator",
+                "Vizită"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "ParticipăLa",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Gardian",
+                "Vizită",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Supraveghează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vizită",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "AreLocLa",
+            "weak": false
+        }
+    ]
+}

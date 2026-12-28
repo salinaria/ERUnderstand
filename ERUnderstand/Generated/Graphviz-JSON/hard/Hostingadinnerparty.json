@@ -1,0 +1,185 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "rsvp_status"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "multivalued": [
+                "allergies"
+            ],
+            "weak": false
+        },
+        "Invitation": {
+            "attributes": [
+                "invitation_id",
+                "sent_date"
+            ],
+            "primary_keys": [
+                "invitation_id"
+            ],
+            "weak": false
+        },
+        "Dish": {
+            "attributes": [
+                "dish_id",
+                "dish_name",
+                "recipe_url"
+            ],
+            "primary_keys": [
+                "dish_id"
+            ],
+            "weak": false
+        },
+        "Ingredient": {
+            "attributes": [
+                "ingredient_id",
+                "ingredient_name",
+                "quantity"
+            ],
+            "primary_keys": [
+                "ingredient_id"
+            ],
+            "derived": [
+                "cost"
+            ],
+            "weak": false
+        },
+        "Meal": {
+            "attributes": [
+                "meal_id",
+                "meal_date",
+                "meal_time"
+            ],
+            "primary_keys": [
+                "meal_id"
+            ],
+            "weak": false
+        },
+        "Venue": {
+            "attributes": [
+                "venue_id",
+                "venue_address",
+                "venue_type",
+                "capacity"
+            ],
+            "primary_keys": [
+                "venue_id"
+            ],
+            "weak": false
+        },
+        "Drink": {
+            "attributes": [
+                "drink_id",
+                "drink_name",
+                "alcohol_content"
+            ],
+            "primary_keys": [
+                "drink_id"
+            ],
+            "weak": false
+        },
+        "Guest_Dish_Preference": {
+            "attributes": [
+                "guest_id",
+                "dish_id",
+                "preference_level"
+            ],
+            "primary_keys": [
+                "guest_id",
+                "dish_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Invitation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meal",
+                "Venue"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "hosted_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dish",
+                "Meal"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dish",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Drink"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "consumes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Meal"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Dish_Preference"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "expresses",
+            "weak": true
+        }
+    ]
+}

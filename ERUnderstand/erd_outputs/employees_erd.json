@@ -1,0 +1,198 @@
+{
+  "entities": [
+    {
+      "name": "employees",
+      "attributes": [
+        {
+          "name": "emp_no",
+          "type": "INT",
+          "primary_key": true
+        },
+        {
+          "name": "birth_date",
+          "type": "DATE",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR(14)",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR(16)",
+          "primary_key": false
+        },
+        {
+          "name": "gender",
+          "type": "ENUM (",
+          "primary_key": false
+        },
+        {
+          "name": "hire_date",
+          "type": "DATE",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "departments",
+      "attributes": [
+        {
+          "name": "dept_no",
+          "type": "CHAR(4)",
+          "primary_key": true
+        },
+        {
+          "name": "dept_name",
+          "type": "VARCHAR(40)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "dept_manager",
+      "attributes": [
+        {
+          "name": "emp_no",
+          "type": "INT",
+          "primary_key": true
+        },
+        {
+          "name": "dept_no",
+          "type": "CHAR(4)",
+          "primary_key": true
+        },
+        {
+          "name": "from_date",
+          "type": "DATE",
+          "primary_key": false
+        },
+        {
+          "name": "to_date",
+          "type": "DATE",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "dept_emp",
+      "attributes": [
+        {
+          "name": "emp_no",
+          "type": "INT",
+          "primary_key": true
+        },
+        {
+          "name": "dept_no",
+          "type": "CHAR(4)",
+          "primary_key": true
+        },
+        {
+          "name": "from_date",
+          "type": "DATE",
+          "primary_key": false
+        },
+        {
+          "name": "to_date",
+          "type": "DATE",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "titles",
+      "attributes": [
+        {
+          "name": "emp_no",
+          "type": "INT",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(50)",
+          "primary_key": true
+        },
+        {
+          "name": "from_date",
+          "type": "DATE",
+          "primary_key": true
+        },
+        {
+          "name": "to_date",
+          "type": "DATE",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "salaries",
+      "attributes": [
+        {
+          "name": "emp_no",
+          "type": "INT",
+          "primary_key": true
+        },
+        {
+          "name": "salary",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "from_date",
+          "type": "DATE",
+          "primary_key": true
+        },
+        {
+          "name": "to_date",
+          "type": "DATE",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "dept_manager",
+      "source_key": "emp_no",
+      "target_entity": "employees",
+      "target_key": "emp_no",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "dept_manager",
+      "source_key": "dept_no",
+      "target_entity": "departments",
+      "target_key": "dept_no",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "dept_emp",
+      "source_key": "emp_no",
+      "target_entity": "employees",
+      "target_key": "emp_no",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "dept_emp",
+      "source_key": "dept_no",
+      "target_entity": "departments",
+      "target_key": "dept_no",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "titles",
+      "source_key": "emp_no",
+      "target_entity": "employees",
+      "target_key": "emp_no",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "salaries",
+      "source_key": "emp_no",
+      "target_entity": "employees",
+      "target_key": "emp_no",
+      "type": "foreign_key"
+    }
+  ]
+}

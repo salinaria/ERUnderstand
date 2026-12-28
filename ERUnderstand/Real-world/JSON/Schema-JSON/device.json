@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "device": {
+      "attributes": [
+        "Device_ID",
+        "Device",
+        "Carrier",
+        "Package_Version",
+        "Applications",
+        "Software_Platform"
+      ],
+      "primary_keys": [
+        "Device_ID"
+      ],
+      "weak": false
+    },
+    "shop": {
+      "attributes": [
+        "Shop_ID",
+        "Shop_Name",
+        "Location",
+        "Open_Date",
+        "Open_Year"
+      ],
+      "primary_keys": [
+        "Shop_ID"
+      ],
+      "weak": false
+    },
+    "stock": {
+      "attributes": [
+        "Shop_ID",
+        "Device_ID",
+        "Quantity"
+      ],
+      "primary_keys": [
+        "Shop_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "stock",
+        "device"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Device_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "stock",
+        "shop"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Shop_ID",
+      "weak": false
+    }
+  ]
+}

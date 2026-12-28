@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Shopper": {
+            "attributes": [
+                "shopper_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "shopper_id"
+            ],
+            "multivalued": [
+                "phone_numbers"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            }
+        },
+        "Store": {
+            "attributes": [
+                "store_id",
+                "store_name",
+                "location"
+            ],
+            "primary_keys": [
+                "store_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "derived": [
+                "discounted_price"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Wishlist": {
+            "attributes": [
+                "wishlist_id",
+                "wishlist_name",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "wishlist_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Shopper",
+                "Store"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Shopper",
+                "Item",
+                "Store"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "views",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Shopper",
+                "Wishlist"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Wishlist",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        }
+    ]
+}

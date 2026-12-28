@@ -1,0 +1,65 @@
+{
+  "entities": [
+    {
+      "name": "ACCOUNTS",
+      "attributes": [
+        {
+          "name": "custid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SAVINGS",
+      "attributes": [
+        {
+          "name": "custid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "balance",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "CHECKING",
+      "attributes": [
+        {
+          "name": "custid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "balance",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "SAVINGS",
+      "source_key": "custid",
+      "target_entity": "ACCOUNTS",
+      "target_key": "custid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "CHECKING",
+      "source_key": "custid",
+      "target_entity": "ACCOUNTS",
+      "target_key": "custid",
+      "type": "foreign_key"
+    }
+  ]
+}

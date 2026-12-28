@@ -1,0 +1,201 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "medical_history"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "allergy"
+            ],
+            "weak": false
+        },
+        "Incident": {
+            "attributes": [
+                "incident_id",
+                "location",
+                "date_time",
+                "description"
+            ],
+            "primary_keys": [
+                "incident_id"
+            ],
+            "weak": false
+        },
+        "FirstAider": {
+            "attributes": [
+                "first_aider_id",
+                "name",
+                "certification_level",
+                "contact_number"
+            ],
+            "primary_keys": [
+                "first_aider_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Treatment": {
+            "attributes": [
+                "treatment_id",
+                "description",
+                "administered_by"
+            ],
+            "primary_keys": [
+                "treatment_id"
+            ],
+            "weak": false
+        },
+        "Injury": {
+            "attributes": [
+                "injury_id",
+                "type",
+                "severity",
+                "body_part"
+            ],
+            "primary_keys": [
+                "injury_id"
+            ],
+            "weak": false
+        },
+        "VitalSign": {
+            "attributes": [
+                "sign_id",
+                "timestamp",
+                "blood_pressure",
+                "heart_rate",
+                "temperature"
+            ],
+            "primary_keys": [
+                "sign_id"
+            ],
+            "derived": [
+                "risk_level"
+            ],
+            "weak": true
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "name",
+                "dosage",
+                "route"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "ResponseTime": {
+            "attributes": [
+                "response_id",
+                "time_received",
+                "time_on_scene",
+                "total_time"
+            ],
+            "primary_keys": [
+                "response_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Incident",
+                "Patient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "FirstAider",
+                "Incident"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "responds_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "VitalSign",
+                "FirstAider"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "monitors",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Incident",
+                "Injury"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "causes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Injury",
+                "Treatment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Treatment",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "ResponseTime"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "records",
+            "weak": true
+        }
+    ]
+}

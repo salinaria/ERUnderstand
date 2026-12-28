@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "medicine": {
+      "attributes": [
+        "id",
+        "name",
+        "Trade_Name",
+        "FDA_approved"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "enzyme": {
+      "attributes": [
+        "id",
+        "name",
+        "Location",
+        "Product",
+        "Chromosome",
+        "OMIM",
+        "Porphyria"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "medicine_enzyme_interaction": {
+      "attributes": [
+        "enzyme_id",
+        "medicine_id",
+        "interaction_type"
+      ],
+      "primary_keys": [
+        "enzyme_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "medicine_enzyme_interaction",
+        "medicine"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "medicine_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "medicine_enzyme_interaction",
+        "enzyme"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "enzyme_id",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Course": {
+            "attributes": [
+                "course_id",
+                "title",
+                "description",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "date_time",
+                "location"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": true
+        },
+        "Instructor": {
+            "attributes": [
+                "instructor_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "instructor_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Assignment": {
+            "attributes": [
+                "assignment_id",
+                "title",
+                "due_date",
+                "points"
+            ],
+            "primary_keys": [
+                "assignment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Session",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Session",
+                "Instructor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "taught_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Session"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Assignment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Assignment",
+                "Session"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "submits",
+            "weak": true
+        }
+    ]
+}

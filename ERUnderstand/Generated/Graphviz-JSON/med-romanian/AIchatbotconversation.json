@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "id_dispozitiv"
+            ],
+            "weak": false
+        },
+        "MesajChat": {
+            "attributes": [
+                "id_mesaj",
+                "conținut",
+                "marcă_temporală"
+            ],
+            "primary_keys": [
+                "id_mesaj"
+            ],
+            "composite": {
+                "marcă_temporală": [
+                    "dată",
+                    "timp"
+                ]
+            },
+            "weak": true
+        },
+        "Intenție": {
+            "attributes": [
+                "id_intenție",
+                "nume",
+                "scor_confidență"
+            ],
+            "primary_keys": [
+                "id_intenție"
+            ],
+            "derived": [
+                "rată_succes"
+            ],
+            "weak": false
+        },
+        "RăspunsBot": {
+            "attributes": [
+                "id_răspuns",
+                "text_răspuns"
+            ],
+            "primary_keys": [
+                "id_răspuns"
+            ],
+            "weak": false
+        },
+        "ArticolBazăCunoștințe": {
+            "attributes": [
+                "id_articol",
+                "titlu",
+                "conținut",
+                "ultima_actualizare"
+            ],
+            "primary_keys": [
+                "id_articol"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Utilizator",
+                "MesajChat"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "trimite",
+            "weak": false
+        },
+        {
+            "entities": [
+                "MesajChat",
+                "Intenție"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "detectează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Intenție",
+                "RăspunsBot"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "declanșează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RăspunsBot",
+                "MesajChat"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Intenție",
+                "ArticolBazăCunoștințe"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "se_referă_la",
+            "weak": false
+        }
+    ]
+}

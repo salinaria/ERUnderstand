@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "person#",
+        "name",
+        "relationship_to_host"
+      ],
+      "primary_keys": [
+        "person#"
+      ],
+      "multivalued": [
+        "allergy"
+      ],
+      "weak": false
+    },
+    "Dish": {
+      "attributes": [
+        "dishNo",
+        "name",
+        "description"
+      ],
+      "primary_keys": [
+        "dishNo"
+      ],
+      "weak": false
+    },
+    "Ingredient": {
+      "attributes": [
+        "ingredientID",
+        "name",
+        "quantity"
+      ],
+      "primary_keys": [
+        "ingredientID"
+      ],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "locationNo",
+        "type",
+        "address"
+      ],
+      "primary_keys": [
+        "locationNo"
+      ],
+      "weak": false
+    },
+    "Gift": {
+      "attributes": [
+        "giftID",
+        "value",
+        "description",
+        "date_received"
+      ],
+      "primary_keys": [
+        "giftID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "Dish"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "eats",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dish",
+        "Ingredient"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "hosts_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Gift"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "brings",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dish",
+        "Location",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "N"
+      ],
+      "name": "served_at",
+      "weak": true
+    }
+  ]
+}

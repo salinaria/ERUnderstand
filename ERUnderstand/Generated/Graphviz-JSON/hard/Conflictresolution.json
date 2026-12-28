@@ -1,0 +1,200 @@
+{
+    "entities": {
+        "Conflict": {
+            "attributes": [
+                "conflict_id",
+                "conflict_type",
+                "conflict_date",
+                "description"
+            ],
+            "primary_keys": [
+                "conflict_id"
+            ],
+            "weak": false
+        },
+        "Party": {
+            "attributes": [
+                "party_id",
+                "name",
+                "contact_info"
+            ],
+            "primary_keys": [
+                "party_id"
+            ],
+            "multivalued": [
+                "phone_numbers"
+            ],
+            "weak": false
+        },
+        "Issue": {
+            "attributes": [
+                "issue_id",
+                "issue_description",
+                "severity_level"
+            ],
+            "primary_keys": [
+                "issue_id"
+            ],
+            "weak": true
+        },
+        "Resolution": {
+            "attributes": [
+                "resolution_id",
+                "resolution_date",
+                "resolution_description",
+                "outcome"
+            ],
+            "primary_keys": [
+                "resolution_id"
+            ],
+            "derived": [
+                "resolution_time"
+            ],
+            "weak": false
+        },
+        "Mediator": {
+            "attributes": [
+                "mediator_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "mediator_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "Agreement": {
+            "attributes": [
+                "agreement_id",
+                "agreement_date",
+                "agreement_terms",
+                "compliance_status"
+            ],
+            "primary_keys": [
+                "agreement_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Conflict",
+                "Party"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conflict",
+                "Issue"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Concerns",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Conflict",
+                "Resolution"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "LeadsTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conflict",
+                "Mediator"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "MediatedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Resolution",
+                "Agreement"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ResultsIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Agreement",
+                "Party"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Binds",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Agreement",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Resolution",
+                "Party",
+                "Mediator"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Reaches",
+            "weak": false,
+            "ternary": true
+        }
+    ]
+}

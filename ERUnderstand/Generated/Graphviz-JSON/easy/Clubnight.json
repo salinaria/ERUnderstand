@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Attendee": {
+            "attributes": [
+                "attendee_id",
+                "name",
+                "age"
+            ],
+            "primary_keys": [
+                "attendee_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "date",
+                "theme"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "DJ": {
+            "attributes": [
+                "dj_id",
+                "dj_name",
+                "genre"
+            ],
+            "primary_keys": [
+                "dj_id"
+            ],
+            "weak": false
+        },
+        "Drink": {
+            "attributes": [
+                "drink_id",
+                "name",
+                "price"
+            ],
+            "primary_keys": [
+                "drink_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Attendee",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "DJ",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "PlaysAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attendee",
+                "Drink",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "OrdersAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Drink"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Offers",
+            "weak": false
+        }
+    ]
+}

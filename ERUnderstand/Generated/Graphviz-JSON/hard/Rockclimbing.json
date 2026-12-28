@@ -1,0 +1,195 @@
+{
+    "entities": {
+        "Climber": {
+            "attributes": [
+                "climber_id",
+                "name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "climber_id"
+            ],
+            "multivalued": [
+                "preferred_climbing_style"
+            ],
+            "weak": false
+        },
+        "Route": {
+            "attributes": [
+                "route_id",
+                "name",
+                "difficulty",
+                "location"
+            ],
+            "primary_keys": [
+                "route_id"
+            ],
+            "weak": false
+        },
+        "Gear": {
+            "attributes": [
+                "gear_id",
+                "type",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "gear_id"
+            ],
+            "weak": false
+        },
+        "Gym": {
+            "attributes": [
+                "gym_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "gym_id"
+            ],
+            "weak": false
+        },
+        "Membership": {
+            "attributes": [
+                "membership_id",
+                "start_date",
+                "end_date",
+                "gym_id"
+            ],
+            "primary_keys": [
+                "membership_id"
+            ],
+            "weak": true,
+            "derived": [
+                "cost"
+            ]
+        },
+        "Accident": {
+            "attributes": [
+                "accident_id",
+                "date",
+                "description",
+                "severity",
+                "route_id"
+            ],
+            "primary_keys": [
+                "accident_id"
+            ],
+            "weak": true
+        },
+        "Partnership": {
+            "attributes": [
+                "partnership_id",
+                "date_formed"
+            ],
+            "primary_keys": [
+                "partnership_id"
+            ],
+            "composite": {
+                "location": [
+                    "latitude",
+                    "longitude"
+                ]
+            },
+            "weak": false
+        },
+        "Technique": {
+            "attributes": [
+                "technique_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "technique_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Climber",
+                "Route"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attempts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Climber",
+                "Gear"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Route",
+                "Gym"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Located_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Climber",
+                "Membership"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Climber",
+                "Accident"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involved_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Climber",
+                "Climber",
+                "Partnership"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Forms",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Climber",
+                "Technique"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        }
+    ]
+}

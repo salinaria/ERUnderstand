@@ -1,0 +1,176 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "start_time",
+                "end_time",
+                "topic"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "join_time",
+                "leave_time",
+                "role"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "weak": true
+        },
+        "Chat": {
+            "attributes": [
+                "chat_id",
+                "timestamp",
+                "message"
+            ],
+            "primary_keys": [
+                "chat_id"
+            ],
+            "weak": true
+        },
+        "Recording": {
+            "attributes": [
+                "recording_id",
+                "start_time",
+                "end_time",
+                "file_location"
+            ],
+            "primary_keys": [
+                "recording_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": true
+        },
+        "BreakoutRoom": {
+            "attributes": [
+                "room_id",
+                "name",
+                "creation_time"
+            ],
+            "primary_keys": [
+                "room_id"
+            ],
+            "weak": false
+        },
+        "Poll": {
+            "attributes": [
+                "poll_id",
+                "question",
+                "response_type"
+            ],
+            "primary_keys": [
+                "poll_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Meeting",
+                "User"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "hosted_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Meeting"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Chat",
+                "Participant"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "sent_by",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Recording",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "records",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Participant"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_a",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "BreakoutRoom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Poll"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        }
+    ]
+}

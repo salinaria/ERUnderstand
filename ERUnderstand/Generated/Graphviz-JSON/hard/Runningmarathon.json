@@ -1,0 +1,181 @@
+{
+    "entities": {
+        "Runner": {
+            "attributes": [
+                "runner_id",
+                "name",
+                "date_of_birth",
+                "gender",
+                "city",
+                "country"
+            ],
+            "primary_keys": [
+                "runner_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Marathon": {
+            "attributes": [
+                "marathon_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "marathon_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Race": {
+            "attributes": [
+                "race_id",
+                "distance",
+                "start_time",
+                "end_time",
+                "placement"
+            ],
+            "primary_keys": [
+                "race_id"
+            ],
+            "weak": true,
+            "derived": [
+                "average_speed"
+            ]
+        },
+        "Charity": {
+            "attributes": [
+                "charity_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "charity_id"
+            ],
+            "weak": false
+        },
+        "Registration": {
+            "attributes": [
+                "reg_id",
+                "registration_date",
+                "fee"
+            ],
+            "primary_keys": [
+                "reg_id"
+            ],
+            "weak": true
+        },
+        "TrainingPlan": {
+            "attributes": [
+                "plan_id",
+                "description",
+                "duration_weeks"
+            ],
+            "primary_keys": [
+                "plan_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Runner",
+                "Registration"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "registers_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Registration",
+                "Marathon"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "for_marathon",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Runner",
+                "Race"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Marathon",
+                "Race"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Marathon",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Runner",
+                "Charity",
+                "Marathon"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "raises_funds_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Runner",
+                "TrainingPlan"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "follows",
+            "weak": false
+        }
+    ]
+}

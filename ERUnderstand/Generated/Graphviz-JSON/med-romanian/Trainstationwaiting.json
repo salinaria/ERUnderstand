@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Pasager": {
+            "attributes": [
+                "id_pasager",
+                "nume",
+                "data_nastere"
+            ],
+            "primary_keys": [
+                "id_pasager"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Tren": {
+            "attributes": [
+                "id_tren",
+                "nume",
+                "ora_plecare",
+                "ora_sosire"
+            ],
+            "primary_keys": [
+                "id_tren"
+            ],
+            "derived": [
+                "intarziere_sosire"
+            ],
+            "weak": false
+        },
+        "Platformă": {
+            "attributes": [
+                "numar_platforma"
+            ],
+            "primary_keys": [
+                "numar_platforma"
+            ],
+            "weak": false
+        },
+        "Scaun": {
+            "attributes": [
+                "numar_scaun",
+                "clasa"
+            ],
+            "primary_keys": [
+                "numar_scaun",
+                "Tren_id_tren"
+            ],
+            "weak": true,
+            "multivalued": [
+                "facilitati"
+            ]
+        },
+        "Bilet": {
+            "attributes": [
+                "id_bilet",
+                "pret",
+                "data_achizitie"
+            ],
+            "primary_keys": [
+                "id_bilet"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pasager",
+                "Bilet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "achizitioneaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bilet",
+                "Tren",
+                "Scaun"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "rezerva",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tren",
+                "Platformă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ajunge_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tren",
+                "Platformă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "pleaca_de_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Scaun",
+                "Tren"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "face_parte_din",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employee#",
+        "employee_name",
+        "phone_number",
+        "skill_set"
+      ],
+      "primary_keys": [
+        "employee#"
+      ],
+      "multivalued": [
+        "phone_number",
+        "skill_set"
+      ],
+      "weak": false
+    },
+    "Team": {
+      "attributes": [
+        "teamID",
+        "team_name",
+        "team_size"
+      ],
+      "primary_keys": [
+        "teamID"
+      ],
+      "derived": [
+        "team_size"
+      ],
+      "weak": false
+    },
+    "Activity": {
+      "attributes": [
+        "activity_no",
+        "activity_name",
+        "activity_description",
+        "location"
+      ],
+      "primary_keys": [
+        "activity_no"
+      ],
+      "weak": false
+    },
+    "Event": {
+      "attributes": [
+        "event#",
+        "event_date",
+        "budget"
+      ],
+      "primary_keys": [
+        "event#"
+      ],
+      "composite": {
+        "event_date": [
+          "start_date",
+          "end_date"
+        ]
+      },
+      "weak": false
+    },
+    "Prize": {
+      "attributes": [
+        "prizeID",
+        "prize_description",
+        "prize_value"
+      ],
+      "primary_keys": [
+        "prizeID"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team",
+        "Activity"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Event",
+        "Activity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team",
+        "Prize",
+        "Event"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "wins",
+      "weak": true
+    }
+  ]
+}

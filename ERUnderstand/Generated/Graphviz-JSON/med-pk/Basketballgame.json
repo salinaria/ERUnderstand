@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Team": {
+      "attributes": [
+        "teamID",
+        "team_name",
+        "city"
+      ],
+      "primary_keys": [
+        "teamID"
+      ],
+      "weak": false
+    },
+    "Player": {
+      "attributes": [
+        "playerNo",
+        "player_name",
+        "jersey_number",
+        "position"
+      ],
+      "primary_keys": [
+        "playerNo"
+      ],
+      "multivalued": [
+        "awards"
+      ],
+      "weak": false,
+      "composite": {
+        "player_name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Game": {
+      "attributes": [
+        "gameID",
+        "date",
+        "location",
+        "attendance"
+      ],
+      "primary_keys": [
+        "gameID"
+      ],
+      "weak": false,
+      "derived": [
+        "quarter"
+      ]
+    },
+    "Stat": {
+      "attributes": [
+        "statID",
+        "points",
+        "rebounds",
+        "assists",
+        "minutes_played"
+      ],
+      "primary_keys": [
+        "statID"
+      ],
+      "weak": true
+    },
+    "Official": {
+      "attributes": [
+        "official#",
+        "official_name",
+        "experience"
+      ],
+      "primary_keys": [
+        "official#"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "plays_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team",
+        "Game"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Player",
+        "Game",
+        "Stat"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Official",
+        "Game"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "officiates",
+      "weak": false
+    }
+  ]
+}

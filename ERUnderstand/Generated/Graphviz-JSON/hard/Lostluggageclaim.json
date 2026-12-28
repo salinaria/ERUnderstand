@@ -1,0 +1,211 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "first_name",
+                "last_name",
+                "contact_phone"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Luggage": {
+            "attributes": [
+                "luggage_id",
+                "description",
+                "brand",
+                "weight",
+                "color"
+            ],
+            "primary_keys": [
+                "luggage_id"
+            ],
+            "weak": false
+        },
+        "Flight": {
+            "attributes": [
+                "flight_number",
+                "departure_airport",
+                "arrival_airport",
+                "departure_time",
+                "arrival_time"
+            ],
+            "primary_keys": [
+                "flight_number"
+            ],
+            "weak": false
+        },
+        "Claim": {
+            "attributes": [
+                "claim_id",
+                "claim_date",
+                "claim_status",
+                "claim_amount"
+            ],
+            "primary_keys": [
+                "claim_id"
+            ],
+            "derived": [
+                "estimated_resolution_date"
+            ],
+            "weak": false
+        },
+        "AirlineEmployee": {
+            "attributes": [
+                "employee_id",
+                "employee_name",
+                "department"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "LostReport": {
+            "attributes": [
+                "report_id",
+                "report_date",
+                "report_location",
+                "description"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": true
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "location_name",
+                "location_type"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Airport": {
+            "attributes": [
+                "airport_id",
+                "airport_name",
+                "airport_code"
+            ],
+            "primary_keys": [
+                "airport_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Luggage"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Flight"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "takes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Claim",
+                "Passenger"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "filed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Claim",
+                "AirlineEmployee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "handled_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Claim",
+                "Luggage"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "concerns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Flight",
+                "Airport",
+                "Airport"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "connects",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Luggage",
+                "LostReport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "reported_as",
+            "weak": true
+        },
+        {
+            "entities": [
+                "LostReport",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "found_at",
+            "weak": false
+        }
+    ]
+}

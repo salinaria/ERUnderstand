@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Scrimer": {
+            "attributes": [
+                "id_scrimer",
+                "nume",
+                "clasament"
+            ],
+            "primary_keys": [
+                "id_scrimer"
+            ],
+            "multivalued": [
+                "preferinta_arma"
+            ],
+            "weak": false
+        },
+        "Armă": {
+            "attributes": [
+                "id_arma",
+                "tip",
+                "fabricant"
+            ],
+            "primary_keys": [
+                "id_arma"
+            ],
+            "weak": false
+        },
+        "Meci": {
+            "attributes": [
+                "id_meci",
+                "data",
+                "locatie",
+                "runda"
+            ],
+            "primary_keys": [
+                "id_meci"
+            ],
+            "composite": {
+                "data": [
+                    "zi",
+                    "lună",
+                    "an"
+                ]
+            },
+            "weak": false
+        },
+        "Asalt": {
+            "attributes": [
+                "id_asalt",
+                "scor_scrimer1",
+                "scor_scrimer2"
+            ],
+            "primary_keys": [
+                "id_asalt"
+            ],
+            "weak": true
+        },
+        "Arbitru": {
+            "attributes": [
+                "id_arbitru",
+                "nume",
+                "experienta"
+            ],
+            "primary_keys": [
+                "id_arbitru"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Scrimer",
+                "Armă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Scrimer",
+                "Meci",
+                "Asalt"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participă_în",
+            "weak": false,
+            "attributes": [
+                "rezultat"
+            ]
+        },
+        {
+            "entities": [
+                "Meci",
+                "Arbitru"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "oficiat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Asalt",
+                "Meci"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "parte_din",
+            "weak": true
+        }
+    ]
+}

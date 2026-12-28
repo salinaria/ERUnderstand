@@ -1,0 +1,166 @@
+{
+  "entities": [
+    {
+      "name": "genre",
+      "attributes": [
+        {
+          "name": "g_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "rating",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "most_popular_in",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "artist",
+      "attributes": [
+        {
+          "name": "artist_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "preferred_genre",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "attributes": [
+        {
+          "name": "f_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "artist_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "file_size",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "duration",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "formats",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "song",
+      "attributes": [
+        {
+          "name": "song_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "artist_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "f_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "genre_is",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "languages",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "releasedate",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "resolution",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "artist",
+      "source_key": "preferred_genre",
+      "target_entity": "genre",
+      "target_key": "g_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "files",
+      "source_key": "artist_name",
+      "target_entity": "artist",
+      "target_key": "artist_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "song",
+      "source_key": "genre_is",
+      "target_entity": "genre",
+      "target_key": "g_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "song",
+      "source_key": "f_id",
+      "target_entity": "files",
+      "target_key": "f_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "song",
+      "source_key": "artist_name",
+      "target_entity": "artist",
+      "target_key": "artist_name",
+      "type": "foreign_key"
+    }
+  ]
+}

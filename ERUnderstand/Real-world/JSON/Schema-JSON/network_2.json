@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "name",
+        "age",
+        "city",
+        "gender",
+        "job"
+      ],
+      "primary_keys": [
+        "name"
+      ],
+      "weak": false
+    },
+    "PersonFriend": {
+      "attributes": [
+        "name",
+        "friend",
+        "year"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "PersonFriend",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "friend",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PersonFriend",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "name",
+      "weak": false
+    }
+  ]
+}

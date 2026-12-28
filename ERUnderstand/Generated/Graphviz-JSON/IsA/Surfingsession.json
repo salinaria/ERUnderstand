@@ -1,0 +1,155 @@
+{
+    "entities": {
+        "SurfingActivity": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Wave": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Board": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Surfer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Maneuver": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Paddle": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TakeOff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BottomTurn": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Cutback": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Float": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TubeRide": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Longboard": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Shortboard": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GunBoard": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BeachBreak": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ReefBreak": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PointBreak": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ProfessionalSurfer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AmateurSurfer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Paddle",
+                "TakeOff"
+            ],
+            "rel_name": "IsA-Maneuver",
+            "superclass": "Maneuver"
+        },
+        {
+            "subclasses": [
+                "BottomTurn",
+                "Cutback",
+                "Float",
+                "TubeRide"
+            ],
+            "rel_name": "IsA-TakeOff",
+            "superclass": "TakeOff"
+        },
+        {
+            "subclasses": [
+                "Longboard",
+                "Shortboard",
+                "GunBoard"
+            ],
+            "rel_name": "IsA-Board",
+            "superclass": "Board"
+        },
+        {
+            "subclasses": [
+                "BeachBreak",
+                "ReefBreak",
+                "PointBreak"
+            ],
+            "rel_name": "IsA-Location",
+            "superclass": "Location"
+        },
+        {
+            "subclasses": [
+                "ProfessionalSurfer",
+                "AmateurSurfer"
+            ],
+            "rel_name": "IsA-Surfer",
+            "superclass": "Surfer"
+        }
+    ]
+}

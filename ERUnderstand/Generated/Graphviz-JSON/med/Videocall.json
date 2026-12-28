@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password_hash",
+                "status"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Call": {
+            "attributes": [
+                "call_id",
+                "start_time",
+                "end_time",
+                "call_type"
+            ],
+            "primary_keys": [
+                "call_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Message": {
+            "attributes": [
+                "message_id",
+                "timestamp",
+                "content"
+            ],
+            "primary_keys": [
+                "message_id"
+            ],
+            "weak": true
+        },
+        "Device": {
+            "attributes": [
+                "device_id",
+                "device_type",
+                "model",
+                "location"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "weak": false
+        },
+        "Recording": {
+            "attributes": [
+                "recording_id",
+                "file_path",
+                "resolution"
+            ],
+            "primary_keys": [
+                "recording_id"
+            ],
+            "composite": {
+                "resolution": [
+                    "width",
+                    "height"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Call"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Call",
+                "Message"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Call",
+                "Recording"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Call",
+                "Device"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "takes_place_with",
+            "weak": true
+        }
+    ]
+}

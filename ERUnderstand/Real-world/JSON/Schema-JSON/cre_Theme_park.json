@@ -1,0 +1,354 @@
+{
+  "entities": {
+    "Ref_Hotel_Star_Ratings": {
+      "attributes": [
+        "star_rating_code",
+        "star_rating_description"
+      ],
+      "primary_keys": [
+        "star_rating_code"
+      ],
+      "weak": false
+    },
+    "Locations": {
+      "attributes": [
+        "Location_ID",
+        "Location_Name",
+        "Address",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Location_ID"
+      ],
+      "weak": false
+    },
+    "Ref_Attraction_Types": {
+      "attributes": [
+        "Attraction_Type_Code",
+        "Attraction_Type_Description"
+      ],
+      "primary_keys": [
+        "Attraction_Type_Code"
+      ],
+      "weak": false
+    },
+    "Visitors": {
+      "attributes": [
+        "Tourist_ID",
+        "Tourist_Details"
+      ],
+      "primary_keys": [
+        "Tourist_ID"
+      ],
+      "weak": false
+    },
+    "Features": {
+      "attributes": [
+        "Feature_ID",
+        "Feature_Details"
+      ],
+      "primary_keys": [
+        "Feature_ID"
+      ],
+      "weak": false
+    },
+    "Hotels": {
+      "attributes": [
+        "hotel_id",
+        "star_rating_code",
+        "pets_allowed_yn",
+        "price_range",
+        "other_hotel_details"
+      ],
+      "primary_keys": [
+        "hotel_id"
+      ],
+      "weak": false
+    },
+    "Tourist_Attractions": {
+      "attributes": [
+        "Tourist_Attraction_ID",
+        "Attraction_Type_Code",
+        "Location_ID",
+        "How_to_Get_There",
+        "Name",
+        "Description",
+        "Opening_Hours",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Tourist_Attraction_ID"
+      ],
+      "weak": false
+    },
+    "Street_Markets": {
+      "attributes": [
+        "Market_ID",
+        "Market_Details"
+      ],
+      "primary_keys": [
+        "Market_ID"
+      ],
+      "weak": false
+    },
+    "Shops": {
+      "attributes": [
+        "Shop_ID",
+        "Shop_Details"
+      ],
+      "primary_keys": [
+        "Shop_ID"
+      ],
+      "weak": false
+    },
+    "Museums": {
+      "attributes": [
+        "Museum_ID",
+        "Museum_Details"
+      ],
+      "primary_keys": [
+        "Museum_ID"
+      ],
+      "weak": false
+    },
+    "Royal_Family": {
+      "attributes": [
+        "Royal_Family_ID",
+        "Royal_Family_Details"
+      ],
+      "primary_keys": [
+        "Royal_Family_ID"
+      ],
+      "weak": false
+    },
+    "Theme_Parks": {
+      "attributes": [
+        "Theme_Park_ID",
+        "Theme_Park_Details"
+      ],
+      "primary_keys": [
+        "Theme_Park_ID"
+      ],
+      "weak": false
+    },
+    "Visits": {
+      "attributes": [
+        "Visit_ID",
+        "Tourist_Attraction_ID",
+        "Tourist_ID",
+        "Visit_Date",
+        "Visit_Details"
+      ],
+      "primary_keys": [
+        "Visit_ID"
+      ],
+      "weak": false
+    },
+    "Photos": {
+      "attributes": [
+        "Photo_ID",
+        "Tourist_Attraction_ID",
+        "Name",
+        "Description",
+        "Filename",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Photo_ID"
+      ],
+      "weak": false
+    },
+    "Staff": {
+      "attributes": [
+        "Staff_ID",
+        "Tourist_Attraction_ID",
+        "Name",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Staff_ID"
+      ],
+      "weak": false
+    },
+    "Tourist_Attraction_Features": {
+      "attributes": [
+        "Tourist_Attraction_ID",
+        "Feature_ID"
+      ],
+      "primary_keys": [
+        "Tourist_Attraction_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Hotels",
+        "Ref_Hotel_Star_Ratings"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "star_rating_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tourist_Attractions",
+        "Ref_Attraction_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Attraction_Type_Code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tourist_Attractions",
+        "Locations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Location_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Street_Markets",
+        "Tourist_Attractions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Market_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Shops",
+        "Tourist_Attractions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Shop_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Museums",
+        "Tourist_Attractions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Museum_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Royal_Family",
+        "Tourist_Attractions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Royal_Family_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Theme_Parks",
+        "Tourist_Attractions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Theme_Park_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Visits",
+        "Visitors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Tourist_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Visits",
+        "Tourist_Attractions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Tourist_Attraction_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Photos",
+        "Tourist_Attractions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Tourist_Attraction_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Staff",
+        "Tourist_Attractions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Tourist_Attraction_ID_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tourist_Attraction_Features",
+        "Features"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Feature_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tourist_Attraction_Features",
+        "Tourist_Attractions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Tourist_Attraction_ID_4",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major",
+                "email"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Violation": {
+            "attributes": [
+                "violation_id",
+                "description",
+                "severity"
+            ],
+            "primary_keys": [
+                "violation_id"
+            ],
+            "weak": false
+        },
+        "Staff": {
+            "attributes": [
+                "staff_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "staff_id"
+            ],
+            "weak": false
+        },
+        "IncidentReport": {
+            "attributes": [
+                "report_id",
+                "date_reported",
+                "description",
+                "student_id"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "IncidentReport"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "files",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Violation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "addresses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Staff"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Violation",
+                "IncidentReport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "relates",
+            "weak": false
+        }
+    ]
+}

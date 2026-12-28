@@ -1,0 +1,193 @@
+{
+  "entities": [
+    {
+      "name": "Ref_Document_Types",
+      "attributes": [
+        {
+          "name": "Document_Type_Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Document_Type_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Type_Description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Budget_Codes",
+      "attributes": [
+        {
+          "name": "Budget_Type_Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Budget_Type_Description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "attributes": [
+        {
+          "name": "Project_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Project_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "attributes": [
+        {
+          "name": "Document_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Document_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Project_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Statements",
+      "attributes": [
+        {
+          "name": "Statement_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Statement_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Documents_with_Expenses",
+      "attributes": [
+        {
+          "name": "Document_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Budget_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "attributes": [
+        {
+          "name": "Account_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Statement_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Account_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Documents",
+      "source_key": "Project_ID",
+      "target_entity": "Projects",
+      "target_key": "Project_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents",
+      "source_key": "Document_Type_Code",
+      "target_entity": "Ref_Document_Types",
+      "target_key": "Document_Type_Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Statements",
+      "source_key": "Statement_ID",
+      "target_entity": "Documents",
+      "target_key": "Document_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents_with_Expenses",
+      "source_key": "Document_ID",
+      "target_entity": "Documents",
+      "target_key": "Document_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents_with_Expenses",
+      "source_key": "Budget_Type_Code",
+      "target_entity": "Ref_Budget_Codes",
+      "target_key": "Budget_Type_Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Accounts",
+      "source_key": "Statement_ID",
+      "target_entity": "Statements",
+      "target_key": "Statement_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

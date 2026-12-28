@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "singer": {
+      "attributes": [
+        "Singer_ID",
+        "Name",
+        "Birth_Year",
+        "Net_Worth_Millions",
+        "Citizenship"
+      ],
+      "primary_keys": [
+        "Singer_ID"
+      ],
+      "weak": false
+    },
+    "song": {
+      "attributes": [
+        "Song_ID",
+        "Title",
+        "Singer_ID",
+        "Sales",
+        "Highest_Position"
+      ],
+      "primary_keys": [
+        "Song_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "song",
+        "singer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Singer_ID",
+      "weak": false
+    }
+  ]
+}

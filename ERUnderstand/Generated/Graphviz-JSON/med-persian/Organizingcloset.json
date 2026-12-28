@@ -1,0 +1,117 @@
+{
+    "entities": {
+        "کمد": {
+            "attributes": [
+                "شناسه_کمد",
+                "مکان",
+                "اندازه"
+            ],
+            "primary_keys": [
+                "شناسه_کمد"
+            ],
+            "weak": false
+        },
+        "آیتم": {
+            "attributes": [
+                "شناسه_آیتم",
+                "توصیف",
+                "تاریخ_خرید"
+            ],
+            "primary_keys": [
+                "شناسه_آیتم"
+            ],
+            "weak": false
+        },
+        "دسته": {
+            "attributes": [
+                "شناسه_دسته",
+                "نام_دسته"
+            ],
+            "primary_keys": [
+                "شناسه_دسته"
+            ],
+            "weak": false
+        },
+        "مالک": {
+            "attributes": [
+                "شناسه_مالک",
+                "نام",
+                "شماره_تلفن"
+            ],
+            "primary_keys": [
+                "شناسه_مالک"
+            ],
+            "composite": {
+                "address": [
+                    "خیابان",
+                    "شهر",
+                    "ایالت",
+                    "کد_پستی"
+                ]
+            },
+            "weak": false
+        },
+        "قرار": {
+            "attributes": [
+                "شناسه_قرار",
+                "تاریخ_قرار"
+            ],
+            "primary_keys": [
+                "شناسه_قرار"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "آیتم",
+                "دسته"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "تعلق_به",
+            "weak": false
+        },
+        {
+            "entities": [
+                "آیتم",
+                "مالک"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "مالک_توسط",
+            "weak": false
+        },
+        {
+            "entities": [
+                "کمد",
+                "مالک"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "مدیریت_شده_توسط",
+            "weak": false
+        },
+        {
+            "entities": [
+                "آیتم",
+                "کمد",
+                "قرار"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "قرار_در",
+            "weak": true
+        }
+    ]
+}

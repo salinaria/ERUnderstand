@@ -1,0 +1,506 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "client_id",
+                "name",
+                "business_type",
+                "incorporation_date"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "weak": false,
+            "multivalued": [
+                "phone_number"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Account": {
+            "attributes": [
+                "account_number",
+                "account_type",
+                "open_date",
+                "balance"
+            ],
+            "primary_keys": [
+                "account_number"
+            ],
+            "weak": false,
+            "derived": [
+                "interest_rate"
+            ]
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "upload_date",
+                "status"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false,
+            "composite": {
+                "file_details": [
+                    "file_name",
+                    "file_size",
+                    "file_format"
+                ]
+            }
+        },
+        "OnboardingProcess": {
+            "attributes": [
+                "process_id",
+                "start_date",
+                "end_date",
+                "status"
+            ],
+            "primary_keys": [
+                "process_id"
+            ],
+            "weak": false
+        },
+        "ComplianceCheck": {
+            "attributes": [
+                "check_id",
+                "check_type",
+                "check_date",
+                "result"
+            ],
+            "primary_keys": [
+                "check_id"
+            ],
+            "weak": false
+        },
+        "RiskAssessment": {
+            "attributes": [
+                "assessment_id",
+                "assessment_date",
+                "risk_score",
+                "risk_level"
+            ],
+            "primary_keys": [
+                "assessment_id"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "department",
+                "job_title"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "product_name",
+                "description",
+                "offering_date"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Service": {
+            "attributes": [
+                "service_id",
+                "service_name",
+                "description"
+            ],
+            "primary_keys": [
+                "service_id"
+            ],
+            "weak": false
+        },
+        "LegalAgreement": {
+            "attributes": [
+                "agreement_id",
+                "agreement_type",
+                "effective_date",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "agreement_id"
+            ],
+            "weak": false
+        },
+        "CommunicationLog": {
+            "attributes": [
+                "log_id",
+                "communication_date",
+                "communication_type",
+                "details"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": false
+        },
+        "Transaction": {
+            "attributes": [
+                "transaction_id",
+                "transaction_date",
+                "amount",
+                "transaction_type"
+            ],
+            "primary_keys": [
+                "transaction_id"
+            ],
+            "weak": false
+        },
+        "Branch": {
+            "attributes": [
+                "branch_id",
+                "branch_name",
+                "location"
+            ],
+            "primary_keys": [
+                "branch_id"
+            ],
+            "weak": false
+        },
+        "Referral": {
+            "attributes": [
+                "referral_id",
+                "referral_date",
+                "referrer_name",
+                "status"
+            ],
+            "primary_keys": [
+                "referral_id"
+            ],
+            "weak": false
+        },
+        "RegulatoryRequirement": {
+            "attributes": [
+                "requirement_id",
+                "requirement_name",
+                "compliance_date",
+                "status"
+            ],
+            "primary_keys": [
+                "requirement_id"
+            ],
+            "weak": false
+        },
+        "AuditLog": {
+            "attributes": [
+                "audit_id",
+                "audit_date",
+                "action",
+                "user"
+            ],
+            "primary_keys": [
+                "audit_id"
+            ],
+            "weak": false
+        },
+        "WorkflowTask": {
+            "attributes": [
+                "task_id",
+                "task_name",
+                "status",
+                "due_date"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        },
+        "ClientFeedback": {
+            "attributes": [
+                "feedback_id",
+                "feedback_date",
+                "rating",
+                "comments"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": false
+        },
+        "BeneficialOwner": {
+            "attributes": [
+                "owner_id",
+                "name",
+                "ownership_percentage"
+            ],
+            "primary_keys": [
+                "owner_id"
+            ],
+            "weak": true
+        },
+        "ContactPerson": {
+            "attributes": [
+                "contact_id",
+                "name",
+                "phone_number",
+                "email"
+            ],
+            "primary_keys": [
+                "contact_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Account"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "OnboardingProcess"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OnboardingProcess",
+                "ComplianceCheck"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OnboardingProcess",
+                "RiskAssessment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "OnboardingProcess"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "LegalAgreement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "agrees_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "CommunicationLog"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Account",
+                "Transaction"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Branch"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Referral"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "referred_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OnboardingProcess",
+                "RegulatoryRequirement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "complies_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AuditLog",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "concerns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OnboardingProcess",
+                "WorkflowTask"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "ClientFeedback"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "ContactPerson"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_contact",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Client",
+                "BeneficialOwner"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_owner",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Client",
+                "Employee",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "managed_by_using",
+            "weak": true
+        }
+    ]
+}

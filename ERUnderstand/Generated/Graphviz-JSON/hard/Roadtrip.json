@@ -1,0 +1,204 @@
+{
+    "entities": {
+        "Trip": {
+            "attributes": [
+                "trip_id",
+                "name",
+                "start_date",
+                "end_date",
+                "total_distance"
+            ],
+            "primary_keys": [
+                "trip_id"
+            ],
+            "weak": false
+        },
+        "Traveler": {
+            "attributes": [
+                "traveler_id",
+                "first_name",
+                "last_name",
+                "license_number"
+            ],
+            "primary_keys": [
+                "traveler_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Vehicle": {
+            "attributes": [
+                "vehicle_id",
+                "make",
+                "model",
+                "year",
+                "license_plate"
+            ],
+            "primary_keys": [
+                "vehicle_id"
+            ],
+            "weak": false
+        },
+        "Expense": {
+            "attributes": [
+                "expense_id",
+                "date",
+                "description",
+                "amount",
+                "expense_type"
+            ],
+            "primary_keys": [
+                "expense_id"
+            ],
+            "weak": true
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "name",
+                "latitude",
+                "longitude"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Accommodation": {
+            "attributes": [
+                "accommodation_id",
+                "name",
+                "type",
+                "address",
+                "rating"
+            ],
+            "primary_keys": [
+                "accommodation_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "name",
+                "description",
+                "duration",
+                "cost"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Trip",
+                "Traveler"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "drives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Expense"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "incurs",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Location",
+                "Accommodation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Location",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "offers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Trip",
+                "Activity"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "participates",
+            "weak": false
+        }
+    ]
+}

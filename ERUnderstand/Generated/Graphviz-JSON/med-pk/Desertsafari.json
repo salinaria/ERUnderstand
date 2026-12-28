@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Tourist": {
+      "attributes": [
+        "touristID",
+        "name",
+        "nationality"
+      ],
+      "primary_keys": [
+        "touristID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Safari": {
+      "attributes": [
+        "safariNo",
+        "date",
+        "time",
+        "location"
+      ],
+      "primary_keys": [
+        "safariNo"
+      ],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Vehicle": {
+      "attributes": [
+        "vehicleNo",
+        "type",
+        "capacity",
+        "license_plate"
+      ],
+      "primary_keys": [
+        "vehicleNo"
+      ],
+      "weak": false
+    },
+    "Guide": {
+      "attributes": [
+        "guide#",
+        "name",
+        "language_spoken",
+        "experience"
+      ],
+      "primary_keys": [
+        "guide#"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "country"
+        ]
+      },
+      "weak": false
+    },
+    "Booking": {
+      "attributes": [
+        "booking#",
+        "safari_id",
+        "tourist_id",
+        "booking_date",
+        "num_of_people"
+      ],
+      "primary_keys": [
+        "booking#"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Tourist",
+        "Safari"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "books",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Safari",
+        "Vehicle"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Safari",
+        "Guide"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Booking",
+        "Safari"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "created_for",
+      "weak": true
+    }
+  ]
+}

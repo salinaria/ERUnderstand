@@ -1,0 +1,245 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "client_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Lawyer": {
+            "attributes": [
+                "lawyer_id",
+                "name",
+                "specialization",
+                "bar_number"
+            ],
+            "primary_keys": [
+                "lawyer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Consultation": {
+            "attributes": [
+                "consultation_id",
+                "date",
+                "time",
+                "notes"
+            ],
+            "primary_keys": [
+                "consultation_id"
+            ],
+            "weak": false
+        },
+        "LegalArea": {
+            "attributes": [
+                "area_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "area_id"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "title",
+                "upload_date",
+                "file_path"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Case": {
+            "attributes": [
+                "case_id",
+                "case_number",
+                "title",
+                "description",
+                "start_date",
+                "status"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "judge_id",
+                "name",
+                "court",
+                "position"
+            ],
+            "primary_keys": [
+                "judge_id"
+            ],
+            "weak": false
+        },
+        "CourtHearing": {
+            "attributes": [
+                "hearing_id",
+                "hearing_date",
+                "hearing_time",
+                "location"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Consultation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lawyer",
+                "Consultation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Consultation",
+                "LegalArea"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Concerns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Lawyer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "Case"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "BelongsTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Makes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Case",
+                "Judge",
+                "CourtHearing"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "CourtHearing",
+                "Judge"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "PresidedBy",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Lawyer",
+                "Client"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

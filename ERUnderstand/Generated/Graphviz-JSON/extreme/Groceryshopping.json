@@ -1,0 +1,512 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "address"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "product_name",
+                "description",
+                "unit_price",
+                "weight"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "derived": [
+                "sale_price"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name",
+                "description"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Store": {
+            "attributes": [
+                "store_id",
+                "store_name",
+                "location",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "store_id"
+            ],
+            "weak": false
+        },
+        "ShoppingCart": {
+            "attributes": [
+                "cart_id",
+                "customer_id",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "cart_id"
+            ],
+            "weak": true
+        },
+        "CartItem": {
+            "attributes": [
+                "cart_id",
+                "product_id",
+                "quantity"
+            ],
+            "primary_keys": [
+                "cart_id",
+                "product_id"
+            ],
+            "weak": true
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "customer_id",
+                "order_date",
+                "shipping_address",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "OrderItem": {
+            "attributes": [
+                "order_id",
+                "product_id",
+                "quantity",
+                "unit_price"
+            ],
+            "primary_keys": [
+                "order_id",
+                "product_id"
+            ],
+            "weak": true
+        },
+        "PaymentMethod": {
+            "attributes": [
+                "payment_id",
+                "payment_type",
+                "account_number",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": false
+        },
+        "ShippingProvider": {
+            "attributes": [
+                "provider_id",
+                "provider_name",
+                "contact_phone"
+            ],
+            "primary_keys": [
+                "provider_id"
+            ],
+            "weak": false
+        },
+        "Delivery": {
+            "attributes": [
+                "delivery_id",
+                "order_id",
+                "provider_id",
+                "shipping_date",
+                "estimated_arrival"
+            ],
+            "primary_keys": [
+                "delivery_id"
+            ],
+            "weak": true
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "first_name",
+                "last_name",
+                "hire_date"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Supplier": {
+            "attributes": [
+                "supplier_id",
+                "supplier_name",
+                "contact_name",
+                "contact_phone"
+            ],
+            "primary_keys": [
+                "supplier_id"
+            ],
+            "weak": false
+        },
+        "Inventory": {
+            "attributes": [
+                "store_id",
+                "product_id",
+                "quantity_on_hand",
+                "reorder_point"
+            ],
+            "primary_keys": [
+                "store_id",
+                "product_id"
+            ],
+            "weak": true
+        },
+        "Promotion": {
+            "attributes": [
+                "promotion_id",
+                "promotion_name",
+                "start_date",
+                "end_date",
+                "discount_percentage"
+            ],
+            "primary_keys": [
+                "promotion_id"
+            ],
+            "weak": false
+        },
+        "Review": {
+            "attributes": [
+                "customer_id",
+                "product_id",
+                "review_date",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "customer_id",
+                "product_id"
+            ],
+            "weak": true
+        },
+        "Recipe": {
+            "attributes": [
+                "recipe_id",
+                "recipe_name",
+                "instructions"
+            ],
+            "primary_keys": [
+                "recipe_id"
+            ],
+            "weak": false
+        },
+        "Ingredient": {
+            "attributes": [
+                "ingredient_id",
+                "ingredient_name"
+            ],
+            "primary_keys": [
+                "ingredient_id"
+            ],
+            "weak": false
+        },
+        "LoyaltyProgram": {
+            "attributes": [
+                "program_id",
+                "program_name",
+                "points_per_dollar"
+            ],
+            "primary_keys": [
+                "program_id"
+            ],
+            "weak": false
+        },
+        "Membership": {
+            "attributes": [
+                "customer_id",
+                "program_id",
+                "join_date",
+                "points"
+            ],
+            "primary_keys": [
+                "customer_id",
+                "program_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "ShoppingCart"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ShoppingCart",
+                "CartItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "CartItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "PaymentMethod"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "pays_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Delivery"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "shipped_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ShippingProvider",
+                "Delivery"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "handles",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Store"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "works_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "Supplier"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "supplied_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "Inventory",
+                "Store"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "stored_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Product",
+                "Promotion"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "has_promotion",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Product",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Product",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "Recipe"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "used_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "LoyaltyProgram",
+                "Membership"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "LoyaltyProgram",
+                "Membership"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "encompasses",
+            "weak": false
+        }
+    ]
+}

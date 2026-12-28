@@ -1,0 +1,91 @@
+{
+    "entities": {
+        "Gardener": {
+            "attributes": [
+                "gardener_id",
+                "name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "gardener_id"
+            ],
+            "weak": false
+        },
+        "Plant": {
+            "attributes": [
+                "plant_id",
+                "species",
+                "water_needs",
+                "sunlight_needs"
+            ],
+            "primary_keys": [
+                "plant_id"
+            ],
+            "weak": false
+        },
+        "Plot": {
+            "attributes": [
+                "plot_id",
+                "location",
+                "soil_type",
+                "size"
+            ],
+            "primary_keys": [
+                "plot_id"
+            ],
+            "weak": false
+        },
+        "GardeningTask": {
+            "attributes": [
+                "task_id",
+                "task_type",
+                "date_completed",
+                "plot_id"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Gardener",
+                "Plant",
+                "Plot"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Cares_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plant",
+                "Plot"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Grown_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plot",
+                "GardeningTask"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patientID",
+        "name",
+        "birthdate",
+        "address"
+      ],
+      "primary_keys": [
+        "patientID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Doctor": {
+      "attributes": [
+        "doctor#",
+        "name",
+        "specialty"
+      ],
+      "primary_keys": [
+        "doctor#"
+      ],
+      "weak": false
+    },
+    "Treatment": {
+      "attributes": [
+        "treatment_no",
+        "treatment_date",
+        "description",
+        "cost"
+      ],
+      "primary_keys": [
+        "treatment_no"
+      ],
+      "derived": [
+        "insurance_covered_amount"
+      ],
+      "weak": false
+    },
+    "Diagnosis": {
+      "attributes": [
+        "diagnosis#",
+        "diagnosis_code",
+        "description"
+      ],
+      "primary_keys": [
+        "diagnosis#"
+      ],
+      "weak": false
+    },
+    "Medication": {
+      "attributes": [
+        "medication_no",
+        "name",
+        "dosage"
+      ],
+      "primary_keys": [
+        "medication_no"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Treatment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Receives",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Doctor",
+        "Treatment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Treatment",
+        "Diagnosis"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Treatment",
+        "Medication"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Prescribes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Diagnosis",
+        "Doctor"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "Diagnoses",
+      "weak": true
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "Team Name",
+                "Sport",
+                "Leauge Name",
+                "Fixtures",
+                "Leauge Division"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Team Name",
+                "Sport",
+                "League "
+            ]
+        },
+        "League": {
+            "attributes": [
+                "Leage Name",
+                "League contact tel",
+                "League contact name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Leage Name"
+            ]
+        },
+        "Sport": {
+            "attributes": [
+                "Sport",
+                "First day of season",
+                "Last Day Of Season"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Sport"
+            ]
+        },
+        "Member": {
+            "attributes": [
+                "Membership Ref",
+                "Membership Type(FK)",
+                "First Name(s)",
+                "Last Name",
+                "Address",
+                "Home Phone",
+                "Mobile Number",
+                "DOB",
+                "Method of",
+                "Subscription Paid"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Membership Ref"
+            ]
+        },
+        "Fixture": {
+            "attributes": [
+                "Fixture Ref",
+                "Fixture date",
+                "Home/Away match",
+                "Result",
+                "Score",
+                "opponents team name (FK)"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Fixture Ref"
+            ]
+        },
+        "Opponents": {
+            "attributes": [
+                "Opponents Team name",
+                "Opponents club",
+                "Opponents contact",
+                "Opponents contact tel"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Opponents Team name",
+                "Opponents club"
+            ]
+        },
+        "Membership Type": {
+            "attributes": [
+                "Membership Type",
+                "Subscription amount"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Membership Type",
+                "Subscription amount"
+            ]
+        },
+        "Fixture status": {
+            "attributes": [
+                "Fixture Status",
+                "Team Name(FK)",
+                "Fixture Ref(FK)",
+                "Member Ref(FK)",
+                "Sport(FK)",
+                "No of fixtures",
+                "No of fixtures played by",
+                "Captain"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Fixture Ref"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "playsin",
+            "entities": [
+                "Team",
+                "League"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Participation",
+            "entities": [
+                "Sport",
+                "Sport"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Is held by",
+            "entities": [
+                "Fixture Status",
+                "Team"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "was acquired playing",
+            "entities": [
+                "Sport",
+                "Fixture Status"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Is held by",
+            "entities": [
+                "Member",
+                "Membership Type"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Recorded at each",
+            "entities": [
+                "Fixture",
+                "Fixture Status"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Played against",
+            "entities": [
+                "Fixture",
+                "Opponents"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Is held by",
+            "entities": [
+                "Fixture Status",
+                "Member"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

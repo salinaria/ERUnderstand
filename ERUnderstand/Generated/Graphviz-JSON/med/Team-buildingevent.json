@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "employee_name",
+                "phone_number",
+                "skill_set"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "multivalued": [
+                "phone_number",
+                "skill_set"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "team_size"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "derived": [
+                "team_size"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "activity_name",
+                "activity_description",
+                "location"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_date",
+                "budget"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "composite": {
+                "event_date": [
+                    "start_date",
+                    "end_date"
+                ]
+            },
+            "weak": false
+        },
+        "Prize": {
+            "attributes": [
+                "prize_id",
+                "prize_description",
+                "prize_value"
+            ],
+            "primary_keys": [
+                "prize_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Activity"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Prize",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "wins",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "club": {
+      "attributes": [
+        "Club_ID",
+        "name",
+        "Region",
+        "Start_year"
+      ],
+      "primary_keys": [
+        "Club_ID"
+      ],
+      "weak": false
+    },
+    "club_rank": {
+      "attributes": [
+        "Rank",
+        "Club_ID",
+        "Gold",
+        "Silver",
+        "Bronze",
+        "Total"
+      ],
+      "primary_keys": [
+        "Rank"
+      ],
+      "weak": false
+    },
+    "player": {
+      "attributes": [
+        "Player_ID",
+        "name",
+        "Position",
+        "Club_ID",
+        "Apps",
+        "Tries",
+        "Goals",
+        "Points"
+      ],
+      "primary_keys": [
+        "Player_ID"
+      ],
+      "weak": false
+    },
+    "competition": {
+      "attributes": [
+        "Competition_ID",
+        "Year",
+        "Competition_type",
+        "Country"
+      ],
+      "primary_keys": [
+        "Competition_ID"
+      ],
+      "weak": false
+    },
+    "competition_result": {
+      "attributes": [
+        "Competition_ID",
+        "Club_ID_1",
+        "Club_ID_2",
+        "Score"
+      ],
+      "primary_keys": [
+        "Competition_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "club_rank",
+        "club"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Club_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "player",
+        "club"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Club_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "competition_result",
+        "competition"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Competition_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "competition_result",
+        "club"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Club_ID_2_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "competition_result",
+        "club"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Club_ID_1",
+      "weak": false
+    }
+  ]
+}

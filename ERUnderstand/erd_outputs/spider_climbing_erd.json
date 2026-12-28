@@ -1,0 +1,83 @@
+{
+  "entities": [
+    {
+      "name": "mountain",
+      "attributes": [
+        {
+          "name": "Mountain_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Prominence",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Range",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "climber",
+      "attributes": [
+        {
+          "name": "Climber_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Time",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Mountain_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "climber",
+      "source_key": "Mountain_ID",
+      "target_entity": "mountain",
+      "target_key": "Mountain_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

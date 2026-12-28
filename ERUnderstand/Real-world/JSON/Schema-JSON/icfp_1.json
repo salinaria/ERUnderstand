@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "Inst": {
+      "attributes": [
+        "instID",
+        "name",
+        "country"
+      ],
+      "primary_keys": [
+        "instID"
+      ],
+      "weak": false
+    },
+    "Authors": {
+      "attributes": [
+        "authID",
+        "lname",
+        "fname"
+      ],
+      "primary_keys": [
+        "authID"
+      ],
+      "weak": false
+    },
+    "Papers": {
+      "attributes": [
+        "paperID",
+        "title"
+      ],
+      "primary_keys": [
+        "paperID"
+      ],
+      "weak": false
+    },
+    "Authorship": {
+      "attributes": [
+        "authID",
+        "instID",
+        "paperID",
+        "authOrder"
+      ],
+      "primary_keys": [
+        "authID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Authorship",
+        "Papers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "paperID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Authorship",
+        "Inst"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "instID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Authorship",
+        "Authors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "authID",
+      "weak": false
+    }
+  ]
+}

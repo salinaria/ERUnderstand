@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Software": {
+            "attributes": [
+                "software_id",
+                "name",
+                "version"
+            ],
+            "primary_keys": [
+                "software_id"
+            ],
+            "weak": false
+        },
+        "Update": {
+            "attributes": [
+                "update_id",
+                "description",
+                "release_date",
+                "size"
+            ],
+            "primary_keys": [
+                "update_id"
+            ],
+            "derived": [
+                "time_to_install"
+            ],
+            "weak": false
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "operating_system"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Device": {
+            "attributes": [
+                "device_id",
+                "type",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "multivalued": [
+                "supported_software"
+            ],
+            "weak": false
+        },
+        "InstallationLog": {
+            "attributes": [
+                "installation_id",
+                "installation_date",
+                "status",
+                "device_id",
+                "update_id"
+            ],
+            "primary_keys": [
+                "installation_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Software",
+                "Update"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Update",
+                "User"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "installs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Device",
+                "Update",
+                "InstallationLog"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "records",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Software",
+                "Device"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "runs_on",
+            "weak": false
+        }
+    ]
+}

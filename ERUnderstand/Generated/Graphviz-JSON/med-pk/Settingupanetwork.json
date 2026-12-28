@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "Device": {
+      "attributes": [
+        "deviceID",
+        "device_type",
+        "mac_address"
+      ],
+      "primary_keys": [
+        "deviceID"
+      ],
+      "weak": false
+    },
+    "Network": {
+      "attributes": [
+        "network_no",
+        "network_name",
+        "ip_address_range"
+      ],
+      "primary_keys": [
+        "network_no"
+      ],
+      "weak": false
+    },
+    "User": {
+      "attributes": [
+        "user#",
+        "username"
+      ],
+      "primary_keys": [
+        "user#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Firewall": {
+      "attributes": [
+        "firewallNo",
+        "vendor",
+        "model"
+      ],
+      "primary_keys": [
+        "firewallNo"
+      ],
+      "weak": false
+    },
+    "Log": {
+      "attributes": [
+        "log_no",
+        "timestamp",
+        "event_type",
+        "source_ip",
+        "destination_ip",
+        "user_id"
+      ],
+      "primary_keys": [
+        "log_no"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Device",
+        "Network"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "connects_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Device"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Network",
+        "Firewall"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "protected_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Device",
+        "Log"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "generates",
+      "weak": true
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "first_name",
+                "last_name",
+                "job_title"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Reviewer": {
+            "attributes": [
+                "reviewer_id",
+                "department",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "reviewer_id"
+            ],
+            "weak": false
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "review_date",
+                "overall_rating",
+                "comments"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "derived": [
+                "time_since_last_review"
+            ],
+            "weak": false
+        },
+        "PerformanceGoal": {
+            "attributes": [
+                "goal_id",
+                "description",
+                "target_date",
+                "status"
+            ],
+            "primary_keys": [
+                "goal_id"
+            ],
+            "weak": false
+        },
+        "Competency": {
+            "attributes": [
+                "competency_id",
+                "competency_name",
+                "description"
+            ],
+            "primary_keys": [
+                "competency_id"
+            ],
+            "weak": false
+        },
+        "Rating": {
+            "attributes": [
+                "rating_id",
+                "score",
+                "justification"
+            ],
+            "primary_keys": [
+                "rating_id"
+            ],
+            "weak": true
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reviewer",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Review",
+                "PerformanceGoal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Review",
+                "Competency",
+                "Rating"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "assesses",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Reviewer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "reports_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "PerformanceGoal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sets",
+            "weak": false
+        }
+    ]
+}

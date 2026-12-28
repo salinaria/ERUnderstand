@@ -1,0 +1,188 @@
+{
+    "entities": {
+        "Experiment": {
+            "attributes": [
+                "experiment_id",
+                "title",
+                "description"
+            ],
+            "primary_keys": [
+                "experiment_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "name",
+                "model",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "Scientist": {
+            "attributes": [
+                "scientist_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "scientist_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "Sample": {
+            "attributes": [
+                "sample_id",
+                "type",
+                "description",
+                "acquisition_date"
+            ],
+            "primary_keys": [
+                "sample_id"
+            ],
+            "weak": false
+        },
+        "Procedure": {
+            "attributes": [
+                "procedure_id",
+                "step_number",
+                "description"
+            ],
+            "primary_keys": [
+                "procedure_id",
+                "step_number"
+            ],
+            "weak": true
+        },
+        "DataPoint": {
+            "attributes": [
+                "data_id",
+                "value",
+                "units"
+            ],
+            "primary_keys": [
+                "data_id"
+            ],
+            "derived": [
+                "standard_deviation"
+            ],
+            "weak": true
+        },
+        "Publication": {
+            "attributes": [
+                "publication_id",
+                "title",
+                "journal",
+                "publication_date"
+            ],
+            "primary_keys": [
+                "publication_id"
+            ],
+            "multivalued": [
+                "authors"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Experiment",
+                "Equipment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Experiment",
+                "Scientist"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducted_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Experiment",
+                "Sample"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Experiment",
+                "Procedure"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Procedure",
+                "DataPoint"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Scientist",
+                "Publication"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "authors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Experiment",
+                "Scientist",
+                "Publication"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "results_in",
+            "weak": false,
+            "ternary": true
+        }
+    ]
+}

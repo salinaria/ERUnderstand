@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personNo",
+        "name",
+        "emotional_state"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_numbers"
+      ],
+      "weak": false
+    },
+    "Reason": {
+      "attributes": [
+        "reasonNo",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location_no",
+        "address",
+        "type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Conversation": {
+      "attributes": [
+        "conversationNo",
+        "date",
+        "time",
+        "overall_tone"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "duration": [
+          "hours",
+          "minutes"
+        ]
+      },
+      "weak": true
+    },
+    "Message": {
+      "attributes": [
+        "messageNo",
+        "text",
+        "timestamp",
+        "sentiment"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "length"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "Reason"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "provides",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Conversation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Conversation",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "occurs_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Conversation",
+        "Message"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Conversation",
+        "Reason",
+        "Person"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "BreakupInvolves",
+      "weak": false
+    }
+  ]
+}

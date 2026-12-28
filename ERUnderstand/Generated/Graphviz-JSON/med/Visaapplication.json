@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Applicant": {
+            "attributes": [
+                "application_id",
+                "name",
+                "date_of_birth",
+                "nationality"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "country",
+                    "zip_code"
+                ]
+            }
+        },
+        "Passport": {
+            "attributes": [
+                "passport_number",
+                "issue_date",
+                "expiry_date",
+                "issuing_country"
+            ],
+            "primary_keys": [
+                "passport_number"
+            ],
+            "weak": true
+        },
+        "VisaApplication": {
+            "attributes": [
+                "application_id",
+                "submission_date",
+                "status"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "derived": [
+                "processing_time"
+            ],
+            "weak": false
+        },
+        "SupportingDocument": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "description"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": true
+        },
+        "Embassy": {
+            "attributes": [
+                "embassy_id",
+                "location",
+                "contact_info"
+            ],
+            "primary_keys": [
+                "embassy_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Applicant",
+                "Passport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "possesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "VisaApplication"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "VisaApplication",
+                "SupportingDocument"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "VisaApplication",
+                "Embassy"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "processed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "Passport",
+                "Embassy"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "applies_through",
+            "weak": true
+        }
+    ]
+}

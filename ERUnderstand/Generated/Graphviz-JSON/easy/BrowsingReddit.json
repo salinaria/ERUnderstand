@@ -1,0 +1,105 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "karma"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "Subreddit": {
+            "attributes": [
+                "subreddit_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "subreddit_id"
+            ],
+            "weak": false
+        },
+        "Post": {
+            "attributes": [
+                "post_id",
+                "title",
+                "content",
+                "timestamp",
+                "upvotes",
+                "downvotes"
+            ],
+            "primary_keys": [
+                "post_id"
+            ],
+            "weak": true
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "timestamp",
+                "upvotes",
+                "downvotes"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "subscribes_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Post"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Post",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Comment",
+                "Post"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "comments_on",
+            "weak": false
+        }
+    ]
+}

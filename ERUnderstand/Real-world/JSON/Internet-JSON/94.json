@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Supplier": {
+            "attributes": [
+                "SupplierNo"
+            ],
+            "composite": {
+                "Address": [
+                    "Street",
+                    "City",
+                    "State"
+                ],
+                "Name": [
+                    "First Name",
+                    "Last Name"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "SupplierNo"
+            ]
+        },
+        "Projects": {
+            "attributes": [
+                "Project Date",
+                "ProductNo"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ProductNo"
+            ]
+        },
+        "Contracters": {
+            "attributes": [
+                "Contract_Number",
+                "Name",
+                "ContractID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Items": {
+            "attributes": [
+                "Item No",
+                "Supply Price"
+            ],
+            "composite": {
+                "Item Description": [
+                    "Item Size",
+                    "Rate",
+                    "Qty"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "Item No"
+            ]
+        },
+        "Orders": {
+            "attributes": [
+                "Order_Received",
+                "Order_No",
+                "Order_Dispatch"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Order_No"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Contract Date",
+            "entities": [
+                "Supplier",
+                "Contracters"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Supply Price",
+            "entities": [
+                "Contracters",
+                "Items"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Supplied",
+            "entities": [
+                "Contract",
+                "Orders"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Ordered By",
+            "entities": [
+                "Projects",
+                "Orders"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Order Qty",
+            "entities": [
+                "Orders",
+                "Items"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "1..N"
+            ],
+            "weak": false
+        }
+    ]
+}

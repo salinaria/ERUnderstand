@@ -1,0 +1,192 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major",
+                "enrollment_date"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false,
+            "multivalued": [
+                "phone_number"
+            ]
+        },
+        "Thesis": {
+            "attributes": [
+                "thesis_id",
+                "title",
+                "abstract",
+                "submission_date"
+            ],
+            "primary_keys": [
+                "thesis_id"
+            ],
+            "weak": false
+        },
+        "Professor": {
+            "attributes": [
+                "professor_id",
+                "name",
+                "department",
+                "rank"
+            ],
+            "primary_keys": [
+                "professor_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "Defense": {
+            "attributes": [
+                "defense_id",
+                "date",
+                "time",
+                "location",
+                "outcome"
+            ],
+            "primary_keys": [
+                "defense_id"
+            ],
+            "weak": false
+        },
+        "CommitteeMember": {
+            "attributes": [
+                "member_id",
+                "role"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "weak": true
+        },
+        "Evaluation": {
+            "attributes": [
+                "evaluation_id",
+                "score",
+                "comments"
+            ],
+            "primary_keys": [
+                "evaluation_id"
+            ],
+            "derived": [
+                "final_grade"
+            ],
+            "weak": true
+        },
+        "Department": {
+            "attributes": [
+                "dept_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "dept_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Thesis"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Thesis",
+                "Professor"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "supervisedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Thesis",
+                "Defense"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "presentedAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Professor",
+                "CommitteeMember"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "isA",
+            "weak": false,
+            "subclasses": [
+                "CommitteeMember"
+            ],
+            "superclass": "Professor"
+        },
+        {
+            "entities": [
+                "Defense",
+                "CommitteeMember"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "CommitteeMember",
+                "Evaluation",
+                "Defense"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "performs",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Professor",
+                "Department"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "works_in",
+            "weak": false
+        }
+    ]
+}

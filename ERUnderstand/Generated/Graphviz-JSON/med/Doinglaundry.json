@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "LaundryBasket": {
+            "attributes": [
+                "basket_id",
+                "material",
+                "capacity"
+            ],
+            "primary_keys": [
+                "basket_id"
+            ],
+            "weak": false
+        },
+        "ClothingItem": {
+            "attributes": [
+                "item_id",
+                "type",
+                "color",
+                "fabric"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": true,
+            "derived": [
+                "wash_instructions"
+            ]
+        },
+        "WashingMachine": {
+            "attributes": [
+                "machine_id",
+                "model",
+                "capacity",
+                "cycle_type"
+            ],
+            "primary_keys": [
+                "machine_id"
+            ],
+            "weak": false
+        },
+        "Detergent": {
+            "attributes": [
+                "detergent_id",
+                "brand",
+                "type",
+                "volume"
+            ],
+            "primary_keys": [
+                "detergent_id"
+            ],
+            "weak": false
+        },
+        "Dryer": {
+            "attributes": [
+                "dryer_id",
+                "model",
+                "capacity",
+                "heat_settings"
+            ],
+            "primary_keys": [
+                "dryer_id"
+            ],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "LaundryBasket",
+                "ClothingItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "ClothingItem",
+                "WashingMachine",
+                "Detergent"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "is_washed_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ClothingItem",
+                "Dryer"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_dried_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "LaundryBasket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        }
+    ]
+}

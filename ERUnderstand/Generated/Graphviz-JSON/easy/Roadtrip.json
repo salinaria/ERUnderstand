@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Traveler": {
+            "attributes": [
+                "traveler_id",
+                "name",
+                "license_number"
+            ],
+            "primary_keys": [
+                "traveler_id"
+            ],
+            "weak": false
+        },
+        "Vehicle": {
+            "attributes": [
+                "vehicle_id",
+                "make",
+                "model",
+                "year",
+                "owner_id"
+            ],
+            "primary_keys": [
+                "vehicle_id"
+            ],
+            "weak": false
+        },
+        "Destination": {
+            "attributes": [
+                "destination_id",
+                "name",
+                "location",
+                "description"
+            ],
+            "primary_keys": [
+                "destination_id"
+            ],
+            "weak": false
+        },
+        "Trip": {
+            "attributes": [
+                "trip_id",
+                "start_date",
+                "end_date",
+                "total_cost",
+                "vehicle_id",
+                "traveler_id"
+            ],
+            "primary_keys": [
+                "trip_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Traveler",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Trip"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Destination"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Vehicle",
+                "Trip"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,83 @@
+{
+  "entities": [
+    {
+      "name": "election",
+      "attributes": [
+        {
+          "name": "Election_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Representative_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Votes",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Vote_Percent",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Seats",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Place",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "representative",
+      "attributes": [
+        {
+          "name": "Representative_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "State",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Party",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Lifespan",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "election",
+      "source_key": "Representative_ID",
+      "target_entity": "representative",
+      "target_key": "Representative_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

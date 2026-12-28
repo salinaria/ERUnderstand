@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nașterii"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "PrimAjutator": {
+            "attributes": [
+                "id_prim_ajutator",
+                "certificare",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_prim_ajutator"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Rănire": {
+            "attributes": [
+                "id_rănire",
+                "tip",
+                "severitate"
+            ],
+            "primary_keys": [
+                "id_rănire"
+            ],
+            "weak": false
+        },
+        "Tratament": {
+            "attributes": [
+                "id_tratament",
+                "descriere",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_tratament"
+            ],
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locație",
+                "adresă",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_locație"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Rănire"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "suferă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PrimAjutator",
+                "Pacient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "asistă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PrimAjutator",
+                "Tratament",
+                "Pacient"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "administrează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Rănire",
+                "Tratament"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "necesită",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "localizat_la",
+            "weak": false
+        }
+    ]
+}

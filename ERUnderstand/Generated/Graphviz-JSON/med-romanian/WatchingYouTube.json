@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "data_inregistrare"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "canale_abonate"
+            ],
+            "weak": false
+        },
+        "Videoclip": {
+            "attributes": [
+                "id_videoclip",
+                "titlu",
+                "data_încărcare",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_videoclip"
+            ],
+            "derived": [
+                "vizualizări"
+            ],
+            "weak": false
+        },
+        "Canal": {
+            "attributes": [
+                "id_canal",
+                "nume_canal",
+                "data_creare"
+            ],
+            "primary_keys": [
+                "id_canal"
+            ],
+            "weak": false
+        },
+        "Lista_de_redare": {
+            "attributes": [
+                "id_listă_de_redare",
+                "nume_listă_de_redare",
+                "data_creare",
+                "id_utilizator"
+            ],
+            "primary_keys": [
+                "id_listă_de_redare"
+            ],
+            "weak": true
+        },
+        "Comentariu": {
+            "attributes": [
+                "id_comentariu",
+                "continut",
+                "data_ora",
+                "id_utilizator",
+                "id_videoclip"
+            ],
+            "primary_keys": [
+                "id_comentariu"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Utilizator",
+                "Videoclip"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "apreciază",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Canal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "se_abonează_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Canal",
+                "Videoclip"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "încarcă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Lista_de_redare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lista_de_redare",
+                "Videoclip"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        }
+    ]
+}

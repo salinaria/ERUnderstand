@@ -1,0 +1,125 @@
+{
+  "entities": [
+    {
+      "name": "bank",
+      "attributes": [
+        {
+          "name": "branch_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "bname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "no_of_customers",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "customer",
+      "attributes": [
+        {
+          "name": "cust_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "cust_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "acc_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "acc_bal",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "no_of_loans",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "credit_score",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "branch_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "loan",
+      "attributes": [
+        {
+          "name": "loan_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "loan_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "cust_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "branch_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "customer",
+      "source_key": "branch_ID",
+      "target_entity": "bank",
+      "target_key": "branch_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "loan",
+      "source_key": "branch_ID",
+      "target_entity": "bank",
+      "target_key": "branch_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

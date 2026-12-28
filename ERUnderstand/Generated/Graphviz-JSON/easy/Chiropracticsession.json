@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Chiropractor": {
+            "attributes": [
+                "chiropractor_id",
+                "name",
+                "license_number",
+                "specialty"
+            ],
+            "primary_keys": [
+                "chiropractor_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "notes"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "Treatment": {
+            "attributes": [
+                "treatment_code",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "treatment_code"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chiropractor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Treatment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Chiropractor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Attends",
+            "weak": true
+        }
+    ]
+}

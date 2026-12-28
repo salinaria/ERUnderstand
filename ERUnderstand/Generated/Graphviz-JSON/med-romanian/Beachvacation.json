@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Vacanțier": {
+            "attributes": [
+                "id_vacanțier",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_vacanțier"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Cazare": {
+            "attributes": [
+                "id_cazare",
+                "tip",
+                "adresă",
+                "preț_pe_noapte"
+            ],
+            "primary_keys": [
+                "id_cazare"
+            ],
+            "derived": [
+                "preț_total"
+            ],
+            "weak": false
+        },
+        "Activitate": {
+            "attributes": [
+                "id_activitate",
+                "nume",
+                "descriere",
+                "preț"
+            ],
+            "primary_keys": [
+                "id_activitate"
+            ],
+            "weak": false
+        },
+        "Rezervare": {
+            "attributes": [
+                "id_rezervare",
+                "data_check_in",
+                "data_check_out",
+                "număr_de_oaspeți"
+            ],
+            "primary_keys": [
+                "id_rezervare"
+            ],
+            "composite": {
+                "dates": [
+                    "data_check_in",
+                    "data_check_out"
+                ]
+            },
+            "weak": true
+        },
+        "Recenzie": {
+            "attributes": [
+                "id_recenzie",
+                "rating",
+                "comentariu",
+                "data_recenzie"
+            ],
+            "primary_keys": [
+                "id_recenzie"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Vacanțier",
+                "Rezervare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "rezervă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cazare",
+                "Rezervare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "rezervat_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vacanțier",
+                "Cazare",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "scrie_recenzie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vacanțier",
+                "Activitate"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "participă_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "preocupă",
+            "weak": true
+        }
+    ]
+}

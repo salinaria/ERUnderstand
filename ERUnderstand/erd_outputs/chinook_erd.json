@@ -1,0 +1,458 @@
+{
+  "entities": [
+    {
+      "name": "Album",
+      "attributes": [
+        {
+          "name": "AlbumId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "Title",
+          "type": "NVARCHAR(160)",
+          "primary_key": false
+        },
+        {
+          "name": "ArtistId",
+          "type": "INTEGER",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Artist",
+      "attributes": [
+        {
+          "name": "ArtistId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "NVARCHAR(120)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer",
+      "attributes": [
+        {
+          "name": "CustomerId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "FirstName",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "LastName",
+          "type": "NVARCHAR(20)",
+          "primary_key": false
+        },
+        {
+          "name": "Company",
+          "type": "NVARCHAR(80)",
+          "primary_key": false
+        },
+        {
+          "name": "Address",
+          "type": "NVARCHAR(70)",
+          "primary_key": false
+        },
+        {
+          "name": "City",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "State",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "PostalCode",
+          "type": "NVARCHAR(10)",
+          "primary_key": false
+        },
+        {
+          "name": "Phone",
+          "type": "NVARCHAR(24)",
+          "primary_key": false
+        },
+        {
+          "name": "Fax",
+          "type": "NVARCHAR(24)",
+          "primary_key": false
+        },
+        {
+          "name": "Email",
+          "type": "NVARCHAR(60)",
+          "primary_key": false
+        },
+        {
+          "name": "SupportRepId",
+          "type": "INTEGER",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Employee",
+      "attributes": [
+        {
+          "name": "EmployeeId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "LastName",
+          "type": "NVARCHAR(20)",
+          "primary_key": false
+        },
+        {
+          "name": "FirstName",
+          "type": "NVARCHAR(20)",
+          "primary_key": false
+        },
+        {
+          "name": "Title",
+          "type": "NVARCHAR(30)",
+          "primary_key": false
+        },
+        {
+          "name": "ReportsTo",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "BirthDate",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "HireDate",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "Address",
+          "type": "NVARCHAR(70)",
+          "primary_key": false
+        },
+        {
+          "name": "City",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "State",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "PostalCode",
+          "type": "NVARCHAR(10)",
+          "primary_key": false
+        },
+        {
+          "name": "Phone",
+          "type": "NVARCHAR(24)",
+          "primary_key": false
+        },
+        {
+          "name": "Fax",
+          "type": "NVARCHAR(24)",
+          "primary_key": false
+        },
+        {
+          "name": "Email",
+          "type": "NVARCHAR(60)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Genre",
+      "attributes": [
+        {
+          "name": "GenreId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "NVARCHAR(120)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Invoice",
+      "attributes": [
+        {
+          "name": "InvoiceId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "CustomerId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "InvoiceDate",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "BillingAddress",
+          "type": "NVARCHAR(70)",
+          "primary_key": false
+        },
+        {
+          "name": "BillingCity",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "BillingState",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "BillingCountry",
+          "type": "NVARCHAR(40)",
+          "primary_key": false
+        },
+        {
+          "name": "BillingPostalCode",
+          "type": "NVARCHAR(10)",
+          "primary_key": false
+        },
+        {
+          "name": "Total",
+          "type": "NUMERIC(10",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "InvoiceLine",
+      "attributes": [
+        {
+          "name": "InvoiceLineId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "InvoiceId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "TrackId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "UnitPrice",
+          "type": "NUMERIC(10",
+          "primary_key": false
+        },
+        {
+          "name": "Quantity",
+          "type": "INTEGER",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "MediaType",
+      "attributes": [
+        {
+          "name": "MediaTypeId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "NVARCHAR(120)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Playlist",
+      "attributes": [
+        {
+          "name": "PlaylistId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "NVARCHAR(120)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "PlaylistTrack",
+      "attributes": [
+        {
+          "name": "PlaylistId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "TrackId",
+          "type": "INTEGER",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Track",
+      "attributes": [
+        {
+          "name": "TrackId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "NVARCHAR(200)",
+          "primary_key": false
+        },
+        {
+          "name": "AlbumId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "MediaTypeId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "GenreId",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "Composer",
+          "type": "NVARCHAR(220)",
+          "primary_key": false
+        },
+        {
+          "name": "Milliseconds",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "Bytes",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "UnitPrice",
+          "type": "NUMERIC(10",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Album",
+      "source_key": "ArtistId",
+      "target_entity": "Artist",
+      "target_key": "ArtistId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer",
+      "source_key": "SupportRepId",
+      "target_entity": "Employee",
+      "target_key": "EmployeeId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Employee",
+      "source_key": "ReportsTo",
+      "target_entity": "Employee",
+      "target_key": "EmployeeId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoice",
+      "source_key": "CustomerId",
+      "target_entity": "Customer",
+      "target_key": "CustomerId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "InvoiceLine",
+      "source_key": "InvoiceId",
+      "target_entity": "Invoice",
+      "target_key": "InvoiceId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "InvoiceLine",
+      "source_key": "TrackId",
+      "target_entity": "Track",
+      "target_key": "TrackId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PlaylistTrack",
+      "source_key": "PlaylistId",
+      "target_entity": "Playlist",
+      "target_key": "PlaylistId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PlaylistTrack",
+      "source_key": "TrackId",
+      "target_entity": "Track",
+      "target_key": "TrackId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Track",
+      "source_key": "AlbumId",
+      "target_entity": "Album",
+      "target_key": "AlbumId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Track",
+      "source_key": "GenreId",
+      "target_entity": "Genre",
+      "target_key": "GenreId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Track",
+      "source_key": "MediaTypeId",
+      "target_entity": "MediaType",
+      "target_key": "MediaTypeId",
+      "type": "foreign_key"
+    }
+  ]
+}

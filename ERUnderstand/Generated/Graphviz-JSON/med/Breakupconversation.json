@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "emotional_state"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_numbers"
+            ],
+            "weak": false
+        },
+        "Reason": {
+            "attributes": [
+                "reason_id",
+                "description"
+            ],
+            "primary_keys": [
+                "reason_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "address",
+                "type"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Conversation": {
+            "attributes": [
+                "conversation_id",
+                "date",
+                "time",
+                "overall_tone"
+            ],
+            "primary_keys": [
+                "conversation_id"
+            ],
+            "composite": {
+                "duration": [
+                    "hours",
+                    "minutes"
+                ]
+            },
+            "weak": true
+        },
+        "Message": {
+            "attributes": [
+                "message_id",
+                "text",
+                "timestamp",
+                "sentiment"
+            ],
+            "primary_keys": [
+                "message_id"
+            ],
+            "derived": [
+                "length"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Reason"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Conversation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conversation",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conversation",
+                "Message"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conversation",
+                "Reason",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "BreakupInvolves",
+            "weak": false
+        }
+    ]
+}

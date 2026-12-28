@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employee_no",
+        "name",
+        "job_title"
+      ],
+      "primary_keys": [
+        "employee_no"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "CoffeeBreak": {
+      "attributes": [
+        "break_no",
+        "start_time",
+        "end_time",
+        "date"
+      ],
+      "primary_keys": [
+        "break_no"
+      ],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "CoffeeType": {
+      "attributes": [
+        "coffee#",
+        "name",
+        "description"
+      ],
+      "primary_keys": [
+        "coffee#"
+      ],
+      "weak": false
+    },
+    "FoodItem": {
+      "attributes": [
+        "item#",
+        "name",
+        "calories"
+      ],
+      "primary_keys": [
+        "item#"
+      ],
+      "weak": false
+    },
+    "BreakActivity": {
+      "attributes": [
+        "activityID",
+        "description"
+      ],
+      "primary_keys": [
+        "activityID"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "CoffeeBreak"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CoffeeBreak",
+        "CoffeeType"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "serves",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CoffeeBreak",
+        "FoodItem"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CoffeeBreak",
+        "BreakActivity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "features",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "CoffeeBreak",
+        "BreakActivity"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    }
+  ]
+}

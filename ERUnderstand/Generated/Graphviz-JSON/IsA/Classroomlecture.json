@@ -1,0 +1,164 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Classroom": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Lecture": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Assignment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Quiz": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AssociateProfessor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AssistantProfessor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FullProfessor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GraduateStudent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "UndergraduateStudent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "OnlineLecture": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InPersonLecture": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GroupAssignment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "IndividualAssignment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PopQuiz": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MidtermQuiz": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FinalQuiz": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Student",
+                "Teacher"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "AssociateProfessor",
+                "FullProfessor",
+                "AssistantProfessor"
+            ],
+            "rel_name": "IsA-Teacher",
+            "superclass": "Teacher"
+        },
+        {
+            "subclasses": [
+                "GraduateStudent",
+                "UndergraduateStudent"
+            ],
+            "rel_name": "IsA-Student",
+            "superclass": "Student"
+        },
+        {
+            "subclasses": [
+                "OnlineLecture",
+                "InPersonLecture"
+            ],
+            "rel_name": "IsA-Lecture",
+            "superclass": "Lecture"
+        },
+        {
+            "subclasses": [
+                "Assignment",
+                "Quiz"
+            ],
+            "rel_name": "IsA-Activity",
+            "superclass": "Activity"
+        },
+        {
+            "subclasses": [
+                "GroupAssignment",
+                "IndividualAssignment"
+            ],
+            "rel_name": "IsA-Assignment",
+            "superclass": "Assignment"
+        },
+        {
+            "subclasses": [
+                "PopQuiz",
+                "MidtermQuiz",
+                "FinalQuiz"
+            ],
+            "rel_name": "IsA-Quiz",
+            "superclass": "Quiz"
+        }
+    ]
+}

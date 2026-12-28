@@ -1,0 +1,91 @@
+{
+    "entities": {
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "HistoricalFigure": {
+            "attributes": [
+                "figure_id",
+                "name",
+                "birth_date",
+                "death_date",
+                "description"
+            ],
+            "primary_keys": [
+                "figure_id"
+            ],
+            "weak": false
+        },
+        "Era": {
+            "attributes": [
+                "era_id",
+                "name",
+                "start_date",
+                "end_date",
+                "description"
+            ],
+            "primary_keys": [
+                "era_id"
+            ],
+            "weak": false
+        },
+        "Presentation": {
+            "attributes": [
+                "presentation_id",
+                "title",
+                "presenter"
+            ],
+            "primary_keys": [
+                "presentation_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Event",
+                "HistoricalFigure"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "involved_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Era"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Presentation",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        }
+    ]
+}

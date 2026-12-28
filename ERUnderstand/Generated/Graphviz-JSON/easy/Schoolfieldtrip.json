@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Trip": {
+            "attributes": [
+                "trip_id",
+                "destination",
+                "date"
+            ],
+            "primary_keys": [
+                "trip_id"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "name",
+                "subject"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "weak": false
+        },
+        "Chaperone": {
+            "attributes": [
+                "chaperone_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "chaperone_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Trip"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Trip"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chaperone",
+                "Trip"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Supervises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chaperone",
+                "Student",
+                "Trip"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "IsAssignedTo",
+            "weak": true
+        }
+    ]
+}

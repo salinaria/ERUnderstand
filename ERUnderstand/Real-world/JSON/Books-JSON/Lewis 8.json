@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "Address",
+                "Name",
+                "Password",
+                "ID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Faculty": {
+            "attributes": [
+                "Address",
+                "Name",
+                "Password",
+                "DeptID",
+                "ID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Course": {
+            "attributes": [
+                "DeptID",
+                "CrsName",
+                "CreditHours",
+                "CrsCode"
+            ],
+            "multivalued": [
+                "SemestersOffered"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "CrsCode"
+            ]
+        },
+        "Class": {
+            "attributes": [
+                "Semester",
+                "Year",
+                "ClassTime",
+                "Enrollment",
+                "MaxEnrollment",
+                "TextBook",
+                "SectionNo"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "SectionNo",
+                "Semester",
+                "Year"
+            ]
+        },
+        "Classroom": {
+            "attributes": [
+                "Seats",
+                "ClassroomID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ClassroomID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Transcript",
+            "entities": [
+                "Student",
+                "Class"
+            ],
+            "attributes": [
+                "Grade"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Teaches",
+            "entities": [
+                "Faculty",
+                "Class"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "TaughtIn",
+            "entities": [
+                "Class",
+                "Classroom"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Requires",
+            "entities": [
+                "Course",
+                "Course"
+            ],
+            "attributes": [
+                "EnforcedSince"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "ISA",
+            "entities": [
+                "Course",
+                "Class"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

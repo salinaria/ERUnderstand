@@ -1,0 +1,197 @@
+{
+    "entities": {
+        "TaxPayer": {
+            "attributes": [
+                "taxpayer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "taxpayer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "status"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": true
+        },
+        "TaxForm": {
+            "attributes": [
+                "form_id",
+                "form_name",
+                "year",
+                "filing_date"
+            ],
+            "primary_keys": [
+                "form_id"
+            ],
+            "weak": false
+        },
+        "TaxDeduction": {
+            "attributes": [
+                "deduction_id",
+                "description",
+                "amount"
+            ],
+            "primary_keys": [
+                "deduction_id"
+            ],
+            "weak": false
+        },
+        "TaxCredit": {
+            "attributes": [
+                "credit_id",
+                "credit_name",
+                "amount"
+            ],
+            "primary_keys": [
+                "credit_id"
+            ],
+            "weak": false
+        },
+        "TaxOfficial": {
+            "attributes": [
+                "official_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "official_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Dependent": {
+            "attributes": [
+                "dependent_id",
+                "name",
+                "relationship",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "dependent_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "TaxPayer",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "TaxOfficial"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TaxPayer",
+                "TaxForm"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "files",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TaxForm",
+                "TaxDeduction"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TaxForm",
+                "TaxCredit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "applies",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TaxPayer",
+                "Dependent"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "claims",
+            "weak": true
+        },
+        {
+            "entities": [
+                "TaxForm",
+                "TaxPayer",
+                "TaxOfficial"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "processed_by",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Appointment",
+                "TaxPayer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_for",
+            "weak": true
+        }
+    ]
+}

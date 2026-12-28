@@ -1,0 +1,130 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "UserID",
+                "Name",
+                "Habitnum",
+                "CaachID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "UserID"
+            ]
+        },
+        "Habit": {
+            "attributes": [
+                "HabitID",
+                "Habit Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "HabitID"
+            ]
+        },
+        "Checkin": {
+            "attributes": [
+                "Habit CheckINID",
+                "UserID",
+                "HabitID",
+                "Checkin Date"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Habit CheckINID"
+            ]
+        },
+        "Coach": {
+            "attributes": [
+                "Name",
+                "Address",
+                "Claim Policy"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Comment": {
+            "attributes": [
+                "CommentID",
+                "Comment text",
+                "Comment Date",
+                "UserID",
+                "CoachID",
+                "Habit CheckinID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "CommentID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Has",
+            "entities": [
+                "User",
+                "Habit"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Does",
+            "entities": [
+                "User",
+                "Checkin"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Coach",
+                "User"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "0..1",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Writes",
+            "entities": [
+                "User",
+                "Comment",
+                "Coach"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many",
+                "1..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Checkin",
+                "Comment"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "1..1"
+            ],
+            "weak": false
+        }
+    ]
+}

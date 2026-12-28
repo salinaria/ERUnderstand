@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "id_student",
+                "nume",
+                "specialitate",
+                "email"
+            ],
+            "primary_keys": [
+                "id_student"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Întâlnire": {
+            "attributes": [
+                "id_întâlnire",
+                "data",
+                "ora",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_întâlnire"
+            ],
+            "weak": false
+        },
+        "Violare": {
+            "attributes": [
+                "id_violare",
+                "descriere",
+                "severitate"
+            ],
+            "primary_keys": [
+                "id_violare"
+            ],
+            "weak": false
+        },
+        "Personal": {
+            "attributes": [
+                "id_personal",
+                "nume",
+                "titlu"
+            ],
+            "primary_keys": [
+                "id_personal"
+            ],
+            "weak": false
+        },
+        "RaportIncident": {
+            "attributes": [
+                "id_raport",
+                "data_raportata",
+                "descriere",
+                "id_student"
+            ],
+            "primary_keys": [
+                "id_raport"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "RaportIncident"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "fișiere",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Întâlnire"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Întâlnire",
+                "Violare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "abordează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Întâlnire",
+                "Personal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Violare",
+                "RaportIncident"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "relatează",
+            "weak": false
+        }
+    ]
+}

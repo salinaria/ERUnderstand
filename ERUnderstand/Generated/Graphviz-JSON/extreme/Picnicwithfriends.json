@@ -1,0 +1,494 @@
+{
+    "entities": {
+        "Picnic": {
+            "attributes": [
+                "picnic_id",
+                "date",
+                "location",
+                "theme"
+            ],
+            "primary_keys": [
+                "picnic_id"
+            ],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "allergies"
+            ],
+            "weak": false
+        },
+        "Friend": {
+            "attributes": [
+                "friend_id",
+                "relationship_duration"
+            ],
+            "primary_keys": [
+                "friend_id"
+            ],
+            "weak": true
+        },
+        "FamilyMember": {
+            "attributes": [
+                "family_member_id",
+                "relation_to_person"
+            ],
+            "primary_keys": [
+                "family_member_id"
+            ],
+            "weak": true
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "name",
+                "description",
+                "quantity"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Food": {
+            "attributes": [
+                "food_id",
+                "type",
+                "is_vegetarian"
+            ],
+            "primary_keys": [
+                "food_id"
+            ],
+            "derived": [
+                "calories"
+            ],
+            "weak": true
+        },
+        "Drink": {
+            "attributes": [
+                "drink_id",
+                "name",
+                "volume"
+            ],
+            "primary_keys": [
+                "drink_id"
+            ],
+            "weak": true
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "name",
+                "number_of_players"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "name",
+                "duration"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "name",
+                "address",
+                "type"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Transportation": {
+            "attributes": [
+                "transportation_id",
+                "type",
+                "capacity"
+            ],
+            "primary_keys": [
+                "transportation_id"
+            ],
+            "weak": false
+        },
+        "Vehicle": {
+            "attributes": [
+                "vehicle_id",
+                "make",
+                "model",
+                "license_plate"
+            ],
+            "primary_keys": [
+                "vehicle_id"
+            ],
+            "weak": true
+        },
+        "Supplies": {
+            "attributes": [
+                "supply_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "supply_id"
+            ],
+            "weak": false
+        },
+        "Weather": {
+            "attributes": [
+                "weather_id",
+                "temperature",
+                "humidity",
+                "forecast"
+            ],
+            "primary_keys": [
+                "weather_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "amount",
+                "method",
+                "date"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": false
+        },
+        "Contribution": {
+            "attributes": [
+                "contribution_id",
+                "description"
+            ],
+            "primary_keys": [
+                "contribution_id"
+            ],
+            "weak": true
+        },
+        "MusicPlaylist": {
+            "attributes": [
+                "playlist_id",
+                "name",
+                "genre"
+            ],
+            "primary_keys": [
+                "playlist_id"
+            ],
+            "weak": false
+        },
+        "Song": {
+            "attributes": [
+                "song_id",
+                "title",
+                "artist"
+            ],
+            "primary_keys": [
+                "song_id"
+            ],
+            "weak": false
+        },
+        "Photo": {
+            "attributes": [
+                "photo_id",
+                "date_taken",
+                "description",
+                "location"
+            ],
+            "primary_keys": [
+                "photo_id"
+            ],
+            "weak": false
+        },
+        "CleanupCrew": {
+            "attributes": [
+                "crew_id",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "crew_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Picnic",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Picnic",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_held_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Picnic",
+                "Weather"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "experiences",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Picnic",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Item"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "brings",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Payment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Picnic",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Picnic",
+                "Transportation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transportation",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Picnic",
+                "Supplies"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Picnic",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Activity",
+                "Game"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Food"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_a",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Drink"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_a",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Friend"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "FamilyMember"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Picnic",
+                "MusicPlaylist"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "MusicPlaylist",
+                "Song"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Photo",
+                "Picnic"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "takes_at",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Picnic",
+                "CleanupCrew"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Contribution",
+                "Picnic"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "makes_to",
+            "weak": true,
+            "ternary": true
+        }
+    ]
+}

@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "people": {
+      "attributes": [
+        "People_ID",
+        "District",
+        "Name",
+        "Party",
+        "Age"
+      ],
+      "primary_keys": [
+        "People_ID"
+      ],
+      "weak": false
+    },
+    "debate": {
+      "attributes": [
+        "Debate_ID",
+        "Date",
+        "Venue",
+        "Num_of_Audience"
+      ],
+      "primary_keys": [
+        "Debate_ID"
+      ],
+      "weak": false
+    },
+    "debate_people": {
+      "attributes": [
+        "Debate_ID",
+        "Affirmative",
+        "Negative",
+        "If_Affirmative_Win"
+      ],
+      "primary_keys": [
+        "Debate_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "debate_people",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Negative",
+      "weak": false
+    },
+    {
+      "entities": [
+        "debate_people",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Affirmative",
+      "weak": false
+    },
+    {
+      "entities": [
+        "debate_people",
+        "debate"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Debate_ID",
+      "weak": false
+    }
+  ]
+}

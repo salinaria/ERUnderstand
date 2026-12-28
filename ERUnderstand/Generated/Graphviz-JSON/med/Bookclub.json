@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Member": {
+            "attributes": [
+                "member_id",
+                "join_date",
+                "address"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [
+                "ISBN",
+                "title",
+                "author",
+                "publication_year"
+            ],
+            "primary_keys": [
+                "ISBN"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Discussion": {
+            "attributes": [
+                "discussion_id",
+                "topic",
+                "summary"
+            ],
+            "primary_keys": [
+                "discussion_id"
+            ],
+            "weak": true
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "composite": {
+                "rating": [
+                    "stars",
+                    "thumbs_up"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Member",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Reads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Discussion",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Involves",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Member",
+                "Review",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Writes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Member"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        }
+    ]
+}

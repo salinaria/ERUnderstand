@@ -1,0 +1,140 @@
+{
+    "entities": {
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "karma"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Subreddit": {
+            "attributes": [
+                "id_subreddit",
+                "nume",
+                "descriere",
+                "data_crearii"
+            ],
+            "primary_keys": [
+                "id_subreddit"
+            ],
+            "derived": [
+                "numar_membri"
+            ],
+            "weak": false
+        },
+        "Postare": {
+            "attributes": [
+                "id_postare",
+                "titlu",
+                "continut",
+                "marca_timp",
+                "scor"
+            ],
+            "primary_keys": [
+                "id_postare"
+            ],
+            "weak": true
+        },
+        "Comentariu": {
+            "attributes": [
+                "id_comentariu",
+                "text",
+                "marca_timp",
+                "scor",
+                "id_postare"
+            ],
+            "primary_keys": [
+                "id_comentariu"
+            ],
+            "weak": true,
+            "composite": {
+                "upvote_downvote": [
+                    "upvote",
+                    "downvote"
+                ]
+            }
+        },
+        "Moderator": {
+            "attributes": [
+                "id_moderator",
+                "data_inceput",
+                "data_sfarsit"
+            ],
+            "primary_keys": [
+                "id_moderator"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Utilizator",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "se_aboneaza_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Postare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Comentariu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "scrie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Postare",
+                "Comentariu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Subreddit",
+                "Moderator"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "modereaza",
+            "weak": false
+        }
+    ]
+}

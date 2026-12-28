@@ -1,0 +1,133 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade_level",
+                "email"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "College": {
+            "attributes": [
+                "college_id",
+                "name",
+                "location",
+                "acceptance_rate"
+            ],
+            "primary_keys": [
+                "college_id"
+            ],
+            "weak": false
+        },
+        "Representative": {
+            "attributes": [
+                "rep_id",
+                "name",
+                "title",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "rep_id"
+            ],
+            "weak": false
+        },
+        "Booth": {
+            "attributes": [
+                "booth_number",
+                "location",
+                "size"
+            ],
+            "primary_keys": [
+                "booth_number"
+            ],
+            "weak": true
+        },
+        "InformationSession": {
+            "attributes": [
+                "session_id",
+                "start_time",
+                "duration",
+                "topic"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "derived": [
+                "end_time"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "InformationSession"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "College",
+                "Representative"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "College",
+                "Booth"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "College",
+                "InformationSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Hosts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Representative",
+                "Booth",
+                "InformationSession"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "Oversees",
+            "weak": true
+        }
+    ]
+}

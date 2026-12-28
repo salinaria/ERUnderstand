@@ -1,0 +1,145 @@
+{
+  "entities": [
+    {
+      "name": "building",
+      "attributes": [
+        {
+          "name": "building_id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Street_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Years_as_tallest",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Height_feet",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Floors",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Institution",
+      "attributes": [
+        {
+          "name": "Institution_id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Institution",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Founded",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Enrollment",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Team",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Primary_Conference",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "building_id",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "protein",
+      "attributes": [
+        {
+          "name": "common_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "protein_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "divergence_from_human_lineage",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "accession_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "sequence_length",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "sequence_identity_to_human_protein",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Institution_id",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Institution",
+      "source_key": "building_id",
+      "target_entity": "building",
+      "target_key": "building_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "protein",
+      "source_key": "Institution_id",
+      "target_entity": "Institution",
+      "target_key": "Institution_id",
+      "type": "foreign_key"
+    }
+  ]
+}

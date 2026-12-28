@@ -1,0 +1,191 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "hire_date"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "OvertimeRecord": {
+            "attributes": [
+                "record_id",
+                "date",
+                "hours_worked",
+                "reason"
+            ],
+            "primary_keys": [
+                "record_id"
+            ],
+            "weak": true
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "task_description",
+                "due_date"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        },
+        "PayRate": {
+            "attributes": [
+                "pay_rate_id",
+                "hourly_rate",
+                "overtime_multiplier",
+                "effective_date"
+            ],
+            "primary_keys": [
+                "pay_rate_id"
+            ],
+            "weak": false
+        },
+        "Approval": {
+            "attributes": [
+                "approval_id",
+                "approval_date",
+                "status"
+            ],
+            "primary_keys": [
+                "approval_id"
+            ],
+            "weak": true
+        },
+        "Manager": {
+            "attributes": [
+                "manager_id",
+                "performance_rating"
+            ],
+            "primary_keys": [
+                "manager_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Project"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "works_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "OvertimeRecord"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "submits",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Project",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OvertimeRecord",
+                "Approval",
+                "Manager"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "requires",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "PayRate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "earns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Manager"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "manages",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,117 @@
+{
+    "entities": {
+        "Alergător": {
+            "attributes": [
+                "id_alergator",
+                "prenume",
+                "nume_de_familie",
+                "data_nasterii",
+                "gen"
+            ],
+            "primary_keys": [
+                "id_alergator"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "derived": [
+                "varsta"
+            ],
+            "weak": false
+        },
+        "Maraton": {
+            "attributes": [
+                "id_maraton",
+                "nume",
+                "oras",
+                "data",
+                "timp"
+            ],
+            "primary_keys": [
+                "id_maraton"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "id_sponsor",
+                "nume",
+                "industrie"
+            ],
+            "primary_keys": [
+                "id_sponsor"
+            ],
+            "weak": false
+        },
+        "RezultatCursa": {
+            "attributes": [
+                "id_alergator",
+                "id_maraton",
+                "timp_final",
+                "plasament"
+            ],
+            "primary_keys": [
+                "id_alergator",
+                "id_maraton"
+            ],
+            "weak": true
+        },
+        "Echipă": {
+            "attributes": [
+                "id_echipa",
+                "nume_echipa",
+                "nume_antrenor"
+            ],
+            "primary_keys": [
+                "id_echipa"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Alergător",
+                "Maraton",
+                "RezultatCursa"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "participa_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Maraton"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsorizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Alergător",
+                "Echipă"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "alearga_pentru",
+            "weak": false
+        }
+    ]
+}

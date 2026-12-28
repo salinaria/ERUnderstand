@@ -1,0 +1,106 @@
+{
+    "entities": {
+        "Musician": {
+            "attributes": [
+                "musician_id",
+                "name",
+                "instrument"
+            ],
+            "primary_keys": [
+                "musician_id"
+            ],
+            "weak": false
+        },
+        "Rehearsal": {
+            "attributes": [
+                "rehearsal_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "rehearsal_id"
+            ],
+            "weak": false
+        },
+        "Song": {
+            "attributes": [
+                "song_id",
+                "title",
+                "composer"
+            ],
+            "primary_keys": [
+                "song_id"
+            ],
+            "weak": false
+        },
+        "Attendance": {
+            "attributes": [
+                "rehearsal_id",
+                "musician_id",
+                "present"
+            ],
+            "primary_keys": [
+                "rehearsal_id",
+                "musician_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Musician",
+                "Rehearsal",
+                "Song"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "prepares",
+            "weak": false,
+            "type": "ternary"
+        },
+        {
+            "entities": [
+                "Musician",
+                "Song"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rehearsal",
+                "Song"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rehearsal",
+                "Musician",
+                "Attendance"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "records",
+            "weak": true,
+            "type": "identifying"
+        }
+    ]
+}

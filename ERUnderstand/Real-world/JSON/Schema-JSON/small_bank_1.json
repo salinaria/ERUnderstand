@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "ACCOUNTS": {
+      "attributes": [
+        "custid",
+        "name"
+      ],
+      "primary_keys": [
+        "custid"
+      ],
+      "weak": false
+    },
+    "SAVINGS": {
+      "attributes": [
+        "custid",
+        "balance"
+      ],
+      "primary_keys": [
+        "custid"
+      ],
+      "weak": false
+    },
+    "CHECKING": {
+      "attributes": [
+        "custid",
+        "balance"
+      ],
+      "primary_keys": [
+        "custid"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "SAVINGS",
+        "ACCOUNTS"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "custid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CHECKING",
+        "ACCOUNTS"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "custid_2",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Gift": {
+            "attributes": [
+                "gift_id",
+                "description",
+                "value"
+            ],
+            "primary_keys": [
+                "gift_id"
+            ],
+            "weak": false
+        },
+        "Party": {
+            "attributes": [
+                "party_id",
+                "date",
+                "theme"
+            ],
+            "primary_keys": [
+                "party_id"
+            ],
+            "weak": false,
+            "derived": [
+                "age"
+            ]
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "name",
+                "rules"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "RSVP": {
+            "attributes": [
+                "rsvp_id",
+                "response",
+                "guest_id",
+                "party_id"
+            ],
+            "primary_keys": [
+                "rsvp_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "RSVP",
+                "Party"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Guest",
+                "Gift"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "brings",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Party"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "hosts",
+            "weak": false
+        }
+    ]
+}

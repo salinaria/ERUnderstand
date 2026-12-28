@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "weak": false
+        },
+        "Parent": {
+            "attributes": [
+                "parent_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "parent_id"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time",
+                "topic"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Teacher",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Parent",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "DiscussedIn",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Parent"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "Has",
+            "weak": false
+        }
+    ]
+}

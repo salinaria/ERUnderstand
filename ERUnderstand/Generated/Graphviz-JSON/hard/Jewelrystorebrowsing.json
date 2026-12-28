@@ -1,0 +1,207 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Jewelry_Piece": {
+            "attributes": [
+                "piece_id",
+                "description",
+                "material",
+                "price"
+            ],
+            "primary_keys": [
+                "piece_id"
+            ],
+            "derived": [
+                "estimated_value"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "delivery_address"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "OrderItem": {
+            "attributes": [
+                "order_id",
+                "piece_id",
+                "quantity",
+                "price"
+            ],
+            "primary_keys": [
+                "order_id",
+                "piece_id"
+            ],
+            "weak": true
+        },
+        "Supplier": {
+            "attributes": [
+                "supplier_id",
+                "name",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "supplier_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Discount": {
+            "attributes": [
+                "discount_code",
+                "percentage"
+            ],
+            "primary_keys": [
+                "discount_code"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "OrderItem",
+                "Jewelry_Piece"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "refers_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Jewelry_Piece",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Jewelry_Piece",
+                "Supplier"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "supplied_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "Discount",
+                "Jewelry_Piece"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "applies_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Discount"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        }
+    ]
+}

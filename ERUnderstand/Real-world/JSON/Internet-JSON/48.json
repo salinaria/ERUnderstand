@@ -1,0 +1,174 @@
+{
+    "entities": {
+        "Department": {
+            "attributes": [
+                "deptname",
+                "Office",
+                "deptCode"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "deptname"
+            ]
+        },
+        "Faculty": {
+            "attributes": [
+                "facID",
+                "First name",
+                "Last name",
+                "rank"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "studentID",
+                "first name",
+                "last name",
+                "Major"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "studentID"
+            ]
+        },
+        "Class": {
+            "attributes": [
+                "classNo",
+                "room",
+                "schedule"
+            ],
+            "composite": {
+                "classNo": [
+                    "courseNo",
+                    "section",
+                    "deptCode"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "classNo"
+            ]
+        },
+        "Textbook": {
+            "attributes": [
+                "title",
+                "publisher",
+                "year"
+            ],
+            "multivalued": [
+                "author"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Evaluation": {
+            "attributes": [
+                "date",
+                "rater",
+                "rating"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "date",
+                "rater"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "employs",
+            "entities": [
+                "Department",
+                "Faculty"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "chairs",
+            "entities": [
+                "Department",
+                "Faculty"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "hasMajor",
+            "entities": [
+                "Student",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "enroll",
+            "entities": [
+                "Student",
+                "Class"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Teaches",
+            "entities": [
+                "Faculty",
+                "Class"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "textUsed",
+            "entities": [
+                "Faculty",
+                "Class",
+                "Textbook"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "isRated",
+            "entities": [
+                "Faculty",
+                "Evaluation"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        }
+    ]
+}

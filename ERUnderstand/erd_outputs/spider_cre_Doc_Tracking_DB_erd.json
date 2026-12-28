@@ -1,0 +1,295 @@
+{
+  "entities": [
+    {
+      "name": "Ref_Document_Types",
+      "attributes": [
+        {
+          "name": "Document_Type_Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Document_Type_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Type_Description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Calendar",
+      "attributes": [
+        {
+          "name": "Calendar_Date",
+          "type": "time",
+          "primary_key": true
+        },
+        {
+          "name": "Day_Number",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Locations",
+      "attributes": [
+        {
+          "name": "Location_Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Location_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location_Description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "attributes": [
+        {
+          "name": "Role_Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Role_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Role_Description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "All_Documents",
+      "attributes": [
+        {
+          "name": "Document_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date_Stored",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "attributes": [
+        {
+          "name": "Employee_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Role_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Employee_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Gender_MFU",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date_of_Birth",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Document_Locations",
+      "attributes": [
+        {
+          "name": "Document_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Location_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date_in_Location_From",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Date_in_Locaton_To",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Documents_to_be_Destroyed",
+      "attributes": [
+        {
+          "name": "Document_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Destruction_Authorised_by_Employee_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Destroyed_by_Employee_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Planned_Destruction_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Actual_Destruction_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "All_Documents",
+      "source_key": "Date_Stored",
+      "target_entity": "Ref_Calendar",
+      "target_key": "Calendar_Date",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "All_Documents",
+      "source_key": "Document_Type_Code",
+      "target_entity": "Ref_Document_Types",
+      "target_key": "Document_Type_Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Employees",
+      "source_key": "Role_Code",
+      "target_entity": "Roles",
+      "target_key": "Role_Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Document_Locations",
+      "source_key": "Document_ID",
+      "target_entity": "All_Documents",
+      "target_key": "Document_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Document_Locations",
+      "source_key": "Date_in_Locaton_To",
+      "target_entity": "Ref_Calendar",
+      "target_key": "Calendar_Date",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Document_Locations",
+      "source_key": "Date_in_Location_From",
+      "target_entity": "Ref_Calendar",
+      "target_key": "Calendar_Date",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Document_Locations",
+      "source_key": "Location_Code",
+      "target_entity": "Ref_Locations",
+      "target_key": "Location_Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents_to_be_Destroyed",
+      "source_key": "Document_ID",
+      "target_entity": "All_Documents",
+      "target_key": "Document_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents_to_be_Destroyed",
+      "source_key": "Actual_Destruction_Date",
+      "target_entity": "Ref_Calendar",
+      "target_key": "Calendar_Date",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents_to_be_Destroyed",
+      "source_key": "Planned_Destruction_Date",
+      "target_entity": "Ref_Calendar",
+      "target_key": "Calendar_Date",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents_to_be_Destroyed",
+      "source_key": "Destruction_Authorised_by_Employee_ID",
+      "target_entity": "Employees",
+      "target_key": "Employee_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents_to_be_Destroyed",
+      "source_key": "Destroyed_by_Employee_ID",
+      "target_entity": "Employees",
+      "target_key": "Employee_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

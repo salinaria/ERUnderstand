@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patientNo",
+        "name",
+        "birthdate",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Nutritionist": {
+      "attributes": [
+        "nutritionistNo",
+        "employee_id",
+        "specialization"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Consultation": {
+      "attributes": [
+        "consultation#",
+        "date",
+        "time",
+        "notes"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "DietPlan": {
+      "attributes": [
+        "planNo",
+        "duration",
+        "goal"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Food": {
+      "attributes": [
+        "foodNo",
+        "name",
+        "calories_per_serving"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Consultation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "schedules",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Nutritionist",
+        "Consultation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "conducts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Consultation",
+        "DietPlan"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "DietPlan",
+        "Food"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "DietPlan"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "follows",
+      "weak": false
+    }
+  ]
+}

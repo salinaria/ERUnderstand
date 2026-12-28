@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "derived": [
+                "attendance_count"
+            ],
+            "weak": false
+        },
+        "Speaker": {
+            "attributes": [
+                "speaker_id",
+                "expertise"
+            ],
+            "primary_keys": [
+                "speaker_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Sermon": {
+            "attributes": [
+                "sermon_id",
+                "topic",
+                "duration"
+            ],
+            "primary_keys": [
+                "sermon_id"
+            ],
+            "weak": true
+        },
+        "Donation": {
+            "attributes": [
+                "donation_id",
+                "amount",
+                "date"
+            ],
+            "primary_keys": [
+                "donation_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participant",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Speaker",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Hosts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Speaker",
+                "Sermon",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Delivers",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Participant",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Contributes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Event",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Supports",
+            "weak": true
+        }
+    ]
+}

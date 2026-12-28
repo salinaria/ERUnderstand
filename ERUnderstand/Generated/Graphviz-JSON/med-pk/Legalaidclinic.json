@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "Client": {
+      "attributes": [
+        "clientID",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "clientID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Case": {
+      "attributes": [
+        "case#",
+        "case_type",
+        "open_date",
+        "close_date",
+        "status"
+      ],
+      "primary_keys": [
+        "case#"
+      ],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Lawyer": {
+      "attributes": [
+        "lawyerID",
+        "name",
+        "specialization",
+        "bar_number"
+      ],
+      "primary_keys": [
+        "lawyerID"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Document": {
+      "attributes": [
+        "document_no",
+        "file_name",
+        "upload_date",
+        "case_id"
+      ],
+      "primary_keys": [
+        "document_no"
+      ],
+      "weak": true
+    },
+    "Appointment": {
+      "attributes": [
+        "appointment#",
+        "date_time",
+        "location",
+        "lawyer_id",
+        "client_id"
+      ],
+      "primary_keys": [
+        "appointment#"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Client",
+        "Case"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has_case",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lawyer",
+        "Case"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "manages",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Case",
+        "Document"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Lawyer",
+        "Appointment",
+        "Client"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "schedules",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "Resident": {
+      "attributes": [
+        "residentNo",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "residentNo"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Meeting": {
+      "attributes": [
+        "meeting_no",
+        "date",
+        "time",
+        "location",
+        "agenda"
+      ],
+      "primary_keys": [
+        "meeting_no"
+      ],
+      "weak": false
+    },
+    "Incident": {
+      "attributes": [
+        "incident_no",
+        "date",
+        "time",
+        "location",
+        "description",
+        "status"
+      ],
+      "primary_keys": [
+        "incident_no"
+      ],
+      "derived": [
+        "response_time"
+      ],
+      "weak": false
+    },
+    "Suspect": {
+      "attributes": [
+        "suspect_no",
+        "name",
+        "description",
+        "known_alias"
+      ],
+      "primary_keys": [
+        "suspect_no"
+      ],
+      "multivalued": [
+        "known_alias"
+      ],
+      "weak": true
+    },
+    "Officer": {
+      "attributes": [
+        "officer#",
+        "badge_number",
+        "name",
+        "rank",
+        "precinct"
+      ],
+      "primary_keys": [
+        "officer#"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Resident",
+        "Meeting"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Resident",
+        "Incident"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "reports",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Incident",
+        "Suspect"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "involved_in",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Officer",
+        "Incident"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "investigates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Officer",
+        "Resident",
+        "Incident"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "assesses",
+      "weak": false
+    }
+  ]
+}

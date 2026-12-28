@@ -1,0 +1,380 @@
+{
+  "entities": {
+    "classroom": {
+      "attributes": [
+        "building",
+        "room_number",
+        "capacity"
+      ],
+      "primary_keys": [
+        "building"
+      ],
+      "weak": false
+    },
+    "department": {
+      "attributes": [
+        "dept_name",
+        "building",
+        "budget"
+      ],
+      "primary_keys": [
+        "dept_name"
+      ],
+      "weak": false
+    },
+    "course": {
+      "attributes": [
+        "course_id",
+        "title",
+        "dept_name",
+        "credits"
+      ],
+      "primary_keys": [
+        "course_id"
+      ],
+      "weak": false
+    },
+    "instructor": {
+      "attributes": [
+        "ID",
+        "name",
+        "dept_name",
+        "salary"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "section": {
+      "attributes": [
+        "course_id",
+        "sec_id",
+        "semester",
+        "year",
+        "building",
+        "room_number",
+        "time_slot_id"
+      ],
+      "primary_keys": [
+        "course_id"
+      ],
+      "weak": false
+    },
+    "teaches": {
+      "attributes": [
+        "ID",
+        "course_id",
+        "sec_id",
+        "semester",
+        "year"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "student": {
+      "attributes": [
+        "ID",
+        "name",
+        "dept_name",
+        "tot_cred"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "takes": {
+      "attributes": [
+        "ID",
+        "course_id",
+        "sec_id",
+        "semester",
+        "year",
+        "grade"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "advisor": {
+      "attributes": [
+        "s_ID",
+        "i_ID"
+      ],
+      "primary_keys": [
+        "s_ID"
+      ],
+      "weak": false
+    },
+    "time_slot": {
+      "attributes": [
+        "time_slot_id",
+        "day",
+        "start_hr",
+        "start_min",
+        "end_hr",
+        "end_min"
+      ],
+      "primary_keys": [
+        "time_slot_id"
+      ],
+      "weak": false
+    },
+    "prereq": {
+      "attributes": [
+        "course_id",
+        "prereq_id"
+      ],
+      "primary_keys": [
+        "course_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "course",
+        "department"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dept_name",
+      "weak": false
+    },
+    {
+      "entities": [
+        "instructor",
+        "department"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dept_name_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "section",
+        "classroom"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "building",
+      "weak": false
+    },
+    {
+      "entities": [
+        "section",
+        "classroom"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "room_number",
+      "weak": false
+    },
+    {
+      "entities": [
+        "section",
+        "course"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "course_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "teaches",
+        "instructor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "teaches",
+        "section"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "course_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "teaches",
+        "section"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "sec_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "teaches",
+        "section"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "semester",
+      "weak": false
+    },
+    {
+      "entities": [
+        "teaches",
+        "section"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "year",
+      "weak": false
+    },
+    {
+      "entities": [
+        "student",
+        "department"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dept_name_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "takes",
+        "student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "takes",
+        "section"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "course_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "takes",
+        "section"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "sec_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "takes",
+        "section"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "semester_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "takes",
+        "section"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "year_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "advisor",
+        "student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "s_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "advisor",
+        "instructor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "i_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "prereq",
+        "course"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "prereq_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "prereq",
+        "course"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "course_id_4",
+      "weak": false
+    }
+  ]
+}

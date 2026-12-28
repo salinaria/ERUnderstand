@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employee_no",
+        "name",
+        "address"
+      ],
+      "primary_keys": [
+        "employee_no"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "RemoteWorkAgreement": {
+      "attributes": [
+        "agreementID",
+        "start_date",
+        "end_date",
+        "employee_id"
+      ],
+      "primary_keys": [
+        "agreementID"
+      ],
+      "weak": true
+    },
+    "Technology": {
+      "attributes": [
+        "technology#",
+        "name",
+        "version"
+      ],
+      "primary_keys": [
+        "technology#"
+      ],
+      "multivalued": [
+        "compatible_os"
+      ],
+      "weak": false
+    },
+    "Workspace": {
+      "attributes": [
+        "workspaceID",
+        "location",
+        "setup_type"
+      ],
+      "primary_keys": [
+        "workspaceID"
+      ],
+      "weak": false
+    },
+    "PerformanceReview": {
+      "attributes": [
+        "review_no",
+        "review_date",
+        "rating",
+        "employee_id"
+      ],
+      "primary_keys": [
+        "review_no"
+      ],
+      "derived": [
+        "time_since_last_review"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "RemoteWorkAgreement"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "Technology"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Workspace"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "utilizes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PerformanceReview",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "conducts",
+      "weak": true
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "entities": [
+    {
+      "name": "continents",
+      "attributes": [
+        {
+          "name": "ContId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Continent",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "countries",
+      "attributes": [
+        {
+          "name": "CountryId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "CountryName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Continent",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "car_makers",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Maker",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "FullName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "model_list",
+      "attributes": [
+        {
+          "name": "ModelId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Maker",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Model",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "car_names",
+      "attributes": [
+        {
+          "name": "MakeId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Model",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Make",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "cars_data",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "MPG",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Cylinders",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Edispl",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Horsepower",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Weight",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Accelerate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "countries",
+      "source_key": "Continent",
+      "target_entity": "continents",
+      "target_key": "ContId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "car_makers",
+      "source_key": "Country",
+      "target_entity": "countries",
+      "target_key": "CountryId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "model_list",
+      "source_key": "Maker",
+      "target_entity": "car_makers",
+      "target_key": "Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "car_names",
+      "source_key": "Model",
+      "target_entity": "model_list",
+      "target_key": "Model",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "cars_data",
+      "source_key": "Id",
+      "target_entity": "car_names",
+      "target_key": "MakeId",
+      "type": "foreign_key"
+    }
+  ]
+}

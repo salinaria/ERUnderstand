@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "candidate": {
+      "attributes": [
+        "Candidate_ID",
+        "People_ID",
+        "Poll_Source",
+        "Date",
+        "Support_rate",
+        "Consider_rate",
+        "Oppose_rate",
+        "Unsure_rate"
+      ],
+      "primary_keys": [
+        "Candidate_ID"
+      ],
+      "weak": false
+    },
+    "people": {
+      "attributes": [
+        "People_ID",
+        "Sex",
+        "Name",
+        "Date_of_Birth",
+        "Height",
+        "Weight"
+      ],
+      "primary_keys": [
+        "People_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "candidate",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "People_ID",
+      "weak": false
+    }
+  ]
+}

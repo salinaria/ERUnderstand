@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "buildings": {
+      "attributes": [
+        "id",
+        "name",
+        "City",
+        "Height",
+        "Stories",
+        "Status"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "Companies": {
+      "attributes": [
+        "id",
+        "name",
+        "Headquarters",
+        "Industry",
+        "Sales_billion",
+        "Profits_billion",
+        "Assets_billion",
+        "Market_Value_billion"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "Office_locations": {
+      "attributes": [
+        "building_id",
+        "company_id",
+        "move_in_year"
+      ],
+      "primary_keys": [
+        "building_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Office_locations",
+        "Companies"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "company_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Office_locations",
+        "buildings"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "building_id",
+      "weak": false
+    }
+  ]
+}

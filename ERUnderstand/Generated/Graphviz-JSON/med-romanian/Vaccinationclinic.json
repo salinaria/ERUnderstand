@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Vaccin": {
+            "attributes": [
+                "id_vaccin",
+                "nume",
+                "producator",
+                "doza"
+            ],
+            "primary_keys": [
+                "id_vaccin"
+            ],
+            "weak": false
+        },
+        "Programare": {
+            "attributes": [
+                "id_programare",
+                "data",
+                "ora",
+                "status"
+            ],
+            "primary_keys": [
+                "id_programare"
+            ],
+            "derived": [
+                "varsta"
+            ],
+            "weak": true
+        },
+        "LucratorSanitar": {
+            "attributes": [
+                "id_lucrator",
+                "nume",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_lucrator"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locatie",
+                "nume",
+                "adresa",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_locatie"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "programeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Vaccin"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "administreaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "LucratorSanitar",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are_loc_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Vaccin",
+                "LucratorSanitar"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "primeste",
+            "weak": true
+        }
+    ]
+}

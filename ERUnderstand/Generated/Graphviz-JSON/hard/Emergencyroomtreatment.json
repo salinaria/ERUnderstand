@@ -1,0 +1,210 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "gender",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "MedicalRecord": {
+            "attributes": [
+                "record_id",
+                "date_created",
+                "description",
+                "patient_id"
+            ],
+            "primary_keys": [
+                "record_id"
+            ],
+            "weak": true
+        },
+        "Staff": {
+            "attributes": [
+                "staff_id",
+                "name",
+                "role",
+                "department"
+            ],
+            "primary_keys": [
+                "staff_id"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "specialization",
+                "staff_id"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "derived": [
+                "years_of_experience"
+            ],
+            "weak": true
+        },
+        "Nurse": {
+            "attributes": [
+                "nurse_id",
+                "rank",
+                "staff_id"
+            ],
+            "primary_keys": [
+                "nurse_id"
+            ],
+            "weak": true
+        },
+        "Treatment": {
+            "attributes": [
+                "treatment_id",
+                "treatment_name",
+                "description"
+            ],
+            "primary_keys": [
+                "treatment_id"
+            ],
+            "weak": false
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "medication_name",
+                "dosage"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Diagnosis": {
+            "attributes": [
+                "diagnosis_id",
+                "diagnosis_name",
+                "description",
+                "severity"
+            ],
+            "primary_keys": [
+                "diagnosis_id"
+            ],
+            "weak": false
+        },
+        "Symptom": {
+            "attributes": [
+                "symptom_id",
+                "symptom_name",
+                "description"
+            ],
+            "primary_keys": [
+                "symptom_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "MedicalRecord"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Diagnosis"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Staff",
+                "Patient"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "treats",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Symptom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "exhibits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Diagnosis",
+                "Symptom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "presents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Staff",
+                "Treatment",
+                "Patient"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "administers",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Treatment",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Doctor",
+                "Nurse"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Staff"
+        }
+    ]
+}

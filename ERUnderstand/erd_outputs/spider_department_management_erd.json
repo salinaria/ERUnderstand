@@ -1,0 +1,100 @@
+{
+  "entities": [
+    {
+      "name": "department",
+      "attributes": [
+        {
+          "name": "Department_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Creation",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Ranking",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Budget_in_Billions",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Num_Employees",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "head",
+      "attributes": [
+        {
+          "name": "head_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "born_state",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "management",
+      "attributes": [
+        {
+          "name": "department_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "head_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "temporary_acting",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "management",
+      "source_key": "head_ID",
+      "target_entity": "head",
+      "target_key": "head_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "management",
+      "source_key": "department_ID",
+      "target_entity": "department",
+      "target_key": "Department_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

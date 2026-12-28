@@ -1,0 +1,3079 @@
+{
+  "entities": [
+    {
+      "name": "BusinessEntity",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Person",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "PersonType",
+          "type": "char(2)",
+          "primary_key": false
+        },
+        {
+          "name": "Title",
+          "type": "varchar(8)",
+          "primary_key": false
+        },
+        {
+          "name": "Suffix",
+          "type": "varchar(10)",
+          "primary_key": false
+        },
+        {
+          "name": "EmailPromotion",
+          "type": "INT NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "AdditionalContactInfo",
+          "type": "XML",
+          "primary_key": false
+        },
+        {
+          "name": "Demographics",
+          "type": "XML",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "StateProvince",
+      "attributes": [
+        {
+          "name": "StateProvinceID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "StateProvinceCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "CountryRegionCode",
+          "type": "varchar(3)",
+          "primary_key": false
+        },
+        {
+          "name": "TerritoryID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Address",
+      "attributes": [
+        {
+          "name": "AddressID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "AddressLine1",
+          "type": "varchar(60)",
+          "primary_key": false
+        },
+        {
+          "name": "AddressLine2",
+          "type": "varchar(60)",
+          "primary_key": false
+        },
+        {
+          "name": "City",
+          "type": "varchar(30)",
+          "primary_key": false
+        },
+        {
+          "name": "StateProvinceID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "PostalCode",
+          "type": "varchar(15)",
+          "primary_key": false
+        },
+        {
+          "name": "SpatialLocation",
+          "type": "bytea",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "AddressType",
+      "attributes": [
+        {
+          "name": "AddressTypeID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "BusinessEntityAddress",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "AddressID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "AddressTypeID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ContactType",
+      "attributes": [
+        {
+          "name": "ContactTypeID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "BusinessEntityContact",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "PersonID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ContactTypeID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "EmailAddress",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "EmailAddressID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "EmailAddress",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Password",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "PasswordHash",
+          "type": "VARCHAR(128)",
+          "primary_key": false
+        },
+        {
+          "name": "PasswordSalt",
+          "type": "VARCHAR(10)",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "PhoneNumberType",
+      "attributes": [
+        {
+          "name": "PhoneNumberTypeID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "PersonPhone",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "PhoneNumberTypeID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "CountryRegion",
+      "attributes": [
+        {
+          "name": "CountryRegionCode",
+          "type": "varchar(3)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Department",
+      "attributes": [
+        {
+          "name": "DepartmentID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Employee",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "NationalIDNumber",
+          "type": "varchar(15)",
+          "primary_key": false
+        },
+        {
+          "name": "LoginID",
+          "type": "varchar(256)",
+          "primary_key": false
+        },
+        {
+          "name": "Org",
+          "type": "varchar",
+          "primary_key": false
+        },
+        {
+          "name": "OrganizationLevel",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "JobTitle",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "BirthDate",
+          "type": "DATE",
+          "primary_key": false
+        },
+        {
+          "name": "MaritalStatus",
+          "type": "char(1)",
+          "primary_key": false
+        },
+        {
+          "name": "Gender",
+          "type": "char(1)",
+          "primary_key": false
+        },
+        {
+          "name": "HireDate",
+          "type": "DATE",
+          "primary_key": false
+        },
+        {
+          "name": "VacationHours",
+          "type": "smallint NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "SickLeaveHours",
+          "type": "smallint NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "EmployeeDepartmentHistory",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "DepartmentID",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "ShiftID",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "StartDate",
+          "type": "DATE",
+          "primary_key": false
+        },
+        {
+          "name": "EndDate",
+          "type": "DATE",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "EmployeePayHistory",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "RateChangeDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "Rate",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "PayFrequency",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "JobCandidate",
+      "attributes": [
+        {
+          "name": "JobCandidateID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "Resume",
+          "type": "XML",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Shift",
+      "attributes": [
+        {
+          "name": "ShiftID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "StartTime",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "EndTime",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "BillOfMaterials",
+      "attributes": [
+        {
+          "name": "BillOfMaterialsID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ProductAssemblyID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ComponentID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "StartDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "EndDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "UnitMeasureCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "BOMLevel",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "PerAssemblyQty",
+          "type": "decimal(8",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Culture",
+      "attributes": [
+        {
+          "name": "CultureID",
+          "type": "char(6)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Document",
+      "attributes": [
+        {
+          "name": "Doc",
+          "type": "varchar",
+          "primary_key": false
+        },
+        {
+          "name": "DocumentLevel",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "Title",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "Owner",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "FileName",
+          "type": "varchar(400)",
+          "primary_key": false
+        },
+        {
+          "name": "FileExtension",
+          "type": "varchar(8)",
+          "primary_key": false
+        },
+        {
+          "name": "Revision",
+          "type": "char(5)",
+          "primary_key": false
+        },
+        {
+          "name": "ChangeNumber",
+          "type": "INT NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "Status",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "DocumentSummary",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Document",
+          "type": "bytea",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL UNIQUE CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductCategory",
+      "attributes": [
+        {
+          "name": "ProductCategoryID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductSubcategory",
+      "attributes": [
+        {
+          "name": "ProductSubcategoryID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ProductCategoryID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductModel",
+      "attributes": [
+        {
+          "name": "ProductModelID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "CatalogDescription",
+          "type": "XML",
+          "primary_key": false
+        },
+        {
+          "name": "Instructions",
+          "type": "XML",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "attributes": [
+        {
+          "name": "ProductID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ProductNumber",
+          "type": "varchar(25)",
+          "primary_key": false
+        },
+        {
+          "name": "Color",
+          "type": "varchar(15)",
+          "primary_key": false
+        },
+        {
+          "name": "SafetyStockLevel",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "ReorderPoint",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "StandardCost",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ListPrice",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "Size",
+          "type": "varchar(5)",
+          "primary_key": false
+        },
+        {
+          "name": "SizeUnitMeasureCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "WeightUnitMeasureCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "Weight",
+          "type": "decimal(8",
+          "primary_key": false
+        },
+        {
+          "name": "DaysToManufacture",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ProductLine",
+          "type": "char(2)",
+          "primary_key": false
+        },
+        {
+          "name": "Class",
+          "type": "char(2)",
+          "primary_key": false
+        },
+        {
+          "name": "Style",
+          "type": "char(2)",
+          "primary_key": false
+        },
+        {
+          "name": "ProductSubcategoryID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ProductModelID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "SellStartDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "SellEndDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "DiscontinuedDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductCostHistory",
+      "attributes": [
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "StartDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "EndDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "StandardCost",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductDescription",
+      "attributes": [
+        {
+          "name": "ProductDescriptionID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "Description",
+          "type": "varchar(400)",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductDocument",
+      "attributes": [
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "Doc",
+          "type": "varchar",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Location",
+      "attributes": [
+        {
+          "name": "LocationID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "CostRate",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "Availability",
+          "type": "decimal(8",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductInventory",
+      "attributes": [
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "LocationID",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "Shelf",
+          "type": "varchar(10)",
+          "primary_key": false
+        },
+        {
+          "name": "Bin",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "Quantity",
+          "type": "smallint NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductListPriceHistory",
+      "attributes": [
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "StartDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "EndDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "ListPrice",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Illustration",
+      "attributes": [
+        {
+          "name": "IllustrationID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "Diagram",
+          "type": "XML",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductModelIllustration",
+      "attributes": [
+        {
+          "name": "ProductModelID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "IllustrationID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductModelProductDescriptionCulture",
+      "attributes": [
+        {
+          "name": "ProductModelID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ProductDescriptionID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "CultureID",
+          "type": "char(6)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductPhoto",
+      "attributes": [
+        {
+          "name": "ProductPhotoID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ThumbNailPhoto",
+          "type": "bytea",
+          "primary_key": false
+        },
+        {
+          "name": "ThumbnailPhotoFileName",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "LargePhoto",
+          "type": "bytea",
+          "primary_key": false
+        },
+        {
+          "name": "LargePhotoFileName",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductProductPhoto",
+      "attributes": [
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ProductPhotoID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductReview",
+      "attributes": [
+        {
+          "name": "ProductReviewID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ReviewDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "EmailAddress",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "Rating",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "Comments",
+          "type": "varchar(3850)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ScrapReason",
+      "attributes": [
+        {
+          "name": "ScrapReasonID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "TransactionHistory",
+      "attributes": [
+        {
+          "name": "TransactionID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ReferenceOrderID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ReferenceOrderLineID",
+          "type": "INT NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "TransactionDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "TransactionType",
+          "type": "char(1)",
+          "primary_key": false
+        },
+        {
+          "name": "Quantity",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ActualCost",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "TransactionHistoryArchive",
+      "attributes": [
+        {
+          "name": "TransactionID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ReferenceOrderID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ReferenceOrderLineID",
+          "type": "INT NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "TransactionDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "TransactionType",
+          "type": "char(1)",
+          "primary_key": false
+        },
+        {
+          "name": "Quantity",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ActualCost",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "UnitMeasure",
+      "attributes": [
+        {
+          "name": "UnitMeasureCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "WorkOrder",
+      "attributes": [
+        {
+          "name": "WorkOrderID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "OrderQty",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "StockedQty",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ScrappedQty",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "StartDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "EndDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "DueDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "ScrapReasonID",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "WorkOrderRouting",
+      "attributes": [
+        {
+          "name": "WorkOrderID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "OperationSequence",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "LocationID",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "ScheduledStartDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "ScheduledEndDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "ActualStartDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "ActualEndDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "ActualResourceHrs",
+          "type": "decimal(9",
+          "primary_key": false
+        },
+        {
+          "name": "PlannedCost",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ActualCost",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductVendor",
+      "attributes": [
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "AverageLeadTime",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "StandardPrice",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "LastReceiptCost",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "LastReceiptDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "MinOrderQty",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "MaxOrderQty",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "OnOrderQty",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "UnitMeasureCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "PurchaseOrderDetail",
+      "attributes": [
+        {
+          "name": "PurchaseOrderID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "PurchaseOrderDetailID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "DueDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "OrderQty",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "UnitPrice",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "LineTotal",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ReceivedQty",
+          "type": "decimal(8",
+          "primary_key": false
+        },
+        {
+          "name": "RejectedQty",
+          "type": "decimal(8",
+          "primary_key": false
+        },
+        {
+          "name": "StockedQty",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "PurchaseOrderHeader",
+      "attributes": [
+        {
+          "name": "PurchaseOrderID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "RevisionNumber",
+          "type": "smallint NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "Status",
+          "type": "smallint NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "EmployeeID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "VendorID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ShipMethodID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "OrderDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ShipDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "SubTotal",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "TaxAmt",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "Freight",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "TotalDue",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ShipMethod",
+      "attributes": [
+        {
+          "name": "ShipMethodID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ShipBase",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ShipRate",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Vendor",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "CreditRating",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "PurchasingWebServiceURL",
+          "type": "varchar(1024)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "CountryRegionCurrency",
+      "attributes": [
+        {
+          "name": "CountryRegionCode",
+          "type": "varchar(3)",
+          "primary_key": false
+        },
+        {
+          "name": "CurrencyCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "CreditCard",
+      "attributes": [
+        {
+          "name": "CreditCardID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "CardType",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "CardNumber",
+          "type": "varchar(25)",
+          "primary_key": false
+        },
+        {
+          "name": "ExpMonth",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "ExpYear",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Currency",
+      "attributes": [
+        {
+          "name": "CurrencyCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "CurrencyRate",
+      "attributes": [
+        {
+          "name": "CurrencyRateID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "CurrencyRateDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "FromCurrencyCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "ToCurrencyCode",
+          "type": "char(3)",
+          "primary_key": false
+        },
+        {
+          "name": "AverageRate",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "EndOfDayRate",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer",
+      "attributes": [
+        {
+          "name": "CustomerID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "PersonID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "StoreID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "TerritoryID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "AccountNumber",
+          "type": "VARCHAR",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "PersonCreditCard",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "CreditCardID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SalesOrderDetail",
+      "attributes": [
+        {
+          "name": "SalesOrderID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "SalesOrderDetailID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "CarrierTrackingNumber",
+          "type": "varchar(25)",
+          "primary_key": false
+        },
+        {
+          "name": "OrderQty",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "SpecialOfferID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "UnitPrice",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "UnitPriceDiscount",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "LineTotal",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SalesOrderHeader",
+      "attributes": [
+        {
+          "name": "SalesOrderID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "RevisionNumber",
+          "type": "smallint NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "OrderDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "DueDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "ShipDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "Status",
+          "type": "smallint NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "SalesOrderNumber",
+          "type": "VARCHAR(23)",
+          "primary_key": false
+        },
+        {
+          "name": "CustomerID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "SalesPersonID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "TerritoryID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "BillToAddressID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ShipToAddressID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ShipMethodID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "CreditCardID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "CreditCardApprovalCode",
+          "type": "varchar(15)",
+          "primary_key": false
+        },
+        {
+          "name": "CurrencyRateID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "SubTotal",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "TaxAmt",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "Freight",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "TotalDue",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "Comment",
+          "type": "varchar(128)",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SalesOrderHeaderSalesReason",
+      "attributes": [
+        {
+          "name": "SalesOrderID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "SalesReasonID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SalesPerson",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "TerritoryID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "SalesQuota",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "Bonus",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "CommissionPct",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "SalesYTD",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "SalesLastYear",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SalesPersonQuotaHistory",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "QuotaDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "SalesQuota",
+          "type": "numeric",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SalesReason",
+      "attributes": [
+        {
+          "name": "SalesReasonID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SalesTaxRate",
+      "attributes": [
+        {
+          "name": "SalesTaxRateID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "StateProvinceID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "TaxType",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "TaxRate",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SalesTerritory",
+      "attributes": [
+        {
+          "name": "TerritoryID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "CountryRegionCode",
+          "type": "varchar(3)",
+          "primary_key": false
+        },
+        {
+          "name": "group",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "SalesYTD",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "SalesLastYear",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "CostYTD",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "CostLastYear",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SalesTerritoryHistory",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "TerritoryID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "StartDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "EndDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ShoppingCartItem",
+      "attributes": [
+        {
+          "name": "ShoppingCartItemID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "ShoppingCartID",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "Quantity",
+          "type": "INT NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "DateCreated",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SpecialOffer",
+      "attributes": [
+        {
+          "name": "SpecialOfferID",
+          "type": "SERIAL",
+          "primary_key": false
+        },
+        {
+          "name": "Description",
+          "type": "varchar(255)",
+          "primary_key": false
+        },
+        {
+          "name": "DiscountPct",
+          "type": "numeric NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "Category",
+          "type": "varchar(50)",
+          "primary_key": false
+        },
+        {
+          "name": "StartDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "EndDate",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "MinQty",
+          "type": "INT NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "MaxQty",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SpecialOfferProduct",
+      "attributes": [
+        {
+          "name": "SpecialOfferID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "ProductID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Store",
+      "attributes": [
+        {
+          "name": "BusinessEntityID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "SalesPersonID",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "Demographics",
+          "type": "XML",
+          "primary_key": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid NOT NULL CONSTRAINT",
+          "primary_key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "type": "TIMESTAMP NOT NULL CONSTRAINT",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Address",
+      "source_key": "StateProvinceID",
+      "target_entity": "StateProvince",
+      "target_key": "StateProvinceID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "BillOfMaterials",
+      "source_key": "ProductAssemblyID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "BillOfMaterials",
+      "source_key": "ComponentID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "BillOfMaterials",
+      "source_key": "UnitMeasureCode",
+      "target_entity": "UnitMeasure",
+      "target_key": "UnitMeasureCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "BusinessEntityAddress",
+      "source_key": "AddressID",
+      "target_entity": "Address",
+      "target_key": "AddressID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "BusinessEntityAddress",
+      "source_key": "AddressTypeID",
+      "target_entity": "AddressType",
+      "target_key": "AddressTypeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "BusinessEntityAddress",
+      "source_key": "BusinessEntityID",
+      "target_entity": "BusinessEntity",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "BusinessEntityContact",
+      "source_key": "PersonID",
+      "target_entity": "Person",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "BusinessEntityContact",
+      "source_key": "ContactTypeID",
+      "target_entity": "ContactType",
+      "target_key": "ContactTypeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "BusinessEntityContact",
+      "source_key": "BusinessEntityID",
+      "target_entity": "BusinessEntity",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "CountryRegionCurrency",
+      "source_key": "CountryRegionCode",
+      "target_entity": "CountryRegion",
+      "target_key": "CountryRegionCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "CountryRegionCurrency",
+      "source_key": "CurrencyCode",
+      "target_entity": "Currency",
+      "target_key": "CurrencyCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "CurrencyRate",
+      "source_key": "FromCurrencyCode",
+      "target_entity": "Currency",
+      "target_key": "CurrencyCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "CurrencyRate",
+      "source_key": "ToCurrencyCode",
+      "target_entity": "Currency",
+      "target_key": "CurrencyCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer",
+      "source_key": "PersonID",
+      "target_entity": "Person",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer",
+      "source_key": "StoreID",
+      "target_entity": "Store",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer",
+      "source_key": "TerritoryID",
+      "target_entity": "SalesTerritory",
+      "target_key": "TerritoryID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Document",
+      "source_key": "Owner",
+      "target_entity": "Employee",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "EmailAddress",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Person",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Employee",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Person",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "EmployeeDepartmentHistory",
+      "source_key": "DepartmentID",
+      "target_entity": "Department",
+      "target_key": "DepartmentID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "EmployeeDepartmentHistory",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Employee",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "EmployeeDepartmentHistory",
+      "source_key": "ShiftID",
+      "target_entity": "Shift",
+      "target_key": "ShiftID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "EmployeePayHistory",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Employee",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "JobCandidate",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Employee",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Password",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Person",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Person",
+      "source_key": "BusinessEntityID",
+      "target_entity": "BusinessEntity",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PersonCreditCard",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Person",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PersonCreditCard",
+      "source_key": "CreditCardID",
+      "target_entity": "CreditCard",
+      "target_key": "CreditCardID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PersonPhone",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Person",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PersonPhone",
+      "source_key": "PhoneNumberTypeID",
+      "target_entity": "PhoneNumberType",
+      "target_key": "PhoneNumberTypeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Product",
+      "source_key": "SizeUnitMeasureCode",
+      "target_entity": "UnitMeasure",
+      "target_key": "UnitMeasureCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Product",
+      "source_key": "WeightUnitMeasureCode",
+      "target_entity": "UnitMeasure",
+      "target_key": "UnitMeasureCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Product",
+      "source_key": "ProductModelID",
+      "target_entity": "ProductModel",
+      "target_key": "ProductModelID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Product",
+      "source_key": "ProductSubcategoryID",
+      "target_entity": "ProductSubcategory",
+      "target_key": "ProductSubcategoryID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductCostHistory",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductDocument",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductDocument",
+      "source_key": "DocumentNode",
+      "target_entity": "Document",
+      "target_key": "DocumentNode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductInventory",
+      "source_key": "LocationID",
+      "target_entity": "Location",
+      "target_key": "LocationID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductInventory",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductListPriceHistory",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductModelIllustration",
+      "source_key": "ProductModelID",
+      "target_entity": "ProductModel",
+      "target_key": "ProductModelID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductModelIllustration",
+      "source_key": "IllustrationID",
+      "target_entity": "Illustration",
+      "target_key": "IllustrationID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductModelProductDescriptionCulture",
+      "source_key": "ProductDescriptionID",
+      "target_entity": "ProductDescription",
+      "target_key": "ProductDescriptionID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductModelProductDescriptionCulture",
+      "source_key": "CultureID",
+      "target_entity": "Culture",
+      "target_key": "CultureID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductModelProductDescriptionCulture",
+      "source_key": "ProductModelID",
+      "target_entity": "ProductModel",
+      "target_key": "ProductModelID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductProductPhoto",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductProductPhoto",
+      "source_key": "ProductPhotoID",
+      "target_entity": "ProductPhoto",
+      "target_key": "ProductPhotoID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductReview",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductSubcategory",
+      "source_key": "ProductCategoryID",
+      "target_entity": "ProductCategory",
+      "target_key": "ProductCategoryID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductVendor",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductVendor",
+      "source_key": "UnitMeasureCode",
+      "target_entity": "UnitMeasure",
+      "target_key": "UnitMeasureCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ProductVendor",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Vendor",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PurchaseOrderDetail",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PurchaseOrderDetail",
+      "source_key": "PurchaseOrderID",
+      "target_entity": "PurchaseOrderHeader",
+      "target_key": "PurchaseOrderID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PurchaseOrderHeader",
+      "source_key": "EmployeeID",
+      "target_entity": "Employee",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PurchaseOrderHeader",
+      "source_key": "VendorID",
+      "target_entity": "Vendor",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PurchaseOrderHeader",
+      "source_key": "ShipMethodID",
+      "target_entity": "ShipMethod",
+      "target_key": "ShipMethodID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderDetail",
+      "source_key": "SalesOrderID",
+      "target_entity": "SalesOrderHeader",
+      "target_key": "SalesOrderID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeader",
+      "source_key": "BillToAddressID",
+      "target_entity": "Address",
+      "target_key": "AddressID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeader",
+      "source_key": "ShipToAddressID",
+      "target_entity": "Address",
+      "target_key": "AddressID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeader",
+      "source_key": "CreditCardID",
+      "target_entity": "CreditCard",
+      "target_key": "CreditCardID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeader",
+      "source_key": "CurrencyRateID",
+      "target_entity": "CurrencyRate",
+      "target_key": "CurrencyRateID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeader",
+      "source_key": "CustomerID",
+      "target_entity": "Customer",
+      "target_key": "CustomerID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeader",
+      "source_key": "SalesPersonID",
+      "target_entity": "SalesPerson",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeader",
+      "source_key": "ShipMethodID",
+      "target_entity": "ShipMethod",
+      "target_key": "ShipMethodID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeader",
+      "source_key": "TerritoryID",
+      "target_entity": "SalesTerritory",
+      "target_key": "TerritoryID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeaderSalesReason",
+      "source_key": "SalesReasonID",
+      "target_entity": "SalesReason",
+      "target_key": "SalesReasonID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesOrderHeaderSalesReason",
+      "source_key": "SalesOrderID",
+      "target_entity": "SalesOrderHeader",
+      "target_key": "SalesOrderID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesPerson",
+      "source_key": "BusinessEntityID",
+      "target_entity": "Employee",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesPerson",
+      "source_key": "TerritoryID",
+      "target_entity": "SalesTerritory",
+      "target_key": "TerritoryID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesPersonQuotaHistory",
+      "source_key": "BusinessEntityID",
+      "target_entity": "SalesPerson",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesTaxRate",
+      "source_key": "StateProvinceID",
+      "target_entity": "StateProvince",
+      "target_key": "StateProvinceID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesTerritory",
+      "source_key": "CountryRegionCode",
+      "target_entity": "CountryRegion",
+      "target_key": "CountryRegionCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesTerritoryHistory",
+      "source_key": "BusinessEntityID",
+      "target_entity": "SalesPerson",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SalesTerritoryHistory",
+      "source_key": "TerritoryID",
+      "target_entity": "SalesTerritory",
+      "target_key": "TerritoryID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ShoppingCartItem",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SpecialOfferProduct",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SpecialOfferProduct",
+      "source_key": "SpecialOfferID",
+      "target_entity": "SpecialOffer",
+      "target_key": "SpecialOfferID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "StateProvince",
+      "source_key": "CountryRegionCode",
+      "target_entity": "CountryRegion",
+      "target_key": "CountryRegionCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "StateProvince",
+      "source_key": "TerritoryID",
+      "target_entity": "SalesTerritory",
+      "target_key": "TerritoryID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Store",
+      "source_key": "BusinessEntityID",
+      "target_entity": "BusinessEntity",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Store",
+      "source_key": "SalesPersonID",
+      "target_entity": "SalesPerson",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "TransactionHistory",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Vendor",
+      "source_key": "BusinessEntityID",
+      "target_entity": "BusinessEntity",
+      "target_key": "BusinessEntityID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "WorkOrder",
+      "source_key": "ProductID",
+      "target_entity": "Product",
+      "target_key": "ProductID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "WorkOrder",
+      "source_key": "ScrapReasonID",
+      "target_entity": "ScrapReason",
+      "target_key": "ScrapReasonID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "WorkOrderRouting",
+      "source_key": "LocationID",
+      "target_entity": "Location",
+      "target_key": "LocationID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "WorkOrderRouting",
+      "source_key": "WorkOrderID",
+      "target_entity": "WorkOrder",
+      "target_key": "WorkOrderID",
+      "type": "foreign_key"
+    }
+  ]
+}

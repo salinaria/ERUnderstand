@@ -1,0 +1,100 @@
+{
+  "entities": [
+    {
+      "name": "phone",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Phone_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Memory_in_G",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Carrier",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Price",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "attributes": [
+        {
+          "name": "Market_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "District",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_employees",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_shops",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Ranking",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "phone_market",
+      "attributes": [
+        {
+          "name": "Market_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Phone_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_stock",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "phone_market",
+      "source_key": "Phone_ID",
+      "target_entity": "phone",
+      "target_key": "Phone_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "phone_market",
+      "source_key": "Market_ID",
+      "target_entity": "market",
+      "target_key": "Market_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

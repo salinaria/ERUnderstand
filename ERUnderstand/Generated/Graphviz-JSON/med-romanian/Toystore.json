@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Jucărie": {
+            "attributes": [
+                "id_jucărie",
+                "nume",
+                "descriere",
+                "preț"
+            ],
+            "primary_keys": [
+                "id_jucărie"
+            ],
+            "weak": false
+        },
+        "Categorie": {
+            "attributes": [
+                "id_categorie",
+                "nume_categorie"
+            ],
+            "primary_keys": [
+                "id_categorie"
+            ],
+            "weak": false
+        },
+        "Furnizor": {
+            "attributes": [
+                "id_furnizor",
+                "nume_furnizor",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_furnizor"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Client": {
+            "attributes": [
+                "id_client",
+                "prenume",
+                "nume_de_familie",
+                "adresă",
+                "dată_înregistrare"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "derived": [
+                "puncte_loyalitate"
+            ],
+            "weak": false
+        },
+        "Comandă": {
+            "attributes": [
+                "id_comandă",
+                "dată_comandă",
+                "sumă_totală"
+            ],
+            "primary_keys": [
+                "id_comandă"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Jucărie",
+                "Categorie"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Aparține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Jucărie",
+                "Furnizor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Furnizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Plasează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Jucărie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conține",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Client",
+                "Jucărie"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Achiziționează",
+            "weak": false
+        }
+    ]
+}

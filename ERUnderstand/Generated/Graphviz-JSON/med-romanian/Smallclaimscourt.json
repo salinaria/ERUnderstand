@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Reclamatie": {
+            "attributes": [
+                "id_reclamatie",
+                "data_depus",
+                "suma_reclamata",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_reclamatie"
+            ],
+            "weak": false
+        },
+        "Reclamant": {
+            "attributes": [
+                "id_reclamant",
+                "nume",
+                "adresa",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_reclamant"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Parat": {
+            "attributes": [
+                "id_parat",
+                "nume",
+                "adresa",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_parat"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Audienta": {
+            "attributes": [
+                "id_audienta",
+                "data",
+                "ora",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_audienta"
+            ],
+            "weak": true
+        },
+        "Dovada": {
+            "attributes": [
+                "id_dovada",
+                "descriere",
+                "tip",
+                "data_depus"
+            ],
+            "primary_keys": [
+                "id_dovada"
+            ],
+            "weak": false,
+            "multivalued": [
+                "locatie_fisier"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Reclamatie",
+                "Reclamant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "depus_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reclamatie",
+                "Parat"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "depus_impotriva",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reclamatie",
+                "Audienta"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "programat_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reclamatie",
+                "Dovada"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Audienta",
+                "Reclamatie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "priveste",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "name",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "BrainstormingSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "duration",
+                "objective"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "composite": {
+                "date": [
+                    "year",
+                    "month",
+                    "day"
+                ]
+            },
+            "weak": false
+        },
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "name",
+                "role"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "multivalued": [
+                "skill"
+            ],
+            "weak": false
+        },
+        "Idea": {
+            "attributes": [
+                "idea_id",
+                "description",
+                "creation_time"
+            ],
+            "primary_keys": [
+                "idea_id"
+            ],
+            "derived": [
+                "popularity"
+            ],
+            "weak": true
+        },
+        "VotingRound": {
+            "attributes": [
+                "round_id",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "round_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Team",
+                "BrainstormingSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "BrainstormingSession"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Idea"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "suggests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BrainstormingSession",
+                "Idea",
+                "VotingRound"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "VotingRound",
+                "Idea"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "voted_on",
+            "weak": false
+        }
+    ]
+}

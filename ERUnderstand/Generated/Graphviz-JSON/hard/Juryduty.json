@@ -1,0 +1,210 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Juror": {
+            "attributes": [
+                "juror_id",
+                "date_of_birth",
+                "employer"
+            ],
+            "primary_keys": [
+                "juror_id"
+            ],
+            "weak": true
+        },
+        "Potential_Juror": {
+            "attributes": [
+                "potential_juror_id",
+                "qualification_status",
+                "reason_for_disqualification"
+            ],
+            "primary_keys": [
+                "potential_juror_id"
+            ],
+            "weak": true
+        },
+        "CourtCase": {
+            "attributes": [
+                "case_id",
+                "case_name",
+                "case_type",
+                "start_date"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "weak": false
+        },
+        "Summons": {
+            "attributes": [
+                "summons_id",
+                "issue_date",
+                "reporting_date",
+                "reporting_location"
+            ],
+            "primary_keys": [
+                "summons_id"
+            ],
+            "weak": false
+        },
+        "Questionnaire": {
+            "attributes": [
+                "questionnaire_id",
+                "submission_date",
+                "completed_status"
+            ],
+            "primary_keys": [
+                "questionnaire_id"
+            ],
+            "weak": true
+        },
+        "SelectionProcess": {
+            "attributes": [
+                "process_id",
+                "process_date",
+                "selection_method"
+            ],
+            "primary_keys": [
+                "process_id"
+            ],
+            "weak": false,
+            "derived": [
+                "number_of_jurors_selected"
+            ]
+        },
+        "Attendance": {
+            "attributes": [
+                "juror_id",
+                "court_date",
+                "attendance_status"
+            ],
+            "primary_keys": [
+                "juror_id",
+                "court_date"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Summons",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "issues",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Juror",
+                "Attendance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "Questionnaire"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "completes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CourtCase",
+                "Juror"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CourtCase",
+                "SelectionProcess"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SelectionProcess",
+                "Potential_Juror"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "selects",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Questionnaire",
+                "Potential_Juror"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_submitted_by",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Juror",
+                "Potential_Juror"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Juror",
+                "CourtCase",
+                "SelectionProcess"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "is_selected_for",
+            "weak": false
+        }
+    ]
+}

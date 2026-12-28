@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "judet",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Medic": {
+            "attributes": [
+                "id_medic",
+                "nume",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_medic"
+            ],
+            "weak": false
+        },
+        "Programare": {
+            "attributes": [
+                "id_programare",
+                "data",
+                "ora",
+                "note",
+                "id_pacient",
+                "id_medic"
+            ],
+            "primary_keys": [
+                "id_programare"
+            ],
+            "weak": false,
+            "derived": [
+                "durata"
+            ]
+        },
+        "Examen_Ochi": {
+            "attributes": [
+                "id_examen",
+                "viziune_dreapta",
+                "viziune_stanga",
+                "data",
+                "id_programare"
+            ],
+            "primary_keys": [
+                "id_examen"
+            ],
+            "weak": true
+        },
+        "Prescriptie_Lentila": {
+            "attributes": [
+                "id_prescriptie",
+                "sfera",
+                "cilindru",
+                "axa",
+                "adaugare",
+                "id_examen"
+            ],
+            "primary_keys": [
+                "id_prescriptie"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "programeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Medic",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Examen_Ochi"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Examen_Ochi",
+                "Prescriptie_Lentila"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "rezultate_in",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Streamer": {
+            "attributes": [
+                "streamer_id",
+                "username",
+                "stream_quality"
+            ],
+            "primary_keys": [
+                "streamer_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "game_name",
+                "genre"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "Viewer": {
+            "attributes": [
+                "viewer_id",
+                "viewer_name",
+                "join_time"
+            ],
+            "primary_keys": [
+                "viewer_id"
+            ],
+            "multivalued": [
+                "favorite_games"
+            ],
+            "weak": false
+        },
+        "Platform": {
+            "attributes": [
+                "platform_id",
+                "platform_name",
+                "max_resolution"
+            ],
+            "primary_keys": [
+                "platform_id"
+            ],
+            "weak": false
+        },
+        "Stream": {
+            "attributes": [
+                "stream_id",
+                "start_time",
+                "end_time",
+                "viewer_count"
+            ],
+            "primary_keys": [
+                "stream_id"
+            ],
+            "derived": [
+                "stream_duration"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Streamer",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Plays",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Streamer",
+                "Platform"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Streams_On",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stream",
+                "Streamer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Hosted_By",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Viewer",
+                "Stream"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Watches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stream",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Features",
+            "weak": true
+        }
+    ]
+}

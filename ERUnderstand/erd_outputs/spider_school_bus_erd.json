@@ -1,0 +1,105 @@
+{
+  "entities": [
+    {
+      "name": "driver",
+      "attributes": [
+        {
+          "name": "Driver_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Party",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Home_city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "school",
+      "attributes": [
+        {
+          "name": "School_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Grade",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "School",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "school_bus",
+      "attributes": [
+        {
+          "name": "School_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Driver_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Years_Working",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "If_full_time",
+          "type": "others",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "school_bus",
+      "source_key": "Driver_ID",
+      "target_entity": "driver",
+      "target_key": "Driver_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "school_bus",
+      "source_key": "School_ID",
+      "target_entity": "school",
+      "target_key": "School_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

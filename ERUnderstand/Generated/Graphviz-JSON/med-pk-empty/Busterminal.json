@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Bus": {
+      "attributes": [
+        "busID",
+        "model",
+        "capacity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Route": {
+      "attributes": [
+        "routeNo",
+        "start_location",
+        "end_location",
+        "distance"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Trip": {
+      "attributes": [
+        "tripID",
+        "departure_time",
+        "arrival_time",
+        "price"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Employee": {
+      "attributes": [
+        "employee#",
+        "name",
+        "position",
+        "salary"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zipcode"
+        ]
+      },
+      "weak": false
+    },
+    "MaintenanceLog": {
+      "attributes": [
+        "logNo",
+        "date",
+        "description",
+        "cost",
+        "bus_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Bus",
+        "Route"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trip",
+        "Bus"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "operates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trip",
+        "Route"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "follows",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Bus"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "maintains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "MaintenanceLog",
+        "Bus"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "recorded_for",
+      "weak": false
+    }
+  ]
+}

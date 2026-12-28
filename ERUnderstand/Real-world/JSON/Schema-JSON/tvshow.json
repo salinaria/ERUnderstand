@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "TV_Channel": {
+      "attributes": [
+        "id",
+        "series_name",
+        "Country",
+        "Language",
+        "Content",
+        "Pixel_aspect_ratio_PAR",
+        "Hight_definition_TV",
+        "Pay_per_view_PPV",
+        "Package_Option"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "TV_series": {
+      "attributes": [
+        "id",
+        "Episode",
+        "Air_Date",
+        "Rating",
+        "Share",
+        "18_49_Rating_Share",
+        "Viewers_m",
+        "Weekly_Rank",
+        "Channel"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "Cartoon": {
+      "attributes": [
+        "id",
+        "Title",
+        "Directed_by",
+        "Written_by",
+        "Original_air_date",
+        "Production_code",
+        "Channel"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "TV_series",
+        "TV_Channel"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Channel",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Cartoon",
+        "TV_Channel"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Channel_2",
+      "weak": false
+    }
+  ]
+}

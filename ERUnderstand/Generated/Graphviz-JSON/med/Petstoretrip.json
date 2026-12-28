@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Pet": {
+            "attributes": [
+                "pet_id",
+                "name",
+                "species",
+                "breed",
+                "birthdate"
+            ],
+            "primary_keys": [
+                "pet_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Transaction": {
+            "attributes": [
+                "transaction_id",
+                "date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "transaction_id"
+            ],
+            "weak": false
+        },
+        "Visit": {
+            "attributes": [
+                "visit_id",
+                "date",
+                "reason",
+                "pet_id"
+            ],
+            "primary_keys": [
+                "visit_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Pet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transaction",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transaction",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pet",
+                "Visit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Undergoes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pet",
+                "Product",
+                "Transaction"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Involves",
+            "weak": false
+        }
+    ]
+}

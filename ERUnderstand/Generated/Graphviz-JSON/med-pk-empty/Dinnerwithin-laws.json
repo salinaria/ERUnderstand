@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "person_no",
+        "name",
+        "relationship_to_host"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "allergy"
+      ],
+      "weak": false
+    },
+    "Dish": {
+      "attributes": [
+        "dish_no",
+        "name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Ingredient": {
+      "attributes": [
+        "ingredientID",
+        "name",
+        "quantity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location#",
+        "type",
+        "address"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Gift": {
+      "attributes": [
+        "gift#",
+        "value",
+        "description",
+        "date_received"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "Dish"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "eats",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dish",
+        "Ingredient"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "hosts_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Gift"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "brings",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dish",
+        "Location",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "N"
+      ],
+      "name": "served_at",
+      "weak": true
+    }
+  ]
+}

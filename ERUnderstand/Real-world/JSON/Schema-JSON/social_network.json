@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personId",
+        "name",
+        "joinedAt"
+      ],
+      "primary_keys": [
+        "personId"
+      ],
+      "weak": false
+    },
+    "Post": {
+      "attributes": [
+        "postId",
+        "content",
+        "createdAt"
+      ],
+      "primary_keys": [
+        "postId"
+      ],
+      "weak": false
+    },
+    "Group": {
+      "attributes": [
+        "groupId",
+        "name"
+      ],
+      "primary_keys": [
+        "groupId"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "follows",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Post"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "authored",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Post"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "liked",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Group"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "member_of",
+      "weak": false
+    }
+  ]
+}

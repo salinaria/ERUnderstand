@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Video": {
+            "attributes": [
+                "video_id",
+                "title",
+                "duration"
+            ],
+            "primary_keys": [
+                "video_id"
+            ],
+            "weak": false
+        },
+        "Clip": {
+            "attributes": [
+                "clip_id",
+                "start_time",
+                "end_time",
+                "clip_order",
+                "effect_applied"
+            ],
+            "primary_keys": [
+                "clip_id"
+            ],
+            "composite": {
+                "time_range": [
+                    "start_time",
+                    "end_time"
+                ]
+            },
+            "weak": true
+        },
+        "Effect": {
+            "attributes": [
+                "effect_id",
+                "effect_name",
+                "effect_parameters"
+            ],
+            "primary_keys": [
+                "effect_id"
+            ],
+            "multivalued": [
+                "effect_parameters"
+            ],
+            "weak": false
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "join_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false,
+            "derived": [
+                "video_count"
+            ]
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "creation_date",
+                "last_modified"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Clip",
+                "Video"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_part_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Video",
+                "Effect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Video"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Project",
+                "Video"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "collaborates",
+            "weak": false
+        }
+    ]
+}

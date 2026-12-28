@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Attendee": {
+            "attributes": [
+                "attendee_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "attendee_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Speaker": {
+            "attributes": [
+                "speaker_id",
+                "speaker_name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "speaker_id"
+            ],
+            "weak": false
+        },
+        "Sermon": {
+            "attributes": [
+                "sermon_id",
+                "topic",
+                "bible_verse",
+                "event_id"
+            ],
+            "primary_keys": [
+                "sermon_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Attendee",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Speaker",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "PresentsAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Speaker",
+                "Sermon"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Delivers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Sermon"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Hosts",
+            "weak": true
+        }
+    ]
+}

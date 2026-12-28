@@ -1,0 +1,105 @@
+{
+    "entities": {
+        "Taxpayer": {
+            "attributes": [
+                "taxpayer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "taxpayer_id"
+            ],
+            "weak": false
+        },
+        "TaxForm": {
+            "attributes": [
+                "form_id",
+                "form_type",
+                "year"
+            ],
+            "primary_keys": [
+                "form_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "status"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": true
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Taxpayer",
+                "TaxForm"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "files",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Taxpayer",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "schedules",
+            "weak": true,
+            "identifying": [
+                "Taxpayer"
+            ]
+        },
+        {
+            "entities": [
+                "Employee",
+                "TaxForm",
+                "Taxpayer"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "processes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        }
+    ]
+}

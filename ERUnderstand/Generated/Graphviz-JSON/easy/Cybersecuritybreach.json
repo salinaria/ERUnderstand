@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "UserAccount": {
+            "attributes": [
+                "account_id",
+                "username",
+                "password_hash",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "account_id"
+            ],
+            "weak": false
+        },
+        "Device": {
+            "attributes": [
+                "device_id",
+                "device_type",
+                "operating_system",
+                "ip_address"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "weak": false
+        },
+        "BreachEvent": {
+            "attributes": [
+                "event_id",
+                "event_type",
+                "timestamp",
+                "description",
+                "data_affected"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Vulnerability": {
+            "attributes": [
+                "vulnerability_id",
+                "vulnerability_name",
+                "cvss_score",
+                "description"
+            ],
+            "primary_keys": [
+                "vulnerability_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "UserAccount",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "UserAccount",
+                "BreachEvent"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Experiences",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BreachEvent",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "OccursOn",
+            "weak": true
+        },
+        {
+            "entities": [
+                "BreachEvent",
+                "Vulnerability"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Exploits",
+            "weak": false
+        }
+    ]
+}

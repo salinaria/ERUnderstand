@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Cumpărător": {
+            "attributes": [
+                "id_cumpărător",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_cumpărător"
+            ],
+            "multivalued": [
+                "numere_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Magazin": {
+            "attributes": [
+                "id_magazin",
+                "nume_magazin",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_magazin"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "descriere",
+                "preț"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "derived": [
+                "preț_redus"
+            ],
+            "weak": false
+        },
+        "Categorie": {
+            "attributes": [
+                "id_categorie",
+                "nume_categorie"
+            ],
+            "primary_keys": [
+                "id_categorie"
+            ],
+            "weak": false
+        },
+        "Listă de dorințe": {
+            "attributes": [
+                "id_listă_dorințe",
+                "nume_listă_dorințe",
+                "dată_creare"
+            ],
+            "primary_keys": [
+                "id_listă_dorințe"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Cumpărător",
+                "Magazin"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "vizite",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Produs",
+                "Categorie"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "aparține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cumpărător",
+                "Produs",
+                "Magazin"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "vizualizări",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cumpărător",
+                "Listă de dorințe"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "creează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Listă de dorințe",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Bank": {
+      "attributes": [
+        "Bname",
+        "Baddress"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Bname"
+      ]
+    },
+    "Company": {
+      "attributes": [
+        "Cname",
+        "Caddress"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Cname"
+      ]
+    },
+    "Person": {
+      "attributes": [
+        "SSN",
+        "Name",
+        "Driver_license_no",
+        "Address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "SSN",
+        "Driver_license_no"
+      ]
+    },
+    "Owner": {
+      "attributes": [
+        "LName"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "LName"
+      ]
+    },
+    "Registered_Vehicle": {
+      "attributes": [
+        "License_plate_no"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "License_plate_no"
+      ]
+    },
+    "Car": {
+      "attributes": [
+        "Vehicle_id",
+        "Cstyle",
+        "Cmake",
+        "Cyear",
+        "Cmodel"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Vehicle_id"
+      ]
+    },
+    "Truck": {
+      "attributes": [
+        "Vehicle_id",
+        "Tonnage",
+        "Tmake",
+        "Tyear",
+        "Tmodel"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Vehicle_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owns",
+      "entities": [
+        "Owner",
+        "Registered_Vehicle"
+      ],
+      "attributes": [
+        "Lien_or_regular",
+        "Purchase_date"
+      ],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "Registered_Vehicle",
+      "subclasses": [
+        "Car",
+        "Truck"
+      ]
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "Owner",
+      "subclasses": [
+        "Person",
+        "Bank",
+        "Company"
+      ]
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "Registered_Vehicle",
+      "subclasses": [
+        "Car",
+        "Truck"
+      ]
+    }
+  ]
+}

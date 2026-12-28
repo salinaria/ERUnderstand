@@ -1,0 +1,206 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Train": {
+            "attributes": [
+                "train_id",
+                "model",
+                "capacity"
+            ],
+            "primary_keys": [
+                "train_id"
+            ],
+            "weak": false
+        },
+        "Station": {
+            "attributes": [
+                "station_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "station_id"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_id",
+                "price",
+                "purchase_date",
+                "expiration_date"
+            ],
+            "primary_keys": [
+                "ticket_id"
+            ],
+            "derived": [
+                "time_left"
+            ],
+            "weak": true
+        },
+        "Route": {
+            "attributes": [
+                "route_id",
+                "name",
+                "distance"
+            ],
+            "primary_keys": [
+                "route_id"
+            ],
+            "weak": false
+        },
+        "Turnstile": {
+            "attributes": [
+                "turnstile_id",
+                "location",
+                "status"
+            ],
+            "primary_keys": [
+                "turnstile_id"
+            ],
+            "weak": false
+        },
+        "PaymentMethod": {
+            "attributes": [
+                "payment_id",
+                "method_name",
+                "account_number"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "composite": {
+                "billing_address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Delay": {
+            "attributes": [
+                "delay_id",
+                "delay_minutes",
+                "reason"
+            ],
+            "primary_keys": [
+                "delay_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "purchases",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Train",
+                "Route"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "follows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Train",
+                "Delay"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "causes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Ticket",
+                "Turnstile",
+                "Passenger"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "uses",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Route",
+                "Station"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "connects",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "PaymentMethod"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "pays_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ticket",
+                "Passenger"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Train",
+                "Station"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "stops_at",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,408 @@
+{
+  "entities": [
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_middle_initial",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "login_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "login_password",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "phone_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "town_city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_county_province",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "attributes": [
+        {
+          "name": "order_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_order_placed",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "order_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "attributes": [
+        {
+          "name": "invoice_number",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "order_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "invoice_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_account_opened",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "account_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_account_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Product_Categories",
+      "attributes": [
+        {
+          "name": "production_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "product_type_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "vat_rating",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "parent_product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "production_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "unit_price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_color",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_size",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Financial_Transactions",
+      "attributes": [
+        {
+          "name": "transaction_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "account_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "invoice_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "transaction_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "transaction_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "transaction_amount",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "transaction_comment",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_transaction_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Order_Items",
+      "attributes": [
+        {
+          "name": "order_item_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "order_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_quantity",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_order_item_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Invoice_Line_Items",
+      "attributes": [
+        {
+          "name": "order_item_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "invoice_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_quantity",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "derived_product_cost",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "derived_vat_payable",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "derived_total_cost",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Orders",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoices",
+      "source_key": "order_id",
+      "target_entity": "Orders",
+      "target_key": "order_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Accounts",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Products",
+      "source_key": "production_type_code",
+      "target_entity": "Product_Categories",
+      "target_key": "production_type_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Financial_Transactions",
+      "source_key": "account_id",
+      "target_entity": "Accounts",
+      "target_key": "account_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Financial_Transactions",
+      "source_key": "invoice_number",
+      "target_entity": "Invoices",
+      "target_key": "invoice_number",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Items",
+      "source_key": "order_id",
+      "target_entity": "Orders",
+      "target_key": "order_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Items",
+      "source_key": "product_id",
+      "target_entity": "Products",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoice_Line_Items",
+      "source_key": "product_id",
+      "target_entity": "Products",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoice_Line_Items",
+      "source_key": "invoice_number",
+      "target_entity": "Invoices",
+      "target_key": "invoice_number",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoice_Line_Items",
+      "source_key": "order_item_id",
+      "target_entity": "Order_Items",
+      "target_key": "order_item_id",
+      "type": "foreign_key"
+    }
+  ]
+}

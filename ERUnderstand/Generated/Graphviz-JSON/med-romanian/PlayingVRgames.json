@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Jucător": {
+            "attributes": [
+                "id_jucător",
+                "nume_utilizator",
+                "nivel_abilitate"
+            ],
+            "primary_keys": [
+                "id_jucător"
+            ],
+            "multivalued": [
+                "prieteni"
+            ],
+            "weak": false
+        },
+        "Joc": {
+            "attributes": [
+                "id_joc",
+                "titlu",
+                "gen",
+                "max_jucători"
+            ],
+            "primary_keys": [
+                "id_joc"
+            ],
+            "weak": false
+        },
+        "Casca_VR": {
+            "attributes": [
+                "id_cască",
+                "model",
+                "producător",
+                "tip_urmărire"
+            ],
+            "primary_keys": [
+                "id_cască"
+            ],
+            "weak": false
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "timp_început",
+                "timp_sfârșit",
+                "scor"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": true
+        },
+        "Recenzie": {
+            "attributes": [
+                "id_jucător",
+                "id_joc",
+                "dată",
+                "evaluare",
+                "comentariu"
+            ],
+            "primary_keys": [
+                "id_jucător",
+                "id_joc",
+                "dată"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Jucător",
+                "Joc",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Joacă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Jucător",
+                "Casca_VR"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Joc",
+                "Casca_VR"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Susține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Joc"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Aparține_de",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Jucător",
+                "Joc",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Creează",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Defendant": {
+      "attributes": [
+        "DefendantID",
+        "Name",
+        "Address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "Alias"
+      ],
+      "weak": false
+    },
+    "Crime": {
+      "attributes": [
+        "CrimeID",
+        "CrimeType",
+        "Severity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "BailHearing": {
+      "attributes": [
+        "HearingID",
+        "HearingDate",
+        "HearingTime",
+        "BailAmount"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Judge": {
+      "attributes": [
+        "JudgeID",
+        "Name",
+        "Courtroom"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "Name": [
+          "FirstName",
+          "LastName"
+        ]
+      },
+      "weak": false
+    },
+    "CoSigner": {
+      "attributes": [
+        "CoSignerID",
+        "Name",
+        "Relationship",
+        "Employer"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "LengthOfRelationship"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Defendant",
+        "Crime"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "ChargedWith",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Defendant",
+        "BailHearing"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "HasHearing",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BailHearing",
+        "Judge"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "PresidedBy",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Defendant",
+        "CoSigner",
+        "BailHearing"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "SignedFor",
+      "weak": true
+    },
+    {
+      "entities": [
+        "CoSigner",
+        "BailHearing"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Guarantees",
+      "weak": false
+    }
+  ]
+}

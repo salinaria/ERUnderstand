@@ -1,0 +1,227 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ],
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Nutritionist": {
+            "attributes": [
+                "nutritionist_id",
+                "first_name",
+                "last_name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "nutritionist_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Consultation": {
+            "attributes": [
+                "consultation_id",
+                "date",
+                "time",
+                "notes",
+                "patient_id"
+            ],
+            "primary_keys": [
+                "consultation_id"
+            ],
+            "weak": true
+        },
+        "DietPlan": {
+            "attributes": [
+                "plan_id",
+                "name",
+                "description",
+                "duration_weeks"
+            ],
+            "primary_keys": [
+                "plan_id"
+            ],
+            "weak": false
+        },
+        "Food": {
+            "attributes": [
+                "food_id",
+                "name",
+                "calories",
+                "protein",
+                "carbs",
+                "fat"
+            ],
+            "primary_keys": [
+                "food_id"
+            ],
+            "weak": false
+        },
+        "Meal": {
+            "attributes": [
+                "meal_id",
+                "meal_type",
+                "time_of_day"
+            ],
+            "primary_keys": [
+                "meal_id"
+            ],
+            "weak": false
+        },
+        "Measurement": {
+            "attributes": [
+                "measurement_id",
+                "date",
+                "weight",
+                "height",
+                "bmi"
+            ],
+            "primary_keys": [
+                "measurement_id"
+            ],
+            "derived": [
+                "bmi"
+            ],
+            "weak": false
+        },
+        "Goal": {
+            "attributes": [
+                "goal_id",
+                "goal_description",
+                "target_date",
+                "status"
+            ],
+            "primary_keys": [
+                "goal_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Nutritionist"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Consultation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Consultation",
+                "Nutritionist"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Consultation",
+                "DietPlan"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "recommends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "DietPlan",
+                "Meal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meal",
+                "Food"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Measurement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "records",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Goal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sets",
+            "weak": false
+        }
+    ]
+}

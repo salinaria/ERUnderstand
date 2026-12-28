@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "Plant": {
+      "attributes": [
+        "plant_no",
+        "species",
+        "location"
+      ],
+      "primary_keys": [
+        "plant_no"
+      ],
+      "weak": false
+    },
+    "WateringCan": {
+      "attributes": [
+        "canID",
+        "capacity"
+      ],
+      "primary_keys": [
+        "canID"
+      ],
+      "weak": false
+    },
+    "WaterSource": {
+      "attributes": [
+        "sourceNo",
+        "type",
+        "location"
+      ],
+      "primary_keys": [
+        "sourceNo"
+      ],
+      "weak": false
+    },
+    "Gardener": {
+      "attributes": [
+        "gardenerID",
+        "name"
+      ],
+      "primary_keys": [
+        "gardenerID"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "WateringSchedule": {
+      "attributes": [
+        "scheduleNo",
+        "frequency",
+        "amount"
+      ],
+      "primary_keys": [
+        "scheduleNo"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Gardener",
+        "Plant"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Gardener",
+        "WateringCan"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "WateringCan",
+        "WaterSource"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "fills_from",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Gardener",
+        "Plant",
+        "WateringSchedule"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "maintains",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Plant",
+        "WateringSchedule"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "has",
+      "weak": true
+    }
+  ]
+}

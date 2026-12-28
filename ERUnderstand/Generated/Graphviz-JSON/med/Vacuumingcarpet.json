@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Carpet": {
+            "attributes": [
+                "carpet_id",
+                "material",
+                "size"
+            ],
+            "primary_keys": [
+                "carpet_id"
+            ],
+            "weak": false
+        },
+        "Room": {
+            "attributes": [
+                "room_id",
+                "room_name",
+                "floor_type"
+            ],
+            "primary_keys": [
+                "room_id"
+            ],
+            "weak": false
+        },
+        "VacuumCleaner": {
+            "attributes": [
+                "vacuum_id",
+                "model",
+                "power",
+                "bag_capacity"
+            ],
+            "primary_keys": [
+                "vacuum_id"
+            ],
+            "weak": false,
+            "composite": {
+                "power": [
+                    "voltage",
+                    "wattage"
+                ]
+            }
+        },
+        "VacuumingSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "duration",
+                "dirt_collected"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": true,
+            "derived": [
+                "dirt_collection_rate"
+            ]
+        },
+        "MaintenanceLog": {
+            "attributes": [
+                "log_id",
+                "date",
+                "description",
+                "cost"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Room",
+                "Carpet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "VacuumCleaner",
+                "VacuumingSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "used_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "VacuumingSession",
+                "Carpet"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "cleans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "VacuumCleaner",
+                "MaintenanceLog"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "VacuumingSession",
+                "MaintenanceLog",
+                "VacuumCleaner"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "triggers",
+            "weak": true
+        }
+    ]
+}

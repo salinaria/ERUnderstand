@@ -1,0 +1,85 @@
+{
+  "entities": [
+    {
+      "name": "course",
+      "attributes": [
+        {
+          "name": "Course_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Staring_Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Course",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "teacher",
+      "attributes": [
+        {
+          "name": "Teacher_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Hometown",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "course_arrange",
+      "attributes": [
+        {
+          "name": "Course_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Teacher_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Grade",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "course_arrange",
+      "source_key": "Teacher_ID",
+      "target_entity": "teacher",
+      "target_key": "Teacher_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "course_arrange",
+      "source_key": "Course_ID",
+      "target_entity": "course",
+      "target_key": "Course_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

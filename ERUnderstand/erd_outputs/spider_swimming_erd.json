@@ -1,0 +1,172 @@
+{
+  "entities": [
+    {
+      "name": "swimmer",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "meter_100",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "meter_200",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "meter_300",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "meter_400",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "meter_500",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "meter_600",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "meter_700",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Time",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "stadium",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Capacity",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "City",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Opening_year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "event",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Stadium_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "record",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Swimmer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "event",
+      "source_key": "Stadium_ID",
+      "target_entity": "stadium",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "record",
+      "source_key": "Swimmer_ID",
+      "target_entity": "swimmer",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "record",
+      "source_key": "Event_ID",
+      "target_entity": "event",
+      "target_key": "ID",
+      "type": "foreign_key"
+    }
+  ]
+}

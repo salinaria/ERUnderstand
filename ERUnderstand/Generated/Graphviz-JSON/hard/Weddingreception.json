@@ -1,0 +1,207 @@
+{
+    "entities": {
+        "Couple": {
+            "attributes": [
+                "couple_id",
+                "name1",
+                "name2",
+                "wedding_date"
+            ],
+            "primary_keys": [
+                "couple_id"
+            ],
+            "weak": false
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "rsvp_status",
+                "meal_preference"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "multivalued": [
+                "allergies"
+            ],
+            "weak": false
+        },
+        "Table": {
+            "attributes": [
+                "table_number",
+                "capacity"
+            ],
+            "primary_keys": [
+                "table_number"
+            ],
+            "weak": false
+        },
+        "Vendor": {
+            "attributes": [
+                "vendor_id",
+                "company_name",
+                "contact_person",
+                "phone_number",
+                "service_type"
+            ],
+            "primary_keys": [
+                "vendor_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "amount",
+                "payment_date",
+                "payment_method",
+                "couple_id"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "FoodItem": {
+            "attributes": [
+                "item_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Menu": {
+            "attributes": [
+                "menu_id",
+                "menu_name",
+                "menu_description"
+            ],
+            "primary_keys": [
+                "menu_id"
+            ],
+            "weak": false
+        },
+        "Song": {
+            "attributes": [
+                "song_id",
+                "title",
+                "artist"
+            ],
+            "primary_keys": [
+                "song_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Playlist": {
+            "attributes": [
+                "playlist_id",
+                "name"
+            ],
+            "primary_keys": [
+                "playlist_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Couple",
+                "Guest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "invites",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Table"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "sits_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Couple",
+                "Vendor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "hires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Couple",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Menu",
+                "FoodItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vendor",
+                "Menu"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Playlist",
+                "Song"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        }
+    ]
+}

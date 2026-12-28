@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Web_client_accelerator": {
+      "attributes": [
+        "id",
+        "name",
+        "Operating_system",
+        "Client",
+        "Connection"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "browser": {
+      "attributes": [
+        "id",
+        "name",
+        "market_share"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "accelerator_compatible_browser": {
+      "attributes": [
+        "accelerator_id",
+        "browser_id",
+        "compatible_since_year"
+      ],
+      "primary_keys": [
+        "accelerator_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "accelerator_compatible_browser",
+        "browser"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "browser_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "accelerator_compatible_browser",
+        "Web_client_accelerator"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "accelerator_id",
+      "weak": false
+    }
+  ]
+}

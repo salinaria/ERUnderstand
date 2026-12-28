@@ -1,0 +1,190 @@
+{
+    "entities": {
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "event_date",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [
+                "volunteer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "volunteer_id"
+            ],
+            "multivalued": [
+                "skills"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "sponsor_name",
+                "contact_person",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "activity_name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Vendor": {
+            "attributes": [
+                "vendor_id",
+                "vendor_name",
+                "product_type",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "vendor_id"
+            ],
+            "weak": false
+        },
+        "Booth": {
+            "attributes": [
+                "booth_id",
+                "booth_number",
+                "size",
+                "location"
+            ],
+            "primary_keys": [
+                "booth_id"
+            ],
+            "weak": false
+        },
+        "Donation": {
+            "attributes": [
+                "donation_id",
+                "amount",
+                "donation_date",
+                "sponsor_id"
+            ],
+            "primary_keys": [
+                "donation_id"
+            ],
+            "weak": true,
+            "derived": [
+                "tax_deductible"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Event",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Volunteer",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "sponsors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vendor",
+                "Booth"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booth",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "present_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Activity",
+                "Volunteer",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "requires",
+            "weak": false
+        }
+    ]
+}

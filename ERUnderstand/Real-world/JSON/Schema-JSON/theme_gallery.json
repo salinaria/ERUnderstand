@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "artist": {
+      "attributes": [
+        "Artist_ID",
+        "Name",
+        "Country",
+        "Year_Join",
+        "Age"
+      ],
+      "primary_keys": [
+        "Artist_ID"
+      ],
+      "weak": false
+    },
+    "exhibition": {
+      "attributes": [
+        "Exhibition_ID",
+        "Year",
+        "Theme",
+        "Artist_ID",
+        "Ticket_Price"
+      ],
+      "primary_keys": [
+        "Exhibition_ID"
+      ],
+      "weak": false
+    },
+    "exhibition_record": {
+      "attributes": [
+        "Exhibition_ID",
+        "Date",
+        "Attendance"
+      ],
+      "primary_keys": [
+        "Exhibition_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "exhibition",
+        "artist"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Artist_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "exhibition_record",
+        "exhibition"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Exhibition_ID",
+      "weak": false
+    }
+  ]
+}

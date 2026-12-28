@@ -1,0 +1,217 @@
+{
+    "entities": {
+        "Vacationer": {
+            "attributes": [
+                "vacationer_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "vacationer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Hotel": {
+            "attributes": [
+                "hotel_id",
+                "name",
+                "location",
+                "star_rating"
+            ],
+            "primary_keys": [
+                "hotel_id"
+            ],
+            "weak": false
+        },
+        "Room": {
+            "attributes": [
+                "room_number",
+                "room_type",
+                "price"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": true
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Beach": {
+            "attributes": [
+                "beach_id",
+                "name",
+                "location",
+                "sand_quality"
+            ],
+            "primary_keys": [
+                "beach_id"
+            ],
+            "weak": false
+        },
+        "Rental_Equipment": {
+            "attributes": [
+                "equipment_id",
+                "type",
+                "hourly_rate",
+                "deposit"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "Restaurant": {
+            "attributes": [
+                "restaurant_id",
+                "name",
+                "cuisine",
+                "price_range"
+            ],
+            "primary_keys": [
+                "restaurant_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "derived": [
+                "average_rating"
+            ],
+            "weak": false
+        },
+        "TourGuide": {
+            "attributes": [
+                "tour_guide_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "tour_guide_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Vacationer",
+                "Hotel"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "stays_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hotel",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Vacationer",
+                "Activity"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Beach",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "offers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vacationer",
+                "Rental_Equipment"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "rents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vacationer",
+                "Restaurant"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "eats_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vacationer",
+                "TourGuide",
+                "Activity"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "takes_on",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "TourGuide"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Vacationer"
+        },
+        {
+            "entities": [
+                "TourGuide",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "leads",
+            "weak": false
+        }
+    ]
+}

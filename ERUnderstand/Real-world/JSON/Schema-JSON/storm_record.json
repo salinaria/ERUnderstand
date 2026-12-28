@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "storm": {
+      "attributes": [
+        "Storm_ID",
+        "Name",
+        "Dates_active",
+        "Max_speed",
+        "Damage_millions_USD",
+        "Number_Deaths"
+      ],
+      "primary_keys": [
+        "Storm_ID"
+      ],
+      "weak": false
+    },
+    "region": {
+      "attributes": [
+        "Region_id",
+        "Region_code",
+        "Region_name"
+      ],
+      "primary_keys": [
+        "Region_id"
+      ],
+      "weak": false
+    },
+    "affected_region": {
+      "attributes": [
+        "Region_id",
+        "Storm_ID",
+        "Number_city_affected"
+      ],
+      "primary_keys": [
+        "Region_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "affected_region",
+        "storm"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Storm_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "affected_region",
+        "region"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Region_id",
+      "weak": false
+    }
+  ]
+}

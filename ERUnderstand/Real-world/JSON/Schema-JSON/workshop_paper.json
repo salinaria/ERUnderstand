@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "workshop": {
+      "attributes": [
+        "Workshop_ID",
+        "Date",
+        "Venue",
+        "Name"
+      ],
+      "primary_keys": [
+        "Workshop_ID"
+      ],
+      "weak": false
+    },
+    "submission": {
+      "attributes": [
+        "Submission_ID",
+        "Scores",
+        "Author",
+        "College"
+      ],
+      "primary_keys": [
+        "Submission_ID"
+      ],
+      "weak": false
+    },
+    "Acceptance": {
+      "attributes": [
+        "Submission_ID",
+        "Workshop_ID",
+        "Result"
+      ],
+      "primary_keys": [
+        "Submission_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Acceptance",
+        "workshop"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Workshop_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Acceptance",
+        "submission"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Submission_ID",
+      "weak": false
+    }
+  ]
+}

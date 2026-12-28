@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location",
+                "attendance"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "name",
+                "city"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "multivalued": [
+                "aliases"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "position",
+                "jersey_number"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Goal": {
+            "attributes": [
+                "goal_id",
+                "minute",
+                "type"
+            ],
+            "primary_keys": [
+                "goal_id"
+            ],
+            "derived": [
+                "time_of_goal"
+            ],
+            "weak": true
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "name",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Match",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "plays_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Referee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "officiated_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Goal",
+                "Match",
+                "Player"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "scored_in",
+            "weak": true
+        }
+    ]
+}

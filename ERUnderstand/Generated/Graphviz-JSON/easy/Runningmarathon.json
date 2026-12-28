@@ -1,0 +1,92 @@
+{
+    "entities": {
+        "Runner": {
+            "attributes": [
+                "runner_id",
+                "name",
+                "date_of_birth",
+                "gender"
+            ],
+            "primary_keys": [
+                "runner_id"
+            ],
+            "weak": false
+        },
+        "Marathon": {
+            "attributes": [
+                "marathon_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "marathon_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contact_info"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "RaceResult": {
+            "attributes": [
+                "runner_id",
+                "marathon_id",
+                "time",
+                "rank"
+            ],
+            "primary_keys": [
+                "runner_id",
+                "marathon_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Runner",
+                "Marathon",
+                "RaceResult"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Marathon"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Runner",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "is_sponsored_by",
+            "weak": false
+        }
+    ]
+}

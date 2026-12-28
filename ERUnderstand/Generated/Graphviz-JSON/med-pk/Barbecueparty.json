@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Guest": {
+      "attributes": [
+        "guest_no",
+        "name",
+        "rsvp_status"
+      ],
+      "primary_keys": [
+        "guest_no"
+      ],
+      "multivalued": [
+        "allergies"
+      ],
+      "weak": false
+    },
+    "Item": {
+      "attributes": [
+        "item#",
+        "name",
+        "quantity",
+        "cost_per_unit"
+      ],
+      "primary_keys": [
+        "item#"
+      ],
+      "derived": [
+        "total_cost"
+      ],
+      "weak": false
+    },
+    "Task": {
+      "attributes": [
+        "task_no",
+        "description",
+        "status",
+        "due_date"
+      ],
+      "primary_keys": [
+        "task_no"
+      ],
+      "weak": false
+    },
+    "Recipe": {
+      "attributes": [
+        "recipeID",
+        "name",
+        "instructions"
+      ],
+      "primary_keys": [
+        "recipeID"
+      ],
+      "weak": false
+    },
+    "Ingredient": {
+      "attributes": [
+        "ingredient#",
+        "name",
+        "quantity"
+      ],
+      "primary_keys": [
+        "ingredient#"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Guest",
+        "Task"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Guest",
+        "Item"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "brings",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Recipe",
+        "Ingredient"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "requires",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Item",
+        "Recipe"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "comprises",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Task",
+        "Guest",
+        "Item"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "related_to",
+      "weak": true
+    }
+  ]
+}

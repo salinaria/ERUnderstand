@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patientID",
+        "name",
+        "date_of_birth",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Vaccine": {
+      "attributes": [
+        "vaccineID",
+        "name",
+        "manufacturer",
+        "dosage"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Appointment": {
+      "attributes": [
+        "appointmentID",
+        "date",
+        "time",
+        "status"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "age"
+      ],
+      "weak": true
+    },
+    "HealthcareWorker": {
+      "attributes": [
+        "workerID",
+        "name",
+        "specialization"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "locationID",
+        "name",
+        "address",
+        "capacity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "schedules",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Vaccine"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "administers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "HealthcareWorker",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "takes_place_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Vaccine",
+        "HealthcareWorker"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "receives",
+      "weak": true
+    }
+  ]
+}

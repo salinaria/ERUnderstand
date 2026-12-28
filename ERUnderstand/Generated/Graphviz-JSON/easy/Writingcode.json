@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "description"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Developer": {
+            "attributes": [
+                "developer_id",
+                "name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "developer_id"
+            ],
+            "weak": false
+        },
+        "CodeRepository": {
+            "attributes": [
+                "repository_id",
+                "repository_name",
+                "url"
+            ],
+            "primary_keys": [
+                "repository_id"
+            ],
+            "weak": false
+        },
+        "Commit": {
+            "attributes": [
+                "commit_hash",
+                "commit_date",
+                "message",
+                "developer_id",
+                "repository_id"
+            ],
+            "primary_keys": [
+                "commit_hash"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Developer",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "WorksOn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Developer",
+                "CodeRepository"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ContributesTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Commit",
+                "Developer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Authors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Commit",
+                "CodeRepository"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "PushesTo",
+            "weak": true
+        }
+    ]
+}

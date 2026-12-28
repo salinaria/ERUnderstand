@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "Ref_Template_Types": {
+      "attributes": [
+        "Template_Type_Code",
+        "Template_Type_Description"
+      ],
+      "primary_keys": [
+        "Template_Type_Code"
+      ],
+      "weak": false
+    },
+    "Templates": {
+      "attributes": [
+        "Template_ID",
+        "Version_Number",
+        "Template_Type_Code",
+        "Date_Effective_From",
+        "Date_Effective_To",
+        "Template_Details"
+      ],
+      "primary_keys": [
+        "Template_ID"
+      ],
+      "weak": false
+    },
+    "Documents": {
+      "attributes": [
+        "Document_ID",
+        "Template_ID",
+        "Document_Name",
+        "Document_Description",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Document_ID"
+      ],
+      "weak": false
+    },
+    "Paragraphs": {
+      "attributes": [
+        "Paragraph_ID",
+        "Document_ID",
+        "Paragraph_Text",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Paragraph_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Templates",
+        "Ref_Template_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Template_Type_Code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents",
+        "Templates"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Template_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Paragraphs",
+        "Documents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Document_ID",
+      "weak": false
+    }
+  ]
+}

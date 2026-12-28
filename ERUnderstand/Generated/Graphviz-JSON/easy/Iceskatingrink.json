@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Skater": {
+            "attributes": [
+                "skater_id",
+                "name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "skater_id"
+            ],
+            "weak": false
+        },
+        "Rental": {
+            "attributes": [
+                "rental_id",
+                "rental_time",
+                "return_time"
+            ],
+            "primary_keys": [
+                "rental_id"
+            ],
+            "weak": false
+        },
+        "Skates": {
+            "attributes": [
+                "skate_id",
+                "size",
+                "brand",
+                "type"
+            ],
+            "primary_keys": [
+                "skate_id"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "start_time",
+                "end_time",
+                "price"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Skater",
+                "Session"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Participates_In",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Skater",
+                "Rental",
+                "Skates"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Rents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rental",
+                "Skates"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Skates",
+                "Session"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Available_In",
+            "weak": false
+        }
+    ]
+}

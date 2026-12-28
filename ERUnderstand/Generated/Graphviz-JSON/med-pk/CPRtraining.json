@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Participant": {
+      "attributes": [
+        "participant#",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "participant#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Instructor": {
+      "attributes": [
+        "instructor_no",
+        "certification_level"
+      ],
+      "primary_keys": [
+        "instructor_no"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "CPR_Class": {
+      "attributes": [
+        "class_no",
+        "date",
+        "location",
+        "duration"
+      ],
+      "primary_keys": [
+        "class_no"
+      ],
+      "derived": [
+        "seats_available"
+      ],
+      "weak": false
+    },
+    "Certification": {
+      "attributes": [
+        "certificationNo",
+        "type",
+        "expiry_date"
+      ],
+      "primary_keys": [
+        "certificationNo"
+      ],
+      "weak": false
+    },
+    "Evaluation": {
+      "attributes": [
+        "evaluation_no",
+        "score",
+        "comments",
+        "class_id"
+      ],
+      "primary_keys": [
+        "evaluation_no"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Participant",
+        "CPR_Class"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Instructor",
+        "CPR_Class"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CPR_Class",
+        "Certification"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "requires",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participant",
+        "Evaluation",
+        "CPR_Class"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "receives",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Participant",
+        "Certification"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "holds",
+      "weak": false
+    }
+  ]
+}

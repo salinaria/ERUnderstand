@@ -1,0 +1,190 @@
+{
+    "entities": {
+        "Farmer": {
+            "attributes": [
+                "farmer_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "farmer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Vendor": {
+            "attributes": [
+                "vendor_id",
+                "stall_number",
+                "payment_methods"
+            ],
+            "primary_keys": [
+                "vendor_id"
+            ],
+            "derived": [
+                "average_rating"
+            ],
+            "weak": true
+        },
+        "CraftVendor": {
+            "attributes": [
+                "craft_vendor_id",
+                "craft_type"
+            ],
+            "primary_keys": [
+                "craft_vendor_id"
+            ],
+            "weak": false
+        },
+        "Produce": {
+            "attributes": [
+                "produce_id",
+                "name",
+                "type",
+                "price"
+            ],
+            "primary_keys": [
+                "produce_id"
+            ],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Purchase": {
+            "attributes": [
+                "purchase_id",
+                "date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "purchase_id"
+            ],
+            "weak": false
+        },
+        "Transaction": {
+            "attributes": [
+                "transaction_id",
+                "payment_method",
+                "amount"
+            ],
+            "primary_keys": [
+                "transaction_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Farmer",
+                "Produce"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "grows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vendor",
+                "Produce"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Transaction"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Produce",
+                "Vendor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vendor",
+                "Farmer"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "hires",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "CraftVendor"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Vendor"
+        },
+        {
+            "entities": [
+                "CraftVendor",
+                "Transaction"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "processes",
+            "weak": false
+        }
+    ]
+}

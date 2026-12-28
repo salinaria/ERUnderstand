@@ -1,0 +1,319 @@
+{
+  "entities": [
+    {
+      "name": "CLASS",
+      "attributes": [
+        {
+          "name": "CLASS_CODE",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "CRS_CODE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CLASS_SECTION",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CLASS_TIME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CLASS_ROOM",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "PROF_NUM",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "COURSE",
+      "attributes": [
+        {
+          "name": "CRS_CODE",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "DEPT_CODE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CRS_DESCRIPTION",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CRS_CREDIT",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "DEPARTMENT",
+      "attributes": [
+        {
+          "name": "DEPT_CODE",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "DEPT_NAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "SCHOOL_CODE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "EMP_NUM",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "DEPT_ADDRESS",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "DEPT_EXTENSION",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "EMPLOYEE",
+      "attributes": [
+        {
+          "name": "EMP_NUM",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "EMP_LNAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "EMP_FNAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "EMP_INITIAL",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "EMP_JOBCODE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "EMP_HIREDATE",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "EMP_DOB",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ENROLL",
+      "attributes": [
+        {
+          "name": "CLASS_CODE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "STU_NUM",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "ENROLL_GRADE",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "PROFESSOR",
+      "attributes": [
+        {
+          "name": "EMP_NUM",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "DEPT_CODE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "PROF_OFFICE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "PROF_EXTENSION",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "PROF_HIGH_DEGREE",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "STUDENT",
+      "attributes": [
+        {
+          "name": "STU_NUM",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "STU_LNAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "STU_FNAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "STU_INIT",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "STU_DOB",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "STU_HRS",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "STU_CLASS",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "STU_GPA",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "STU_TRANSFER",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "DEPT_CODE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "STU_PHONE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "PROF_NUM",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "CLASS",
+      "source_key": "PROF_NUM",
+      "target_entity": "EMPLOYEE",
+      "target_key": "EMP_NUM",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "CLASS",
+      "source_key": "CRS_CODE",
+      "target_entity": "COURSE",
+      "target_key": "CRS_CODE",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "COURSE",
+      "source_key": "DEPT_CODE",
+      "target_entity": "DEPARTMENT",
+      "target_key": "DEPT_CODE",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "DEPARTMENT",
+      "source_key": "EMP_NUM",
+      "target_entity": "EMPLOYEE",
+      "target_key": "EMP_NUM",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ENROLL",
+      "source_key": "STU_NUM",
+      "target_entity": "STUDENT",
+      "target_key": "STU_NUM",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "ENROLL",
+      "source_key": "CLASS_CODE",
+      "target_entity": "CLASS",
+      "target_key": "CLASS_CODE",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PROFESSOR",
+      "source_key": "DEPT_CODE",
+      "target_entity": "DEPARTMENT",
+      "target_key": "DEPT_CODE",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PROFESSOR",
+      "source_key": "EMP_NUM",
+      "target_entity": "EMPLOYEE",
+      "target_key": "EMP_NUM",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "STUDENT",
+      "source_key": "DEPT_CODE",
+      "target_entity": "DEPARTMENT",
+      "target_key": "DEPT_CODE",
+      "type": "foreign_key"
+    }
+  ]
+}

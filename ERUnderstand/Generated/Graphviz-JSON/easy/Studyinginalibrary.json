@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [
+                "book_id",
+                "title",
+                "author"
+            ],
+            "primary_keys": [
+                "book_id"
+            ],
+            "weak": false
+        },
+        "Library": {
+            "attributes": [
+                "library_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "library_id"
+            ],
+            "weak": false
+        },
+        "Borrowing": {
+            "attributes": [
+                "student_id",
+                "book_id",
+                "borrow_date",
+                "due_date"
+            ],
+            "primary_keys": [
+                "student_id",
+                "book_id",
+                "borrow_date"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Book",
+                "Library"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "borrows_from",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Borrowing",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "borrowed_by",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Borrowing",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "borrowed",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Library",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "players": {
+      "attributes": [
+        "player_id",
+        "first_name",
+        "last_name",
+        "hand",
+        "birth_date",
+        "country_code"
+      ],
+      "primary_keys": [
+        "player_id"
+      ],
+      "weak": false
+    },
+    "matches": {
+      "attributes": [
+        "best_of",
+        "draw_size",
+        "loser_age",
+        "loser_entry",
+        "loser_hand",
+        "loser_ht",
+        "loser_id",
+        "loser_ioc",
+        "loser_name",
+        "loser_rank",
+        "loser_rank_points",
+        "loser_seed",
+        "match_num",
+        "minutes",
+        "round",
+        "score",
+        "surface",
+        "tourney_date",
+        "tourney_id",
+        "tourney_level",
+        "tourney_name",
+        "winner_age",
+        "winner_entry",
+        "winner_hand",
+        "winner_ht",
+        "winner_id",
+        "winner_ioc",
+        "winner_name",
+        "winner_rank",
+        "winner_rank_points",
+        "winner_seed",
+        "year"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "rankings": {
+      "attributes": [
+        "ranking_date",
+        "ranking",
+        "player_id",
+        "ranking_points",
+        "tours"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "matches",
+        "players"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "winner_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "matches",
+        "players"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "loser_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "rankings",
+        "players"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id",
+      "weak": false
+    }
+  ]
+}

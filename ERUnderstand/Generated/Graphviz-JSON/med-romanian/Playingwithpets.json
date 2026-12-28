@@ -1,0 +1,116 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "AnimalDeCompanie": {
+            "attributes": [
+                "id_animal_de_companie",
+                "nume",
+                "rasă",
+                "dată_de_naștere"
+            ],
+            "primary_keys": [
+                "id_animal_de_companie"
+            ],
+            "derived": [
+                "vârstă"
+            ],
+            "weak": false
+        },
+        "Jucărie": {
+            "attributes": [
+                "id_jucărie",
+                "nume",
+                "material"
+            ],
+            "primary_keys": [
+                "id_jucărie"
+            ],
+            "weak": false
+        },
+        "Veterinar": {
+            "attributes": [
+                "id_veterinar",
+                "nume",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_veterinar"
+            ],
+            "weak": false
+        },
+        "Vizită": {
+            "attributes": [
+                "id_vizită",
+                "dată",
+                "note",
+                "id_animal_de_companie"
+            ],
+            "primary_keys": [
+                "id_vizită"
+            ],
+            "weak": true,
+            "identifying_relationship": "Programa"
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "AnimalDeCompanie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AnimalDeCompanie",
+                "Jucărie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "SeJoacăCu",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Veterinar",
+                "AnimalDeCompanie",
+                "Vizită"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Programa",
+            "weak": false
+        }
+    ]
+}

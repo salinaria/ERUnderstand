@@ -1,0 +1,206 @@
+{
+    "entities": {
+        "Donor": {
+            "attributes": [
+                "donor_id",
+                "blood_type",
+                "rh_factor",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "donor_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "BloodBank": {
+            "attributes": [
+                "bank_id",
+                "bank_name",
+                "address"
+            ],
+            "primary_keys": [
+                "bank_id"
+            ],
+            "weak": false
+        },
+        "DonationEvent": {
+            "attributes": [
+                "event_id",
+                "event_date",
+                "event_location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Donation": {
+            "attributes": [
+                "donation_id",
+                "donation_date",
+                "volume",
+                "hemoglobin_level"
+            ],
+            "primary_keys": [
+                "donation_id"
+            ],
+            "derived": [
+                "time_since_last_donation"
+            ],
+            "weak": true
+        },
+        "Recipient": {
+            "attributes": [
+                "recipient_id",
+                "illness",
+                "priority"
+            ],
+            "primary_keys": [
+                "recipient_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "BloodBag": {
+            "attributes": [
+                "bag_id",
+                "collection_date",
+                "expiration_date"
+            ],
+            "primary_keys": [
+                "bag_id"
+            ],
+            "weak": true
+        },
+        "TestResult": {
+            "attributes": [
+                "test_id",
+                "test_date",
+                "test_type",
+                "result"
+            ],
+            "primary_keys": [
+                "test_id"
+            ],
+            "weak": true
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "position",
+                "salary"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Donor",
+                "DonationEvent"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donor",
+                "BloodBank"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "donates_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BloodBank",
+                "Recipient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "serves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BloodBag",
+                "Recipient"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "given_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BloodBank",
+                "Employee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donation",
+                "Donor"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "associated_with",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Donation",
+                "BloodBag"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "creates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "BloodBag",
+                "TestResult"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "undergoes",
+            "weak": true
+        }
+    ]
+}

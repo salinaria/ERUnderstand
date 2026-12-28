@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "course": {
+      "attributes": [
+        "Course_ID",
+        "Staring_Date",
+        "Course"
+      ],
+      "primary_keys": [
+        "Course_ID"
+      ],
+      "weak": false
+    },
+    "teacher": {
+      "attributes": [
+        "Teacher_ID",
+        "Name",
+        "Age",
+        "Hometown"
+      ],
+      "primary_keys": [
+        "Teacher_ID"
+      ],
+      "weak": false
+    },
+    "course_arrange": {
+      "attributes": [
+        "Course_ID",
+        "Teacher_ID",
+        "Grade"
+      ],
+      "primary_keys": [
+        "Course_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "course_arrange",
+        "teacher"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Teacher_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "course_arrange",
+        "course"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Course_ID",
+      "weak": false
+    }
+  ]
+}

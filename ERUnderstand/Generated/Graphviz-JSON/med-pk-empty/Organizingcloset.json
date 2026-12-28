@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "Closet": {
+      "attributes": [
+        "closetID",
+        "location",
+        "size"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Item": {
+      "attributes": [
+        "itemNo",
+        "description",
+        "purchase_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Category": {
+      "attributes": [
+        "category#",
+        "category_name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Owner": {
+      "attributes": [
+        "ownerID",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Placement": {
+      "attributes": [
+        "placementNo",
+        "date_placed"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Item",
+        "Category"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Item",
+        "Owner"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "owned_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Closet",
+        "Owner"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "managed_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Item",
+        "Closet",
+        "Placement"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "placed_in",
+      "weak": true
+    }
+  ]
+}

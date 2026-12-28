@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Pet": {
+            "attributes": [
+                "pet_id",
+                "name",
+                "species",
+                "breed",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "pet_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Purchase": {
+            "attributes": [
+                "purchase_id",
+                "purchase_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "purchase_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Pet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "MadeBy",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pet",
+                "Product",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "BuysFor",
+            "weak": false
+        }
+    ]
+}

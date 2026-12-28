@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresa",
+                "numar_de_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "numar_de_telefon"
+            ],
+            "weak": false
+        },
+        "AnimalDeCompanie": {
+            "attributes": [
+                "id_animal",
+                "nume",
+                "specie",
+                "rasa",
+                "data_nastere"
+            ],
+            "primary_keys": [
+                "id_animal"
+            ],
+            "derived": [
+                "varsta"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume",
+                "descriere",
+                "pret"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "weak": false
+        },
+        "Tranzactie": {
+            "attributes": [
+                "id_tranzactie",
+                "data",
+                "suma_totala"
+            ],
+            "primary_keys": [
+                "id_tranzactie"
+            ],
+            "weak": false
+        },
+        "Vizita": {
+            "attributes": [
+                "id_vizita",
+                "data",
+                "motiv",
+                "id_animal"
+            ],
+            "primary_keys": [
+                "id_vizita"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "AnimalDeCompanie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Detine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tranzactie",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Plaseaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tranzactie",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Contine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AnimalDeCompanie",
+                "Vizita"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Sufera",
+            "weak": true
+        },
+        {
+            "entities": [
+                "AnimalDeCompanie",
+                "Produs",
+                "Tranzactie"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Implica",
+            "weak": false
+        }
+    ]
+}

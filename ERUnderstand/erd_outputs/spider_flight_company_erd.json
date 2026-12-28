@@ -1,0 +1,135 @@
+{
+  "entities": [
+    {
+      "name": "airport",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "City",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "IATA",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ICAO",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "operate_company",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Principal_activities",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Incorporated_in",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Group_Equity_Shareholding",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "flight",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Vehicle_Flight_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Pilot",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Velocity",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Altitude",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "airport_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "company_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "flight",
+      "source_key": "company_id",
+      "target_entity": "operate_company",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "flight",
+      "source_key": "airport_id",
+      "target_entity": "airport",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

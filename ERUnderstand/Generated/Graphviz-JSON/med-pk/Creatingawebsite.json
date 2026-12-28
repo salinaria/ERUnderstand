@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "user_no",
+        "username",
+        "password"
+      ],
+      "primary_keys": [
+        "user_no"
+      ],
+      "multivalued": [],
+      "weak": false
+    },
+    "BlogPost": {
+      "attributes": [
+        "post#",
+        "title",
+        "content",
+        "date_posted"
+      ],
+      "primary_keys": [
+        "post#"
+      ],
+      "derived": [
+        "likes"
+      ],
+      "weak": false
+    },
+    "Comment": {
+      "attributes": [
+        "comment_no",
+        "text",
+        "comment_date",
+        "user_id",
+        "post_id"
+      ],
+      "primary_keys": [
+        "comment_no"
+      ],
+      "composite": {},
+      "weak": true
+    },
+    "Category": {
+      "attributes": [
+        "category_no",
+        "name",
+        "description"
+      ],
+      "primary_keys": [
+        "category_no"
+      ],
+      "weak": false
+    },
+    "WebsiteSetting": {
+      "attributes": [
+        "setting#",
+        "site_name",
+        "theme",
+        "language"
+      ],
+      "primary_keys": [
+        "setting#"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "BlogPost"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "writes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Comment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "posts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Comment",
+        "BlogPost"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "refersTo",
+      "weak": true
+    },
+    {
+      "entities": [
+        "BlogPost",
+        "Category"
+      ],
+      "cardinality": [
+        "N",
+        "M"
+      ],
+      "name": "categorizedIn",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BlogPost",
+        "WebsiteSetting"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongsTo",
+      "weak": false
+    }
+  ]
+}

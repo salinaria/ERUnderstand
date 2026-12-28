@@ -1,0 +1,83 @@
+{
+  "entities": [
+    {
+      "name": "captain",
+      "attributes": [
+        {
+          "name": "Captain_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Ship_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "age",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Class",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Rank",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ship",
+      "attributes": [
+        {
+          "name": "Ship_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Built_Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Class",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Flag",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "captain",
+      "source_key": "Ship_ID",
+      "target_entity": "Ship",
+      "target_key": "Ship_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

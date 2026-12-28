@@ -1,0 +1,140 @@
+{
+  "entities": [
+    {
+      "name": "chip_model",
+      "attributes": [
+        {
+          "name": "Model_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Launch_year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "RAM_MiB",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "ROM_MiB",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Slots",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "WiFi",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Bluetooth",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "screen_mode",
+      "attributes": [
+        {
+          "name": "Graphics_mode",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Char_cells",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Pixels",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Hardware_colours",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "used_kb",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "map",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "phone",
+      "attributes": [
+        {
+          "name": "Company_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Hardware_Model_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Accreditation_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Accreditation_level",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "chip_model",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "screen_mode",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "phone",
+      "source_key": "chip_model",
+      "target_entity": "chip_model",
+      "target_key": "Model_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "phone",
+      "source_key": "screen_mode",
+      "target_entity": "screen_mode",
+      "target_key": "Graphics_mode",
+      "type": "foreign_key"
+    }
+  ]
+}

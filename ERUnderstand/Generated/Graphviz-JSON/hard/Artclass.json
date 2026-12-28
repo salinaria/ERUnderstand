@@ -1,0 +1,195 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_numbers"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "major",
+                "enrollment_date"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "department",
+                "rank"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "ArtClass": {
+            "attributes": [
+                "class_id",
+                "title",
+                "description",
+                "room_number"
+            ],
+            "primary_keys": [
+                "class_id"
+            ],
+            "weak": false
+        },
+        "Artwork": {
+            "attributes": [
+                "artwork_id",
+                "title",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "artwork_id"
+            ],
+            "weak": false
+        },
+        "Supply": {
+            "attributes": [
+                "supply_id",
+                "name",
+                "cost"
+            ],
+            "primary_keys": [
+                "supply_id"
+            ],
+            "weak": false
+        },
+        "Critique": {
+            "attributes": [
+                "critique_id",
+                "date",
+                "feedback",
+                "artwork_id",
+                "class_id",
+                "student_id"
+            ],
+            "primary_keys": [
+                "critique_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "ArtClass"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "ArtClass"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Artwork"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ArtClass",
+                "Artwork",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Supply",
+                "ArtClass"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "orders",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ArtClass",
+                "Supply"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Artwork",
+                "Critique"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Student",
+                "Teacher"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

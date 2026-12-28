@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "MembruEchipa": {
+            "attributes": [
+                "id_membru",
+                "nume",
+                "rol"
+            ],
+            "primary_keys": [
+                "id_membru"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "ReuniuneStandup": {
+            "attributes": [
+                "id_reuniune",
+                "data",
+                "ora_inceput"
+            ],
+            "primary_keys": [
+                "id_reuniune"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": false
+        },
+        "ElementActualizare": {
+            "attributes": [
+                "id_element",
+                "descriere",
+                "stare",
+                "obstacol"
+            ],
+            "primary_keys": [
+                "id_element"
+            ],
+            "weak": true
+        },
+        "Proiect": {
+            "attributes": [
+                "id_proiect",
+                "nume_proiect",
+                "termen_limita"
+            ],
+            "primary_keys": [
+                "id_proiect"
+            ],
+            "weak": false
+        },
+        "Sarcina": {
+            "attributes": [
+                "id_sarcina",
+                "descriere_sarcina",
+                "prioritate"
+            ],
+            "primary_keys": [
+                "id_sarcina"
+            ],
+            "multivalued": [
+                "atribuit_la"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "MembruEchipa",
+                "ReuniuneStandup"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ReuniuneStandup",
+                "ElementActualizare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "ElementActualizare",
+                "MembruEchipa"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "raportat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proiect",
+                "Sarcina"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sarcina",
+                "ElementActualizare",
+                "MembruEchipa"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "legat_de",
+            "weak": false
+        }
+    ]
+}

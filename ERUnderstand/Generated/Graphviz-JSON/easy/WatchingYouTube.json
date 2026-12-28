@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "email"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "Video": {
+            "attributes": [
+                "video_id",
+                "title",
+                "upload_date",
+                "duration"
+            ],
+            "primary_keys": [
+                "video_id"
+            ],
+            "weak": false
+        },
+        "Channel": {
+            "attributes": [
+                "channel_id",
+                "channel_name",
+                "subscription_count"
+            ],
+            "primary_keys": [
+                "channel_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "timestamp",
+                "user_id",
+                "video_id"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true,
+            "Identifying_Relationship": "Posts"
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Video"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Watches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Channel"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Subscribes_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Channel",
+                "Video"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Uploads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Video",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Posts",
+            "weak": true
+        }
+    ]
+}

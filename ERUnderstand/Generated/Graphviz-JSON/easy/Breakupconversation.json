@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "age"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Reason": {
+            "attributes": [
+                "reason_id",
+                "description"
+            ],
+            "primary_keys": [
+                "reason_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "type",
+                "address"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Feeling": {
+            "attributes": [
+                "feeling_id",
+                "intensity",
+                "description"
+            ],
+            "primary_keys": [
+                "feeling_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Reason"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "gives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Location"
+            ],
+            "cardinality": [
+                "2",
+                "1"
+            ],
+            "name": "meets_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Person",
+                "Reason"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "breakup_because",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "Feeling"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "expresses",
+            "weak": false
+        }
+    ]
+}

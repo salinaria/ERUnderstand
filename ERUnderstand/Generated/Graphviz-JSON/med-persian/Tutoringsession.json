@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "دانشجو": {
+            "attributes": [
+                "شناسه_دانشجو",
+                "نام",
+                "رشته_تحصیلی",
+                "ایمیل"
+            ],
+            "primary_keys": [
+                "شناسه_دانشجو"
+            ],
+            "multivalued": [
+                "ایمیل"
+            ],
+            "derived": [],
+            "weak": false
+        },
+        "مربی": {
+            "attributes": [
+                "شناسه_مربی",
+                "نام",
+                "تخصص"
+            ],
+            "primary_keys": [
+                "شناسه_مربی"
+            ],
+            "composite": {
+                "نام": [
+                    "نام_اول",
+                    "نام_خانوادگی"
+                ]
+            },
+            "weak": false
+        },
+        "جلسه": {
+            "attributes": [
+                "شناسه_جلسه",
+                "تاریخ",
+                "مدت",
+                "مکان"
+            ],
+            "primary_keys": [
+                "شناسه_جلسه"
+            ],
+            "derived": [],
+            "weak": false
+        },
+        "موضوع": {
+            "attributes": [
+                "شناسه_موضوع",
+                "نام_موضوع",
+                "دشواری"
+            ],
+            "primary_keys": [
+                "شناسه_موضوع"
+            ],
+            "derived": [],
+            "weak": false
+        },
+        "پرداخت": {
+            "attributes": [
+                "شناسه_پرداخت",
+                "مبلغ",
+                "تاریخ_پرداخت"
+            ],
+            "primary_keys": [
+                "شناسه_پرداخت"
+            ],
+            "weak": true,
+            "derived": []
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "دانشجو",
+                "جلسه"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "شرکت",
+            "weak": false
+        },
+        {
+            "entities": [
+                "مربی",
+                "جلسه"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "برگزاری",
+            "weak": false
+        },
+        {
+            "entities": [
+                "جلسه",
+                "موضوع"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "پوشش",
+            "weak": false
+        },
+        {
+            "entities": [
+                "جلسه",
+                "پرداخت"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "شامل",
+            "weak": true
+        },
+        {
+            "entities": [
+                "دانشجو",
+                "مربی",
+                "موضوع"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "درخواست_کمک",
+            "weak": false
+        }
+    ]
+}

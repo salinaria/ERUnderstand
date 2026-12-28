@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "journal": {
+      "attributes": [
+        "Journal_ID",
+        "Date",
+        "Theme",
+        "Sales"
+      ],
+      "primary_keys": [
+        "Journal_ID"
+      ],
+      "weak": false
+    },
+    "editor": {
+      "attributes": [
+        "Editor_ID",
+        "Name",
+        "Age"
+      ],
+      "primary_keys": [
+        "Editor_ID"
+      ],
+      "weak": false
+    },
+    "journal_committee": {
+      "attributes": [
+        "Editor_ID",
+        "Journal_ID",
+        "Work_Type"
+      ],
+      "primary_keys": [
+        "Editor_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "journal_committee",
+        "journal"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Journal_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "journal_committee",
+        "editor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Editor_ID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,690 @@
+{
+  "entities": [
+    {
+      "name": "actor",
+      "attributes": [
+        {
+          "name": "actor_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR(45)",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR(45)",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "address",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "address2",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "district",
+          "type": "VARCHAR(20)",
+          "primary_key": false
+        },
+        {
+          "name": "city_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "postal_code",
+          "type": "VARCHAR(10)",
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "attributes": [
+        {
+          "name": "category_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(25)",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "city",
+      "attributes": [
+        {
+          "name": "city_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "country_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "attributes": [
+        {
+          "name": "country_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "customer",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "store_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR(45)",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR(45)",
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "address_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "active",
+          "type": "BOOLEAN NOT NULL",
+          "primary_key": false
+        },
+        {
+          "name": "create_date",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "film",
+      "attributes": [
+        {
+          "name": "film_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "primary_key": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "primary_key": false
+        },
+        {
+          "name": "release_year",
+          "type": "YEAR",
+          "primary_key": false
+        },
+        {
+          "name": "language_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "original_language_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "rental_duration",
+          "type": "TINYINT UNSIGNED NOT NULL",
+          "primary_key": false
+        },
+        {
+          "name": "rental_rate",
+          "type": "DECIMAL(4",
+          "primary_key": false
+        },
+        {
+          "name": "length",
+          "type": "SMALLINT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "replacement_cost",
+          "type": "DECIMAL(5",
+          "primary_key": false
+        },
+        {
+          "name": "rating",
+          "type": "ENUM(",
+          "primary_key": false
+        },
+        {
+          "name": "special_features",
+          "type": "SET(",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "film_actor",
+      "attributes": [
+        {
+          "name": "actor_id",
+          "type": "INT UNSIGNED",
+          "primary_key": true
+        },
+        {
+          "name": "film_id",
+          "type": "INT UNSIGNED",
+          "primary_key": true
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "film_category",
+      "attributes": [
+        {
+          "name": "film_id",
+          "type": "INT UNSIGNED",
+          "primary_key": true
+        },
+        {
+          "name": "category_id",
+          "type": "INT UNSIGNED",
+          "primary_key": true
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "film_text",
+      "attributes": [
+        {
+          "name": "film_id",
+          "type": "INT",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "primary_key": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "primary_key": false
+        },
+        {
+          "name": "FULLTEXT",
+          "type": "KEY idx_title_description (title",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "attributes": [
+        {
+          "name": "inventory_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "film_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "store_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "language",
+      "attributes": [
+        {
+          "name": "language_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "CHAR(20)",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "payment",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "rental_id",
+          "type": "INT",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(5",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "rental",
+      "attributes": [
+        {
+          "name": "rental_id",
+          "type": "INT NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "rental_date",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "inventory_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "return_date",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR(45)",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR(45)",
+          "primary_key": false
+        },
+        {
+          "name": "address_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "picture",
+          "type": "MEDIUMBLOB",
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "store_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "active",
+          "type": "BOOLEAN NOT NULL",
+          "primary_key": false
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(16)",
+          "primary_key": false
+        },
+        {
+          "name": "password",
+          "type": "VARCHAR(40) BINARY",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "attributes": [
+        {
+          "name": "store_id",
+          "type": "INT UNSIGNED NOT NULL",
+          "primary_key": true
+        },
+        {
+          "name": "manager_staff_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "address_id",
+          "type": "INT UNSIGNED",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "TIMESTAMP NOT NULL",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "address",
+      "source_key": "city_id",
+      "target_entity": "city",
+      "target_key": "city_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "city",
+      "source_key": "country_id",
+      "target_entity": "country",
+      "target_key": "country_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "customer",
+      "source_key": "address_id",
+      "target_entity": "address",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "customer",
+      "source_key": "store_id",
+      "target_entity": "store",
+      "target_key": "store_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film",
+      "source_key": "language_id",
+      "target_entity": "language",
+      "target_key": "language_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film",
+      "source_key": "original_language_id",
+      "target_entity": "language",
+      "target_key": "language_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film_actor",
+      "source_key": "actor_id",
+      "target_entity": "actor",
+      "target_key": "actor_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film_actor",
+      "source_key": "film_id",
+      "target_entity": "film",
+      "target_key": "film_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film_category",
+      "source_key": "film_id",
+      "target_entity": "film",
+      "target_key": "film_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film_category",
+      "source_key": "category_id",
+      "target_entity": "category",
+      "target_key": "category_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "inventory",
+      "source_key": "store_id",
+      "target_entity": "store",
+      "target_key": "store_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "inventory",
+      "source_key": "film_id",
+      "target_entity": "film",
+      "target_key": "film_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment",
+      "source_key": "rental_id",
+      "target_entity": "rental",
+      "target_key": "rental_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment",
+      "source_key": "customer_id",
+      "target_entity": "customer",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment",
+      "source_key": "staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "rental",
+      "source_key": "staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "rental",
+      "source_key": "inventory_id",
+      "target_entity": "inventory",
+      "target_key": "inventory_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "rental",
+      "source_key": "customer_id",
+      "target_entity": "customer",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "staff",
+      "source_key": "store_id",
+      "target_entity": "store",
+      "target_key": "store_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "staff",
+      "source_key": "address_id",
+      "target_entity": "address",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "store",
+      "source_key": "manager_staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "store",
+      "source_key": "address_id",
+      "target_entity": "address",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    }
+  ]
+}

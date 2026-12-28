@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Ref_Feature_Types": {
+      "attributes": [
+        "feature_type_code",
+        "feature_type_name"
+      ],
+      "primary_keys": [
+        "feature_type_code"
+      ],
+      "weak": false
+    },
+    "Ref_Property_Types": {
+      "attributes": [
+        "property_type_code",
+        "property_type_description"
+      ],
+      "primary_keys": [
+        "property_type_code"
+      ],
+      "weak": false
+    },
+    "Other_Available_Features": {
+      "attributes": [
+        "feature_id",
+        "feature_type_code",
+        "feature_name",
+        "feature_description"
+      ],
+      "primary_keys": [
+        "feature_id"
+      ],
+      "weak": false
+    },
+    "Properties": {
+      "attributes": [
+        "property_id",
+        "property_type_code",
+        "date_on_market",
+        "date_sold",
+        "property_name",
+        "property_address",
+        "room_count",
+        "vendor_requested_price",
+        "buyer_offered_price",
+        "agreed_selling_price",
+        "apt_feature_1",
+        "apt_feature_2",
+        "apt_feature_3",
+        "fld_feature_1",
+        "fld_feature_2",
+        "fld_feature_3",
+        "hse_feature_1",
+        "hse_feature_2",
+        "hse_feature_3",
+        "oth_feature_1",
+        "oth_feature_2",
+        "oth_feature_3",
+        "shp_feature_1",
+        "shp_feature_2",
+        "shp_feature_3",
+        "other_property_details"
+      ],
+      "primary_keys": [
+        "property_id"
+      ],
+      "weak": false
+    },
+    "Other_Property_Features": {
+      "attributes": [
+        "property_id",
+        "feature_id",
+        "property_feature_description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Other_Available_Features",
+        "Ref_Feature_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "feature_type_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Properties",
+        "Ref_Property_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "property_type_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Other_Property_Features",
+        "Properties"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "property_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Other_Property_Features",
+        "Other_Available_Features"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "feature_id",
+      "weak": false
+    }
+  ]
+}

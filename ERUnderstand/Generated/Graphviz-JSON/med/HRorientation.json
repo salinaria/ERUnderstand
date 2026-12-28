@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "first_name",
+                "last_name",
+                "job_title"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "OrientationSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "title",
+                "duration"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "Benefit": {
+            "attributes": [
+                "benefit_id",
+                "benefit_name",
+                "description"
+            ],
+            "primary_keys": [
+                "benefit_id"
+            ],
+            "multivalued": [
+                "eligibility_criteria"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "OrientationSession"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OrientationSession",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Benefit",
+                "OrientationSession"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "learns_about",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Department",
+                "Benefit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "offers",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,133 @@
+{
+    "entities": {
+        "Contribuabil": {
+            "attributes": [
+                "id_contribuabil",
+                "nume",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_contribuabil"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "FormularFiscal": {
+            "attributes": [
+                "id_formular",
+                "tip_formular",
+                "data_depunere"
+            ],
+            "primary_keys": [
+                "id_formular"
+            ],
+            "weak": false
+        },
+        "AnFiscal": {
+            "attributes": [
+                "an",
+                "termen_depunere"
+            ],
+            "primary_keys": [
+                "an"
+            ],
+            "weak": false
+        },
+        "Programare": {
+            "attributes": [
+                "id_programare",
+                "data",
+                "ora",
+                "id_contribuabil"
+            ],
+            "primary_keys": [
+                "id_programare"
+            ],
+            "weak": true
+        },
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "pozitie"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Contribuabil",
+                "FormularFiscal",
+                "AnFiscal"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "depune_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Contribuabil",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "programma",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Contribuabil"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "asista",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "FormularFiscal"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "proceseaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Contribuabil",
+                "AnFiscal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "este_supus",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "شخص": {
+            "attributes": [
+                "شناسه_شخص",
+                "نام",
+                "رابطه_به_میزبان"
+            ],
+            "primary_keys": [
+                "شناسه_شخص"
+            ],
+            "multivalued": [
+                "آلرژی"
+            ],
+            "weak": false
+        },
+        "غذا": {
+            "attributes": [
+                "شناسه_غذا",
+                "نام",
+                "توصیف"
+            ],
+            "primary_keys": [
+                "شناسه_غذا"
+            ],
+            "weak": false
+        },
+        "عنصر": {
+            "attributes": [
+                "شناسه_عنصر",
+                "نام",
+                "مقدار"
+            ],
+            "primary_keys": [
+                "شناسه_عنصر"
+            ],
+            "weak": false
+        },
+        "مکان": {
+            "attributes": [
+                "شناسه_مکان",
+                "نوع",
+                "آدرس"
+            ],
+            "primary_keys": [
+                "شناسه_مکان"
+            ],
+            "weak": false
+        },
+        "هدیه": {
+            "attributes": [
+                "شناسه_هدیه",
+                "ارزش",
+                "توصیف",
+                "تاریخ_دریافت"
+            ],
+            "primary_keys": [
+                "شناسه_هدیه"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "شخص",
+                "غذا"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "خوردن",
+            "weak": false
+        },
+        {
+            "entities": [
+                "غذا",
+                "عنصر"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "شخص",
+                "مکان"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "میزبانی_در",
+            "weak": false
+        },
+        {
+            "entities": [
+                "شخص",
+                "هدیه"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "می_آورد",
+            "weak": false
+        },
+        {
+            "entities": [
+                "غذا",
+                "مکان",
+                "شخص"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "سرو_در",
+            "weak": true
+        }
+    ]
+}

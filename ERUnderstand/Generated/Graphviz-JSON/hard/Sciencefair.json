@@ -1,0 +1,200 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "grade_level",
+                "email"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "title",
+                "abstract"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "judge_id",
+                "expertise",
+                "affiliation"
+            ],
+            "primary_keys": [
+                "judge_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": false
+        },
+        "ScienceFair": {
+            "attributes": [
+                "fair_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "fair_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contact_person",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "department"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Category"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "falls_under",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Judge",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "judges",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Award"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ScienceFair",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ScienceFair",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "advises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ScienceFair",
+                "Category"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains_categories",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,501 @@
+{
+    "entities": {
+        "Developer": {
+            "attributes": [
+                "developer_id",
+                "name",
+                "experience_years"
+            ],
+            "primary_keys": [
+                "developer_id"
+            ],
+            "multivalued": [
+                "programming_languages"
+            ],
+            "weak": false
+        },
+        "CodeRepository": {
+            "attributes": [
+                "repository_id",
+                "name",
+                "creation_date",
+                "url"
+            ],
+            "primary_keys": [
+                "repository_id"
+            ],
+            "weak": false
+        },
+        "Commit": {
+            "attributes": [
+                "commit_hash",
+                "commit_date",
+                "message"
+            ],
+            "primary_keys": [
+                "commit_hash"
+            ],
+            "derived": [
+                "lines_added",
+                "lines_deleted"
+            ],
+            "weak": true
+        },
+        "File": {
+            "attributes": [
+                "file_id",
+                "file_path",
+                "file_type"
+            ],
+            "primary_keys": [
+                "file_id"
+            ],
+            "weak": false
+        },
+        "Issue": {
+            "attributes": [
+                "issue_id",
+                "title",
+                "description",
+                "status",
+                "priority"
+            ],
+            "primary_keys": [
+                "issue_id"
+            ],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "title",
+                "description",
+                "status"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        },
+        "TestingFramework": {
+            "attributes": [
+                "framework_id",
+                "name",
+                "version"
+            ],
+            "primary_keys": [
+                "framework_id"
+            ],
+            "weak": false
+        },
+        "TestCase": {
+            "attributes": [
+                "case_id",
+                "name",
+                "description",
+                "expected_output"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "weak": true
+        },
+        "Bug": {
+            "attributes": [
+                "bug_id",
+                "description",
+                "severity",
+                "resolution"
+            ],
+            "primary_keys": [
+                "bug_id"
+            ],
+            "weak": true
+        },
+        "CodeReview": {
+            "attributes": [
+                "review_id",
+                "review_date",
+                "comment"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "comment_date"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        },
+        "API": {
+            "attributes": [
+                "api_id",
+                "name",
+                "version",
+                "documentation_url"
+            ],
+            "primary_keys": [
+                "api_id"
+            ],
+            "weak": false
+        },
+        "Library": {
+            "attributes": [
+                "library_id",
+                "name",
+                "version",
+                "license"
+            ],
+            "primary_keys": [
+                "library_id"
+            ],
+            "weak": false
+        },
+        "BuildServer": {
+            "attributes": [
+                "server_id",
+                "name",
+                "url"
+            ],
+            "primary_keys": [
+                "server_id"
+            ],
+            "weak": false
+        },
+        "Database": {
+            "attributes": [
+                "database_id",
+                "name",
+                "type",
+                "version"
+            ],
+            "primary_keys": [
+                "database_id"
+            ],
+            "weak": false
+        },
+        "DeploymentEnvironment": {
+            "attributes": [
+                "env_id",
+                "name",
+                "type",
+                "url"
+            ],
+            "primary_keys": [
+                "env_id"
+            ],
+            "weak": false
+        },
+        "Server": {
+            "attributes": [
+                "server_id",
+                "ip_address",
+                "operating_system"
+            ],
+            "primary_keys": [
+                "server_id"
+            ],
+            "weak": false
+        },
+        "Client": {
+            "attributes": [
+                "client_id",
+                "name",
+                "industry"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "weak": false
+        },
+        "Documentation": {
+            "attributes": [
+                "doc_id",
+                "title",
+                "author",
+                "date"
+            ],
+            "primary_keys": [
+                "doc_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Developer",
+                "CodeRepository"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "contributes_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CodeRepository",
+                "Commit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Commit",
+                "File"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "modifies",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Developer",
+                "Issue"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "reports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "CodeRepository"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Developer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Developer",
+                "Task"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "assigns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "File",
+                "TestingFramework",
+                "TestCase"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "is_tested_by",
+            "weak": true
+        },
+        {
+            "entities": [
+                "TestCase",
+                "Bug"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "detects",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Developer",
+                "CodeReview"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CodeReview",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Developer",
+                "Comment",
+                "File"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "comments_on",
+            "weak": true
+        },
+        {
+            "entities": [
+                "File",
+                "API"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "File",
+                "Library"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "depends_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CodeRepository",
+                "BuildServer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "integrates_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Database",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "DeploymentEnvironment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "deploys_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "DeploymentEnvironment",
+                "Server"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "runs_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "commissions",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Documentation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": false
+        }
+    ]
+}

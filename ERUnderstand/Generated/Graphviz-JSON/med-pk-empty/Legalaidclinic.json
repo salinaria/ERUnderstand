@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "Client": {
+      "attributes": [
+        "client#",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Case": {
+      "attributes": [
+        "case_no",
+        "case_type",
+        "open_date",
+        "close_date",
+        "status"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Lawyer": {
+      "attributes": [
+        "lawyer#",
+        "name",
+        "specialization",
+        "bar_number"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Document": {
+      "attributes": [
+        "document_no",
+        "file_name",
+        "upload_date",
+        "case_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Appointment": {
+      "attributes": [
+        "appointment#",
+        "date_time",
+        "location",
+        "lawyer_id",
+        "client_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Client",
+        "Case"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has_case",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lawyer",
+        "Case"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "manages",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Case",
+        "Document"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Lawyer",
+        "Appointment",
+        "Client"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "schedules",
+      "weak": false
+    }
+  ]
+}

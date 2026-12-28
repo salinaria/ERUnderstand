@@ -1,0 +1,100 @@
+{
+  "entities": [
+    {
+      "name": "party",
+      "attributes": [
+        {
+          "name": "Party_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Party_Theme",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "First_year",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Last_year",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Number_of_hosts",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "host",
+      "attributes": [
+        {
+          "name": "Host_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "party_host",
+      "attributes": [
+        {
+          "name": "Party_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Host_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Is_Main_in_Charge",
+          "type": "others",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "party_host",
+      "source_key": "Party_ID",
+      "target_entity": "party",
+      "target_key": "Party_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "party_host",
+      "source_key": "Host_ID",
+      "target_entity": "host",
+      "target_key": "Host_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

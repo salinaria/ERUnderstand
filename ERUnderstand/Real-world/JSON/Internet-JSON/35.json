@@ -1,0 +1,87 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "NID",
+                "Name",
+                "Date of Birth",
+                "Telephone",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Enrollment": {
+            "attributes": [
+                "Student ID",
+                "Enrollment Date",
+                "Course Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Lecture": {
+            "attributes": [
+                "CC ID",
+                "Time",
+                "Date",
+                "Subject",
+                "Lecturer name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Subjects": {
+            "attributes": [
+                "Subject Code",
+                "Subject unit",
+                "Subject Desc"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Lecturer": {
+            "attributes": [
+                "Lecturer ID",
+                "Name",
+                "Email",
+                "Telephone",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Enrolls",
+            "entities": [
+                "Student",
+                "Enrollment",
+                "Lecture"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Lectures",
+            "entities": [
+                "Subjects",
+                "Lecture",
+                "Lecturer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

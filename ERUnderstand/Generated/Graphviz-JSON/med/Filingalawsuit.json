@@ -1,0 +1,152 @@
+{
+    "entities": {
+        "Plaintiff": {
+            "attributes": [
+                "plaintiff_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "plaintiff_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Defendant": {
+            "attributes": [
+                "defendant_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "defendant_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Lawsuit": {
+            "attributes": [
+                "lawsuit_id",
+                "case_number",
+                "filing_date",
+                "type"
+            ],
+            "primary_keys": [
+                "lawsuit_id"
+            ],
+            "derived": [
+                "days_pending"
+            ],
+            "weak": false
+        },
+        "Court": {
+            "attributes": [
+                "court_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "court_id"
+            ],
+            "weak": false
+        },
+        "Evidence": {
+            "attributes": [
+                "evidence_id",
+                "description",
+                "type",
+                "date_submitted"
+            ],
+            "primary_keys": [
+                "evidence_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Plaintiff",
+                "Lawsuit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "files",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Lawsuit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_against",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lawsuit",
+                "Court"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_heard_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lawsuit",
+                "Evidence"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Lawsuit",
+                "Plaintiff",
+                "Defendant"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "involves",
+            "weak": false
+        }
+    ]
+}

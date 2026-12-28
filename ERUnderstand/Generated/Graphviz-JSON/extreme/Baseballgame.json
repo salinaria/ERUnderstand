@@ -1,0 +1,493 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "city"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "player_name",
+                "birthdate",
+                "position"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "multivalued": [
+                "nickname"
+            ],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "game_date",
+                "location",
+                "attendance"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "Umpire": {
+            "attributes": [
+                "umpire_id",
+                "umpire_name",
+                "years_experience"
+            ],
+            "primary_keys": [
+                "umpire_id"
+            ],
+            "weak": false
+        },
+        "Stadium": {
+            "attributes": [
+                "stadium_id",
+                "stadium_name",
+                "capacity",
+                "address"
+            ],
+            "primary_keys": [
+                "stadium_id"
+            ],
+            "weak": false
+        },
+        "Season": {
+            "attributes": [
+                "season_year",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "season_year"
+            ],
+            "weak": false
+        },
+        "Manager": {
+            "attributes": [
+                "manager_id",
+                "manager_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "manager_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "AtBat": {
+            "attributes": [
+                "at_bat_id",
+                "inning",
+                "result",
+                "outs_at_start"
+            ],
+            "primary_keys": [
+                "at_bat_id"
+            ],
+            "weak": true
+        },
+        "Pitch": {
+            "attributes": [
+                "pitch_id",
+                "pitch_type",
+                "pitch_speed",
+                "strike"
+            ],
+            "primary_keys": [
+                "pitch_id"
+            ],
+            "weak": true
+        },
+        "Division": {
+            "attributes": [
+                "division_id",
+                "division_name",
+                "conference"
+            ],
+            "primary_keys": [
+                "division_id"
+            ],
+            "weak": false
+        },
+        "League": {
+            "attributes": [
+                "league_id",
+                "league_name"
+            ],
+            "primary_keys": [
+                "league_id"
+            ],
+            "weak": false
+        },
+        "PlayerStats": {
+            "attributes": [
+                "player_id",
+                "season_year",
+                "at_bats",
+                "hits",
+                "home_runs",
+                "rbis",
+                "stolen_bases"
+            ],
+            "primary_keys": [
+                "player_id",
+                "season_year"
+            ],
+            "weak": true
+        },
+        "Injury": {
+            "attributes": [
+                "injury_id",
+                "player_id",
+                "injury_date",
+                "injury_type",
+                "recovery_time"
+            ],
+            "primary_keys": [
+                "injury_id"
+            ],
+            "weak": true
+        },
+        "Contract": {
+            "attributes": [
+                "contract_id",
+                "player_id",
+                "team_id",
+                "start_date",
+                "end_date",
+                "salary"
+            ],
+            "primary_keys": [
+                "contract_id"
+            ],
+            "weak": true
+        },
+        "Fan": {
+            "attributes": [
+                "fan_id",
+                "fan_name",
+                "city"
+            ],
+            "primary_keys": [
+                "fan_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "sponsor_name",
+                "industry"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "award_name",
+                "award_year"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": false
+        },
+        "HallOfFame": {
+            "attributes": [
+                "induction_year",
+                "player_id"
+            ],
+            "primary_keys": [
+                "induction_year",
+                "player_id"
+            ],
+            "weak": true
+        },
+        "Agent": {
+            "attributes": [
+                "agent_id",
+                "agent_name"
+            ],
+            "primary_keys": [
+                "agent_id"
+            ],
+            "weak": false
+        },
+        "Series": {
+            "attributes": [
+                "series_id",
+                "series_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "series_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Team",
+                "Player"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Home_Team",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Away_Team",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Umpire"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Officiated_By",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Stadium"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Hosted_At",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Season"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Participates_In",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Manager"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Managed_By",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "AtBat",
+                "Game"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Participates_In",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "AtBat",
+                "Pitch"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Consists_Of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Team",
+                "Division"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Belongs_To",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Division",
+                "League"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Part_Of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "PlayerStats"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has_Stats",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Player",
+                "Injury"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Suffers",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Player",
+                "Contract"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has_Contract",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Fan",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Supports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Sponsors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Award"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Wins",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "HallOfFame"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Inducted_Into",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Player",
+                "Agent"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Represented_By",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Series"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Plays_In",
+            "weak": false
+        }
+    ]
+}

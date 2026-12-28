@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "Highschooler": {
+      "attributes": [
+        "ID",
+        "name",
+        "grade"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "Friend": {
+      "attributes": [
+        "student_id",
+        "friend_id"
+      ],
+      "primary_keys": [
+        "student_id"
+      ],
+      "weak": false
+    },
+    "Likes": {
+      "attributes": [
+        "student_id",
+        "liked_id"
+      ],
+      "primary_keys": [
+        "student_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Friend",
+        "Highschooler"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "friend_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Friend",
+        "Highschooler"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Likes",
+        "Highschooler"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Likes",
+        "Highschooler"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "liked_id",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customerNo",
+        "name",
+        "phone_number",
+        "address"
+      ],
+      "primary_keys": [
+        "customerNo"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Furniture": {
+      "attributes": [
+        "furnitureID",
+        "description",
+        "weight",
+        "dimensions",
+        "value"
+      ],
+      "primary_keys": [
+        "furnitureID"
+      ],
+      "weak": false,
+      "composite": {
+        "dimensions": [
+          "length",
+          "width",
+          "height"
+        ]
+      }
+    },
+    "Move": {
+      "attributes": [
+        "moveID",
+        "move_date",
+        "distance",
+        "estimated_cost",
+        "actual_cost"
+      ],
+      "primary_keys": [
+        "moveID"
+      ],
+      "derived": [
+        "actual_cost"
+      ],
+      "weak": false
+    },
+    "Employee": {
+      "attributes": [
+        "employee_no",
+        "name",
+        "title",
+        "hourly_rate"
+      ],
+      "primary_keys": [
+        "employee_no"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Truck": {
+      "attributes": [
+        "truck_no",
+        "make",
+        "model",
+        "capacity"
+      ],
+      "primary_keys": [
+        "truck_no"
+      ],
+      "weak": false
+    },
+    "MoveItem": {
+      "attributes": [
+        "moveID",
+        "furnitureNo",
+        "quantity",
+        "notes"
+      ],
+      "primary_keys": [
+        "moveID",
+        "furnitureNo"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Move"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Requests",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Move",
+        "Employee"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "AssignedTo",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Move",
+        "Truck"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Move",
+        "Furniture",
+        "MoveItem"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "Includes",
+      "weak": true
+    }
+  ]
+}

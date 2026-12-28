@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "artists": {
+      "attributes": [
+        "id",
+        "name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "sqlite_sequence": {
+      "attributes": [
+        "name",
+        "seq"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "albums": {
+      "attributes": [
+        "id",
+        "title",
+        "artist_id"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "employees": {
+      "attributes": [
+        "id",
+        "last_name",
+        "first_name",
+        "title",
+        "reports_to",
+        "birth_date",
+        "hire_date",
+        "address",
+        "city",
+        "state",
+        "country",
+        "postal_code",
+        "phone",
+        "fax",
+        "email"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "customers": {
+      "attributes": [
+        "id",
+        "first_name",
+        "last_name",
+        "company",
+        "address",
+        "city",
+        "state",
+        "country",
+        "postal_code",
+        "phone",
+        "fax",
+        "email",
+        "support_rep_id"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "genres": {
+      "attributes": [
+        "id",
+        "name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "invoices": {
+      "attributes": [
+        "id",
+        "customer_id",
+        "invoice_date",
+        "billing_address",
+        "billing_city",
+        "billing_state",
+        "billing_country",
+        "billing_postal_code",
+        "total"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "media_types": {
+      "attributes": [
+        "id",
+        "name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "tracks": {
+      "attributes": [
+        "id",
+        "name",
+        "album_id",
+        "media_type_id",
+        "genre_id",
+        "composer",
+        "milliseconds",
+        "bytes",
+        "unit_price"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "invoice_lines": {
+      "attributes": [
+        "id",
+        "invoice_id",
+        "track_id",
+        "unit_price",
+        "quantity"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "playlists": {
+      "attributes": [
+        "id",
+        "name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "playlist_tracks": {
+      "attributes": [
+        "playlist_id",
+        "track_id"
+      ],
+      "primary_keys": [
+        "playlist_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "albums",
+        "artists"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "artist_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "employees",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "reports_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "customers",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "support_rep_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "invoices",
+        "customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "tracks",
+        "media_types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "media_type_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "tracks",
+        "genres"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "genre_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "tracks",
+        "albums"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "album_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "invoice_lines",
+        "tracks"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "track_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "invoice_lines",
+        "invoices"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "invoice_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "playlist_tracks",
+        "tracks"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "track_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "playlist_tracks",
+        "playlists"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "playlist_id",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "weak": false
+        },
+        "Train": {
+            "attributes": [
+                "train_id",
+                "line",
+                "capacity"
+            ],
+            "primary_keys": [
+                "train_id"
+            ],
+            "weak": false
+        },
+        "Station": {
+            "attributes": [
+                "station_id",
+                "station_name",
+                "location"
+            ],
+            "primary_keys": [
+                "station_id"
+            ],
+            "weak": false
+        },
+        "CommuteLeg": {
+            "attributes": [
+                "leg_id",
+                "start_time",
+                "end_time",
+                "fare"
+            ],
+            "primary_keys": [
+                "leg_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Train",
+                "Station"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Rides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Train",
+                "Station"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "StopsAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "CommuteLeg"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "CommuteLeg",
+                "Station",
+                "Station"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Connects",
+            "weak": false,
+            "attributes": [
+                "transfer_time"
+            ]
+        }
+    ]
+}

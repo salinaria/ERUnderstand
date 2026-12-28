@@ -1,0 +1,186 @@
+{
+    "entities": {
+        "Hiker": {
+            "attributes": [
+                "hiker_id",
+                "name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "hiker_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Hike": {
+            "attributes": [
+                "hike_id",
+                "name",
+                "date",
+                "duration",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "hike_id"
+            ],
+            "multivalued": [
+                "recommended_gear"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "name",
+                "latitude",
+                "longitude"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Trail": {
+            "attributes": [
+                "trail_id",
+                "name",
+                "length",
+                "elevation_gain"
+            ],
+            "primary_keys": [
+                "trail_id"
+            ],
+            "weak": false
+        },
+        "EmergencyContact": {
+            "attributes": [
+                "contact_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "contact_id"
+            ],
+            "weak": true
+        },
+        "Gear": {
+            "attributes": [
+                "gear_id",
+                "name",
+                "type"
+            ],
+            "primary_keys": [
+                "gear_id"
+            ],
+            "weak": false
+        },
+        "WeatherCondition": {
+            "attributes": [
+                "condition_id",
+                "type",
+                "temperature",
+                "precipitation"
+            ],
+            "primary_keys": [
+                "condition_id"
+            ],
+            "derived": [
+                "comfort_index"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Hiker",
+                "Hike"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hike",
+                "Trail"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "takes_place_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trail",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_located_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hiker",
+                "EmergencyContact"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_emergency_contact",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Hiker",
+                "Gear"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "brings",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hike",
+                "WeatherCondition"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "experiences",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Hike",
+                "Hiker",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "organized_at",
+            "weak": false
+        }
+    ]
+}

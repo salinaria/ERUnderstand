@@ -1,0 +1,142 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "studentNo",
+        "name",
+        "major"
+      ],
+      "primary_keys": [
+        "studentNo"
+      ],
+      "multivalued": [
+        "phone_numbers"
+      ],
+      "derived": [
+        "age"
+      ],
+      "weak": false
+    },
+    "Teacher": {
+      "attributes": [
+        "teacher_no",
+        "name",
+        "expertise"
+      ],
+      "primary_keys": [
+        "teacher_no"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Course": {
+      "attributes": [
+        "course#",
+        "course_name",
+        "credits"
+      ],
+      "primary_keys": [
+        "course#"
+      ],
+      "weak": false
+    },
+    "Classroom": {
+      "attributes": [
+        "room_number",
+        "capacity"
+      ],
+      "primary_keys": [
+        "room_number"
+      ],
+      "weak": false
+    },
+    "Textbook": {
+      "attributes": [
+        "ISBN",
+        "title",
+        "author",
+        "edition"
+      ],
+      "primary_keys": [
+        "ISBN"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Course"
+      ],
+      "cardinality": [
+        "N",
+        "M"
+      ],
+      "name": "enrolls_in",
+      "weak": false,
+      "attributes": [
+        "grade"
+      ]
+    },
+    {
+      "entities": [
+        "Teacher",
+        "Course"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Course",
+        "Textbook"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Course",
+        "Classroom"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "held_in",
+      "weak": false,
+      "attributes": [
+        "schedule"
+      ]
+    },
+    {
+      "entities": [
+        "Student",
+        "Teacher",
+        "Course"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "mentors",
+      "weak": true
+    }
+  ]
+}

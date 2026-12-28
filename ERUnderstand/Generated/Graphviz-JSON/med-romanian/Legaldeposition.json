@@ -1,0 +1,130 @@
+{
+    "entities": {
+        "Depoziție": {
+            "attributes": [
+                "id_depoziție",
+                "dată",
+                "locație",
+                "nume_caz"
+            ],
+            "primary_keys": [
+                "id_depoziție"
+            ],
+            "weak": false
+        },
+        "Martor": {
+            "attributes": [
+                "id_martor",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_martor"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Avocat": {
+            "attributes": [
+                "id_avocat",
+                "nume",
+                "număr_barou",
+                "nume_firmă"
+            ],
+            "primary_keys": [
+                "id_avocat"
+            ],
+            "weak": false
+        },
+        "Întrebare": {
+            "attributes": [
+                "id_întrebare",
+                "text",
+                "subiect"
+            ],
+            "primary_keys": [
+                "id_întrebare"
+            ],
+            "weak": true
+        },
+        "Răspuns": {
+            "attributes": [
+                "id_răspuns",
+                "text"
+            ],
+            "primary_keys": [
+                "id_răspuns"
+            ],
+            "derived": [
+                "sentiment"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Depoziție",
+                "Martor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "implică",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Depoziție",
+                "Avocat"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Martor",
+                "Întrebare",
+                "Răspuns"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "răspunde_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Depoziție",
+                "Întrebare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Întrebare",
+                "Răspuns"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,192 @@
+{
+    "entities": {
+        "Deposition": {
+            "attributes": [
+                "deposition_id",
+                "date",
+                "location",
+                "case_name"
+            ],
+            "primary_keys": [
+                "deposition_id"
+            ],
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [
+                "witness_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "witness_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Lawyer": {
+            "attributes": [
+                "lawyer_id",
+                "name",
+                "firm",
+                "bar_number"
+            ],
+            "primary_keys": [
+                "lawyer_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "topic"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": true,
+            "derived": [
+                "complexity"
+            ]
+        },
+        "Answer": {
+            "attributes": [
+                "answer_id",
+                "text",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "answer_id"
+            ],
+            "weak": true,
+            "composite": {
+                "timestamp": [
+                    "date",
+                    "time"
+                ]
+            }
+        },
+        "Exhibit": {
+            "attributes": [
+                "exhibit_id",
+                "description",
+                "file_path"
+            ],
+            "primary_keys": [
+                "exhibit_id"
+            ],
+            "weak": false
+        },
+        "CourtReporter": {
+            "attributes": [
+                "reporter_id",
+                "name",
+                "certification_number"
+            ],
+            "primary_keys": [
+                "reporter_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Lawyer",
+                "Deposition"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Witness",
+                "Deposition"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "testifies_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Deposition",
+                "CourtReporter"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "recorded_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Question",
+                "Witness",
+                "Deposition"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "asked_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Question",
+                "Answer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "leads_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Deposition",
+                "Exhibit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Answer",
+                "Exhibit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "refers_to",
+            "weak": false
+        }
+    ]
+}

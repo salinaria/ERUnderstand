@@ -1,0 +1,72 @@
+{
+    "entities": {
+        "Professor": {
+            "attributes": [
+                "Tenure",
+                "Salary",
+                "DepartmentA"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "GPA",
+                "DepartmentB"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Course": {
+            "attributes": [
+                "Rating"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Advises",
+            "entities": [
+                "Professor",
+                "Student"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Teaches",
+            "entities": [
+                "Professor",
+                "Course"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "TAs",
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Takes",
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "attributes": [
+                "Grade"
+            ],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

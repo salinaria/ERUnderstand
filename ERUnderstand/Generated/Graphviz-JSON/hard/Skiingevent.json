@@ -1,0 +1,195 @@
+{
+    "entities": {
+        "Skier": {
+            "attributes": [
+                "skier_id",
+                "name",
+                "skill_level"
+            ],
+            "primary_keys": [
+                "skier_id"
+            ],
+            "multivalued": [
+                "emergency_contact"
+            ],
+            "weak": false
+        },
+        "Race": {
+            "attributes": [
+                "race_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "race_id"
+            ],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "name",
+                "length",
+                "vertical_drop"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "type",
+                "condition"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "team_size"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Official": {
+            "attributes": [
+                "official_id",
+                "name",
+                "position"
+            ],
+            "primary_keys": [
+                "official_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "Result": {
+            "attributes": [
+                "race_id",
+                "skier_id",
+                "finish_time",
+                "rank"
+            ],
+            "primary_keys": [
+                "race_id",
+                "skier_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Skier",
+                "Race",
+                "Result"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Participates_In",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Skier",
+                "Equipment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Race",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Takes_Place_On",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Race"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Sponsors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Skier",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Belongs_To",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Official",
+                "Race"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Officiates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Receives_Sponsorship_From",
+            "weak": false
+        }
+    ]
+}

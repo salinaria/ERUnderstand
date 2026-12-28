@@ -1,0 +1,145 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Prescripție": {
+            "attributes": [
+                "id_prescriptie",
+                "data_scris",
+                "doza",
+                "cantitate",
+                "refills_permise"
+            ],
+            "primary_keys": [
+                "id_prescriptie"
+            ],
+            "weak": false
+        },
+        "Medicament": {
+            "attributes": [
+                "id_medicament",
+                "nume_medicament",
+                "forma",
+                "putere"
+            ],
+            "primary_keys": [
+                "id_medicament"
+            ],
+            "weak": false
+        },
+        "Farmacie": {
+            "attributes": [
+                "id_farmacie",
+                "nume_farmacie",
+                "numar_telefon",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_farmacie"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Reîncărcare": {
+            "attributes": [
+                "id_prescriptie",
+                "numar_reincarcare",
+                "data_completata"
+            ],
+            "primary_keys": [
+                "id_prescriptie",
+                "numar_reincarcare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Prescripție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prescripție",
+                "Medicament"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "este_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prescripție",
+                "Farmacie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "umplut_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prescripție",
+                "Reîncărcare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are_reincarcari",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Farmacie",
+                "Pacient",
+                "Prescripție"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "gestioneaza",
+            "weak": false
+        }
+    ]
+}

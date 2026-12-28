@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Participante": {
+            "attributes": [
+                "id_participant",
+                "nume",
+                "naționalitate"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "multivalued": [
+                "limbi_vorbite"
+            ],
+            "weak": false
+        },
+        "Program": {
+            "attributes": [
+                "id_program",
+                "nume",
+                "descriere",
+                "dată_început",
+                "dată_sfârșit"
+            ],
+            "primary_keys": [
+                "id_program"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Țară": {
+            "attributes": [
+                "cod_țară",
+                "nume_țară",
+                "descriere_cultură"
+            ],
+            "primary_keys": [
+                "cod_țară"
+            ],
+            "weak": false,
+            "composite": {
+                "locație": [
+                    "latitudine",
+                    "longitudine"
+                ]
+            }
+        },
+        "Cazare": {
+            "attributes": [
+                "id_cazare",
+                "tip",
+                "adresă",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_cazare"
+            ],
+            "weak": true
+        },
+        "Activitate": {
+            "attributes": [
+                "id_activitate",
+                "nume",
+                "descriere",
+                "dată"
+            ],
+            "primary_keys": [
+                "id_activitate"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participante",
+                "Program"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "participă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Program",
+                "Țară"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "găzduit_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participante",
+                "Cazare",
+                "Program"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "stă_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Program",
+                "Activitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Cazare",
+                "Activitate"
+            ],
+            "rel_name": "Este",
+            "superclass": "Eveniment"
+        }
+    ]
+}

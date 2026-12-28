@@ -1,0 +1,80 @@
+{
+    "entities": {
+        "Doctor": {
+            "attributes": [
+                "ID",
+                "FirstName",
+                "LastName"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Patient": {
+            "attributes": [
+                "ID",
+                "FirstName",
+                "LastName",
+                "InsuranceNumber"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Specialization": {
+            "attributes": [
+                "ID",
+                "Description"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Diagnose": {
+            "attributes": [
+                "Code",
+                "Details"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Has",
+            "entities": [
+                "Doctor",
+                "Patient"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Doctor",
+                "Specialization"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Patient",
+                "Diagnose"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

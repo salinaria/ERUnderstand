@@ -1,0 +1,135 @@
+{
+  "entities": [
+    {
+      "name": "stadium",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Home_Games",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Average_Attendance",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Total_Attendance",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Capacity_Percentage",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "game",
+      "attributes": [
+        {
+          "name": "stadium_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Season",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Home_team",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Away_team",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Score",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Competition",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "injury_accident",
+      "attributes": [
+        {
+          "name": "game_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Player",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Injury",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Number_of_matches",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Source",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "game",
+      "source_key": "stadium_id",
+      "target_entity": "stadium",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "injury_accident",
+      "source_key": "game_id",
+      "target_entity": "game",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

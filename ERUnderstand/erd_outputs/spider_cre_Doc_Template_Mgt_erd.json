@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "name": "Ref_Template_Types",
+      "attributes": [
+        {
+          "name": "Template_Type_Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Template_Type_Description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "attributes": [
+        {
+          "name": "Template_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Version_Number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Template_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date_Effective_From",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Date_Effective_To",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Template_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "attributes": [
+        {
+          "name": "Document_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Template_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Document_Description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Paragraphs",
+      "attributes": [
+        {
+          "name": "Paragraph_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Document_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Paragraph_Text",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Templates",
+      "source_key": "Template_Type_Code",
+      "target_entity": "Ref_Template_Types",
+      "target_key": "Template_Type_Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents",
+      "source_key": "Template_ID",
+      "target_entity": "Templates",
+      "target_key": "Template_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Paragraphs",
+      "source_key": "Document_ID",
+      "target_entity": "Documents",
+      "target_key": "Document_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

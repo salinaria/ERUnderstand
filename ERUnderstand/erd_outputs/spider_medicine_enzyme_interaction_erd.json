@@ -1,0 +1,105 @@
+{
+  "entities": [
+    {
+      "name": "medicine",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Trade_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "FDA_approved",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "enzyme",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Product",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Chromosome",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "OMIM",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Porphyria",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "medicine_enzyme_interaction",
+      "attributes": [
+        {
+          "name": "enzyme_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "medicine_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "interaction_type",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "medicine_enzyme_interaction",
+      "source_key": "medicine_id",
+      "target_entity": "medicine",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "medicine_enzyme_interaction",
+      "source_key": "enzyme_id",
+      "target_entity": "enzyme",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

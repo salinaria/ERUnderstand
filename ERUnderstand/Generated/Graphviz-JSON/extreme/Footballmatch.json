@@ -1,0 +1,510 @@
+{
+    "entities": {
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location",
+                "attendance"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "name",
+                "city",
+                "coach"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "date_of_birth",
+                "position"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "multivalued": [
+                "previous_teams"
+            ],
+            "weak": false
+        },
+        "Goal": {
+            "attributes": [
+                "goal_id",
+                "minute",
+                "type",
+                "assist"
+            ],
+            "primary_keys": [
+                "goal_id"
+            ],
+            "weak": true
+        },
+        "Penalty": {
+            "attributes": [
+                "penalty_id",
+                "minute",
+                "foul_committed",
+                "card_type"
+            ],
+            "primary_keys": [
+                "penalty_id"
+            ],
+            "weak": true
+        },
+        "Stadium": {
+            "attributes": [
+                "stadium_id",
+                "name",
+                "capacity",
+                "city"
+            ],
+            "primary_keys": [
+                "stadium_id"
+            ],
+            "weak": false
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "name",
+                "nationality"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "weak": false
+        },
+        "Lineup": {
+            "attributes": [
+                "lineup_id",
+                "formation"
+            ],
+            "primary_keys": [
+                "lineup_id"
+            ],
+            "weak": true
+        },
+        "Substitution": {
+            "attributes": [
+                "substitution_id",
+                "minute",
+                "player_in",
+                "player_out"
+            ],
+            "primary_keys": [
+                "substitution_id"
+            ],
+            "weak": true
+        },
+        "Fan": {
+            "attributes": [
+                "fan_id",
+                "name",
+                "email",
+                "phone"
+            ],
+            "primary_keys": [
+                "fan_id"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_id",
+                "seat_number",
+                "price",
+                "category"
+            ],
+            "primary_keys": [
+                "ticket_id"
+            ],
+            "weak": true
+        },
+        "Season": {
+            "attributes": [
+                "season_id",
+                "start_year",
+                "end_year"
+            ],
+            "primary_keys": [
+                "season_id"
+            ],
+            "weak": false
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "name",
+                "country"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "industry"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Address": {
+            "attributes": [
+                "address_id",
+                "street",
+                "city",
+                "zip_code"
+            ],
+            "primary_keys": [
+                "address_id"
+            ],
+            "weak": false
+        },
+        "Fixture": {
+            "attributes": [
+                "fixture_id",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "fixture_id"
+            ],
+            "weak": false
+        },
+        "Ranking": {
+            "attributes": [
+                "ranking_id",
+                "position",
+                "points"
+            ],
+            "primary_keys": [
+                "ranking_id"
+            ],
+            "weak": true
+        },
+        "Coach": {
+            "attributes": [
+                "coach_id",
+                "name",
+                "date_of_birth",
+                "nationality"
+            ],
+            "primary_keys": [
+                "coach_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "date",
+                "amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Statistic": {
+            "attributes": [
+                "statistic_id",
+                "shots_on_target",
+                "possession",
+                "fouls",
+                "yellow_cards",
+                "red_cards"
+            ],
+            "primary_keys": [
+                "statistic_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Match",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "played_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Stadium"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Referee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "officiated_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Goal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Match",
+                "Penalty"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "witnessed",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Team",
+                "Player"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "comprises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Coach"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "managed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Season"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Goal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "scored_by",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Player",
+                "Penalty"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involved_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Match",
+                "Lineup",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "2",
+                "1"
+            ],
+            "name": "uses",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Match",
+                "Substitution"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Match",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sold_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Fan",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "purchases",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Tournament"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "competes_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Season"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "held_during",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stadium",
+                "Address"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "located_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Fixture"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Ranking"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Match",
+                "Statistic"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "recorded",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Fan",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "made",
+            "weak": true
+        }
+    ]
+}

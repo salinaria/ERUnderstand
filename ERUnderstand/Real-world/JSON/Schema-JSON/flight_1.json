@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "flight": {
+      "attributes": [
+        "flno",
+        "origin",
+        "destination",
+        "distance",
+        "departure_date",
+        "arrival_date",
+        "price",
+        "aid"
+      ],
+      "primary_keys": [
+        "flno"
+      ],
+      "weak": false
+    },
+    "aircraft": {
+      "attributes": [
+        "aid",
+        "name",
+        "distance"
+      ],
+      "primary_keys": [
+        "aid"
+      ],
+      "weak": false
+    },
+    "employee": {
+      "attributes": [
+        "eid",
+        "name",
+        "salary"
+      ],
+      "primary_keys": [
+        "eid"
+      ],
+      "weak": false
+    },
+    "certificate": {
+      "attributes": [
+        "eid",
+        "aid"
+      ],
+      "primary_keys": [
+        "eid"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "flight",
+        "aircraft"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "aid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "certificate",
+        "aircraft"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "aid_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "certificate",
+        "employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "eid",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+    "entities": {
+        "Donor": {
+            "attributes": [
+                "donor_id",
+                "name",
+                "date_of_birth",
+                "blood_type"
+            ],
+            "primary_keys": [
+                "donor_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "DonationCenter": {
+            "attributes": [
+                "center_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "center_id"
+            ],
+            "weak": false
+        },
+        "BloodBag": {
+            "attributes": [
+                "bag_id",
+                "collection_date",
+                "expiry_date",
+                "volume"
+            ],
+            "primary_keys": [
+                "bag_id"
+            ],
+            "derived": [
+                "storage_time"
+            ],
+            "weak": true
+        },
+        "Recipient": {
+            "attributes": [
+                "recipient_id",
+                "name",
+                "blood_type",
+                "hospital_id"
+            ],
+            "primary_keys": [
+                "recipient_id"
+            ],
+            "weak": false
+        },
+        "Hospital": {
+            "attributes": [
+                "hospital_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "hospital_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Donor",
+                "BloodBag"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "donates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BloodBag",
+                "Recipient"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donor",
+                "DonationCenter"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BloodBag",
+                "DonationCenter"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "stored_at",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Recipient",
+                "Hospital"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "treated_at",
+            "weak": false
+        }
+    ]
+}

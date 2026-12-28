@@ -1,0 +1,251 @@
+{
+    "entities": {
+        "FencingEvent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Bout": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Fencer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Referee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Weapon": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Touch": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Penalty": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "IndividualEvent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Epee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Foil": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Sabre": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RightOfWayTouch": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "OffTargetTouch": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RedCard": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "YellowCard": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BlackCard": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PoolBout": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DEBout": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "NationalReferee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InternationalReferee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LeftHandedFencer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RightHandedFencer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LocalEvent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RegionalEvent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "NationalEvent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ClubTeam": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SchoolTeam": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MixedTeam": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "WeaponCheck": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ClothingCheck": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EquipmentCheck": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "IndividualEvent",
+                "Team"
+            ],
+            "rel_name": "IsA-FencingEvent",
+            "superclass": "FencingEvent"
+        },
+        {
+            "subclasses": [
+                "Epee",
+                "Foil",
+                "Sabre"
+            ],
+            "rel_name": "IsA-Weapon",
+            "superclass": "Weapon"
+        },
+        {
+            "subclasses": [
+                "RightOfWayTouch",
+                "OffTargetTouch"
+            ],
+            "rel_name": "IsA-Touch",
+            "superclass": "Touch"
+        },
+        {
+            "subclasses": [
+                "RedCard",
+                "YellowCard",
+                "BlackCard"
+            ],
+            "rel_name": "IsA-Penalty",
+            "superclass": "Penalty"
+        },
+        {
+            "subclasses": [
+                "PoolBout",
+                "DEBout"
+            ],
+            "rel_name": "IsA-Bout",
+            "superclass": "Bout"
+        },
+        {
+            "subclasses": [
+                "NationalReferee",
+                "InternationalReferee"
+            ],
+            "rel_name": "IsA-Referee",
+            "superclass": "Referee"
+        },
+        {
+            "subclasses": [
+                "LeftHandedFencer",
+                "RightHandedFencer"
+            ],
+            "rel_name": "IsA-Fencer",
+            "superclass": "Fencer"
+        },
+        {
+            "subclasses": [
+                "LocalEvent",
+                "RegionalEvent",
+                "NationalEvent"
+            ],
+            "rel_name": "IsA-FencingEvent",
+            "superclass": "FencingEvent"
+        },
+        {
+            "subclasses": [
+                "ClubTeam",
+                "SchoolTeam",
+                "MixedTeam"
+            ],
+            "rel_name": "IsA-Team",
+            "superclass": "Team"
+        },
+        {
+            "subclasses": [
+                "WeaponCheck",
+                "ClothingCheck",
+                "EquipmentCheck"
+            ],
+            "rel_name": "IsA-EquipmentCheck",
+            "superclass": "EquipmentCheck"
+        }
+    ]
+}

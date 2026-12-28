@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Pasager": {
+            "attributes": [
+                "id_pasager",
+                "prenume",
+                "nume",
+                "numar_scaun"
+            ],
+            "primary_keys": [
+                "id_pasager"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume"
+                ]
+            },
+            "weak": false
+        },
+        "Zbor": {
+            "attributes": [
+                "numar_zbor",
+                "aeroport_plecare",
+                "aeroport_sosire",
+                "ora_plecare_programata"
+            ],
+            "primary_keys": [
+                "numar_zbor"
+            ],
+            "weak": false
+        },
+        "BiletImbarcare": {
+            "attributes": [
+                "numar_bilet_imbarcare",
+                "ora_imbarcare",
+                "numar_poarta"
+            ],
+            "primary_keys": [
+                "numar_bilet_imbarcare"
+            ],
+            "weak": false
+        },
+        "Avion": {
+            "attributes": [
+                "id_avion",
+                "model",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_avion"
+            ],
+            "weak": false
+        },
+        "Bagaj": {
+            "attributes": [
+                "id_bagaj",
+                "greutate",
+                "dimensiuni"
+            ],
+            "primary_keys": [
+                "id_bagaj"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pasager",
+                "Zbor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "rezerva",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pasager",
+                "BiletImbarcare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "emite",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Zbor",
+                "Avion"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "utilizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pasager",
+                "Bagaj",
+                "Zbor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "inregistreaza",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Bagaj",
+                "Zbor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "incarcat_pe",
+            "weak": false
+        }
+    ]
+}

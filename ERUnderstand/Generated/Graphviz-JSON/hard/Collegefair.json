@@ -1,0 +1,184 @@
+{
+    "entities": {
+        "College": {
+            "attributes": [
+                "college_id",
+                "name",
+                "location",
+                "size"
+            ],
+            "primary_keys": [
+                "college_id"
+            ],
+            "weak": false
+        },
+        "Representative": {
+            "attributes": [
+                "rep_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "rep_id"
+            ],
+            "composite": {
+                "phone_number": [
+                    "area_code",
+                    "number"
+                ]
+            },
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade_level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "interests"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Fair": {
+            "attributes": [
+                "fair_id",
+                "date",
+                "location",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "fair_id"
+            ],
+            "weak": false
+        },
+        "Booth": {
+            "attributes": [
+                "booth_number",
+                "area"
+            ],
+            "primary_keys": [
+                "booth_number"
+            ],
+            "weak": true
+        },
+        "Major": {
+            "attributes": [
+                "major_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "major_id"
+            ],
+            "weak": false
+        },
+        "Presentation": {
+            "attributes": [
+                "presentation_id",
+                "topic",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "presentation_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "College",
+                "Representative"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "College",
+                "Fair",
+                "Booth"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "exhibits",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Fair"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Major"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "interested_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fair",
+                "Presentation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Representative",
+                "Presentation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "delivers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "College",
+                "Major"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "offers",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "studentID",
+        "name",
+        "grade"
+      ],
+      "primary_keys": [
+        "studentID"
+      ],
+      "weak": false
+    },
+    "Trip": {
+      "attributes": [
+        "trip_no",
+        "destination",
+        "date",
+        "cost"
+      ],
+      "primary_keys": [
+        "trip_no"
+      ],
+      "derived": [
+        "available_seats"
+      ],
+      "weak": false
+    },
+    "Teacher": {
+      "attributes": [
+        "teacherNo",
+        "name",
+        "subject"
+      ],
+      "primary_keys": [
+        "teacherNo"
+      ],
+      "weak": false
+    },
+    "Bus": {
+      "attributes": [
+        "busID",
+        "capacity",
+        "make",
+        "model"
+      ],
+      "primary_keys": [
+        "busID"
+      ],
+      "weak": false
+    },
+    "EmergencyContact": {
+      "attributes": [
+        "contact#",
+        "name",
+        "phone_number",
+        "relationship"
+      ],
+      "primary_keys": [
+        "contact#"
+      ],
+      "weak": true,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zipcode"
+        ]
+      }
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Trip"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Teacher",
+        "Trip"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Supervises",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trip",
+        "Bus"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student",
+        "EmergencyContact"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Has",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Student",
+        "Trip",
+        "Teacher"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "Permission",
+      "weak": true
+    }
+  ]
+}

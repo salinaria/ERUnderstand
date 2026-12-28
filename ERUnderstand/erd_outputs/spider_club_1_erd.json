@@ -1,0 +1,110 @@
+{
+  "entities": [
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "LName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Major",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Advisor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Club",
+      "attributes": [
+        {
+          "name": "ClubID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "ClubName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ClubDesc",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ClubLocation",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Member_of_club",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "ClubID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Position",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Member_of_club",
+      "source_key": "ClubID",
+      "target_entity": "Club",
+      "target_key": "ClubID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Member_of_club",
+      "source_key": "StuID",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    }
+  ]
+}

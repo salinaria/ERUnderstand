@@ -1,0 +1,522 @@
+{
+  "entities": [
+    {
+      "name": "Third_Party_Companies",
+      "attributes": [
+        {
+          "name": "company_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "company_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "company_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "company_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_company_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Maintenance_Contracts",
+      "attributes": [
+        {
+          "name": "maintenance_contract_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "maintenance_contract_company_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "contract_start_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "contract_end_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_contract_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Parts",
+      "attributes": [
+        {
+          "name": "part_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "part_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "chargeable_yn",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "chargeable_amount",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_part_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Skills",
+      "attributes": [
+        {
+          "name": "skill_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "skill_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "skill_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "staff_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_staff_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Assets",
+      "attributes": [
+        {
+          "name": "asset_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "maintenance_contract_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "supplier_company_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "asset_details",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "asset_make",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "asset_model",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "asset_acquired_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "asset_disposed_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_asset_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Asset_Parts",
+      "attributes": [
+        {
+          "name": "asset_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "part_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Maintenance_Engineers",
+      "attributes": [
+        {
+          "name": "engineer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "company_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Engineer_Skills",
+      "attributes": [
+        {
+          "name": "engineer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "skill_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Fault_Log",
+      "attributes": [
+        {
+          "name": "fault_log_entry_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "asset_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "recorded_by_staff_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "fault_log_entry_datetime",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "fault_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_fault_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Engineer_Visits",
+      "attributes": [
+        {
+          "name": "engineer_visit_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "contact_staff_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "engineer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "fault_log_entry_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "fault_status",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "visit_start_datetime",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "visit_end_datetime",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_visit_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Part_Faults",
+      "attributes": [
+        {
+          "name": "part_fault_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "part_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "fault_short_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "fault_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_fault_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Fault_Log_Parts",
+      "attributes": [
+        {
+          "name": "fault_log_entry_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "part_fault_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "fault_status",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Skills_Required_To_Fix",
+      "attributes": [
+        {
+          "name": "part_fault_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "skill_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Maintenance_Contracts",
+      "source_key": "maintenance_contract_company_id",
+      "target_entity": "Third_Party_Companies",
+      "target_key": "company_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Assets",
+      "source_key": "supplier_company_id",
+      "target_entity": "Third_Party_Companies",
+      "target_key": "company_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Assets",
+      "source_key": "maintenance_contract_id",
+      "target_entity": "Maintenance_Contracts",
+      "target_key": "maintenance_contract_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Asset_Parts",
+      "source_key": "asset_id",
+      "target_entity": "Assets",
+      "target_key": "asset_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Asset_Parts",
+      "source_key": "part_id",
+      "target_entity": "Parts",
+      "target_key": "part_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Maintenance_Engineers",
+      "source_key": "company_id",
+      "target_entity": "Third_Party_Companies",
+      "target_key": "company_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Engineer_Skills",
+      "source_key": "skill_id",
+      "target_entity": "Skills",
+      "target_key": "skill_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Engineer_Skills",
+      "source_key": "engineer_id",
+      "target_entity": "Maintenance_Engineers",
+      "target_key": "engineer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Fault_Log",
+      "source_key": "recorded_by_staff_id",
+      "target_entity": "Staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Fault_Log",
+      "source_key": "asset_id",
+      "target_entity": "Assets",
+      "target_key": "asset_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Engineer_Visits",
+      "source_key": "contact_staff_id",
+      "target_entity": "Staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Engineer_Visits",
+      "source_key": "engineer_id",
+      "target_entity": "Maintenance_Engineers",
+      "target_key": "engineer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Engineer_Visits",
+      "source_key": "fault_log_entry_id",
+      "target_entity": "Fault_Log",
+      "target_key": "fault_log_entry_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Part_Faults",
+      "source_key": "part_id",
+      "target_entity": "Parts",
+      "target_key": "part_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Fault_Log_Parts",
+      "source_key": "fault_log_entry_id",
+      "target_entity": "Fault_Log",
+      "target_key": "fault_log_entry_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Fault_Log_Parts",
+      "source_key": "part_fault_id",
+      "target_entity": "Part_Faults",
+      "target_key": "part_fault_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Skills_Required_To_Fix",
+      "source_key": "skill_id",
+      "target_entity": "Skills",
+      "target_key": "skill_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Skills_Required_To_Fix",
+      "source_key": "part_fault_id",
+      "target_entity": "Part_Faults",
+      "target_key": "part_fault_id",
+      "type": "foreign_key"
+    }
+  ]
+}

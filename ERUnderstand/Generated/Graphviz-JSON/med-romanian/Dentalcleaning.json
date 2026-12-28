@@ -1,0 +1,145 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "prenume",
+                "nume_de_familie",
+                "numar_de_telefon"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Stomatolog": {
+            "attributes": [
+                "id_stomatolog",
+                "prenume",
+                "nume_de_familie",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_stomatolog"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Programare": {
+            "attributes": [
+                "id_programare",
+                "data",
+                "ora",
+                "durata"
+            ],
+            "primary_keys": [
+                "id_programare"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": false
+        },
+        "Procedura": {
+            "attributes": [
+                "cod_procedura",
+                "nume_procedura",
+                "pret"
+            ],
+            "primary_keys": [
+                "cod_procedura"
+            ],
+            "weak": false
+        },
+        "Plata": {
+            "attributes": [
+                "id_plata",
+                "suma",
+                "data_plata",
+                "metoda_de_plata"
+            ],
+            "primary_keys": [
+                "id_plata"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Programari",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stomatolog",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Procedura"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Implica",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Plata",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Plata"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Legat_de",
+            "weak": false
+        }
+    ]
+}

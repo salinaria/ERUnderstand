@@ -1,0 +1,238 @@
+{
+    "entities": {
+        "Candidate": {
+            "attributes": [
+                "candidate_id",
+                "first_name",
+                "last_name",
+                "email",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "candidate_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Interviewer": {
+            "attributes": [
+                "interviewer_id",
+                "first_name",
+                "last_name",
+                "email",
+                "title",
+                "department"
+            ],
+            "primary_keys": [
+                "interviewer_id"
+            ],
+            "weak": false
+        },
+        "Interview": {
+            "attributes": [
+                "interview_id",
+                "date",
+                "start_time",
+                "end_time",
+                "location",
+                "overall_feedback"
+            ],
+            "primary_keys": [
+                "interview_id"
+            ],
+            "weak": false
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "topic",
+                "expected_answer"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": false
+        },
+        "Skill": {
+            "attributes": [
+                "skill_id",
+                "skill_name",
+                "skill_description"
+            ],
+            "primary_keys": [
+                "skill_id"
+            ],
+            "weak": false
+        },
+        "Evaluation": {
+            "attributes": [
+                "candidate_id",
+                "interview_id",
+                "question_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "candidate_id",
+                "interview_id",
+                "question_id"
+            ],
+            "weak": true
+        },
+        "Job": {
+            "attributes": [
+                "job_id",
+                "title",
+                "description",
+                "salary_range"
+            ],
+            "primary_keys": [
+                "job_id"
+            ],
+            "composite": {
+                "salary_range": [
+                    "minimum_salary",
+                    "maximum_salary"
+                ]
+            },
+            "weak": false
+        },
+        "Application": {
+            "attributes": [
+                "application_id",
+                "candidate_id",
+                "job_id",
+                "submission_date",
+                "status"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Candidate",
+                "Application"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "applies_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Job",
+                "Application"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interviewer",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Candidate",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interview",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interview",
+                "Question",
+                "Candidate"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "results_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Candidate",
+                "Skill"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "possesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Job",
+                "Skill"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Application",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "triggers",
+            "weak": false
+        }
+    ]
+}

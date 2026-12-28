@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Meci": {
+            "attributes": [
+                "id_meci",
+                "dată",
+                "locație",
+                "prezență"
+            ],
+            "primary_keys": [
+                "id_meci"
+            ],
+            "weak": false
+        },
+        "Echipă": {
+            "attributes": [
+                "id_echipă",
+                "nume",
+                "oraș"
+            ],
+            "primary_keys": [
+                "id_echipă"
+            ],
+            "multivalued": [
+                "porecle"
+            ],
+            "weak": false
+        },
+        "Jucător": {
+            "attributes": [
+                "id_jucător",
+                "nume",
+                "poziție",
+                "număr_tricou"
+            ],
+            "primary_keys": [
+                "id_jucător"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Gol": {
+            "attributes": [
+                "id_gol",
+                "minut",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_gol"
+            ],
+            "derived": [
+                "timp_al_golului"
+            ],
+            "weak": true
+        },
+        "Arbitru": {
+            "attributes": [
+                "id_arbitru",
+                "nume",
+                "ani_de_experiență"
+            ],
+            "primary_keys": [
+                "id_arbitru"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Meci",
+                "Echipă"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "joacă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Jucător",
+                "Echipă"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "joacă_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meci",
+                "Arbitru"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "arbitrat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Gol",
+                "Meci",
+                "Jucător"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "marcat_în",
+            "weak": true
+        }
+    ]
+}

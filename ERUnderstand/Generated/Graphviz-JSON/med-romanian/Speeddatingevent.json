@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Participare": {
+            "attributes": [
+                "id_participant",
+                "nume",
+                "gen"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "dată",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "composite": {
+                "locație": [
+                    "adresă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "RundăDating": {
+            "attributes": [
+                "id_rundă",
+                "durată",
+                "id_sesiune"
+            ],
+            "primary_keys": [
+                "id_rundă"
+            ],
+            "weak": true,
+            "derived": [
+                "timp_sfârșit"
+            ]
+        },
+        "Potrivire": {
+            "attributes": [
+                "id_potrivire",
+                "id_participant1",
+                "id_participant2",
+                "dată_timp"
+            ],
+            "primary_keys": [
+                "id_potrivire"
+            ],
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "id_feedback",
+                "id_participant",
+                "id_rundă",
+                "evaluare",
+                "comentariu"
+            ],
+            "primary_keys": [
+                "id_feedback"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participare",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "RundăDating"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "constă_din",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participare",
+                "Potrivire"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "creează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participare",
+                "RundăDating",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "dă",
+            "weak": true
+        }
+    ]
+}

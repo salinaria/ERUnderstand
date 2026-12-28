@@ -1,0 +1,180 @@
+{
+    "entities": {
+        "Parent": {
+            "attributes": [
+                "ID",
+                "Relationship with student"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "ID"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": []
+        },
+        "Class": {
+            "attributes": [
+                "ID"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Subject": {
+            "attributes": [
+                "ID",
+                "Name",
+                "classID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Teacher": {
+            "attributes": [
+                "ID",
+                "Address",
+                "Phone#"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Admin": {
+            "attributes": [
+                "ID"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Have",
+            "entities": [
+                "Parent",
+                "Student"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Enrolls",
+            "entities": [
+                "Student",
+                "Admin"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Takes",
+            "entities": [
+                "Student",
+                "Class"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Is assigned to",
+            "entities": [
+                "Class",
+                "Teacher"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Teaches",
+            "entities": [
+                "Teacher",
+                "Subject"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Hires",
+            "entities": [
+                "Admin",
+                "Teacher"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Adds",
+            "entities": [
+                "Admin",
+                "Subject"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

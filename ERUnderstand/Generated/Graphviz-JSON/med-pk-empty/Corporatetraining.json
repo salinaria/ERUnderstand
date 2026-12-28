@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employee#",
+        "employee_name",
+        "job_title"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "employee_name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "TrainingProgram": {
+      "attributes": [
+        "program_no",
+        "program_name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "CourseModule": {
+      "attributes": [
+        "module#",
+        "module_name",
+        "duration"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "cost"
+      ],
+      "weak": true
+    },
+    "Trainer": {
+      "attributes": [
+        "trainerID",
+        "trainer_name",
+        "specialization"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "certifications"
+      ],
+      "weak": false
+    },
+    "Department": {
+      "attributes": [
+        "department#",
+        "department_name",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "TrainingProgram"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "TrainingProgram",
+        "CourseModule"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "consists_of",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trainer",
+        "CourseModule"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Department"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "works_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "TrainingProgram",
+        "Department",
+        "Employee"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "sponsored_by",
+      "weak": true
+    }
+  ]
+}

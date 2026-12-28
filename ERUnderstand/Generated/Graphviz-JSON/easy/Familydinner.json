@@ -1,0 +1,87 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "relationship_to_host"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Dish": {
+            "attributes": [
+                "dish_id",
+                "name",
+                "vegetarian"
+            ],
+            "primary_keys": [
+                "dish_id"
+            ],
+            "weak": false
+        },
+        "Conversation": {
+            "attributes": [
+                "conversation_id",
+                "topic",
+                "duration"
+            ],
+            "primary_keys": [
+                "conversation_id"
+            ],
+            "weak": false
+        },
+        "Serving": {
+            "attributes": [
+                "serving_id",
+                "time"
+            ],
+            "primary_keys": [
+                "serving_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Dish",
+                "Serving"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "eats",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Conversation"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dish",
+                "Serving"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": true
+        }
+    ]
+}

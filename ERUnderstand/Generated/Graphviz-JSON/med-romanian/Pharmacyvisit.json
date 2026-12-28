@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "adresa",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Farmacist": {
+            "attributes": [
+                "id_farmacist",
+                "nume",
+                "numar_licenta"
+            ],
+            "primary_keys": [
+                "id_farmacist"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Prescriptie": {
+            "attributes": [
+                "id_prescriptie",
+                "data_completata",
+                "dozaj",
+                "refills_ramas",
+                "data_scrierii"
+            ],
+            "primary_keys": [
+                "id_prescriptie"
+            ],
+            "derived": [
+                "data_expirare"
+            ],
+            "weak": false
+        },
+        "Medicament": {
+            "attributes": [
+                "id_medicament",
+                "nume",
+                "fabricant",
+                "forma"
+            ],
+            "primary_keys": [
+                "id_medicament"
+            ],
+            "weak": false
+        },
+        "Asigurare": {
+            "attributes": [
+                "id_polita",
+                "nume_companie",
+                "numar_grup",
+                "suma_acoperire"
+            ],
+            "primary_keys": [
+                "id_polita"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Prescriptie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Farmacist",
+                "Prescriptie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "completeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prescriptie",
+                "Medicament"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "prescrie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Asigurare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "acoperit_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Asigurare",
+                "Prescriptie"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "plateste_pentru",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Applicant": {
+            "attributes": [
+                "application_id",
+                "name",
+                "date_of_birth",
+                "address"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "weak": false
+        },
+        "PassportOffice": {
+            "attributes": [
+                "office_id",
+                "location",
+                "contact_number"
+            ],
+            "primary_keys": [
+                "office_id"
+            ],
+            "weak": false
+        },
+        "SupportingDocument": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "issue_date",
+                "application_id"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": true
+        },
+        "Official": {
+            "attributes": [
+                "official_id",
+                "name",
+                "title",
+                "office_id"
+            ],
+            "primary_keys": [
+                "official_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Applicant",
+                "PassportOffice"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Applies_At",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "SupportingDocument"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Submits",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Official",
+                "PassportOffice"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Works_At",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Official",
+                "Applicant"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Processes",
+            "weak": false
+        }
+    ]
+}

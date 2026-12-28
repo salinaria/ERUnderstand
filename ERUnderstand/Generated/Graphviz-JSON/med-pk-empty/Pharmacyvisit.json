@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patient#",
+        "name",
+        "date_of_birth",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Pharmacist": {
+      "attributes": [
+        "pharmacist#",
+        "name",
+        "license_number"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Prescription": {
+      "attributes": [
+        "prescription#",
+        "date_filled",
+        "dosage",
+        "refills_remaining",
+        "written_date"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "expiry_date"
+      ],
+      "weak": false
+    },
+    "Medication": {
+      "attributes": [
+        "medication_no",
+        "name",
+        "manufacturer",
+        "form"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Insurance": {
+      "attributes": [
+        "policyID",
+        "company_name",
+        "group_number",
+        "coverage_amount"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Prescription"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Pharmacist",
+        "Prescription"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "fills",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prescription",
+        "Medication"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "prescribes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Insurance"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "covered_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Insurance",
+        "Prescription"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "pays_for",
+      "weak": true
+    }
+  ]
+}

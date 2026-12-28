@@ -1,0 +1,117 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Bec": {
+            "attributes": [
+                "id_bec",
+                "putere",
+                "tip_bec"
+            ],
+            "primary_keys": [
+                "id_bec"
+            ],
+            "weak": false
+        },
+        "Unealtă": {
+            "attributes": [
+                "id_unealtă",
+                "nume_unealtă"
+            ],
+            "primary_keys": [
+                "id_unealtă"
+            ],
+            "multivalued": [
+                "utilizări"
+            ],
+            "weak": false
+        },
+        "Corp": {
+            "attributes": [
+                "id_corp",
+                "locație",
+                "tip_corp"
+            ],
+            "primary_keys": [
+                "id_corp"
+            ],
+            "weak": false
+        },
+        "Pas": {
+            "attributes": [
+                "număr_pas",
+                "descriere"
+            ],
+            "primary_keys": [
+                "număr_pas"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Bec",
+                "Corp"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "înlocuiește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Unealtă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bec",
+                "Corp"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "se_potrivește_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "înlocuiește",
+                "Pas"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "implică",
+            "weak": true
+        }
+    ]
+}

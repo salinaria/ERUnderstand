@@ -1,0 +1,106 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Exam": {
+            "attributes": [
+                "exam_id",
+                "date",
+                "duration"
+            ],
+            "primary_keys": [
+                "exam_id"
+            ],
+            "weak": false
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "points"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": false
+        },
+        "Answer": {
+            "attributes": [
+                "answer_id",
+                "text",
+                "student_id",
+                "exam_id",
+                "question_id"
+            ],
+            "primary_keys": [
+                "student_id",
+                "exam_id",
+                "question_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Exam"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Takes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Exam",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ConsistsOf",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Exam",
+                "Question",
+                "Answer"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Answers",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Answer",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "IsFor",
+            "weak": false
+        }
+    ]
+}

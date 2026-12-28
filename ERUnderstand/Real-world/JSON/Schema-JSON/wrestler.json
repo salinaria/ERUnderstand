@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "wrestler": {
+      "attributes": [
+        "Wrestler_ID",
+        "Name",
+        "Reign",
+        "Days_held",
+        "Location",
+        "Event"
+      ],
+      "primary_keys": [
+        "Wrestler_ID"
+      ],
+      "weak": false
+    },
+    "Elimination": {
+      "attributes": [
+        "Elimination_ID",
+        "Wrestler_ID",
+        "Team",
+        "Eliminated_By",
+        "Elimination_Move",
+        "Time"
+      ],
+      "primary_keys": [
+        "Elimination_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Elimination",
+        "wrestler"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Wrestler_ID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "Name",
+        "Address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Name",
+        "Address"
+      ]
+    },
+    "Child": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Father": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Mother": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    }
+  },
+  "relationships": [
+    {
+      "name": "ChildOf",
+      "entities": [
+        "Child",
+        "Person"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "FatherOf",
+      "entities": [
+        "Father",
+        "Child"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "MotherOf",
+      "entities": [
+        "Mother",
+        "Child"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Married",
+      "entities": [
+        "Father",
+        "Mother"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "one"
+      ],
+      "weak": false
+    },
+    {
+      "rel_name": "IsA-Person",
+      "subclasses": null,
+      "superclass": "Person"
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "Mother",
+      "subclasses": [
+        "Person"
+      ]
+    }
+  ]
+}

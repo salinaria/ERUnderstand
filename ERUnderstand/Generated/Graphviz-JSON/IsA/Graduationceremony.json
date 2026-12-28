@@ -1,0 +1,270 @@
+{
+    "entities": {
+        "Event": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GraduationCeremony": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Attendee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Graduate": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Undergraduate": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MasterStudent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DoctoralStudent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Faculty": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Professor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AssociateProfessor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AssistantProfessor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Guest": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FamilyMember": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Friend": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Staff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Security": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Speaker": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "KeynoteSpeaker": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "StudentSpeaker": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Award": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AcademicAward": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LeadershipAward": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Department": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ComputerScienceDepartment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EngineeringDepartment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Decoration": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Flowers": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "StageDecoration": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Chair": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "VIPChair": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "GraduationCeremony"
+            ],
+            "rel_name": "IsA-Event",
+            "superclass": "Event"
+        },
+        {
+            "subclasses": [
+                "Attendee",
+                "Speaker",
+                "Staff"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "Graduate",
+                "Guest"
+            ],
+            "rel_name": "IsA-Attendee",
+            "superclass": "Attendee"
+        },
+        {
+            "subclasses": [
+                "Undergraduate",
+                "MasterStudent",
+                "DoctoralStudent"
+            ],
+            "rel_name": "IsA-Graduate",
+            "superclass": "Graduate"
+        },
+        {
+            "subclasses": [
+                "Professor",
+                "Faculty"
+            ],
+            "rel_name": "IsA-Faculty",
+            "superclass": "Faculty"
+        },
+        {
+            "subclasses": [
+                "AssociateProfessor",
+                "AssistantProfessor"
+            ],
+            "rel_name": "IsA-Professor",
+            "superclass": "Professor"
+        },
+        {
+            "subclasses": [
+                "FamilyMember",
+                "Friend"
+            ],
+            "rel_name": "IsA-Guest",
+            "superclass": "Guest"
+        },
+        {
+            "subclasses": [
+                "Security",
+                "Volunteer"
+            ],
+            "rel_name": "IsA-Staff",
+            "superclass": "Staff"
+        },
+        {
+            "subclasses": [
+                "KeynoteSpeaker",
+                "StudentSpeaker"
+            ],
+            "rel_name": "IsA-Speaker",
+            "superclass": "Speaker"
+        },
+        {
+            "subclasses": [
+                "AcademicAward",
+                "LeadershipAward"
+            ],
+            "rel_name": "IsA-Award",
+            "superclass": "Award"
+        },
+        {
+            "subclasses": [
+                "ComputerScienceDepartment",
+                "EngineeringDepartment"
+            ],
+            "rel_name": "IsA-Department",
+            "superclass": "Department"
+        },
+        {
+            "subclasses": [
+                "Flowers",
+                "StageDecoration"
+            ],
+            "rel_name": "IsA-Decoration",
+            "superclass": "Decoration"
+        },
+        {
+            "subclasses": [
+                "VIPChair"
+            ],
+            "rel_name": "IsA-Chair",
+            "superclass": "Chair"
+        }
+    ]
+}

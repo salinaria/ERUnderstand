@@ -1,0 +1,177 @@
+{
+  "entities": [
+    {
+      "name": "school",
+      "attributes": [
+        {
+          "name": "School_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "School",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Enrollment",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Founded",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Denomination",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Boys_or_Girls",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Day_or_Boarding",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year_Entered_Competition",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "School_Colors",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "school_details",
+      "attributes": [
+        {
+          "name": "School_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Nickname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Colors",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "League",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Class",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Division",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "school_performance",
+      "attributes": [
+        {
+          "name": "School_Id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "School_Year",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Class_A",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Class_AA",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "player",
+      "attributes": [
+        {
+          "name": "Player_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Player",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Team",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Position",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "School_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "school_details",
+      "source_key": "School_ID",
+      "target_entity": "school",
+      "target_key": "School_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "school_performance",
+      "source_key": "School_Id",
+      "target_entity": "school",
+      "target_key": "School_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "player",
+      "source_key": "School_ID",
+      "target_entity": "school",
+      "target_key": "School_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

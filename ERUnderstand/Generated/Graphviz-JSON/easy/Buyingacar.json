@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Car": {
+            "attributes": [
+                "VIN",
+                "make",
+                "model",
+                "year",
+                "color"
+            ],
+            "primary_keys": [
+                "VIN"
+            ],
+            "weak": false
+        },
+        "Salesperson": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "salary"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Purchase_Agreement": {
+            "attributes": [
+                "agreement_id",
+                "date",
+                "price",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "agreement_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Purchase_Agreement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Salesperson",
+                "Purchase_Agreement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Handles",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Car",
+                "Purchase_Agreement"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Sold_Under",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "Car",
+                "Salesperson"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Buys_From",
+            "weak": false
+        }
+    ]
+}

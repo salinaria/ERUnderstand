@@ -1,0 +1,158 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Furniture": {
+            "attributes": [
+                "furniture_id",
+                "description",
+                "weight",
+                "dimensions",
+                "value"
+            ],
+            "primary_keys": [
+                "furniture_id"
+            ],
+            "weak": false,
+            "composite": {
+                "dimensions": [
+                    "length",
+                    "width",
+                    "height"
+                ]
+            }
+        },
+        "Move": {
+            "attributes": [
+                "move_id",
+                "move_date",
+                "distance",
+                "estimated_cost",
+                "actual_cost"
+            ],
+            "primary_keys": [
+                "move_id"
+            ],
+            "derived": [
+                "actual_cost"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "title",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Truck": {
+            "attributes": [
+                "truck_id",
+                "make",
+                "model",
+                "capacity"
+            ],
+            "primary_keys": [
+                "truck_id"
+            ],
+            "weak": false
+        },
+        "MoveItem": {
+            "attributes": [
+                "move_id",
+                "furniture_id",
+                "quantity",
+                "notes"
+            ],
+            "primary_keys": [
+                "move_id",
+                "furniture_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Move"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Move",
+                "Employee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "AssignedTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Move",
+                "Truck"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Move",
+                "Furniture",
+                "MoveItem"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": true
+        }
+    ]
+}

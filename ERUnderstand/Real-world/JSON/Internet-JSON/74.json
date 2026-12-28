@@ -1,0 +1,190 @@
+{
+    "entities": {
+        "Worker": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Age",
+                "Payment",
+                "Storenames",
+                "Job",
+                "Airport name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Airport": {
+            "attributes": [
+                "Name",
+                "ID",
+                "City"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name"
+            ]
+        },
+        "Store": {
+            "attributes": [
+                "Name",
+                "Place",
+                "Store Type",
+                "Airport Name",
+                "Product Type"
+            ],
+            "multivalued": [],
+            "derived": [],
+            "weak": false,
+            "primary_keys": [
+                "Name"
+            ]
+        },
+        "Flight": {
+            "attributes": [
+                "Flight Number",
+                "Departure Hour",
+                "Departure Airport",
+                "Arrival Airport"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Flight Number"
+            ]
+        },
+        "Ticket": {
+            "attributes": [
+                "Order Number",
+                "Flight Company",
+                "Seat Class",
+                "Price",
+                "Flight Number",
+                "Passenger Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Order Number"
+            ]
+        },
+        "Supplier": {
+            "attributes": [
+                "ID",
+                "Type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Booking Agent": {
+            "attributes": [
+                "ID",
+                "Agent Name",
+                "Booking Company Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Flight Company": {
+            "attributes": [
+                "Flight Company Name",
+                "ID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Employed",
+            "entities": [
+                "Worker",
+                "Airport"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "is at",
+            "entities": [
+                "Airport",
+                "Store"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "In/Out",
+            "entities": [
+                "Flight",
+                "Airport"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Purchase",
+            "entities": [
+                "Supplier",
+                "Flight",
+                "Ticket"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Book",
+            "entities": [
+                "Booking Agent",
+                "Ticket"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "isEmployee",
+            "entities": [
+                "Store",
+                "Worker"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Supplier",
+            "subclasses": [
+                "Booking Agent",
+                "Flight Company"
+            ]
+        }
+    ]
+}

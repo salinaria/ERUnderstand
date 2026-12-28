@@ -1,0 +1,211 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "gender",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "first_name",
+                "last_name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "room_number"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "MedicalTest": {
+            "attributes": [
+                "test_id",
+                "test_name",
+                "normal_range",
+                "test_date"
+            ],
+            "primary_keys": [
+                "test_id"
+            ],
+            "weak": false
+        },
+        "TestResult": {
+            "attributes": [
+                "result_id",
+                "result_value",
+                "units",
+                "interpretation"
+            ],
+            "primary_keys": [
+                "result_id"
+            ],
+            "derived": [
+                "abnormal_flag"
+            ],
+            "weak": true,
+            "identifying_relationship": "Undergoes"
+        },
+        "InsuranceProvider": {
+            "attributes": [
+                "provider_id",
+                "provider_name",
+                "address"
+            ],
+            "primary_keys": [
+                "provider_id"
+            ],
+            "weak": false
+        },
+        "Prescription": {
+            "attributes": [
+                "prescription_id",
+                "drug_name",
+                "dosage",
+                "frequency",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "prescription_id"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true,
+            "identifying_relationship": "Invoices"
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "MedicalTest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "MedicalTest",
+                "TestResult"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Undergoes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "InsuranceProvider"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "HasInsurance",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Patient",
+                "Prescription"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Writes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Invoices",
+            "weak": true
+        }
+    ]
+}

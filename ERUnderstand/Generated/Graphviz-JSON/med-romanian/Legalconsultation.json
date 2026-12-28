@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresă",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Avocat": {
+            "attributes": [
+                "id_avocat",
+                "nume",
+                "număr_barou",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_avocat"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Caz": {
+            "attributes": [
+                "id_caz",
+                "număr_caz",
+                "tip_caz",
+                "data_depunere",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_caz"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Consultație": {
+            "attributes": [
+                "id_consultație",
+                "dată",
+                "oră",
+                "note",
+                "taxă"
+            ],
+            "primary_keys": [
+                "id_consultație"
+            ],
+            "weak": true
+        },
+        "Plată": {
+            "attributes": [
+                "id_plată",
+                "sumă",
+                "dată_plată",
+                "metodă_plată"
+            ],
+            "primary_keys": [
+                "id_plată"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Caz"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "fișiere",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Avocat",
+                "Caz"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "gestionează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Avocat",
+                "Consultație"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "programat_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Consultație",
+                "Caz"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "legat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Plată"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": true
+        }
+    ]
+}

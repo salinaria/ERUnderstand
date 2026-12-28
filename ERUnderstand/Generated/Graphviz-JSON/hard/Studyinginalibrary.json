@@ -1,0 +1,183 @@
+{
+    "entities": {
+        "Library": {
+            "attributes": [
+                "library_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "library_id"
+            ],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [
+                "book_id",
+                "title",
+                "ISBN",
+                "publication_year"
+            ],
+            "primary_keys": [
+                "book_id"
+            ],
+            "composite": {
+                "author": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Patron": {
+            "attributes": [
+                "patron_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patron_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "StudyRoom": {
+            "attributes": [
+                "room_number",
+                "capacity",
+                "available"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Librarian": {
+            "attributes": [
+                "librarian_id",
+                "name",
+                "salary"
+            ],
+            "primary_keys": [
+                "librarian_id"
+            ],
+            "weak": false
+        },
+        "Borrowing": {
+            "attributes": [
+                "borrowing_id",
+                "borrow_date",
+                "return_date",
+                "due_date"
+            ],
+            "primary_keys": [
+                "borrowing_id"
+            ],
+            "weak": true
+        },
+        "Reservation": {
+            "attributes": [
+                "reservation_id",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "reservation_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Library",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patron",
+                "Borrowing",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "borrows",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patron",
+                "Reservation",
+                "StudyRoom"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "reserves",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Librarian",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Library",
+                "StudyRoom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "StudyRoom",
+                "Reservation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "usedFor",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Librarian",
+                "Patron"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assists",
+            "weak": false
+        }
+    ]
+}

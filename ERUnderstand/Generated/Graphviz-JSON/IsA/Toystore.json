@@ -1,0 +1,247 @@
+{
+    "entities": {
+        "Product": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Toy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Puzzle": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ActionFigure": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Doll": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BoardGame": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CardGame": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EducationalToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BuildingBlock": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RemoteControlToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "VehicleToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CarToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TruckToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AirplaneToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BabyToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "StuffedAnimal": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PlushToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MusicalToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "OutdoorToy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SportsEquipment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Bike": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Ball": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Manager": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Cashier": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Supplier": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Vendor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InternationalVendor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LocalVendor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Toy",
+                "Game"
+            ],
+            "rel_name": "IsA-Product",
+            "superclass": "Product"
+        },
+        {
+            "subclasses": [
+                "Puzzle",
+                "ActionFigure",
+                "Doll",
+                "EducationalToy",
+                "BuildingBlock",
+                "RemoteControlToy"
+            ],
+            "rel_name": "IsA-Toy",
+            "superclass": "Toy"
+        },
+        {
+            "subclasses": [
+                "BoardGame",
+                "CardGame"
+            ],
+            "rel_name": "IsA-Game",
+            "superclass": "Game"
+        },
+        {
+            "subclasses": [
+                "VehicleToy",
+                "StuffedAnimal",
+                "MusicalToy",
+                "OutdoorToy"
+            ],
+            "rel_name": "IsA-Toy",
+            "superclass": "Toy"
+        },
+        {
+            "subclasses": [
+                "CarToy",
+                "TruckToy",
+                "AirplaneToy"
+            ],
+            "rel_name": "IsA-VehicleToy",
+            "superclass": "VehicleToy"
+        },
+        {
+            "subclasses": [
+                "PlushToy"
+            ],
+            "rel_name": "IsA-StuffedAnimal",
+            "superclass": "StuffedAnimal"
+        },
+        {
+            "subclasses": [
+                "SportsEquipment",
+                "Bike",
+                "Ball"
+            ],
+            "rel_name": "IsA-OutdoorToy",
+            "superclass": "OutdoorToy"
+        },
+        {
+            "subclasses": [
+                "Manager",
+                "Cashier"
+            ],
+            "rel_name": "IsA-Employee",
+            "superclass": "Employee"
+        },
+        {
+            "subclasses": [
+                "Vendor"
+            ],
+            "rel_name": "IsA-Supplier",
+            "superclass": "Supplier"
+        },
+        {
+            "subclasses": [
+                "InternationalVendor",
+                "LocalVendor"
+            ],
+            "rel_name": "IsA-Vendor",
+            "superclass": "Vendor"
+        }
+    ]
+}

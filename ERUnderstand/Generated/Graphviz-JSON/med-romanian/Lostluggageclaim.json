@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Pasager": {
+            "attributes": [
+                "id_pasager",
+                "nume",
+                "adresa",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_pasager"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Bagaj": {
+            "attributes": [
+                "id_bagaj",
+                "descriere",
+                "greutate",
+                "culoare",
+                "data_reclamatiei"
+            ],
+            "primary_keys": [
+                "id_bagaj"
+            ],
+            "weak": false
+        },
+        "Reclamatie": {
+            "attributes": [
+                "id_reclamatie",
+                "data_reclamatie",
+                "stare",
+                "valoare_estimata",
+                "suma_achitare"
+            ],
+            "primary_keys": [
+                "id_reclamatie"
+            ],
+            "derived": [
+                "suma_achitare"
+            ],
+            "weak": false
+        },
+        "CompanieAeriana": {
+            "attributes": [
+                "id_companie_aeriana",
+                "nume",
+                "email_contact"
+            ],
+            "primary_keys": [
+                "id_companie_aeriana"
+            ],
+            "weak": false
+        },
+        "Zbor": {
+            "attributes": [
+                "numar_zbor",
+                "aeroport_plecare",
+                "aeroport_sosire",
+                "ora_plecare",
+                "ora_sosire",
+                "id_companie_aeriana"
+            ],
+            "primary_keys": [
+                "numar_zbor"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pasager",
+                "Bagaj"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bagaj",
+                "Reclamatie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Depune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reclamatie",
+                "CompanieAeriana"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ProcesataDe",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bagaj",
+                "Zbor",
+                "CompanieAeriana"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "TransportataDe",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Zbor",
+                "CompanieAeriana"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "OperataDe",
+            "weak": false
+        }
+    ]
+}

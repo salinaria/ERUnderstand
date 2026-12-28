@@ -1,0 +1,487 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "nationality"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Flight": {
+            "attributes": [
+                "flight_number",
+                "departure_airport",
+                "arrival_airport",
+                "departure_time",
+                "arrival_time"
+            ],
+            "primary_keys": [
+                "flight_number"
+            ],
+            "weak": false
+        },
+        "Baggage": {
+            "attributes": [
+                "baggage_id",
+                "weight",
+                "size",
+                "contents_description"
+            ],
+            "primary_keys": [
+                "baggage_id"
+            ],
+            "weak": true
+        },
+        "SecurityOfficer": {
+            "attributes": [
+                "officer_id",
+                "badge_number",
+                "rank",
+                "security_clearance"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        },
+        "Checkpoint": {
+            "attributes": [
+                "checkpoint_id",
+                "location",
+                "equipment_status"
+            ],
+            "primary_keys": [
+                "checkpoint_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "item_description",
+                "quantity"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "ProhibitedItem": {
+            "attributes": [
+                "item_name",
+                "reason_prohibited",
+                "penalty"
+            ],
+            "primary_keys": [
+                "item_name"
+            ],
+            "weak": false
+        },
+        "ScanResult": {
+            "attributes": [
+                "scan_id",
+                "scan_time",
+                "result_description"
+            ],
+            "primary_keys": [
+                "scan_id"
+            ],
+            "weak": false,
+            "derived": [
+                "risk_level"
+            ]
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "issue_date",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Area": {
+            "attributes": [
+                "area_id",
+                "area_name",
+                "capacity"
+            ],
+            "primary_keys": [
+                "area_id"
+            ],
+            "weak": false
+        },
+        "DelayReport": {
+            "attributes": [
+                "delay_id",
+                "time",
+                "reason"
+            ],
+            "primary_keys": [
+                "delay_id"
+            ],
+            "weak": false
+        },
+        "IncidentReport": {
+            "attributes": [
+                "incident_id",
+                "time",
+                "description"
+            ],
+            "primary_keys": [
+                "incident_id"
+            ],
+            "weak": false
+        },
+        "Airline": {
+            "attributes": [
+                "airline_id",
+                "airline_name",
+                "headquarters"
+            ],
+            "primary_keys": [
+                "airline_id"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_number",
+                "seat_number",
+                "class",
+                "price"
+            ],
+            "primary_keys": [
+                "ticket_number"
+            ],
+            "weak": true
+        },
+        "InspectionLog": {
+            "attributes": [
+                "log_id",
+                "log_time",
+                "notes"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": false
+        },
+        "Supervisor": {
+            "attributes": [
+                "supervisor_id",
+                "name",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "supervisor_id"
+            ],
+            "weak": false
+        },
+        "LawEnforcement": {
+            "attributes": [
+                "officer_id",
+                "department",
+                "specialization"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        },
+        "MedicalStaff": {
+            "attributes": [
+                "staff_id",
+                "specialty",
+                "certification"
+            ],
+            "primary_keys": [
+                "staff_id"
+            ],
+            "weak": false
+        },
+        "Emergency": {
+            "attributes": [
+                "emergency_id",
+                "type",
+                "location",
+                "severity"
+            ],
+            "primary_keys": [
+                "emergency_id"
+            ],
+            "weak": false
+        },
+        "Airport": {
+            "attributes": [
+                "airport_code",
+                "airport_name",
+                "city",
+                "country"
+            ],
+            "primary_keys": [
+                "airport_code"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Flight"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Baggage"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SecurityOfficer",
+                "Checkpoint"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "works_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Checkpoint",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "ProhibitedItem"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "matches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Baggage",
+                "ScanResult"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "carries",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Checkpoint",
+                "Area"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "located_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Flight",
+                "DelayReport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "experiences",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "IncidentReport"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involved_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Airline",
+                "Flight"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "operates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Ticket",
+                "Flight"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "holds",
+            "weak": true
+        },
+        {
+            "entities": [
+                "SecurityOfficer",
+                "InspectionLog"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Supervisor",
+                "SecurityOfficer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "supervises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SecurityOfficer",
+                "LawEnforcement"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "collaborates_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Emergency",
+                "MedicalStaff"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "handled_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Emergency",
+                "Area"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Flight",
+                "Airport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "departs_from",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SecurityOfficer",
+                "ScanResult"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "LawEnforcement",
+                "MedicalStaff",
+                "SecurityOfficer"
+            ],
+            "rel_name": "IsA",
+            "superclass": "SecurityOfficer"
+        }
+    ]
+}

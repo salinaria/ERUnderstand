@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "user": {
+      "attributes": [
+        "username",
+        "ID number",
+        "gender",
+        "mailbox"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "article": {
+      "attributes": [
+        "ID number",
+        "title",
+        "content",
+        "Types of",
+        "Author"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "comment": {
+      "attributes": [
+        "ID number",
+        "content",
+        "Article ID",
+        "Commentator"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "photo": {
+      "attributes": [
+        "ID number",
+        "Picture name",
+        "Uploader",
+        "Picture path"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Article type": {
+      "attributes": [
+        "ID number",
+        "type name"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Buddy": {
+      "attributes": [
+        "ID number",
+        "username",
+        "Friend name"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Other registered users": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "leave a message": {
+      "attributes": [
+        "ID number",
+        "content",
+        "Commentator",
+        "Respondent"
+      ],
+      "weak": false,
+      "primary_keys": []
+    }
+  },
+  "relationships": [
+    {
+      "name": "management",
+      "entities": [
+        "user",
+        "article"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "management",
+      "entities": [
+        "user",
+        "Buddy"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "management",
+      "entities": [
+        "user",
+        "photo"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "select",
+      "entities": [
+        "user",
+        "Article type"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "View",
+      "entities": [
+        "user",
+        "comment"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Publish",
+      "entities": [
+        "comment",
+        "Other registered users"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "View",
+      "entities": [
+        "user",
+        "leave a message"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "read",
+      "entities": [
+        "article",
+        "Other registered users"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "publish",
+      "entities": [
+        "leave a message",
+        "Other registered users"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    }
+  ]
+}

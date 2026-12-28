@@ -1,0 +1,206 @@
+{
+    "entities": {
+        "Account": {
+            "attributes": [
+                "AcctName",
+                "Password",
+                "LastSignedOn",
+                "SbscrbrName",
+                "SbscrbrAddress",
+                "SbscrbrEmail",
+                "SbscrbrPhone",
+                "AcctCreatedOn"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "AcctName"
+            ]
+        },
+        "Character": {
+            "attributes": [
+                "CharName",
+                "Level",
+                "ExpPoints",
+                "Type",
+                "CurrMana",
+                "CurrHitPoints",
+                "MaxMana",
+                "MaxHitPoints"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "CharName"
+            ]
+        },
+        "Region": {
+            "attributes": [
+                "RegionName",
+                "Climate",
+                "Precipitation"
+            ],
+            "multivalued": [
+                "Foliage"
+            ],
+            "derived": [
+                "PlayersIn"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "RegionName"
+            ]
+        },
+        "Item": {
+            "attributes": [
+                "ItemName",
+                "ItemType",
+                "ItemDamage"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ItemName"
+            ]
+        },
+        "Creep": {
+            "attributes": [
+                "CreepName",
+                "HitPoints",
+                "Mana",
+                "Attack"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "CreepName"
+            ]
+        },
+        "ItemInstantiation": {
+            "attributes": [
+                "IDNum",
+                "Modifier"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "IDNum"
+            ]
+        },
+        "CreepInstantiation": {
+            "attributes": [
+                "IDNum"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "IDNum"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Has",
+            "entities": [
+                "Account",
+                "Character"
+            ],
+            "attributes": [
+                "LastPlayed",
+                "CreatedOn"
+            ],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        },
+        {
+            "name": "Contains_Char",
+            "entities": [
+                "Region",
+                "Character"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Carrying",
+            "entities": [
+                "Character",
+                "ItemInstantiation"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "RanInto",
+            "entities": [
+                "Character",
+                "Creep"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "IsType",
+            "entities": [
+                "ItemInstantiation",
+                "Item"
+            ],
+            "attributes": [
+                "WhenCreated"
+            ],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": true
+        },
+        {
+            "name": "IsType",
+            "entities": [
+                "CreepInstantiation",
+                "Creep"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": true
+        },
+        {
+            "name": "CreepCarrying",
+            "entities": [
+                "CreepInstantiation",
+                "ItemInstantiation"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Contains",
+            "entities": [
+                "Region",
+                "CreepInstantiation"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

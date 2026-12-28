@@ -1,0 +1,73 @@
+{
+    "entities": {
+        "Faculty Data Center": {
+            "attributes": [
+                "ID",
+                "Name",
+                "School",
+                "Email"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Teacher": {
+            "attributes": [
+                "ID",
+                "User Name",
+                "Password"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "User": {
+            "attributes": [
+                "ID",
+                "User Name",
+                "Password"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Admin": {
+            "attributes": [
+                "ID",
+                "User Name",
+                "Password"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Inquiry",
+            "entities": [
+                "User",
+                "Faculty Data Center"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Modify",
+            "entities": [
+                "Teacher",
+                "Faculty Data Center"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Service",
+            "entities": [
+                "Admin",
+                "Faculty Data Center"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

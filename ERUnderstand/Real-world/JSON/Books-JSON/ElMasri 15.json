@@ -1,0 +1,157 @@
+{
+    "entities": {
+        "Ship": {
+            "attributes": [
+                "Sname",
+                "Owner"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Sname"
+            ]
+        },
+        "Ship_movement": {
+            "attributes": [
+                "Longitude",
+                "Latitude"
+            ],
+            "composite": {
+                "Time_stamp": [
+                    "Date",
+                    "Time"
+                ]
+            },
+            "weak": true,
+            "primary_keys": []
+        },
+        "Ship_type": {
+            "attributes": [
+                "Type",
+                "Tonnage",
+                "Hull"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Type"
+            ]
+        },
+        "Port": {
+            "attributes": [
+                "Pname"
+            ],
+            "weak": true,
+            "primary_keys": []
+        },
+        "Port_visit": {
+            "attributes": [
+                "Start_date",
+                "End_date"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Start_date"
+            ]
+        },
+        "State/Country": {
+            "attributes": [
+                "Name",
+                "Continent"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name"
+            ]
+        },
+        "Sea/Ocean/Lake": {
+            "attributes": [
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "History",
+            "entities": [
+                "Ship",
+                "Ship_movement"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        },
+        {
+            "name": "Type",
+            "entities": [
+                "Ship",
+                "Ship_type"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Home_port",
+            "entities": [
+                "Ship",
+                "Port"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Ship_at_port",
+            "entities": [
+                "Ship",
+                "Port",
+                "Port_visit"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many",
+                "one"
+            ],
+            "weak": true
+        },
+        {
+            "name": "IN",
+            "entities": [
+                "Port",
+                "State/Country"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": true
+        },
+        {
+            "name": "ON",
+            "entities": [
+                "Port",
+                "Sea/Ocean/Lake"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

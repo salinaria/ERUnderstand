@@ -1,0 +1,218 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "start_date",
+                "end_date",
+                "budget"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "description",
+                "due_date",
+                "status"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": true
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "type",
+                "manufacturer",
+                "model",
+                "purchase_date"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "Software": {
+            "attributes": [
+                "software_id",
+                "software_name",
+                "version",
+                "license_type",
+                "expiration_date"
+            ],
+            "primary_keys": [
+                "software_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date_time",
+                "location",
+                "agenda"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Client": {
+            "attributes": [
+                "client_id",
+                "company_name",
+                "contact_person",
+                "email",
+                "phone"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "doc_id",
+                "title",
+                "upload_date",
+                "file_type"
+            ],
+            "primary_keys": [
+                "doc_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "comprises",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Equipment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Software"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Meeting"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "associated_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Document",
+                "Employee"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "contains",
+            "weak": true
+        }
+    ]
+}

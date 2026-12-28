@@ -1,0 +1,133 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "titlu_job"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "PauzaDeCafenea": {
+            "attributes": [
+                "id_pauza",
+                "ora_incepere",
+                "ora_sfarsit",
+                "data"
+            ],
+            "primary_keys": [
+                "id_pauza"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": false
+        },
+        "TipDeCafenea": {
+            "attributes": [
+                "id_cafea",
+                "nume",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_cafea"
+            ],
+            "weak": false
+        },
+        "ArticolAlimentar": {
+            "attributes": [
+                "id_articol",
+                "nume",
+                "calorii"
+            ],
+            "primary_keys": [
+                "id_articol"
+            ],
+            "weak": false
+        },
+        "ActivitateDePauza": {
+            "attributes": [
+                "id_activitate",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_activitate"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "PauzaDeCafenea"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PauzaDeCafenea",
+                "TipDeCafenea"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "serveste",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PauzaDeCafenea",
+                "ArticolAlimentar"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PauzaDeCafenea",
+                "ActivitateDePauza"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prezinta",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Angajat",
+                "PauzaDeCafenea",
+                "ActivitateDePauza"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "participa_in",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,91 @@
+{
+    "entities": {
+        "Citizen": {
+            "attributes": [
+                "citizen_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "citizen_id"
+            ],
+            "weak": false
+        },
+        "Hearing": {
+            "attributes": [
+                "hearing_id",
+                "date",
+                "location",
+                "topic"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "weak": false
+        },
+        "Organization": {
+            "attributes": [
+                "organization_id",
+                "name",
+                "headquarters"
+            ],
+            "primary_keys": [
+                "organization_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "submission_time",
+                "citizen_id",
+                "hearing_id"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Citizen",
+                "Hearing"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Organization",
+                "Hearing"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Sponsors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Citizen",
+                "Comment",
+                "Hearing"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Makes",
+            "weak": true
+        }
+    ]
+}

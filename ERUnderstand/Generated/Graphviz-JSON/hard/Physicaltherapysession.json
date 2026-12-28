@@ -1,0 +1,227 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ],
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Therapist": {
+            "attributes": [
+                "therapist_id",
+                "first_name",
+                "last_name",
+                "license_number",
+                "specialty"
+            ],
+            "primary_keys": [
+                "therapist_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "duration",
+                "location"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "derived": [
+                "end_time"
+            ],
+            "weak": false
+        },
+        "Diagnosis": {
+            "attributes": [
+                "diagnosis_code",
+                "diagnosis_name",
+                "description"
+            ],
+            "primary_keys": [
+                "diagnosis_code"
+            ],
+            "weak": false
+        },
+        "TreatmentPlan": {
+            "attributes": [
+                "plan_id",
+                "start_date",
+                "goals",
+                "frequency"
+            ],
+            "primary_keys": [
+                "plan_id"
+            ],
+            "weak": true
+        },
+        "Exercise": {
+            "attributes": [
+                "exercise_id",
+                "exercise_name",
+                "description",
+                "sets",
+                "reps"
+            ],
+            "primary_keys": [
+                "exercise_id"
+            ],
+            "weak": false
+        },
+        "ProgressNote": {
+            "attributes": [
+                "note_id",
+                "date",
+                "content"
+            ],
+            "primary_keys": [
+                "note_id"
+            ],
+            "weak": true
+        },
+        "Insurance": {
+            "attributes": [
+                "insurance_id",
+                "provider_name",
+                "policy_number",
+                "coverage_details"
+            ],
+            "primary_keys": [
+                "insurance_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Therapist",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Diagnosis"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Diagnosis",
+                "TreatmentPlan"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "TreatmentPlan",
+                "Exercise"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "ProgressNote"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Therapist",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "session_details",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Insurance"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "covered_by",
+            "weak": false
+        }
+    ]
+}

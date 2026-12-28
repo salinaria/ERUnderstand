@@ -1,0 +1,186 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "PoliceOfficer": {
+            "attributes": [
+                "officer_id",
+                "badge_number",
+                "rank"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        },
+        "Arrest": {
+            "attributes": [
+                "arrest_id",
+                "arrest_date",
+                "location",
+                "charge"
+            ],
+            "primary_keys": [
+                "arrest_id"
+            ],
+            "derived": [
+                "days_since_arrest"
+            ],
+            "weak": false
+        },
+        "Evidence": {
+            "attributes": [
+                "evidence_id",
+                "description",
+                "seizure_date",
+                "arrest_id"
+            ],
+            "primary_keys": [
+                "evidence_id"
+            ],
+            "weak": true
+        },
+        "Witness": {
+            "attributes": [
+                "witness_id",
+                "name",
+                "statement"
+            ],
+            "primary_keys": [
+                "witness_id"
+            ],
+            "weak": false
+        },
+        "Vehicle": {
+            "attributes": [
+                "vehicle_id",
+                "make",
+                "model",
+                "license_plate"
+            ],
+            "primary_keys": [
+                "vehicle_id"
+            ],
+            "weak": false
+        },
+        "CourtCase": {
+            "attributes": [
+                "case_id",
+                "court_date",
+                "judge",
+                "arrest_id"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "PoliceOfficer",
+                "Arrest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Arrest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "isArrestedIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Evidence"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Witness",
+                "Arrest"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "testifiesIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vehicle",
+                "Arrest"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "involvedIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "CourtCase"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "resultsIn",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Person",
+                "PoliceOfficer"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "investigates",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "PoliceOfficer"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

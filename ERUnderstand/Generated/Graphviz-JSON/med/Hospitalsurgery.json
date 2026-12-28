@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "address",
+                "insurance_provider"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Surgeon": {
+            "attributes": [
+                "surgeon_id",
+                "name",
+                "specialty",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "surgeon_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Surgery": {
+            "attributes": [
+                "surgery_id",
+                "surgery_date",
+                "surgery_type",
+                "room_number",
+                "duration"
+            ],
+            "primary_keys": [
+                "surgery_id"
+            ],
+            "weak": false
+        },
+        "Operation_Report": {
+            "attributes": [
+                "report_id",
+                "report_date",
+                "description",
+                "conclusion"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "derived": [
+                "post_surgery_status"
+            ],
+            "weak": true
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "medication_name",
+                "dosage",
+                "route"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Surgery"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surgeon",
+                "Surgery"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surgery",
+                "Operation_Report"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Surgery",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "is_prescribed",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surgery",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        }
+    ]
+}

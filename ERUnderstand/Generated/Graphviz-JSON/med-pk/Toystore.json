@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Toy": {
+      "attributes": [
+        "toyID",
+        "name",
+        "description",
+        "price"
+      ],
+      "primary_keys": [
+        "toyID"
+      ],
+      "weak": false
+    },
+    "Category": {
+      "attributes": [
+        "categoryNo",
+        "category_name"
+      ],
+      "primary_keys": [
+        "categoryNo"
+      ],
+      "weak": false
+    },
+    "Supplier": {
+      "attributes": [
+        "supplierNo",
+        "supplier_name",
+        "address"
+      ],
+      "primary_keys": [
+        "supplierNo"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Customer": {
+      "attributes": [
+        "customerNo",
+        "first_name",
+        "last_name",
+        "address",
+        "registration_date"
+      ],
+      "primary_keys": [
+        "customerNo"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "derived": [
+        "loyalty_points"
+      ],
+      "weak": false
+    },
+    "Order": {
+      "attributes": [
+        "orderID",
+        "order_date",
+        "total_amount"
+      ],
+      "primary_keys": [
+        "orderID"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Toy",
+        "Category"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BelongsTo",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Toy",
+        "Supplier"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Supplies",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "Customer"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Places",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "Toy"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Contains",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Order",
+        "Customer",
+        "Toy"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "Purchases",
+      "weak": false
+    }
+  ]
+}

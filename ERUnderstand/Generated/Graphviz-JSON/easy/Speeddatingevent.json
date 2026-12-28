@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "age",
+                "gender"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "location",
+                "date"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "time_slot"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "rating",
+                "comments",
+                "person_id",
+                "session_id"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Session"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Feedback",
+                "Person",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "provides",
+            "weak": true
+        }
+    ]
+}

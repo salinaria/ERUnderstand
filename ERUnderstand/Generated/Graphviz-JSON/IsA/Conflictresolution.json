@@ -1,0 +1,166 @@
+{
+    "entities": {
+        "Conflict": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Dispute": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Argument": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Negotiation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Mediation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Arbitration": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Resolution": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Agreement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Compromise": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Withdrawal": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Violence": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PhysicalViolence": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "VerbalAbuse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LegalAction": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Litigation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Settlement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EmotionalDistress": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Anger": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Frustration": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Misunderstanding": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PowerImbalance": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Dispute",
+                "Argument",
+                "Violence",
+                "EmotionalDistress",
+                "Misunderstanding",
+                "PowerImbalance"
+            ],
+            "rel_name": "IsA-Conflict",
+            "superclass": "Conflict"
+        },
+        {
+            "subclasses": [
+                "Negotiation",
+                "Mediation",
+                "Arbitration",
+                "LegalAction"
+            ],
+            "rel_name": "IsA-Resolution",
+            "superclass": "Resolution"
+        },
+        {
+            "subclasses": [
+                "Agreement",
+                "Compromise",
+                "Withdrawal"
+            ],
+            "rel_name": "IsA-ResolutionResult",
+            "superclass": "Resolution"
+        },
+        {
+            "subclasses": [
+                "PhysicalViolence",
+                "VerbalAbuse"
+            ],
+            "rel_name": "IsA-ViolenceType",
+            "superclass": "Violence"
+        },
+        {
+            "subclasses": [
+                "Litigation",
+                "Settlement"
+            ],
+            "rel_name": "IsA-LegalActionType",
+            "superclass": "LegalAction"
+        },
+        {
+            "subclasses": [
+                "Anger",
+                "Frustration"
+            ],
+            "rel_name": "IsA-EmotionalDistressType",
+            "superclass": "EmotionalDistress"
+        }
+    ]
+}

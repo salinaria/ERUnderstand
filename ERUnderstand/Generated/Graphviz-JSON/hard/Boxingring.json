@@ -1,0 +1,197 @@
+{
+    "entities": {
+        "Boxer": {
+            "attributes": [
+                "boxer_id",
+                "name",
+                "weight_class"
+            ],
+            "primary_keys": [
+                "boxer_id"
+            ],
+            "multivalued": [
+                "alias"
+            ],
+            "weak": false
+        },
+        "Trainer": {
+            "attributes": [
+                "trainer_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "trainer_id"
+            ],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "judge_id",
+                "name",
+                "experience"
+            ],
+            "primary_keys": [
+                "judge_id"
+            ],
+            "weak": false
+        },
+        "Fight": {
+            "attributes": [
+                "fight_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "fight_id"
+            ],
+            "composite": {
+                "location": [
+                    "city",
+                    "state",
+                    "arena"
+                ]
+            },
+            "weak": false
+        },
+        "Round": {
+            "attributes": [
+                "round_number",
+                "duration"
+            ],
+            "primary_keys": [
+                "round_number"
+            ],
+            "weak": true
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contribution_amount"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Promotion": {
+            "attributes": [
+                "promotion_id",
+                "name",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "promotion_id"
+            ],
+            "weak": false
+        },
+        "Knockout": {
+            "attributes": [
+                "knockout_id",
+                "knockout_round"
+            ],
+            "primary_keys": [
+                "knockout_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Boxer",
+                "Trainer"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "trained_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Boxer",
+                "Fight"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Judge",
+                "Fight"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "judges",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fight",
+                "Sponsor",
+                "Promotion"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fight",
+                "Round"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Knockout"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Fight"
+        },
+        {
+            "entities": [
+                "Boxer",
+                "Fight",
+                "Judge"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "evaluated_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fight",
+                "Promotion"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organized_by",
+            "weak": false
+        }
+    ]
+}

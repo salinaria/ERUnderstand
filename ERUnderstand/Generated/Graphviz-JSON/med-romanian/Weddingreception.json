@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Invitat": {
+            "attributes": [
+                "id_invitat",
+                "nume",
+                "stare_rsvp"
+            ],
+            "primary_keys": [
+                "id_invitat"
+            ],
+            "multivalued": [
+                "restrictie_dietara"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Masă": {
+            "attributes": [
+                "numar_masă",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "numar_masă"
+            ],
+            "weak": false
+        },
+        "Mâncare": {
+            "attributes": [
+                "id_mâncare",
+                "descriere",
+                "info_alergie"
+            ],
+            "primary_keys": [
+                "id_mâncare"
+            ],
+            "weak": false
+        },
+        "Furnizor": {
+            "attributes": [
+                "id_furnizor",
+                "nume",
+                "tip_serviciu"
+            ],
+            "primary_keys": [
+                "id_furnizor"
+            ],
+            "weak": false
+        },
+        "Serviciu": {
+            "attributes": [
+                "id_furnizor",
+                "data",
+                "ora_incepere",
+                "durata",
+                "cost"
+            ],
+            "primary_keys": [
+                "id_furnizor",
+                "data",
+                "ora_incepere"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Invitat",
+                "Masă"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "se_așează_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Invitat",
+                "Mâncare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "comanda",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Furnizor",
+                "Serviciu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "oferă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Furnizor",
+                "Invitat",
+                "Masă"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Asistă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Furnizor",
+                "Mâncare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "oferă",
+            "weak": false
+        }
+    ]
+}

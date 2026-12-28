@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "description"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "city",
+                "country"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "postal_code"
+                ]
+            },
+            "weak": false
+        },
+        "Era": {
+            "attributes": [
+                "era_id",
+                "name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "era_id"
+            ],
+            "weak": false
+        },
+        "Figure": {
+            "attributes": [
+                "figure_id",
+                "name",
+                "birth_date",
+                "death_date"
+            ],
+            "primary_keys": [
+                "figure_id"
+            ],
+            "multivalued": [
+                "occupation"
+            ],
+            "weak": false
+        },
+        "Presentation": {
+            "attributes": [
+                "presentation_id",
+                "title",
+                "date_presented"
+            ],
+            "primary_keys": [
+                "presentation_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Event",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Era"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Figure",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participated_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Presentation",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Presentation",
+                "Figure",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        }
+    ]
+}

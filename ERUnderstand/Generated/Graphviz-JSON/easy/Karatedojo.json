@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "date_of_birth",
+                "rank"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Instructor": {
+            "attributes": [
+                "instructor_id",
+                "name",
+                "date_of_birth",
+                "belt_level",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "instructor_id"
+            ],
+            "weak": false
+        },
+        "Class": {
+            "attributes": [
+                "class_id",
+                "class_name",
+                "day_of_week",
+                "time"
+            ],
+            "primary_keys": [
+                "class_id"
+            ],
+            "weak": false
+        },
+        "Dojo": {
+            "attributes": [
+                "dojo_id",
+                "location",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "dojo_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Class"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Instructor",
+                "Class"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Class",
+                "Dojo"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Located_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Instructor",
+                "Dojo"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Works_at",
+            "weak": false
+        }
+    ]
+}

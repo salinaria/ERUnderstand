@@ -1,0 +1,183 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "date_of_birth",
+                "nationality"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "multivalued": [
+                "dominant_hand"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "match_date",
+                "start_time",
+                "surface"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Set": {
+            "attributes": [
+                "set_number",
+                "player1_score",
+                "player2_score"
+            ],
+            "primary_keys": [
+                "set_number"
+            ],
+            "weak": true
+        },
+        "Court": {
+            "attributes": [
+                "court_id",
+                "court_name",
+                "location"
+            ],
+            "primary_keys": [
+                "court_id"
+            ],
+            "weak": false
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "tournament_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        },
+        "Umpire": {
+            "attributes": [
+                "umpire_id",
+                "umpire_name",
+                "experience"
+            ],
+            "primary_keys": [
+                "umpire_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "sponsor_name"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Match"
+            ],
+            "cardinality": [
+                "2",
+                "N"
+            ],
+            "name": "PlaysIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Set"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ConsistsOf",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Match",
+                "Court"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "HeldAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Tournament"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "PartOf",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Umpire"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "SupervisedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "SponsoredBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Player",
+                "Umpire"
+            ],
+            "cardinality": [
+                "1",
+                "2",
+                "1"
+            ],
+            "name": "InvolvedIn",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employee#",
+        "name",
+        "address",
+        "salary"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Task": {
+      "attributes": [
+        "task_no",
+        "description",
+        "deadline"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "time_remaining"
+      ],
+      "weak": false
+    },
+    "Project": {
+      "attributes": [
+        "projectID",
+        "project_name",
+        "budget"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Equipment": {
+      "attributes": [
+        "equipment#",
+        "type",
+        "model",
+        "purchase_date"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "serial_number"
+      ],
+      "weak": false
+    },
+    "Meeting": {
+      "attributes": [
+        "meeting#",
+        "date_time",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "HomeOffice": {
+      "attributes": [
+        "officeID",
+        "dimensions",
+        "furniture"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "Task"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Project"
+      ],
+      "cardinality": [
+        "N",
+        "M"
+      ],
+      "name": "works_on",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Task",
+        "Project"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "part_of",
+      "weak": false
+    },
+    {
+      "entities": [
+        "HomeOffice",
+        "Employee"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Located",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "Meeting"
+      ],
+      "cardinality": [
+        "N",
+        "M"
+      ],
+      "name": "attends",
+      "weak": false
+    }
+  ]
+}

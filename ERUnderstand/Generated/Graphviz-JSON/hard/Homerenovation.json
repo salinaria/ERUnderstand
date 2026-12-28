@@ -1,0 +1,221 @@
+{
+    "entities": {
+        "Homeowner": {
+            "attributes": [
+                "homeowner_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "homeowner_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Contractor": {
+            "attributes": [
+                "contractor_id",
+                "company_name",
+                "license_number"
+            ],
+            "primary_keys": [
+                "contractor_id"
+            ],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "description",
+                "start_date",
+                "end_date",
+                "estimated_cost"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Room": {
+            "attributes": [
+                "room_id",
+                "name",
+                "dimensions"
+            ],
+            "primary_keys": [
+                "room_id"
+            ],
+            "weak": false
+        },
+        "Material": {
+            "attributes": [
+                "material_id",
+                "name",
+                "unit_price"
+            ],
+            "primary_keys": [
+                "material_id"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "description",
+                "estimated_hours",
+                "actual_hours"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Subcontractor": {
+            "attributes": [
+                "subcontractor_id",
+                "specialty"
+            ],
+            "primary_keys": [
+                "subcontractor_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Homeowner",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Contractor",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Material"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "comprises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Contractor",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Homeowner",
+                "Contractor",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "negotiates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Contractor",
+                "Subcontractor",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "hires",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Subcontractor"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Contractor"
+        },
+        {
+            "entities": [
+                "Subcontractor",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,128 @@
+{
+    "entities": {
+        "گیاه": {
+            "attributes": [
+                "شناسه_گیاه",
+                "گونه",
+                "مکان"
+            ],
+            "primary_keys": [
+                "شناسه_گیاه"
+            ],
+            "weak": false
+        },
+        "آبپاش": {
+            "attributes": [
+                "شناسه_آبپاش",
+                "ظرفیت"
+            ],
+            "primary_keys": [
+                "شناسه_آبپاش"
+            ],
+            "weak": false
+        },
+        "منبع_آب": {
+            "attributes": [
+                "شناسه_منبع",
+                "نوع",
+                "مکان"
+            ],
+            "primary_keys": [
+                "شناسه_منبع"
+            ],
+            "weak": false
+        },
+        "باغبان": {
+            "attributes": [
+                "شناسه_باغبان",
+                "نام"
+            ],
+            "primary_keys": [
+                "شناسه_باغبان"
+            ],
+            "composite": {
+                "address": [
+                    "خیابان",
+                    "شهر",
+                    "کد_پستی"
+                ]
+            },
+            "weak": false
+        },
+        "برنامه_آبیاری": {
+            "attributes": [
+                "شناسه_برنامه",
+                "فرکانس",
+                "مقدار"
+            ],
+            "primary_keys": [
+                "شناسه_برنامه"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "باغبان",
+                "گیاه"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "مالک",
+            "weak": false
+        },
+        {
+            "entities": [
+                "باغبان",
+                "آبپاش"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "استفاده",
+            "weak": false
+        },
+        {
+            "entities": [
+                "آبپاش",
+                "منبع_آب"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "پر_از",
+            "weak": false
+        },
+        {
+            "entities": [
+                "باغبان",
+                "گیاه",
+                "برنامه_آبیاری"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "نگهداری",
+            "weak": true
+        },
+        {
+            "entities": [
+                "گیاه",
+                "برنامه_آبیاری"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "دارد",
+            "weak": true
+        }
+    ]
+}

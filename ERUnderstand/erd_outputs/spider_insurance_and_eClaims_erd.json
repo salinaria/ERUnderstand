@@ -1,0 +1,233 @@
+{
+  "entities": [
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "Customer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Customer_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "attributes": [
+        {
+          "name": "Staff_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Staff_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Policies",
+      "attributes": [
+        {
+          "name": "Policy_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Customer_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Policy_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Start_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "End_Date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Claim_Headers",
+      "attributes": [
+        {
+          "name": "Claim_Header_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Claim_Status_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Claim_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Policy_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date_of_Claim",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Date_of_Settlement",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Amount_Claimed",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Amount_Piad",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Claims_Documents",
+      "attributes": [
+        {
+          "name": "Claim_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Document_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Created_by_Staff_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Created_Date",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Claims_Processing_Stages",
+      "attributes": [
+        {
+          "name": "Claim_Stage_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Next_Claim_Stage_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Claim_Status_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Claim_Status_Description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Claims_Processing",
+      "attributes": [
+        {
+          "name": "Claim_Processing_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Claim_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Claim_Outcome_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Claim_Stage_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Staff_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Policies",
+      "source_key": "Customer_ID",
+      "target_entity": "Customers",
+      "target_key": "Customer_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Claim_Headers",
+      "source_key": "Policy_ID",
+      "target_entity": "Policies",
+      "target_key": "Policy_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Claims_Documents",
+      "source_key": "Created_by_Staff_ID",
+      "target_entity": "Staff",
+      "target_key": "Staff_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Claims_Documents",
+      "source_key": "Claim_ID",
+      "target_entity": "Claim_Headers",
+      "target_key": "Claim_Header_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Claims_Processing",
+      "source_key": "Staff_ID",
+      "target_entity": "Staff",
+      "target_key": "Staff_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Claims_Processing",
+      "source_key": "Claim_ID",
+      "target_entity": "Claim_Headers",
+      "target_key": "Claim_Header_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

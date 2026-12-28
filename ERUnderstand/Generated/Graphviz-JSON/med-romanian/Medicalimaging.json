@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "gen"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Imagine": {
+            "attributes": [
+                "id_imagine",
+                "data_achizitionarii",
+                "modalitate",
+                "id_raport"
+            ],
+            "primary_keys": [
+                "id_imagine"
+            ],
+            "weak": false,
+            "derived": [
+                "marime_imagine"
+            ]
+        },
+        "Radiolog": {
+            "attributes": [
+                "id_radiolog",
+                "nume",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_radiolog"
+            ],
+            "weak": false
+        },
+        "Studiu": {
+            "attributes": [
+                "id_studiu",
+                "data_studiu",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_studiu"
+            ],
+            "weak": false
+        },
+        "Raport": {
+            "attributes": [
+                "id_raport",
+                "data_raport",
+                "constatari",
+                "id_radiolog",
+                "id_pacient",
+                "id_studiu"
+            ],
+            "primary_keys": [
+                "id_raport"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Studiu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sufera",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Radiolog",
+                "Raport"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Studiu",
+                "Imagine"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Raport",
+                "Pacient",
+                "Studiu"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "priveste",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Imagine",
+                "Raport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "corespunde",
+            "weak": true
+        }
+    ]
+}

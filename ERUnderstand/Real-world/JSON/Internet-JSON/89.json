@@ -1,0 +1,172 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "User_ID",
+                "Phone",
+                "Address",
+                "Email",
+                "User_Type",
+                "DateOfBirth"
+            ],
+            "composite": {
+                "Name": [
+                    "FirstName",
+                    "LastName"
+                ]
+            },
+            "primary_keys": [],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Driver": {
+            "attributes": [
+                "License_no",
+                "License_Expiry",
+                "Rating_Score"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Cab": {
+            "attributes": [
+                "VIN",
+                "Reg_no",
+                "Seating_Capacity",
+                "Color",
+                "Taxi_Status"
+            ],
+            "composite": {
+                "Type": [
+                    "Economy",
+                    "Standard",
+                    "Premium"
+                ]
+            },
+            "primary_keys": [
+                "VIN"
+            ],
+            "weak": false
+        },
+        "Offers": {
+            "attributes": [
+                "Offer_ID",
+                "Offer_Type"
+            ],
+            "primary_keys": [
+                "Offer_ID"
+            ],
+            "weak": false
+        },
+        "Shifts": {
+            "attributes": [
+                "Shift_ID",
+                "Start_time",
+                "End_time"
+            ],
+            "primary_keys": [
+                "Shift_ID"
+            ],
+            "weak": false
+        },
+        "Ride": {
+            "attributes": [
+                "Ride_ID",
+                "Booking_ID",
+                "Distance",
+                "Fare",
+                "Rating",
+                "Start_time",
+                "End_time",
+                "Pickup_Location",
+                "Drop_Location"
+            ],
+            "primary_keys": [
+                "Ride_ID"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "name": "Books",
+            "entities": [
+                "Customer",
+                "Ride"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Owns",
+            "entities": [
+                "Driver",
+                "Cab"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Works for",
+            "entities": [
+                "Driver",
+                "Shifts"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Is selected For",
+            "entities": [
+                "Customer",
+                "Ride"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Pays for",
+            "entities": [
+                "Customer",
+                "Ride"
+            ],
+            "attributes": [
+                "Payment_ID",
+                "Payment_type"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "User",
+            "subclasses": [
+                "Customer",
+                "Driver"
+            ]
+        }
+    ]
+}

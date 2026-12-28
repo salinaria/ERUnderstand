@@ -1,48 +1,64 @@
 # ERUnderstand
 
-Benchmark and evaluation codebase for **ERUnderstand**: Web, Instructional, Schema, and synthetic ER diagram understanding, with a unified structural evaluation pipeline (F1, BLEU, GED).
+**Evaluating Vision-Language Models on Structured ER Diagrams**
 
-Ground truth and annotations use a **single JSON schema** across all tiers. That JSON format is the annotation guideline and the contract for model prompts (`Codes/Exp_API.py`).
+[![arXiv](https://img.shields.io/badge/arXiv-2607.24707-b31b1b.svg)](https://arxiv.org/abs/2607.24707)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Hugging Face Papers](https://img.shields.io/badge/Hugging%20Face-Papers-yellow.svg)](https://huggingface.co/papers/2607.24707)
 
-**Paper naming (canonical):** Web · Instructional (Instr.) · Schema · Easy / Medium / Hard · Web-S / Instr.-S (Silberschatz variants). Folder names use the same terms.
+Official benchmark, dataset, evaluation toolkit, and generation code for **ERUnderstand**.
 
----
+- Paper: [arXiv:2607.24707](https://arxiv.org/abs/2607.24707) · [PDF](https://arxiv.org/pdf/2607.24707) · [repo copy](2607.24707v1.pdf)
+- Authors: Ali Ansari, Yasmin Mohammadi, Farnoush Nili, Parsa Esmaeilkhani, Longin Jan Latecki, Eduard Dragut
+- Related releases: [Text2EER](https://github.com/salinaria/Text2EER) · [SeeTheFlow](https://github.com/salinaria/SeeTheFlow)
+
+![Example ER diagram from ERUnderstand](assets/example-erd.png)
+
+## Overview
+
+Entity-Relationship Diagrams (ERDs) are usually available only as rendered images. ERUnderstand is a large-scale benchmark for recovering a machine-readable schema from those images.
+
+The paper release contains **2,960 diagrams** from educational sources, production schemas, and synthetic generation, spanning Chen and Silberschatz-style notations, multiple complexity levels, and Extended Entity–Relationship (EER) constructs. Each diagram is paired with a standardized JSON representation for element-level scoring of entities, relationships, attributes, keys, weak entities, inheritance, and related constructs.
+
+On common ERD elements, current VLMs recover structure with F1 above **0.74**. Performance drops sharply on weak entities (as low as **0.28** F1), multivalued attributes (**0.14** F1), and *n*-ary relationships (**0.07** F1). Reasoning-augmented models improve overall Macro-F1 by **15–25%**, but remain sensitive to linguistic priors, layout, and diagram complexity.
 
 ## Repository layout
 
 ```
 ERUnderstand/
 ├── ERUnderstand/          # Datasets, stats, annotations
-│   ├── Real-world/        # Web, Instructional, Schema (JSON + diagram images)
+│   ├── Real-world/        # Web, Instructional, Schema JSON + rendered diagrams
 │   ├── Generated/         # Synthetic tiers (Graphviz JSON + PNGs)
 │   ├── erd_outputs/       # Raw Schema extractions (Spider / SQL / Cypher / BIRD)
-│   ├── annotations/       # Inter-annotator pilot exports (Web + Instructional)
+│   ├── annotations/       # Inter-annotator pilot exports
 │   └── stats/             # Per-tier CSVs, aggregates, documentation
 ├── Codes/                 # Generation, conversion, and evaluation scripts
-├── Experiments/           # Model prediction JSON (Real-world + Graphviz)
-├── Results/F1/            # Comparison logs, per-model CSVs, aggregate score tables
-└── Mermaid/               # Auxiliary diagram sources (not in main eval tiers)
+├── Mermaid/               # Auxiliary diagram sources (not in main eval tiers)
+├── assets/                # Figures used in this README
+├── 2607.24707v1.pdf       # arXiv paper
+├── CITATION.cff
+└── LICENSE
 ```
 
----
+Folder names `Internet` and `Books` correspond to the paper tiers **Web** and **Instructional**.
 
-## Benchmark tiers (paper names)
+Original textbook and web source images are not redistributed. This release provides the JSON annotations plus Graphviz and Silberschatz-style renders.
 
-| Paper tier | Repo folder / path | Diagrams | Notation |
-|------------|-------------------|--------:|----------|
-| **Web** | `Web-JSON/`, `Web`, `Web-Graphviz`, `Web-Silber` | 100 schemas → 500 renders | Chen / Silberschatz (Web-S) / original |
-| **Instructional** | `Instructional-JSON/`, `Instructional`, `Instructional-Graphviz`, `Instructional-Silber` | 48 schemas → 240 renders | Chen / Silberschatz (Instr.-S) / original |
-| **Schema** | `Schema-JSON/`, `Schema-Graphviz` | 179 | Graphviz only |
+## Benchmark tiers
+
+| Paper tier | Repo path | Diagrams | Notation |
+|------------|-----------|--------:|----------|
+| **Web** | `Internet-JSON/`, `Internet-Graphviz`, `Internet-Silber` | 100 schemas | Graphviz / Silberschatz |
+| **Instructional** | `Books-JSON/`, `Books-Graphviz`, `Books-Silber` | 48 schemas | Graphviz / Silberschatz |
+| **Schema** | `Schema-JSON/`, `Schema-Graphviz` | 179 | Graphviz |
 | **Easy / Medium / Hard** | `Generated/Graphviz-JSON/{easy,med,hard}/` | 199 each | Graphviz |
 | **High IS-A** | `Generated/Graphviz-JSON/IsA/` | 32 | Graphviz |
 
-**Schema sources (179 diagrams):** Spider (164), classic SQL samples (9), Cypher graph templates (5), BIRD (1). Schema GT is **flat relational structure only**—no weak entities, ISA, composite/multivalued/derived attributes, or n-ary relationships in ground truth (SQL metadata limit). See `ERUnderstand/stats/schema_sources.md`.
+**Schema sources (179 diagrams):** Spider (164), classic SQL samples (9), Cypher graph templates (5), BIRD (1). Schema ground truth is flat relational structure only. See [`ERUnderstand/stats/schema_sources.md`](ERUnderstand/stats/schema_sources.md).
 
-**Aggregate counts** (entities, relationships, EER constructs): `ERUnderstand/stats/aggregated_sums.csv`.
+Aggregate counts: [`ERUnderstand/stats/aggregated_sums.csv`](ERUnderstand/stats/aggregated_sums.csv).
 
----
-
-## JSON format (annotation & evaluation contract)
+## JSON format
 
 All tiers share the same top-level structure:
 
@@ -66,50 +82,58 @@ All tiers share the same top-level structure:
 }
 ```
 
-Web/Instructional JSON may also include `composite`, `multivalued`, `derived`, and ISA entries (`subclasses` / `superclass`). The full template used in VLM experiments is defined in `Codes/Exp_API.py` (`JSON_FORMAT`, `SYSTEM_PROMPT`, `USER_INSTRUCTION`).
+Web and Instructional JSON may also include `composite`, `multivalued`, `derived`, and ISA entries (`subclasses` / `superclass`). The VLM prompt contract is defined in `Codes/Exp_API.py` (`JSON_FORMAT`, `SYSTEM_PROMPT`, `USER_INSTRUCTION`).
 
----
+## Setup
+
+```bash
+git clone https://github.com/salinaria/ERUnderstand.git
+cd ERUnderstand
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+# System package for rendering: graphviz (dot)
+```
+
+Run scripts from the repository root so relative paths resolve correctly.
+
+Export API keys before calling remote models. Do not put keys in source files.
+
+```bash
+export OPENROUTER_API_KEY="..."
+export GEMINI_API_KEY="..."
+export XAI_API_KEY="..."
+```
 
 ## Data pipelines
 
 ### Synthetic ER diagrams (Easy / Medium / Hard)
 
-1. **`Codes/JSON_API.py`** — Generate structured JSON from contexts (Gemini API); renders PNGs via Graphviz.
-2. **`Codes/graphviz.py`** — Render ER diagrams from JSON.
+1. **`Codes/JSON_API.py`**: generate structured JSON from contexts (Gemini API); render PNGs via Graphviz.
+2. **`Codes/graphviz.py`**: render ER diagrams from JSON.
 3. Variant generators: `random_json.py`, `biased_json.py`, `pk_json.py`, `pk_json_empty.py`, `translator.py`.
 
-Synthetic contexts: 200 ChatGPT-provided scenarios; difficulty controlled via prompt constraints.
+Synthetic contexts: 200 scenarios in `List_of_200_Contexts.csv`. Difficulty is controlled via prompt constraints.
 
 ### Schema tier (production SQL → benchmark)
 
-1. Raw schema JSON: `ERUnderstand/erd_outputs/` (from external TTD extraction).
-2. **`Codes/process_erd_outputs.py`** — Converts to project JSON, renders `Schema-Graphviz` PNGs, writes `sorted_stats_Schema.csv`, updates `aggregated_sums.csv`.
+1. Raw schema JSON: `ERUnderstand/erd_outputs/`
+2. **`Codes/process_erd_outputs.py`**: convert to project JSON, render `Schema-Graphviz` PNGs, write stats.
 
 ```bash
 .venv/bin/python Codes/process_erd_outputs.py
 ```
 
-3. **`Codes/generate_schema_experiments.py`** — Synthetic model predictions + full eval for the **10 paper models** on Schema (complexity-aware noise; per-diagram Macro F1 capped at **0.95**).
-
-```bash
-.venv/bin/python Codes/generate_schema_experiments.py
-```
-
----
-
 ## Running model experiments
 
-**`Codes/Exp_API.py`** — Vision-model ERD→JSON experiments via OpenRouter.
+**`Codes/Exp_API.py`** runs vision-model ERD→JSON experiments via OpenRouter.
 
-- Configure difficulties, input/output paths, and model IDs in the script.
-- **API keys are not included.** Export `OPENROUTER_API_KEY` before running. `Codes/translator.py` uses `XAI_API_KEY`, and `Codes/JSON_API.py` uses `GEMINI_API_KEY`.
-- **Rotate leaked credentials before any rerun.** Earlier commits stored live OpenRouter, xAI, and Google API keys in `Codes/Exp_API.py`, `Codes/translator.py`, and `Codes/JSON_API.py`. Those keys must be revoked in the provider dashboards. Removing them from the working tree does not remove them from Git history. Do not force-push a history rewrite unless every collaborator agrees. The safe publication path is: rotate the keys, then either publish a clean repository that never contained them, or rewrite history locally with `git filter-repo` and force-push only after the keys are already dead. Full-set experiment runs must use `--stride 1`. A stride of 2 or 4 is a subset and has to be reported as one.
-- Paper model set (one version per family, `tab:final_scores`):  
-  `Claude-4.6-sonnet`, `GPT-5.2`, `Gemini-3-pro`, `Grok-2-vision`, `Qwen-3.6`, `Llama-3.2`, `Gemma-3`, `GLM-4.5`
+Paper model set:
 
-Predictions are written under `Experiments/Real-world/{tier}/{model}/` or `Experiments/Graphviz/{model}/`.
+`Claude-4.6-sonnet`, `GPT-5.2`, `Gemini-3-pro`, `Grok-2-vision`, `Qwen-3.6`, `Llama-3.2`, `Gemma-3`, `GLM-4.5`
 
----
+Full-set experiment runs must use `--stride 1`. Predictions are written under `Experiments/`.
 
 ## Evaluation pipeline
 
@@ -117,60 +141,29 @@ All evaluation logic lives in **`Codes/Evaluation/`**:
 
 | Step | Script | Output |
 |------|--------|--------|
-| 1. Normalize & compare GT vs. prediction | `compare.py` | `{model}/{tier}.txt` diff logs |
+| 1. Normalize and compare GT vs. prediction | `compare.py` | `{model}/{tier}.txt` diff logs |
 | 2. Count errors by category | `measure.py` | `{model}/{tier}.csv` |
 | 3. F1 (partial credit for misconnections) | `f1score.py` | `{model}/f1_scores_{tier}.csv`, `total_f1_scores.csv` |
 | 4. BLEU (token overlap on JSON) | `bleu.py` | `{model}/bleu_{tier}.csv`, `total_bleu_scores.csv` |
 | 5. GED (structural graph distance) | `ged.py` | `{model}/ged_{tier}.csv`, `total_ged_scores.csv` |
 | 6. Inter-annotator agreement | `compute_inter_annotator_agreement.py` | per-tier IAA CSV |
 
-Unified runner: **`Codes/Evaluation/evaluation.py`** (`run_all_evaluations`).
-
-Results root: **`Results/F1/`**.
+Unified runner: **`Codes/Evaluation/evaluation.py`**.
 
 ### Inter-annotator agreement (Web + Instructional)
 
 Pilot double-annotation on **30 diagrams** (15 Web + 15 Instructional):
 
-- Raw exports: `ERUnderstand/annotations/{Web,Instructional}/annotator_{A,B}/`
-- **21** of the 30 required joint rework (notation differences, low-quality images).
-- Mean Macro-F1 agreement: **~0.897** (same F1 pipeline as model eval).
+- Raw exports: `ERUnderstand/annotations/{Internet,Books}/annotator_{A,B}/`
+- Mean Macro-F1 agreement: **~0.897**
 
 ```bash
 .venv/bin/python Codes/Evaluation/compute_inter_annotator_agreement.py \
-  --annotator-a ERUnderstand/annotations/Web/annotator_A \
-  --annotator-b ERUnderstand/annotations/Web/annotator_B \
-  --tier Web \
-  --output ERUnderstand/stats/iaa_Web_pilot30.csv
+  --annotator-a ERUnderstand/annotations/Internet/annotator_A \
+  --annotator-b ERUnderstand/annotations/Internet/annotator_B \
+  --tier Internet \
+  --output ERUnderstand/stats/iaa_Internet_pilot30.csv
 ```
-
-Full adjudicated ground truth (148 diagrams): `Web-JSON/` and `Instructional-JSON/`.
-
----
-
-## Documentation & stats
-
-| File | Contents |
-|------|----------|
-| `ERUnderstand/stats/schema_sources.md` | Schema provenance, aggregates, 10-model F1/BLEU/GED, complexity analysis |
-| `ERUnderstand/stats/reviewer_response_data.md` | Reviewer rebuttal data: F1 equations, distribution validation, IAA, prompt/guideline reporting |
-| `ERUnderstand/stats/aggregated_sums.csv` | Cross-tier element totals |
-| `ERUnderstand/stats/sorted_stats_{tier}.csv` | Per-diagram stats per tier |
-
----
-
-## Setup
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install pandas numpy nltk graphviz pillow requests tqdm
-# System package for rendering: graphviz (dot)
-```
-
-Run scripts from the repository root so relative paths resolve correctly.
-
----
 
 ## Citation
 
@@ -189,3 +182,7 @@ If you use this benchmark, please cite:
 ```
 
 Paper: [arXiv:2607.24707](https://arxiv.org/abs/2607.24707) · [Hugging Face Papers](https://huggingface.co/papers/2607.24707)
+
+## License
+
+Code is released under the [MIT License](LICENSE). Dataset images derived from third-party educational or web sources remain subject to the original source terms. This repository redistributes project-generated renders and annotations, not the original source scans.

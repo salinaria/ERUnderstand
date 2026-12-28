@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Player": {
+      "attributes": [
+        "player_no",
+        "name",
+        "date_of_birth",
+        "dominant_hand"
+      ],
+      "primary_keys": [
+        "player_no"
+      ],
+      "multivalued": [
+        "contact_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Game": {
+      "attributes": [
+        "game_no",
+        "date",
+        "start_time",
+        "end_time"
+      ],
+      "primary_keys": [
+        "game_no"
+      ],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Tournament": {
+      "attributes": [
+        "tournamentNo",
+        "name",
+        "start_date",
+        "end_date",
+        "location"
+      ],
+      "primary_keys": [
+        "tournamentNo"
+      ],
+      "weak": false
+    },
+    "Match": {
+      "attributes": [
+        "matchNo",
+        "match_number",
+        "score"
+      ],
+      "primary_keys": [
+        "matchNo"
+      ],
+      "weak": true
+    },
+    "Umpire": {
+      "attributes": [
+        "umpireNo",
+        "name",
+        "rating"
+      ],
+      "primary_keys": [
+        "umpireNo"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player",
+        "Game"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "plays_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tournament",
+        "Game"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Game",
+        "Match"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "consists_of",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Umpire",
+        "Game"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "officiates",
+      "weak": false
+    }
+  ]
+}

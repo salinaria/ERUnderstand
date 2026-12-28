@@ -1,0 +1,100 @@
+{
+  "entities": [
+    {
+      "name": "airlines",
+      "attributes": [
+        {
+          "name": "uid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Airline",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Abbreviation",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "airports",
+      "attributes": [
+        {
+          "name": "City",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "AirportCode",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "AirportName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CountryAbbrev",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "flights",
+      "attributes": [
+        {
+          "name": "Airline",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "FlightNo",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "SourceAirport",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "DestAirport",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "flights",
+      "source_key": "DestAirport",
+      "target_entity": "airports",
+      "target_key": "AirportCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "flights",
+      "source_key": "SourceAirport",
+      "target_entity": "airports",
+      "target_key": "AirportCode",
+      "type": "foreign_key"
+    }
+  ]
+}

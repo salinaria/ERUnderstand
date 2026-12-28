@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "Developer": {
+      "attributes": [
+        "developerNo",
+        "name",
+        "experience_years"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "programming_languages"
+      ],
+      "weak": false
+    },
+    "Project": {
+      "attributes": [
+        "projectNo",
+        "project_name",
+        "start_date",
+        "end_date"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "CodeRepository": {
+      "attributes": [
+        "repository_no",
+        "url",
+        "creation_date",
+        "last_commit_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Bug": {
+      "attributes": [
+        "bug#",
+        "description",
+        "severity",
+        "report_date"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "reporter": [
+          "reporter_name",
+          "reporter_contact"
+        ]
+      },
+      "weak": true
+    },
+    "Task": {
+      "attributes": [
+        "task#",
+        "title",
+        "description",
+        "status",
+        "priority"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Developer",
+        "Project"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "works_on",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project",
+        "CodeRepository"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Bug",
+        "Developer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project",
+        "Task"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Bug",
+        "Task",
+        "Developer"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "resolves",
+      "weak": true
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Homeowner": {
+            "attributes": [
+                "homeowner_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "homeowner_id"
+            ],
+            "weak": false
+        },
+        "Plumber": {
+            "attributes": [
+                "plumber_id",
+                "name",
+                "license_number"
+            ],
+            "primary_keys": [
+                "plumber_id"
+            ],
+            "weak": false
+        },
+        "Sink": {
+            "attributes": [
+                "sink_id",
+                "model",
+                "manufacturer",
+                "installation_date"
+            ],
+            "primary_keys": [
+                "sink_id"
+            ],
+            "weak": false
+        },
+        "Repair": {
+            "attributes": [
+                "repair_id",
+                "repair_date",
+                "description",
+                "cost",
+                "sink_id"
+            ],
+            "primary_keys": [
+                "repair_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Homeowner",
+                "Sink"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plumber",
+                "Repair"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sink",
+                "Repair"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Homeowner",
+                "Plumber",
+                "Sink"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "hires",
+            "weak": false
+        }
+    ]
+}

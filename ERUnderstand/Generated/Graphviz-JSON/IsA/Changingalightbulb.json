@@ -1,0 +1,280 @@
+{
+    "entities": {
+        "Action": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MaintenanceTask": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ElectricalMaintenance": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LightbulbReplacement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Object": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LightingAppliance": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LightFixture": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BulbSocket": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Lightbulb": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "IncandescentBulb": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LED_Bulb": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CFL_Bulb": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HalogenBulb": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Tool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HandTool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Ladder": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "StepLadder": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ExtensionLadder": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Screwdriver": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ElectricalScrewdriver": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "VoltageTester": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SafetyEquipment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Gloves": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InsulatedGloves": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EyeProtection": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SafetyGoggles": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PowerSwitch": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CircuitBreaker": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Task"
+            ],
+            "rel_name": "IsA-Action",
+            "superclass": "Action"
+        },
+        {
+            "subclasses": [
+                "MaintenanceTask"
+            ],
+            "rel_name": "IsA-Task",
+            "superclass": "Task"
+        },
+        {
+            "subclasses": [
+                "ElectricalMaintenance"
+            ],
+            "rel_name": "IsA-MaintenanceTask",
+            "superclass": "MaintenanceTask"
+        },
+        {
+            "subclasses": [
+                "LightbulbReplacement"
+            ],
+            "rel_name": "IsA-ElectricalMaintenance",
+            "superclass": "ElectricalMaintenance"
+        },
+        {
+            "subclasses": [
+                "LightingAppliance",
+                "Tool",
+                "Lightbulb",
+                "SafetyEquipment",
+                "PowerSwitch",
+                "Person"
+            ],
+            "rel_name": "IsA-Object",
+            "superclass": "Object"
+        },
+        {
+            "subclasses": [
+                "LightFixture"
+            ],
+            "rel_name": "IsA-LightingAppliance",
+            "superclass": "LightingAppliance"
+        },
+        {
+            "subclasses": [
+                "BulbSocket"
+            ],
+            "rel_name": "IsA-LightFixture",
+            "superclass": "LightFixture"
+        },
+        {
+            "subclasses": [
+                "IncandescentBulb",
+                "LED_Bulb",
+                "CFL_Bulb",
+                "HalogenBulb"
+            ],
+            "rel_name": "IsA-Lightbulb",
+            "superclass": "Lightbulb"
+        },
+        {
+            "subclasses": [
+                "HandTool",
+                "VoltageTester"
+            ],
+            "rel_name": "IsA-Tool",
+            "superclass": "Tool"
+        },
+        {
+            "subclasses": [
+                "Ladder",
+                "Screwdriver"
+            ],
+            "rel_name": "IsA-HandTool",
+            "superclass": "HandTool"
+        },
+        {
+            "subclasses": [
+                "StepLadder",
+                "ExtensionLadder"
+            ],
+            "rel_name": "IsA-Ladder",
+            "superclass": "Ladder"
+        },
+        {
+            "subclasses": [
+                "ElectricalScrewdriver"
+            ],
+            "rel_name": "IsA-Screwdriver",
+            "superclass": "Screwdriver"
+        },
+        {
+            "subclasses": [
+                "Gloves",
+                "EyeProtection"
+            ],
+            "rel_name": "IsA-SafetyEquipment",
+            "superclass": "SafetyEquipment"
+        },
+        {
+            "subclasses": [
+                "InsulatedGloves"
+            ],
+            "rel_name": "IsA-Gloves",
+            "superclass": "Gloves"
+        },
+        {
+            "subclasses": [
+                "SafetyGoggles"
+            ],
+            "rel_name": "IsA-EyeProtection",
+            "superclass": "EyeProtection"
+        },
+        {
+            "subclasses": [
+                "CircuitBreaker"
+            ],
+            "rel_name": "IsA-PowerSwitch",
+            "superclass": "PowerSwitch"
+        }
+    ]
+}

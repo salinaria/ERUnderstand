@@ -1,0 +1,178 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "multivalued": [
+                "allergies"
+            ],
+            "weak": false
+        },
+        "Food": {
+            "attributes": [
+                "food_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "food_id"
+            ],
+            "derived": [
+                "estimated_cooking_time"
+            ],
+            "weak": false
+        },
+        "Drink": {
+            "attributes": [
+                "drink_id",
+                "name",
+                "type"
+            ],
+            "primary_keys": [
+                "drink_id"
+            ],
+            "weak": false
+        },
+        "Ingredient": {
+            "attributes": [
+                "ingredient_id",
+                "name",
+                "quantity"
+            ],
+            "primary_keys": [
+                "ingredient_id"
+            ],
+            "weak": true
+        },
+        "Party": {
+            "attributes": [
+                "party_id",
+                "date",
+                "location",
+                "time"
+            ],
+            "primary_keys": [
+                "party_id"
+            ],
+            "weak": false
+        },
+        "Supply": {
+            "attributes": [
+                "supply_id",
+                "name",
+                "quantity",
+                "description"
+            ],
+            "primary_keys": [
+                "supply_id"
+            ],
+            "weak": false
+        },
+        "RSVP": {
+            "attributes": [
+                "guest_id",
+                "party_id",
+                "confirmation_status"
+            ],
+            "primary_keys": [
+                "guest_id",
+                "party_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Party",
+                "Food"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "BRINGS",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Food",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "CONTAINS",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Food"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "SERVES",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Drink"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "OFFERS",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Supply"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "NEEDS",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "RSVP"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "RESPONDS",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Party",
+                "RSVP"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "HAS",
+            "weak": true
+        }
+    ]
+}

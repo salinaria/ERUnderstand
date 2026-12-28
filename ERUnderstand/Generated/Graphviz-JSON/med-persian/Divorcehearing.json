@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "شخص": {
+            "attributes": [
+                "شناسه_شخص",
+                "نام_اول",
+                "نام_خانوادگی",
+                "آدرس"
+            ],
+            "primary_keys": [
+                "شناسه_شخص"
+            ],
+            "composite": {
+                "name": [
+                    "نام_اول",
+                    "نام_خانوادگی"
+                ]
+            },
+            "weak": false
+        },
+        "جلسه": {
+            "attributes": [
+                "شناسه_جلسه",
+                "تاریخ",
+                "مکان",
+                "نام_قاضی"
+            ],
+            "primary_keys": [
+                "شناسه_جلسه"
+            ],
+            "weak": false
+        },
+        "کودک": {
+            "attributes": [
+                "شناسه_کودک",
+                "نام",
+                "تاریخ_تولد"
+            ],
+            "primary_keys": [
+                "شناسه_کودک"
+            ],
+            "derived": [
+                "سن"
+            ],
+            "weak": true
+        },
+        "دارایی": {
+            "attributes": [
+                "شناسه_دارایی",
+                "توصیف",
+                "ارزش_تقریبی"
+            ],
+            "primary_keys": [
+                "شناسه_دارایی"
+            ],
+            "weak": false
+        },
+        "سند": {
+            "attributes": [
+                "شناسه_سند",
+                "نوع_سند",
+                "مسیر_فایل"
+            ],
+            "primary_keys": [
+                "شناسه_سند"
+            ],
+            "multivalued": [
+                "کلمات_کلیدی"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "شخص",
+                "جلسه"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شرکت",
+            "weak": false
+        },
+        {
+            "entities": [
+                "کودک",
+                "شخص"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "والد_از",
+            "weak": false
+        },
+        {
+            "entities": [
+                "جلسه",
+                "دارایی",
+                "شخص"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "آدرسها",
+            "weak": true
+        },
+        {
+            "entities": [
+                "شخص",
+                "سند"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "تسلیم",
+            "weak": false
+        },
+        {
+            "entities": [
+                "کودک",
+                "جلسه"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "مرتبط_با",
+            "weak": false
+        }
+    ]
+}

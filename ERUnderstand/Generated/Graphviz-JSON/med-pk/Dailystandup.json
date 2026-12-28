@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "TeamMember": {
+      "attributes": [
+        "member#",
+        "name",
+        "role"
+      ],
+      "primary_keys": [
+        "member#"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "StandupMeeting": {
+      "attributes": [
+        "meetingID",
+        "date",
+        "start_time"
+      ],
+      "primary_keys": [
+        "meetingID"
+      ],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "UpdateItem": {
+      "attributes": [
+        "item#",
+        "description",
+        "status",
+        "impediment"
+      ],
+      "primary_keys": [
+        "item#"
+      ],
+      "weak": true
+    },
+    "Project": {
+      "attributes": [
+        "project#",
+        "project_name",
+        "deadline"
+      ],
+      "primary_keys": [
+        "project#"
+      ],
+      "weak": false
+    },
+    "Task": {
+      "attributes": [
+        "task_no",
+        "task_description",
+        "priority"
+      ],
+      "primary_keys": [
+        "task_no"
+      ],
+      "multivalued": [
+        "assigned_to"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "TeamMember",
+        "StandupMeeting"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "StandupMeeting",
+        "UpdateItem"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "UpdateItem",
+        "TeamMember"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "reported_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project",
+        "Task"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Task",
+        "UpdateItem",
+        "TeamMember"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "related_to",
+      "weak": false
+    }
+  ]
+}

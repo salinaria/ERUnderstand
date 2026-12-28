@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "Player": {
+      "attributes": [
+        "playerNo",
+        "name",
+        "date_of_birth",
+        "batting_style",
+        "bowling_style"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Session": {
+      "attributes": [
+        "sessionID",
+        "date",
+        "start_time",
+        "end_time",
+        "type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Drill": {
+      "attributes": [
+        "drill_no",
+        "name",
+        "description",
+        "duration"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Coach": {
+      "attributes": [
+        "coachNo",
+        "name",
+        "specialization"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Equipment": {
+      "attributes": [
+        "equipment#",
+        "type",
+        "condition",
+        "quantity"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Performance": {
+      "attributes": [
+        "performanceNo",
+        "session_id",
+        "player_id",
+        "drill_id",
+        "metrics"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "score"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player",
+        "Session"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Session",
+        "Drill",
+        "Coach"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "includes",
+      "weak": false,
+      "ternary": true
+    },
+    {
+      "entities": [
+        "Session",
+        "Equipment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Player",
+        "Performance"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "achieves",
+      "identifying": true,
+      "weak": true
+    }
+  ]
+}

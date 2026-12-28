@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "student#",
+        "name",
+        "email"
+      ],
+      "primary_keys": [
+        "student#"
+      ],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Thesis": {
+      "attributes": [
+        "thesis#",
+        "title",
+        "submission_date"
+      ],
+      "primary_keys": [
+        "thesis#"
+      ],
+      "derived": [
+        "approval_status"
+      ],
+      "weak": false
+    },
+    "Professor": {
+      "attributes": [
+        "professor_no",
+        "name",
+        "department"
+      ],
+      "primary_keys": [
+        "professor_no"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Defense": {
+      "attributes": [
+        "defenseNo",
+        "date",
+        "time",
+        "location"
+      ],
+      "primary_keys": [
+        "defenseNo"
+      ],
+      "weak": false
+    },
+    "Evaluation": {
+      "attributes": [
+        "evaluation#",
+        "grade",
+        "comments"
+      ],
+      "primary_keys": [
+        "evaluation#"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Thesis"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "writes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Professor",
+        "Thesis"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "supervises",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Thesis",
+        "Defense"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "is_presented_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Professor",
+        "Defense"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Defense",
+        "Evaluation"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "results_in",
+      "weak": true
+    }
+  ]
+}

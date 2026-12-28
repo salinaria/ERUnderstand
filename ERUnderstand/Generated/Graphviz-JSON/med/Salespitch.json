@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Salesperson": {
+            "attributes": [
+                "salesperson_id",
+                "name",
+                "region"
+            ],
+            "primary_keys": [
+                "salesperson_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "multivalued": [
+                "feature"
+            ],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "company_name",
+                "contact_name"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "derived": [
+                "customer_tier"
+            ],
+            "weak": false
+        },
+        "SalesPitch": {
+            "attributes": [
+                "pitch_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "pitch_id"
+            ],
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "comment",
+                "rating"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Salesperson",
+                "SalesPitch"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SalesPitch",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "presents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SalesPitch",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "targets",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SalesPitch",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Feedback",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "given_by",
+            "weak": true
+        }
+    ]
+}

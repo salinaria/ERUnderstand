@@ -1,0 +1,184 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "registration_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "game_name",
+                "genre"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "ChatRoom": {
+            "attributes": [
+                "room_id",
+                "room_name",
+                "creation_date",
+                "max_users"
+            ],
+            "primary_keys": [
+                "room_id"
+            ],
+            "weak": false
+        },
+        "Message": {
+            "attributes": [
+                "message_id",
+                "content",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "message_id"
+            ],
+            "weak": true,
+            "derived": [
+                "length"
+            ]
+        },
+        "Moderator": {
+            "attributes": [
+                "moderator_id",
+                "start_date"
+            ],
+            "primary_keys": [
+                "moderator_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": true
+        },
+        "Ban": {
+            "attributes": [
+                "ban_id",
+                "reason",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "ban_id"
+            ],
+            "weak": true
+        },
+        "Guild": {
+            "attributes": [
+                "guild_id",
+                "guild_name",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "guild_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plays",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "ChatRoom"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Message",
+                "User",
+                "ChatRoom"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "sends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Moderator",
+                "ChatRoom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "moderates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ban",
+                "User",
+                "Moderator"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "issues",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Guild"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "member_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guild",
+                "Game"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "plays_in",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,494 @@
+{
+  "entities": {
+    "Physician": {
+      "attributes": [
+        "EmployeeID",
+        "Name",
+        "Position",
+        "SSN"
+      ],
+      "primary_keys": [
+        "EmployeeID"
+      ],
+      "weak": false
+    },
+    "Department": {
+      "attributes": [
+        "DepartmentID",
+        "Name",
+        "Head"
+      ],
+      "primary_keys": [
+        "DepartmentID"
+      ],
+      "weak": false
+    },
+    "Affiliated_With": {
+      "attributes": [
+        "Physician",
+        "Department",
+        "PrimaryAffiliation"
+      ],
+      "primary_keys": [
+        "Physician"
+      ],
+      "weak": false
+    },
+    "Procedures": {
+      "attributes": [
+        "Code",
+        "Name",
+        "Cost"
+      ],
+      "primary_keys": [
+        "Code"
+      ],
+      "weak": false
+    },
+    "Trained_In": {
+      "attributes": [
+        "Physician",
+        "Treatment",
+        "CertificationDate",
+        "CertificationExpires"
+      ],
+      "primary_keys": [
+        "Physician"
+      ],
+      "weak": false
+    },
+    "Patient": {
+      "attributes": [
+        "SSN",
+        "Name",
+        "Address",
+        "Phone",
+        "InsuranceID",
+        "PCP"
+      ],
+      "primary_keys": [
+        "SSN"
+      ],
+      "weak": false
+    },
+    "Nurse": {
+      "attributes": [
+        "EmployeeID",
+        "Name",
+        "Position",
+        "Registered",
+        "SSN"
+      ],
+      "primary_keys": [
+        "EmployeeID"
+      ],
+      "weak": false
+    },
+    "Appointment": {
+      "attributes": [
+        "AppointmentID",
+        "Patient",
+        "PrepNurse",
+        "Physician",
+        "Start",
+        "End",
+        "ExaminationRoom"
+      ],
+      "primary_keys": [
+        "AppointmentID"
+      ],
+      "weak": false
+    },
+    "Medication": {
+      "attributes": [
+        "Code",
+        "Name",
+        "Brand",
+        "Description"
+      ],
+      "primary_keys": [
+        "Code"
+      ],
+      "weak": false
+    },
+    "Prescribes": {
+      "attributes": [
+        "Physician",
+        "Patient",
+        "Medication",
+        "Date",
+        "Appointment",
+        "Dose"
+      ],
+      "primary_keys": [
+        "Physician"
+      ],
+      "weak": false
+    },
+    "Block": {
+      "attributes": [
+        "BlockFloor",
+        "BlockCode"
+      ],
+      "primary_keys": [
+        "BlockFloor"
+      ],
+      "weak": false
+    },
+    "Room": {
+      "attributes": [
+        "RoomNumber",
+        "RoomType",
+        "BlockFloor",
+        "BlockCode",
+        "Unavailable"
+      ],
+      "primary_keys": [
+        "RoomNumber"
+      ],
+      "weak": false
+    },
+    "On_Call": {
+      "attributes": [
+        "Nurse",
+        "BlockFloor",
+        "BlockCode",
+        "OnCallStart",
+        "OnCallEnd"
+      ],
+      "primary_keys": [
+        "Nurse"
+      ],
+      "weak": false
+    },
+    "Stay": {
+      "attributes": [
+        "StayID",
+        "Patient",
+        "Room",
+        "StayStart",
+        "StayEnd"
+      ],
+      "primary_keys": [
+        "StayID"
+      ],
+      "weak": false
+    },
+    "Undergoes": {
+      "attributes": [
+        "Patient",
+        "Procedures",
+        "Stay",
+        "DateUndergoes",
+        "Physician",
+        "AssistingNurse"
+      ],
+      "primary_keys": [
+        "Patient"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Department",
+        "Physician"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Head",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Affiliated_With",
+        "Department"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Department",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Affiliated_With",
+        "Physician"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Physician",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trained_In",
+        "Procedures"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Treatment",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trained_In",
+        "Physician"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Physician_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Physician"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PCP",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Physician"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Physician_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Nurse"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PrepNurse",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Patient"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Patient",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prescribes",
+        "Appointment"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Appointment",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prescribes",
+        "Medication"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Medication",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prescribes",
+        "Patient"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Patient_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prescribes",
+        "Physician"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Physician_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Room",
+        "Block"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BlockFloor",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Room",
+        "Block"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BlockCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "On_Call",
+        "Block"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BlockFloor_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "On_Call",
+        "Block"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BlockCode_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "On_Call",
+        "Nurse"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Nurse",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Stay",
+        "Room"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Room",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Stay",
+        "Patient"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Patient_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Undergoes",
+        "Nurse"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "AssistingNurse",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Undergoes",
+        "Physician"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Physician_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Undergoes",
+        "Stay"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Stay",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Undergoes",
+        "Procedures"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Procedures",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Undergoes",
+        "Patient"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Patient_4",
+      "weak": false
+    }
+  ]
+}

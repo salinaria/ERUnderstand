@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "primary_keys": [
+        "StuID"
+      ],
+      "weak": false
+    },
+    "Restaurant": {
+      "attributes": [
+        "ResID",
+        "ResName",
+        "Address",
+        "Rating"
+      ],
+      "primary_keys": [
+        "ResID"
+      ],
+      "weak": false
+    },
+    "Type_Of_Restaurant": {
+      "attributes": [
+        "ResID",
+        "ResTypeID"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Restaurant_Type": {
+      "attributes": [
+        "ResTypeID",
+        "ResTypeName",
+        "ResTypeDescription"
+      ],
+      "primary_keys": [
+        "ResTypeID"
+      ],
+      "weak": false
+    },
+    "Visits_Restaurant": {
+      "attributes": [
+        "StuID",
+        "ResID",
+        "Time",
+        "Spent"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Type_Of_Restaurant",
+        "Restaurant_Type"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ResTypeID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Type_Of_Restaurant",
+        "Restaurant"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ResID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Visits_Restaurant",
+        "Restaurant"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ResID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Visits_Restaurant",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StuID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+    "entities": {
+        "Plantă": {
+            "attributes": [
+                "id_plantă",
+                "specie",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_plantă"
+            ],
+            "weak": false
+        },
+        "Stropitoare": {
+            "attributes": [
+                "id_stropitoare",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_stropitoare"
+            ],
+            "weak": false
+        },
+        "Sursă de apă": {
+            "attributes": [
+                "id_sursă",
+                "tip",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_sursă"
+            ],
+            "weak": false
+        },
+        "Grădinar": {
+            "attributes": [
+                "id_grădinar",
+                "nume"
+            ],
+            "primary_keys": [
+                "id_grădinar"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Program de udare": {
+            "attributes": [
+                "id_program",
+                "frecvență",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_program"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Grădinar",
+                "Plantă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Grădinar",
+                "Stropitoare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "folosește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stropitoare",
+                "Sursă de apă"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "umple_de_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Grădinar",
+                "Plantă",
+                "Program de udare"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "întreține",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Plantă",
+                "Program de udare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are",
+            "weak": true
+        }
+    ]
+}

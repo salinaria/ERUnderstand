@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "AREA_CODE_STATE": {
+      "attributes": [
+        "area_code",
+        "state"
+      ],
+      "primary_keys": [
+        "area_code"
+      ],
+      "weak": false
+    },
+    "CONTESTANTS": {
+      "attributes": [
+        "contestant_number",
+        "contestant_name"
+      ],
+      "primary_keys": [
+        "contestant_number"
+      ],
+      "weak": false
+    },
+    "VOTES": {
+      "attributes": [
+        "vote_id",
+        "phone_number",
+        "state",
+        "contestant_number",
+        "created"
+      ],
+      "primary_keys": [
+        "vote_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "VOTES",
+        "CONTESTANTS"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "contestant_number",
+      "weak": false
+    },
+    {
+      "entities": [
+        "VOTES",
+        "AREA_CODE_STATE"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "state",
+      "weak": false
+    }
+  ]
+}

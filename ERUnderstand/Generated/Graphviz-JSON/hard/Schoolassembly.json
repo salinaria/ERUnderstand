@@ -1,0 +1,182 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade_level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "student_email"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "name",
+                "subject_taught"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Assembly": {
+            "attributes": [
+                "assembly_id",
+                "date",
+                "theme"
+            ],
+            "primary_keys": [
+                "assembly_id"
+            ],
+            "derived": [
+                "attendance_count"
+            ],
+            "weak": false
+        },
+        "Performance": {
+            "attributes": [
+                "performance_id",
+                "type",
+                "description"
+            ],
+            "primary_keys": [
+                "performance_id"
+            ],
+            "weak": true
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "award_name",
+                "award_description"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": true
+        },
+        "Announcement": {
+            "attributes": [
+                "announcement_id",
+                "content",
+                "time_delivered"
+            ],
+            "primary_keys": [
+                "announcement_id"
+            ],
+            "weak": false
+        },
+        "SchoolOfficial": {
+            "attributes": [
+                "official_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "official_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Assembly",
+                "Performance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Assembly",
+                "Announcement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Assembly",
+                "SchoolOfficial"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organized_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Performance"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Performance"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "supervises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Award",
+                "Assembly"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Assembly",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        }
+    ]
+}

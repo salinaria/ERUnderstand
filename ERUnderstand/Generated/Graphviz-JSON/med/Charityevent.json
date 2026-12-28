@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Donor": {
+            "attributes": [
+                "donor_id",
+                "name",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "donor_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "location",
+                "description"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "derived": [
+                "attendance_count"
+            ],
+            "weak": false
+        },
+        "Donation": {
+            "attributes": [
+                "donation_id",
+                "amount",
+                "date",
+                "method"
+            ],
+            "primary_keys": [
+                "donation_id"
+            ],
+            "weak": true
+        },
+        "Volunteer": {
+            "attributes": [
+                "volunteer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "volunteer_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            }
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contact_person",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Donor",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "supports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Volunteer",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donor",
+                "Volunteer",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "contributes_to",
+            "weak": true
+        }
+    ]
+}

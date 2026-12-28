@@ -1,0 +1,86 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "name",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "name",
+                "department"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "weak": false
+        },
+        "Textbook": {
+            "attributes": [
+                "textbook_id",
+                "title",
+                "publisher"
+            ],
+            "primary_keys": [
+                "textbook_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "EnrollsIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Textbook"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requires",
+            "weak": false
+        }
+    ]
+}

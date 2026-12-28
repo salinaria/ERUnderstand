@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patient#",
+        "name",
+        "date_of_birth",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Doctor": {
+      "attributes": [
+        "doctor_no",
+        "name",
+        "specialization"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Checkup": {
+      "attributes": [
+        "checkupID",
+        "date",
+        "time",
+        "notes"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "age_at_checkup"
+      ]
+    },
+    "Test": {
+      "attributes": [
+        "test#",
+        "test_name",
+        "normal_range",
+        "unit"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "TestResult": {
+      "attributes": [
+        "checkup_no",
+        "testID",
+        "result_value"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Doctor"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "has_appointment_with",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Checkup"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "undergoes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Doctor",
+        "Checkup"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Checkup",
+        "TestResult"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Test",
+        "TestResult"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "generates",
+      "weak": false
+    }
+  ]
+}

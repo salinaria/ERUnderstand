@@ -1,0 +1,181 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Exam": {
+            "attributes": [
+                "exam_id",
+                "name",
+                "date",
+                "duration"
+            ],
+            "primary_keys": [
+                "exam_id"
+            ],
+            "weak": false
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "points"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": false
+        },
+        "Answer": {
+            "attributes": [
+                "answer_id",
+                "answer_text",
+                "is_correct"
+            ],
+            "primary_keys": [
+                "answer_id"
+            ],
+            "weak": true
+        },
+        "Professor": {
+            "attributes": [
+                "professor_id",
+                "name",
+                "department"
+            ],
+            "primary_keys": [
+                "professor_id"
+            ],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "name",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Submission": {
+            "attributes": [
+                "submission_id",
+                "submission_date",
+                "grade"
+            ],
+            "primary_keys": [
+                "submission_id"
+            ],
+            "weak": true,
+            "composite": {
+                "grade": [
+                    "score",
+                    "feedback"
+                ]
+            }
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Exam"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Takes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Exam",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Question",
+                "Answer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Answer",
+                "Question"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "Answers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Professor",
+                "Exam"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Exam"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Submission",
+                "Exam"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Submits",
+            "weak": true
+        }
+    ]
+}

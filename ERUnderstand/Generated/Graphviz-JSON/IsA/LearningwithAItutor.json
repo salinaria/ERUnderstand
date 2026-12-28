@@ -1,0 +1,238 @@
+{
+    "entities": {
+        "LearningResource": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Module": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Lesson": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Question": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Assessment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PracticeExercise": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Explanation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AI_Tutor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Personalized_Tutor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Adaptive_Tutor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "KnowledgeBase": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DomainKnowledge": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PedagogicalKnowledge": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "StudentModel": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "StudentProfile": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LearningStyle": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PerformanceData": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CorrectiveFeedback": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Encouragement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Hints": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Interaction": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Dialogue": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "UserInterface": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "VisualInterface": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ChatInterface": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Report": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ProgressReport": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PerformanceSummary": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Course",
+                "Module",
+                "Lesson"
+            ],
+            "rel_name": "IsA-LearningResource",
+            "superclass": "LearningResource"
+        },
+        {
+            "subclasses": [
+                "Topic",
+                "Question",
+                "Assessment",
+                "PracticeExercise",
+                "Explanation"
+            ],
+            "rel_name": "IsA-Lesson",
+            "superclass": "Lesson"
+        },
+        {
+            "subclasses": [
+                "Personalized_Tutor",
+                "Adaptive_Tutor"
+            ],
+            "rel_name": "IsA-AI_Tutor",
+            "superclass": "AI_Tutor"
+        },
+        {
+            "subclasses": [
+                "DomainKnowledge",
+                "PedagogicalKnowledge"
+            ],
+            "rel_name": "IsA-KnowledgeBase",
+            "superclass": "KnowledgeBase"
+        },
+        {
+            "subclasses": [
+                "StudentProfile",
+                "LearningStyle",
+                "PerformanceData"
+            ],
+            "rel_name": "IsA-StudentModel",
+            "superclass": "StudentModel"
+        },
+        {
+            "subclasses": [
+                "CorrectiveFeedback",
+                "Encouragement",
+                "Hints"
+            ],
+            "rel_name": "IsA-Feedback",
+            "superclass": "Feedback"
+        },
+        {
+            "subclasses": [
+                "Dialogue"
+            ],
+            "rel_name": "IsA-Interaction",
+            "superclass": "Interaction"
+        },
+        {
+            "subclasses": [
+                "VisualInterface",
+                "ChatInterface"
+            ],
+            "rel_name": "IsA-UserInterface",
+            "superclass": "UserInterface"
+        },
+        {
+            "subclasses": [
+                "ProgressReport",
+                "PerformanceSummary"
+            ],
+            "rel_name": "IsA-Report",
+            "superclass": "Report"
+        }
+    ]
+}

@@ -1,0 +1,493 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "registration_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Post": {
+            "attributes": [
+                "post_id",
+                "title",
+                "content",
+                "timestamp",
+                "upvotes",
+                "downvotes",
+                "score"
+            ],
+            "primary_keys": [
+                "post_id"
+            ],
+            "derived": [
+                "score"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "content",
+                "timestamp",
+                "upvotes",
+                "downvotes",
+                "post_id",
+                "user_id"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": false
+        },
+        "Subreddit": {
+            "attributes": [
+                "subreddit_id",
+                "name",
+                "description",
+                "creation_date",
+                "subscriber_count"
+            ],
+            "primary_keys": [
+                "subreddit_id"
+            ],
+            "weak": false
+        },
+        "Moderator": {
+            "attributes": [
+                "moderator_id",
+                "start_date"
+            ],
+            "primary_keys": [
+                "moderator_id"
+            ],
+            "weak": true
+        },
+        "Rule": {
+            "attributes": [
+                "rule_id",
+                "description"
+            ],
+            "primary_keys": [
+                "rule_id"
+            ],
+            "weak": false
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "name",
+                "cost",
+                "description"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": false
+        },
+        "AwardGiven": {
+            "attributes": [
+                "award_given_id",
+                "timestamp",
+                "giver_user_id",
+                "receiver_user_id",
+                "post_id",
+                "comment_id"
+            ],
+            "primary_keys": [
+                "award_given_id"
+            ],
+            "weak": true
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Karma": {
+            "attributes": [
+                "karma_id",
+                "post_karma",
+                "comment_karma"
+            ],
+            "primary_keys": [
+                "karma_id"
+            ],
+            "weak": true
+        },
+        "SavedPost": {
+            "attributes": [
+                "saved_post_id",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "saved_post_id"
+            ],
+            "weak": true
+        },
+        "SavedComment": {
+            "attributes": [
+                "saved_comment_id",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "saved_comment_id"
+            ],
+            "weak": true
+        },
+        "Message": {
+            "attributes": [
+                "message_id",
+                "content",
+                "timestamp",
+                "sender_user_id",
+                "receiver_user_id"
+            ],
+            "primary_keys": [
+                "message_id"
+            ],
+            "weak": false
+        },
+        "Report": {
+            "attributes": [
+                "report_id",
+                "reason",
+                "timestamp",
+                "reporting_user_id",
+                "reported_user_id",
+                "post_id",
+                "comment_id"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": false
+        },
+        "BannedUser": {
+            "attributes": [
+                "banned_user_id",
+                "ban_reason",
+                "ban_start_date",
+                "ban_end_date"
+            ],
+            "primary_keys": [
+                "banned_user_id"
+            ],
+            "weak": true
+        },
+        "Flair": {
+            "attributes": [
+                "flair_id",
+                "flair_text",
+                "flair_color"
+            ],
+            "primary_keys": [
+                "flair_id"
+            ],
+            "weak": false
+        },
+        "PostFlair": {
+            "attributes": [
+                "post_flair_id"
+            ],
+            "primary_keys": [
+                "post_flair_id"
+            ],
+            "weak": true
+        },
+        "Domain": {
+            "attributes": [
+                "domain_id",
+                "domain_name"
+            ],
+            "primary_keys": [
+                "domain_id"
+            ],
+            "weak": false
+        },
+        "Advertiser": {
+            "attributes": [
+                "advertiser_id",
+                "name",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "advertiser_id"
+            ],
+            "weak": false
+        },
+        "Advertisement": {
+            "attributes": [
+                "advertisement_id",
+                "content",
+                "start_date",
+                "end_date",
+                "budget"
+            ],
+            "primary_keys": [
+                "advertisement_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Post"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Post",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Subreddit",
+                "Post"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "subscribes_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Moderator",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "moderates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Subreddit",
+                "Rule"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "enforces",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Karma"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "earns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "SavedPost"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "saves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "SavedComment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "saves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Message"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Message"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Report",
+                "Post"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "reports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Report",
+                "Comment"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "reports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Subreddit",
+                "Category"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "BannedUser",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "bans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Post",
+                "PostFlair"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has_flair",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Post",
+                "Domain"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "linked_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Advertiser",
+                "Advertisement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "runs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Advertisement",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "targeted_to",
+            "weak": false
+        }
+    ]
+}

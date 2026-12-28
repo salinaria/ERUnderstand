@@ -1,0 +1,143 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "prenume",
+                "nume_de_familie",
+                "data_nasterii"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Familie": {
+            "attributes": [
+                "id_familie",
+                "nume_familie",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_familie"
+            ],
+            "weak": false
+        },
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "nume_eveniment",
+                "data",
+                "locatie",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "weak": false
+        },
+        "Cadou": {
+            "attributes": [
+                "id_cadou",
+                "descriere",
+                "valoare",
+                "impachetat"
+            ],
+            "primary_keys": [
+                "id_cadou"
+            ],
+            "weak": true,
+            "derived": [
+                "valoare"
+            ]
+        },
+        "Prezență": {
+            "attributes": [
+                "id_eveniment",
+                "id_persoană",
+                "stare_confirmare"
+            ],
+            "primary_keys": [
+                "id_eveniment",
+                "id_persoană"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Familie"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "apartine_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Prezență",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "participa_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Cadou",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "aduce",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Cadou",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "oferit_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Persoană"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "casatorit_cu",
+            "weak": false,
+            "ternary": false
+        }
+    ]
+}

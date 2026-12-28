@@ -1,0 +1,220 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Flight": {
+            "attributes": [
+                "flight_number",
+                "departure_airport",
+                "arrival_airport",
+                "departure_time",
+                "arrival_time"
+            ],
+            "primary_keys": [
+                "flight_number"
+            ],
+            "derived": [
+                "flight_duration"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "weight",
+                "declared_value"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "SecurityCheck": {
+            "attributes": [
+                "check_id",
+                "checkpoint_location",
+                "check_time",
+                "security_officer_id"
+            ],
+            "primary_keys": [
+                "check_id"
+            ],
+            "weak": false
+        },
+        "SecurityOfficer": {
+            "attributes": [
+                "officer_id",
+                "name",
+                "badge_number"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "CarryOn": {
+            "attributes": [
+                "baggage_id",
+                "size",
+                "is_fragile"
+            ],
+            "primary_keys": [
+                "baggage_id"
+            ],
+            "weak": true
+        },
+        "CheckedBag": {
+            "attributes": [
+                "tracking_number",
+                "weight",
+                "dimensions"
+            ],
+            "primary_keys": [
+                "tracking_number"
+            ],
+            "weak": false
+        },
+        "Incident": {
+            "attributes": [
+                "incident_id",
+                "description",
+                "incident_time",
+                "resolution_status"
+            ],
+            "primary_keys": [
+                "incident_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Flight"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Item",
+                "Flight"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "carries",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SecurityCheck",
+                "Passenger",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "inspects",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SecurityOfficer",
+                "SecurityCheck"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Flight",
+                "SecurityCheck"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SecurityCheck",
+                "Incident"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "reports",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Passenger",
+                "CarryOn"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "CarryOn",
+                "CheckedBag"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Item"
+        },
+        {
+            "entities": [
+                "Flight",
+                "CheckedBag"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        }
+    ]
+}

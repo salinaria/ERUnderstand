@@ -1,0 +1,129 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoanei",
+                "nume",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_persoanei"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locației",
+                "adresă",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_locației"
+            ],
+            "weak": false
+        },
+        "Activitate": {
+            "attributes": [
+                "id_activității",
+                "descriere",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_activității"
+            ],
+            "weak": false
+        },
+        "Conversație": {
+            "attributes": [
+                "id_conversației",
+                "subiect",
+                "evaluare",
+                "id_persoanei"
+            ],
+            "primary_keys": [
+                "id_conversației"
+            ],
+            "derived": [
+                "evaluare"
+            ],
+            "weak": true
+        },
+        "Impresie": {
+            "attributes": [
+                "id_impresiei",
+                "nivel",
+                "notă",
+                "id_persoanei"
+            ],
+            "primary_keys": [
+                "id_impresiei"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are_loc_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Activitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Conversație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Impresie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "lasă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Locație",
+                "Activitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "oferă",
+            "weak": false
+        }
+    ]
+}

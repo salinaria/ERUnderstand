@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Boxer": {
+            "attributes": [
+                "boxer_id",
+                "name",
+                "weight"
+            ],
+            "primary_keys": [
+                "boxer_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Round": {
+            "attributes": [
+                "match_id",
+                "round_number",
+                "duration",
+                "result"
+            ],
+            "primary_keys": [
+                "match_id",
+                "round_number"
+            ],
+            "weak": true
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "name",
+                "experience"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Boxer",
+                "Match"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Participates_In",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Referee",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Oversees",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Round"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Consists_Of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Boxer",
+                "Boxer",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Fight",
+            "weak": false
+        }
+    ]
+}

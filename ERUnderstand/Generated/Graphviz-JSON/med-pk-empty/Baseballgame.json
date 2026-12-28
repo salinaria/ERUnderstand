@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Team": {
+      "attributes": [
+        "team_no",
+        "team_name",
+        "location",
+        "wins",
+        "losses"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Player": {
+      "attributes": [
+        "player_no",
+        "name",
+        "position",
+        "birthdate",
+        "batting_average"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "multivalued": [
+        "nickname"
+      ],
+      "derived": [
+        "age"
+      ],
+      "weak": false
+    },
+    "Game": {
+      "attributes": [
+        "gameNo",
+        "date",
+        "location",
+        "attendance"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "AtBat": {
+      "attributes": [
+        "game_no",
+        "playerID",
+        "at_bat_number",
+        "result"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "plays_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team",
+        "Game"
+      ],
+      "cardinality": [
+        "2",
+        "1"
+      ],
+      "name": "competes_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Game",
+        "Player",
+        "AtBat"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "has",
+      "weak": true
+    }
+  ]
+}

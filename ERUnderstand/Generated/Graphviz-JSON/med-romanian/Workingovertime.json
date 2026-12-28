@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "rata_orara"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Departament": {
+            "attributes": [
+                "id_departament",
+                "nume_departament",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_departament"
+            ],
+            "weak": false
+        },
+        "InregistrareOreSuplimentare": {
+            "attributes": [
+                "id_inregistrare",
+                "data",
+                "ore_lucrate",
+                "motiv"
+            ],
+            "primary_keys": [
+                "id_inregistrare"
+            ],
+            "weak": true
+        },
+        "Proiect": {
+            "attributes": [
+                "id_proiect",
+                "nume_proiect",
+                "termen_limita"
+            ],
+            "primary_keys": [
+                "id_proiect"
+            ],
+            "weak": false
+        },
+        "Sarcina": {
+            "attributes": [
+                "id_sarcina",
+                "descriere",
+                "prioritate"
+            ],
+            "primary_keys": [
+                "id_sarcina"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "Departament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "lucreaza_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "InregistrareOreSuplimentare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "depune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "InregistrareOreSuplimentare",
+                "Sarcina"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "atribuit_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Proiect",
+                "Sarcina"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "lucreaza_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sarcina",
+                "Proiect"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "parte_din",
+            "weak": false
+        }
+    ]
+}

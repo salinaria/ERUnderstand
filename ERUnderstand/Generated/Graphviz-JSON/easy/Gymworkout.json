@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Member": {
+            "attributes": [
+                "member_id",
+                "name",
+                "date_of_birth",
+                "gender"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "weak": false
+        },
+        "WorkoutPlan": {
+            "attributes": [
+                "plan_id",
+                "name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "plan_id"
+            ],
+            "weak": false
+        },
+        "Exercise": {
+            "attributes": [
+                "exercise_id",
+                "name",
+                "muscle_group",
+                "sets",
+                "reps"
+            ],
+            "primary_keys": [
+                "exercise_id"
+            ],
+            "weak": false
+        },
+        "WorkoutSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "time",
+                "member_id"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Member",
+                "WorkoutPlan"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "follows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "WorkoutPlan",
+                "Exercise"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "WorkoutSession",
+                "WorkoutPlan"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Member",
+                "WorkoutSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Device": {
+            "attributes": [
+                "device_id",
+                "device_type",
+                "mac_address"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "weak": false
+        },
+        "Network": {
+            "attributes": [
+                "network_id",
+                "network_name",
+                "subnet_mask"
+            ],
+            "primary_keys": [
+                "network_id"
+            ],
+            "weak": false
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "FirewallRule": {
+            "attributes": [
+                "rule_id",
+                "port",
+                "protocol",
+                "action",
+                "device_id"
+            ],
+            "primary_keys": [
+                "rule_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Device",
+                "Network"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "connects_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Device",
+                "FirewallRule"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Network",
+                "User",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        }
+    ]
+}

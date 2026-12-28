@@ -1,0 +1,115 @@
+{
+  "entities": [
+    {
+      "name": "people",
+      "attributes": [
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Graduation_College",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "company",
+      "attributes": [
+        {
+          "name": "Company_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Headquarters",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Industry",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Sales_in_Billion",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Profits_in_Billion",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Assets_in_Billion",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Market_Value_in_Billion",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "employment",
+      "attributes": [
+        {
+          "name": "Company_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Year_working",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "employment",
+      "source_key": "People_ID",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "employment",
+      "source_key": "Company_ID",
+      "target_entity": "company",
+      "target_key": "Company_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

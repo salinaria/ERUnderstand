@@ -1,0 +1,188 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "date_of_birth",
+                "joining_date"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Instructor": {
+            "attributes": [
+                "instructor_id",
+                "name",
+                "rank",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "instructor_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Dojo": {
+            "attributes": [
+                "dojo_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "dojo_id"
+            ],
+            "weak": false
+        },
+        "Belt": {
+            "attributes": [
+                "belt_level",
+                "color",
+                "description"
+            ],
+            "primary_keys": [
+                "belt_level"
+            ],
+            "weak": false
+        },
+        "Class": {
+            "attributes": [
+                "class_id",
+                "day",
+                "time",
+                "capacity"
+            ],
+            "primary_keys": [
+                "class_id"
+            ],
+            "weak": false
+        },
+        "Technique": {
+            "attributes": [
+                "technique_id",
+                "name",
+                "description",
+                "stance"
+            ],
+            "primary_keys": [
+                "technique_id"
+            ],
+            "weak": false
+        },
+        "Attendance": {
+            "attributes": [
+                "class_id",
+                "student_id",
+                "date",
+                "present"
+            ],
+            "primary_keys": [
+                "class_id",
+                "student_id",
+                "date"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Belt"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "holds",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Instructor",
+                "Dojo"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "works_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Class"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Instructor",
+                "Class"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Class",
+                "Dojo"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Class",
+                "Attendance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "registers",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Belt",
+                "Technique"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        }
+    ]
+}

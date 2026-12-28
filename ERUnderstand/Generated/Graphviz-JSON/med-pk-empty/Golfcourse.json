@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "Golfer": {
+      "attributes": [
+        "golferNo",
+        "name",
+        "handicap"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "derived": [
+        "age"
+      ],
+      "weak": false
+    },
+    "TeeTime": {
+      "attributes": [
+        "tee_timeID",
+        "date",
+        "time",
+        "holes_played"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Course": {
+      "attributes": [
+        "course_no",
+        "name",
+        "location",
+        "number_of_holes"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "location": [
+          "address",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Score": {
+      "attributes": [
+        "tee_time_no",
+        "golfer#",
+        "score_value",
+        "date"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Membership": {
+      "attributes": [
+        "membershipID",
+        "type",
+        "start_date",
+        "end_date",
+        "fee"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Golfer",
+        "TeeTime"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "books",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Golfer",
+        "Membership"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "has",
+      "weak": false
+    },
+    {
+      "entities": [
+        "TeeTime",
+        "Course"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "occurs_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Golfer",
+        "TeeTime",
+        "Score"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "achieves",
+      "weak": true
+    }
+  ]
+}

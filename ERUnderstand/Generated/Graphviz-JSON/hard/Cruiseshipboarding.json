@@ -1,0 +1,185 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "first_name",
+                "last_name",
+                "passport_number"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "nationality"
+            ],
+            "weak": false
+        },
+        "Booking": {
+            "attributes": [
+                "booking_id",
+                "booking_date",
+                "total_price"
+            ],
+            "primary_keys": [
+                "booking_id"
+            ],
+            "derived": [
+                "cancellation_fee"
+            ],
+            "weak": false
+        },
+        "CruiseShip": {
+            "attributes": [
+                "ship_id",
+                "ship_name",
+                "capacity"
+            ],
+            "primary_keys": [
+                "ship_id"
+            ],
+            "weak": false
+        },
+        "Cabin": {
+            "attributes": [
+                "cabin_number",
+                "cabin_type",
+                "price"
+            ],
+            "primary_keys": [
+                "cabin_number",
+                "ship_id"
+            ],
+            "weak": true
+        },
+        "Itinerary": {
+            "attributes": [
+                "itinerary_id",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "itinerary_id"
+            ],
+            "weak": false
+        },
+        "Port": {
+            "attributes": [
+                "port_code",
+                "port_name",
+                "country"
+            ],
+            "primary_keys": [
+                "port_code"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "job_title"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Entertainer": {
+            "attributes": [
+                "entertainer_id",
+                "speciality"
+            ],
+            "primary_keys": [
+                "entertainer_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "Cabin"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "reserves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cabin",
+                "CruiseShip"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "located_on",
+            "weak": true
+        },
+        {
+            "entities": [
+                "CruiseShip",
+                "Itinerary"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "follows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Port"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Entertainer"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Employee"
+        },
+        {
+            "entities": [
+                "Employee",
+                "CruiseShip"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "works_on",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,133 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "id_student",
+                "nume",
+                "nivel_grad",
+                "email"
+            ],
+            "primary_keys": [
+                "id_student"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Colegiu": {
+            "attributes": [
+                "id_colegiu",
+                "nume",
+                "locatie",
+                "rata_acceptare"
+            ],
+            "primary_keys": [
+                "id_colegiu"
+            ],
+            "weak": false
+        },
+        "Reprezentant": {
+            "attributes": [
+                "id_reprezentant",
+                "nume",
+                "titlu",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_reprezentant"
+            ],
+            "weak": false
+        },
+        "Stand": {
+            "attributes": [
+                "numar_stand",
+                "locatie",
+                "dimensiune"
+            ],
+            "primary_keys": [
+                "numar_stand"
+            ],
+            "weak": true
+        },
+        "SesiuneInformatie": {
+            "attributes": [
+                "id_sesiune",
+                "ora_incepere",
+                "durata",
+                "subiect"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "derived": [
+                "ora_sfarsit"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "SesiuneInformatie"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Colegiu",
+                "Reprezentant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Angajeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Colegiu",
+                "Stand"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Are",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Colegiu",
+                "SesiuneInformatie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Gazduieste",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reprezentant",
+                "Stand",
+                "SesiuneInformatie"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "Supravegheaza",
+            "weak": true
+        }
+    ]
+}

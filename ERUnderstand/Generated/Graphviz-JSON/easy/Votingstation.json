@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Voter": {
+            "attributes": [
+                "voter_id",
+                "name",
+                "address",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "voter_id"
+            ],
+            "weak": false
+        },
+        "VotingStation": {
+            "attributes": [
+                "station_id",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "station_id"
+            ],
+            "weak": false
+        },
+        "Election": {
+            "attributes": [
+                "election_id",
+                "name",
+                "date"
+            ],
+            "primary_keys": [
+                "election_id"
+            ],
+            "weak": false
+        },
+        "Ballot": {
+            "attributes": [
+                "ballot_id",
+                "date_submitted"
+            ],
+            "primary_keys": [
+                "ballot_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Voter",
+                "VotingStation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "registered_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Voter",
+                "Election",
+                "Ballot"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "submits",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Ballot",
+                "Election"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Election",
+                "VotingStation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "held_at",
+            "weak": false
+        }
+    ]
+}

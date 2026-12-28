@@ -1,0 +1,97 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Marriage": {
+            "attributes": [
+                "marriage_id",
+                "marriage_date",
+                "location"
+            ],
+            "primary_keys": [
+                "marriage_id"
+            ],
+            "weak": false
+        },
+        "Child": {
+            "attributes": [
+                "child_id",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "child_id"
+            ],
+            "weak": true
+        },
+        "Hearing": {
+            "attributes": [
+                "hearing_id",
+                "hearing_date",
+                "courtroom"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Marriage"
+            ],
+            "cardinality": [
+                "2",
+                "1"
+            ],
+            "name": "married_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Marriage",
+                "Child"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_child",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hearing",
+                "Marriage"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "addresses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hearing",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involves",
+            "weak": false
+        }
+    ]
+}

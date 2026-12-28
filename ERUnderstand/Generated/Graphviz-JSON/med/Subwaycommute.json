@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Station": {
+            "attributes": [
+                "station_id",
+                "station_name",
+                "location"
+            ],
+            "primary_keys": [
+                "station_id"
+            ],
+            "weak": false
+        },
+        "Train": {
+            "attributes": [
+                "train_id",
+                "capacity",
+                "line"
+            ],
+            "primary_keys": [
+                "train_id"
+            ],
+            "weak": false
+        },
+        "Ride": {
+            "attributes": [
+                "ride_id",
+                "start_time",
+                "end_time",
+                "fare"
+            ],
+            "primary_keys": [
+                "ride_id"
+            ],
+            "derived": [
+                "fare"
+            ],
+            "weak": true
+        },
+        "Route": {
+            "attributes": [
+                "route_id",
+                "origin",
+                "destination",
+                "distance"
+            ],
+            "primary_keys": [
+                "route_id"
+            ],
+            "composite": {
+                "origin": [
+                    "station_id",
+                    "time"
+                ],
+                "destination": [
+                    "station_id",
+                    "time"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Ride"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "takes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ride",
+                "Train"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_on",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Train",
+                "Route"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "follows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Route",
+                "Station"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "stops_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Station"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        }
+    ]
+}

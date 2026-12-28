@@ -1,0 +1,147 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "pacient_id",
+                "prenume",
+                "nume_de_familie",
+                "data_nasterii",
+                "numar_de_telefon"
+            ],
+            "primary_keys": [
+                "pacient_id"
+            ],
+            "multivalued": [
+                "numar_de_telefon"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Chiropractor": {
+            "attributes": [
+                "chiropractor_id",
+                "prenume",
+                "nume_de_familie",
+                "numar_licenta",
+                "specializare"
+            ],
+            "primary_keys": [
+                "chiropractor_id"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Programare": {
+            "attributes": [
+                "id_programare",
+                "data",
+                "ora",
+                "durata",
+                "numar_camera"
+            ],
+            "primary_keys": [
+                "id_programare"
+            ],
+            "weak": true
+        },
+        "Tratament": {
+            "attributes": [
+                "id_tratament",
+                "tip_tratament",
+                "descriere",
+                "cost"
+            ],
+            "primary_keys": [
+                "id_tratament"
+            ],
+            "weak": false
+        },
+        "Factura": {
+            "attributes": [
+                "id_factura",
+                "data_emiterii",
+                "suma_datorata",
+                "metoda_plata"
+            ],
+            "primary_keys": [
+                "id_factura"
+            ],
+            "derived": [
+                "suma_datorata"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "programari",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chiropractor",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Tratament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Factura"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "genereaza",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Factura"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "primeste",
+            "weak": true
+        }
+    ]
+}

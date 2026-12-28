@@ -1,0 +1,225 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "bedtime"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "favorite_genres"
+            ],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [
+                "book_id",
+                "title",
+                "author",
+                "publication_year"
+            ],
+            "primary_keys": [
+                "book_id"
+            ],
+            "weak": false
+        },
+        "Bed": {
+            "attributes": [
+                "bed_id",
+                "size",
+                "material"
+            ],
+            "primary_keys": [
+                "bed_id"
+            ],
+            "weak": false
+        },
+        "Pillow": {
+            "attributes": [
+                "pillow_id",
+                "material",
+                "firmness"
+            ],
+            "primary_keys": [
+                "pillow_id"
+            ],
+            "weak": true
+        },
+        "Lighting": {
+            "attributes": [
+                "light_id",
+                "type",
+                "brightness"
+            ],
+            "primary_keys": [
+                "light_id"
+            ],
+            "weak": false
+        },
+        "Beverage": {
+            "attributes": [
+                "beverage_id",
+                "type",
+                "temperature"
+            ],
+            "primary_keys": [
+                "beverage_id"
+            ],
+            "weak": false
+        },
+        "Snack": {
+            "attributes": [
+                "snack_id",
+                "name",
+                "calories"
+            ],
+            "primary_keys": [
+                "snack_id"
+            ],
+            "derived": [
+                "sugar_content"
+            ],
+            "weak": false
+        },
+        "Reader": {
+            "attributes": [
+                "reader_id",
+                "reading_glasses"
+            ],
+            "primary_keys": [
+                "reader_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "reads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Bed"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "sleeps_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Bed",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "enjoys_with",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Bed",
+                "Pillow"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "Lighting"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Beverage"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "drinks",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Snack"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "eats",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Book",
+                "Snack"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "pairs_well_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reader",
+                "Lighting"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "needs",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Reader"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

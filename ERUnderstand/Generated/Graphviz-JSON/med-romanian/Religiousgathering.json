@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Participant": {
+            "attributes": [
+                "id_participant",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "nume_eveniment",
+                "dată",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "derived": [
+                "număr_prezențe"
+            ],
+            "weak": false
+        },
+        "Orator": {
+            "attributes": [
+                "id_orator",
+                "expertiză"
+            ],
+            "primary_keys": [
+                "id_orator"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Predică": {
+            "attributes": [
+                "id_predică",
+                "subiect",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_predică"
+            ],
+            "weak": true
+        },
+        "Donație": {
+            "attributes": [
+                "id_donație",
+                "sumă",
+                "dată"
+            ],
+            "primary_keys": [
+                "id_donație"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participant",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Orator",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Găzduiește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Orator",
+                "Predică",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Prezintă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Participant",
+                "Donație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Contribuie",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Eveniment",
+                "Donație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Susține",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Elev": {
+            "attributes": [
+                "id_elev",
+                "nume",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_elev"
+            ],
+            "multivalued": [
+                "adresa_email"
+            ],
+            "weak": false
+        },
+        "Examen": {
+            "attributes": [
+                "id_examen",
+                "data_examen",
+                "note_total"
+            ],
+            "primary_keys": [
+                "id_examen"
+            ],
+            "weak": false
+        },
+        "Întrebare": {
+            "attributes": [
+                "id_întrebare",
+                "text_întrebare",
+                "note"
+            ],
+            "primary_keys": [
+                "id_întrebare"
+            ],
+            "weak": false
+        },
+        "Răspuns": {
+            "attributes": [
+                "id_răspuns",
+                "text_răspuns",
+                "scor"
+            ],
+            "primary_keys": [
+                "id_răspuns"
+            ],
+            "weak": true
+        },
+        "Curs": {
+            "attributes": [
+                "id_curs",
+                "nume_curs",
+                "credite"
+            ],
+            "primary_keys": [
+                "id_curs"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "Examen"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Susține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Examen",
+                "Întrebare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Elev",
+                "Răspuns",
+                "Întrebare"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "Răspunde",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Răspuns",
+                "Întrebare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Abordează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Curs",
+                "Examen"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Include",
+            "weak": false
+        }
+    ]
+}

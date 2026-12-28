@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "airlines": {
+      "attributes": [
+        "uid",
+        "Airline",
+        "Abbreviation",
+        "Country"
+      ],
+      "primary_keys": [
+        "uid"
+      ],
+      "weak": false
+    },
+    "airports": {
+      "attributes": [
+        "City",
+        "AirportCode",
+        "AirportName",
+        "Country",
+        "CountryAbbrev"
+      ],
+      "primary_keys": [
+        "AirportCode"
+      ],
+      "weak": false
+    },
+    "flights": {
+      "attributes": [
+        "Airline",
+        "FlightNo",
+        "SourceAirport",
+        "DestAirport"
+      ],
+      "primary_keys": [
+        "Airline"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "flights",
+        "airports"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DestAirport",
+      "weak": false
+    },
+    {
+      "entities": [
+        "flights",
+        "airports"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SourceAirport",
+      "weak": false
+    }
+  ]
+}

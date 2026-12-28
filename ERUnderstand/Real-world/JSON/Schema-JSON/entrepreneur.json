@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "entrepreneur": {
+      "attributes": [
+        "Entrepreneur_ID",
+        "People_ID",
+        "Company",
+        "Money_Requested",
+        "Investor"
+      ],
+      "primary_keys": [
+        "Entrepreneur_ID"
+      ],
+      "weak": false
+    },
+    "people": {
+      "attributes": [
+        "People_ID",
+        "Name",
+        "Height",
+        "Weight",
+        "Date_of_Birth"
+      ],
+      "primary_keys": [
+        "People_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "entrepreneur",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "People_ID",
+      "weak": false
+    }
+  ]
+}

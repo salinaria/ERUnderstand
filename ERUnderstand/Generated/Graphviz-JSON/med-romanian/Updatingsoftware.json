@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Programe": {
+            "attributes": [
+                "id_programe",
+                "nume",
+                "versiune"
+            ],
+            "primary_keys": [
+                "id_programe"
+            ],
+            "weak": false
+        },
+        "Actualizare": {
+            "attributes": [
+                "id_actualizare",
+                "descriere",
+                "data_lansare",
+                "dimensiune"
+            ],
+            "primary_keys": [
+                "id_actualizare"
+            ],
+            "derived": [
+                "timp_de_instalare"
+            ],
+            "weak": false
+        },
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "sistem_de_operare"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Dispozitiv": {
+            "attributes": [
+                "id_dispozitiv",
+                "tip",
+                "producator"
+            ],
+            "primary_keys": [
+                "id_dispozitiv"
+            ],
+            "multivalued": [
+                "software_sustinut"
+            ],
+            "weak": false
+        },
+        "JurnalInstalare": {
+            "attributes": [
+                "id_instalare",
+                "data_instalare",
+                "stare",
+                "id_dispozitiv",
+                "id_actualizare"
+            ],
+            "primary_keys": [
+                "id_instalare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Programe",
+                "Actualizare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Actualizare",
+                "Utilizator"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "instaleaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Dispozitiv"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "detine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dispozitiv",
+                "Actualizare",
+                "JurnalInstalare"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "inregistreaza",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Programe",
+                "Dispozitiv"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ruleaza_pe",
+            "weak": false
+        }
+    ]
+}

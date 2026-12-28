@@ -1,0 +1,154 @@
+{
+    "entities": {
+        "Activity": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Safari": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Tour": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Vehicle": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Staff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Transportation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Food": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Entertainment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DuneBashing": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Sandboarding": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "QuadBike": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Camel": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Guide": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Driver": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "OvernightSafari": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MorningSafari": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EveningSafari": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "DuneBashing",
+                "Sandboarding"
+            ],
+            "rel_name": "IsA-Activity",
+            "superclass": "Activity"
+        },
+        {
+            "subclasses": [
+                "QuadBike",
+                "Camel"
+            ],
+            "rel_name": "IsA-Vehicle",
+            "superclass": "Vehicle"
+        },
+        {
+            "subclasses": [
+                "Guide",
+                "Driver"
+            ],
+            "rel_name": "IsA-Staff",
+            "superclass": "Staff"
+        },
+        {
+            "subclasses": [
+                "Staff",
+                "Customer"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "MorningSafari",
+                "EveningSafari",
+                "OvernightSafari"
+            ],
+            "rel_name": "IsA-Safari",
+            "superclass": "Safari"
+        },
+        {
+            "subclasses": [
+                "Safari"
+            ],
+            "rel_name": "IsA-Tour",
+            "superclass": "Tour"
+        }
+    ]
+}

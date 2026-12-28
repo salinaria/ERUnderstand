@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume",
+                "descriere",
+                "pret"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "derived": [
+                "pret_redus"
+            ],
+            "weak": false
+        },
+        "Comandă": {
+            "attributes": [
+                "id_comanda",
+                "data_comanda",
+                "adresa_livrare"
+            ],
+            "primary_keys": [
+                "id_comanda"
+            ],
+            "composite": {
+                "adresa_livrare": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Plată": {
+            "attributes": [
+                "id_plata",
+                "data_plata",
+                "suma",
+                "metoda_plata"
+            ],
+            "primary_keys": [
+                "id_plata"
+            ],
+            "weak": true
+        },
+        "Recenzie": {
+            "attributes": [
+                "id_recenzie",
+                "rating",
+                "comentariu"
+            ],
+            "primary_keys": [
+                "id_recenzie"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Comandă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plasează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Plată"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "efectuează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Client",
+                "Produs",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "scrie",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Produs",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "primește",
+            "weak": true
+        }
+    ]
+}

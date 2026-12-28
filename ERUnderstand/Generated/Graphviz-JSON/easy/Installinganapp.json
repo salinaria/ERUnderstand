@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "operating_system"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "App": {
+            "attributes": [
+                "app_id",
+                "app_name",
+                "version"
+            ],
+            "primary_keys": [
+                "app_id"
+            ],
+            "weak": false
+        },
+        "Device": {
+            "attributes": [
+                "device_id",
+                "device_type",
+                "model"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "weak": false
+        },
+        "InstallationLog": {
+            "attributes": [
+                "log_id",
+                "timestamp",
+                "status",
+                "device_id",
+                "app_id"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Device",
+                "App",
+                "User"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "installs_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "App",
+                "InstallationLog"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Device",
+                "InstallationLog"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "records",
+            "weak": true
+        }
+    ]
+}

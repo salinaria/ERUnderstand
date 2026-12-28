@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "publication": {
+      "attributes": [
+        "Publication_ID",
+        "Book_ID",
+        "Publisher",
+        "Publication_Date",
+        "Price"
+      ],
+      "primary_keys": [
+        "Publication_ID"
+      ],
+      "weak": false
+    },
+    "book": {
+      "attributes": [
+        "Book_ID",
+        "Title",
+        "Issues",
+        "Writer"
+      ],
+      "primary_keys": [
+        "Book_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "publication",
+        "book"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Book_ID",
+      "weak": false
+    }
+  ]
+}

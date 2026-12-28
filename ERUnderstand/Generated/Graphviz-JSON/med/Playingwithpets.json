@@ -1,0 +1,116 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            }
+        },
+        "Pet": {
+            "attributes": [
+                "pet_id",
+                "name",
+                "breed",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "pet_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Toy": {
+            "attributes": [
+                "toy_id",
+                "name",
+                "material"
+            ],
+            "primary_keys": [
+                "toy_id"
+            ],
+            "weak": false
+        },
+        "Vet": {
+            "attributes": [
+                "vet_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "vet_id"
+            ],
+            "weak": false
+        },
+        "Visit": {
+            "attributes": [
+                "visit_id",
+                "date",
+                "notes",
+                "pet_id"
+            ],
+            "primary_keys": [
+                "visit_id"
+            ],
+            "weak": true,
+            "identifying_relationship": "Schedules"
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Pet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pet",
+                "Toy"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Plays_With",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vet",
+                "Pet",
+                "Visit"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Schedules",
+            "weak": false
+        }
+    ]
+}

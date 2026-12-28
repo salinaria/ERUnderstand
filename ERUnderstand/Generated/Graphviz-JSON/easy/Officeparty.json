@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "job_title"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "Party": {
+            "attributes": [
+                "party_id",
+                "date",
+                "location",
+                "theme"
+            ],
+            "primary_keys": [
+                "party_id"
+            ],
+            "weak": false
+        },
+        "Contribution": {
+            "attributes": [
+                "employee_id",
+                "party_id",
+                "item_name",
+                "quantity"
+            ],
+            "primary_keys": [
+                "employee_id",
+                "party_id",
+                "item_name"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Party"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Party",
+                "Contribution"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "contributes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Party",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "organizes",
+            "weak": false
+        }
+    ]
+}

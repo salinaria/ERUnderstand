@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Conflic": {
+            "attributes": [
+                "id_conflic",
+                "descriere",
+                "data_inceput"
+            ],
+            "primary_keys": [
+                "id_conflic"
+            ],
+            "weak": false
+        },
+        "Parte": {
+            "attributes": [
+                "id_parte",
+                "nume",
+                "info_contact"
+            ],
+            "primary_keys": [
+                "id_parte"
+            ],
+            "multivalued": [
+                "info_contact"
+            ],
+            "weak": false
+        },
+        "Mediator": {
+            "attributes": [
+                "id_mediator",
+                "expertiza",
+                "disponibilitate"
+            ],
+            "primary_keys": [
+                "id_mediator"
+            ],
+            "weak": true
+        },
+        "Rezoluție": {
+            "attributes": [
+                "id_rezolutie",
+                "data_rezolvata",
+                "termeni",
+                "eficienta"
+            ],
+            "primary_keys": [
+                "id_rezolutie"
+            ],
+            "composite": {
+                "termeni": [
+                    "acord",
+                    "consecinte"
+                ]
+            },
+            "derived": [
+                "eficienta"
+            ],
+            "weak": false
+        },
+        "Rezultat": {
+            "attributes": [
+                "id_rezultat",
+                "tip",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_rezultat"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Conflic",
+                "Parte"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Implică",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Mediator",
+                "Conflic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Mediază",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conflic",
+                "Rezoluție"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Conduce_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezoluție",
+                "Rezultat"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Rezultă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conflic",
+                "Parte",
+                "Mediator"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Atribuie",
+            "weak": true
+        }
+    ]
+}

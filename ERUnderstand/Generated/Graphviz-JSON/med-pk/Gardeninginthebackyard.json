@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Gardener": {
+      "attributes": [
+        "gardener#",
+        "name",
+        "gardening_experience"
+      ],
+      "primary_keys": [
+        "gardener#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Plant": {
+      "attributes": [
+        "plantNo",
+        "species",
+        "variety",
+        "watering_frequency"
+      ],
+      "primary_keys": [
+        "plantNo"
+      ],
+      "derived": [
+        "days_until_harvest"
+      ],
+      "weak": false
+    },
+    "Garden_Bed": {
+      "attributes": [
+        "bedNo",
+        "location",
+        "soil_type",
+        "sun_exposure"
+      ],
+      "primary_keys": [
+        "bedNo"
+      ],
+      "weak": false
+    },
+    "Tool": {
+      "attributes": [
+        "tool#",
+        "tool_type",
+        "condition"
+      ],
+      "primary_keys": [
+        "tool#"
+      ],
+      "weak": false
+    },
+    "Watering_Log": {
+      "attributes": [
+        "log_no",
+        "date",
+        "quantity",
+        "plant_id"
+      ],
+      "primary_keys": [
+        "log_no"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Gardener",
+        "Garden_Bed"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "manages",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Plant",
+        "Garden_Bed"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "planted_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Gardener",
+        "Plant",
+        "Tool"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Plant",
+        "Watering_Log"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "watered",
+      "weak": true
+    }
+  ]
+}

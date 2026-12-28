@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "دانشجو": {
+            "attributes": [
+                "شناسه_دانشجو",
+                "نام",
+                "رشته_تحصیلی"
+            ],
+            "primary_keys": [
+                "شناسه_دانشجو"
+            ],
+            "multivalued": [
+                "شماره_های_تلفن"
+            ],
+            "derived": [
+                "سن"
+            ],
+            "weak": false
+        },
+        "استاد": {
+            "attributes": [
+                "شناسه_استاد",
+                "نام",
+                "تخصص"
+            ],
+            "primary_keys": [
+                "شناسه_استاد"
+            ],
+            "composite": {
+                "آدرس": [
+                    "خیابان",
+                    "شهر",
+                    "کد_پستی"
+                ]
+            },
+            "weak": false
+        },
+        "دوره": {
+            "attributes": [
+                "شناسه_دوره",
+                "نام_دوره",
+                "واحدهای_اعتباری"
+            ],
+            "primary_keys": [
+                "شناسه_دوره"
+            ],
+            "weak": false
+        },
+        "کلاس": {
+            "attributes": [
+                "شماره_اتاق",
+                "ظرفیت"
+            ],
+            "primary_keys": [
+                "شماره_اتاق"
+            ],
+            "weak": false
+        },
+        "کتاب درسی": {
+            "attributes": [
+                "ISBN",
+                "عنوان",
+                "نویسنده",
+                "ویرایش"
+            ],
+            "primary_keys": [
+                "ISBN"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "دانشجو",
+                "دوره"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "ثبت_نام_در",
+            "weak": false,
+            "attributes": [
+                "نمره"
+            ]
+        },
+        {
+            "entities": [
+                "استاد",
+                "دوره"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "تدریس",
+            "weak": false
+        },
+        {
+            "entities": [
+                "دوره",
+                "کتاب درسی"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "استفاده_می‌کند",
+            "weak": false
+        },
+        {
+            "entities": [
+                "دوره",
+                "کلاس"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "برگزار_در",
+            "weak": false,
+            "attributes": [
+                "برنامه"
+            ]
+        },
+        {
+            "entities": [
+                "دانشجو",
+                "استاد",
+                "دوره"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "راهنمایی",
+            "weak": true
+        }
+    ]
+}

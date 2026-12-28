@@ -1,0 +1,147 @@
+{
+    "entities": {
+        "Proprietar": {
+            "attributes": [
+                "id_proprietar",
+                "nume",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_proprietar"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Instalator": {
+            "attributes": [
+                "id_instalator",
+                "nume",
+                "rata_orara"
+            ],
+            "primary_keys": [
+                "id_instalator"
+            ],
+            "composite": {
+                "address": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Chiuvetă": {
+            "attributes": [
+                "id_chiuvetă",
+                "marcă",
+                "model",
+                "data_instalării"
+            ],
+            "primary_keys": [
+                "id_chiuvetă"
+            ],
+            "weak": false
+        },
+        "Problemă": {
+            "attributes": [
+                "id_problema",
+                "descriere",
+                "data_raportată"
+            ],
+            "primary_keys": [
+                "id_problema"
+            ],
+            "weak": true
+        },
+        "Piesă": {
+            "attributes": [
+                "id_piesă",
+                "nume",
+                "cost"
+            ],
+            "primary_keys": [
+                "id_piesă"
+            ],
+            "weak": false
+        },
+        "Reparație": {
+            "attributes": [
+                "id_reparație",
+                "data_efectuată",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_reparație"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Proprietar",
+                "Chiuvetă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chiuvetă",
+                "Problemă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "întâmpină",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Reparație",
+                "Instalator",
+                "Problemă"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "rezolvă",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Reparație",
+                "Piesă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reparație",
+                "Chiuvetă"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "repară",
+            "weak": false
+        }
+    ]
+}

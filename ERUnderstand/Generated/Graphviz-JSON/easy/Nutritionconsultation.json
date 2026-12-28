@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "dob",
+                "contact_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Nutritionist": {
+            "attributes": [
+                "nutritionist_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "nutritionist_id"
+            ],
+            "weak": false
+        },
+        "Consultation": {
+            "attributes": [
+                "consultation_id",
+                "date",
+                "time",
+                "notes"
+            ],
+            "primary_keys": [
+                "consultation_id"
+            ],
+            "weak": false
+        },
+        "DietPlan": {
+            "attributes": [
+                "plan_id",
+                "name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "plan_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Consultation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Nutritionist",
+                "Consultation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Consultation",
+                "DietPlan"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "prescribes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "DietPlan"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "follows",
+            "weak": false
+        }
+    ]
+}

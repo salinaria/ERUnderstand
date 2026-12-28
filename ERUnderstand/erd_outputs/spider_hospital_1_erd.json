@@ -1,0 +1,596 @@
+{
+  "entities": [
+    {
+      "name": "Physician",
+      "attributes": [
+        {
+          "name": "EmployeeID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Position",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "SSN",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Department",
+      "attributes": [
+        {
+          "name": "DepartmentID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Head",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Affiliated_With",
+      "attributes": [
+        {
+          "name": "Physician",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Department",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "PrimaryAffiliation",
+          "type": "boolean",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Procedures",
+      "attributes": [
+        {
+          "name": "Code",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Cost",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Trained_In",
+      "attributes": [
+        {
+          "name": "Physician",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Treatment",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "CertificationDate",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "CertificationExpires",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Patient",
+      "attributes": [
+        {
+          "name": "SSN",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "InsuranceID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "PCP",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Nurse",
+      "attributes": [
+        {
+          "name": "EmployeeID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Position",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Registered",
+          "type": "boolean",
+          "primary_key": false
+        },
+        {
+          "name": "SSN",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Appointment",
+      "attributes": [
+        {
+          "name": "AppointmentID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Patient",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "PrepNurse",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Physician",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Start",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "End",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "ExaminationRoom",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Medication",
+      "attributes": [
+        {
+          "name": "Code",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Brand",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Prescribes",
+      "attributes": [
+        {
+          "name": "Physician",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Patient",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Medication",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Appointment",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Dose",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Block",
+      "attributes": [
+        {
+          "name": "BlockFloor",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "BlockCode",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Room",
+      "attributes": [
+        {
+          "name": "RoomNumber",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "RoomType",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "BlockFloor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "BlockCode",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Unavailable",
+          "type": "boolean",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "On_Call",
+      "attributes": [
+        {
+          "name": "Nurse",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "BlockFloor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "BlockCode",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "OnCallStart",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "OnCallEnd",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Stay",
+      "attributes": [
+        {
+          "name": "StayID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Patient",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Room",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "StayStart",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "StayEnd",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Undergoes",
+      "attributes": [
+        {
+          "name": "Patient",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Procedures",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Stay",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "DateUndergoes",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Physician",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "AssistingNurse",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Department",
+      "source_key": "Head",
+      "target_entity": "Physician",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Affiliated_With",
+      "source_key": "Department",
+      "target_entity": "Department",
+      "target_key": "DepartmentID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Affiliated_With",
+      "source_key": "Physician",
+      "target_entity": "Physician",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Trained_In",
+      "source_key": "Treatment",
+      "target_entity": "Procedures",
+      "target_key": "Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Trained_In",
+      "source_key": "Physician",
+      "target_entity": "Physician",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Patient",
+      "source_key": "PCP",
+      "target_entity": "Physician",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Appointment",
+      "source_key": "Physician",
+      "target_entity": "Physician",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Appointment",
+      "source_key": "PrepNurse",
+      "target_entity": "Nurse",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Appointment",
+      "source_key": "Patient",
+      "target_entity": "Patient",
+      "target_key": "SSN",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Prescribes",
+      "source_key": "Appointment",
+      "target_entity": "Appointment",
+      "target_key": "AppointmentID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Prescribes",
+      "source_key": "Medication",
+      "target_entity": "Medication",
+      "target_key": "Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Prescribes",
+      "source_key": "Patient",
+      "target_entity": "Patient",
+      "target_key": "SSN",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Prescribes",
+      "source_key": "Physician",
+      "target_entity": "Physician",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Room",
+      "source_key": "BlockFloor",
+      "target_entity": "Block",
+      "target_key": "BlockFloor",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Room",
+      "source_key": "BlockCode",
+      "target_entity": "Block",
+      "target_key": "BlockCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "On_Call",
+      "source_key": "BlockFloor",
+      "target_entity": "Block",
+      "target_key": "BlockFloor",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "On_Call",
+      "source_key": "BlockCode",
+      "target_entity": "Block",
+      "target_key": "BlockCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "On_Call",
+      "source_key": "Nurse",
+      "target_entity": "Nurse",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Stay",
+      "source_key": "Room",
+      "target_entity": "Room",
+      "target_key": "RoomNumber",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Stay",
+      "source_key": "Patient",
+      "target_entity": "Patient",
+      "target_key": "SSN",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Undergoes",
+      "source_key": "AssistingNurse",
+      "target_entity": "Nurse",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Undergoes",
+      "source_key": "Physician",
+      "target_entity": "Physician",
+      "target_key": "EmployeeID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Undergoes",
+      "source_key": "Stay",
+      "target_entity": "Stay",
+      "target_key": "StayID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Undergoes",
+      "source_key": "Procedures",
+      "target_entity": "Procedures",
+      "target_key": "Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Undergoes",
+      "source_key": "Patient",
+      "target_entity": "Patient",
+      "target_key": "SSN",
+      "type": "foreign_key"
+    }
+  ]
+}

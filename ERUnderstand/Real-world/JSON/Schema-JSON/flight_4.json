@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "routes": {
+      "attributes": [
+        "rid",
+        "dst_apid",
+        "dst_ap",
+        "src_apid",
+        "src_ap",
+        "alid",
+        "airline",
+        "codeshare"
+      ],
+      "primary_keys": [
+        "rid"
+      ],
+      "weak": false
+    },
+    "airports": {
+      "attributes": [
+        "apid",
+        "name",
+        "city",
+        "country",
+        "x",
+        "y",
+        "elevation",
+        "iata",
+        "icao"
+      ],
+      "primary_keys": [
+        "apid"
+      ],
+      "weak": false
+    },
+    "airlines": {
+      "attributes": [
+        "alid",
+        "name",
+        "iata",
+        "icao",
+        "callsign",
+        "country",
+        "active"
+      ],
+      "primary_keys": [
+        "alid"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "routes",
+        "airlines"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "alid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "routes",
+        "airports"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "src_apid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "routes",
+        "airports"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dst_apid",
+      "weak": false
+    }
+  ]
+}

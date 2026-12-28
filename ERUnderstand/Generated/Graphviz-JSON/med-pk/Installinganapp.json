@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "userID",
+        "username",
+        "password"
+      ],
+      "primary_keys": [
+        "userID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "App": {
+      "attributes": [
+        "app_no",
+        "app_name",
+        "version",
+        "size"
+      ],
+      "primary_keys": [
+        "app_no"
+      ],
+      "weak": false
+    },
+    "Device": {
+      "attributes": [
+        "device_no",
+        "model",
+        "os"
+      ],
+      "primary_keys": [
+        "device_no"
+      ],
+      "weak": false,
+      "derived": [
+        "manufacturer"
+      ]
+    },
+    "OperatingSystem": {
+      "attributes": [
+        "os_name",
+        "version"
+      ],
+      "primary_keys": [
+        "os_name",
+        "version"
+      ],
+      "weak": false
+    },
+    "Installation": {
+      "attributes": [
+        "install_date",
+        "status",
+        "deviceID",
+        "appID"
+      ],
+      "primary_keys": [
+        "deviceID",
+        "appID"
+      ],
+      "composite": {
+        "location": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Device"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "App",
+        "OperatingSystem"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "compatible_with",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Device",
+        "OperatingSystem"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "runs_on",
+      "weak": false
+    },
+    {
+      "entities": [
+        "App",
+        "Device",
+        "Installation"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "installed_on",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Device",
+        "Installation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has_installations",
+      "weak": true
+    }
+  ]
+}

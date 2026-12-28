@@ -1,0 +1,71 @@
+{
+    "entities": {
+        "Transaction": {
+            "attributes": [
+                "ID",
+                "Date",
+                "Time",
+                "NumberOfShares",
+                "PricePerShare"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Account": {
+            "attributes": [
+                "Account#",
+                "Status",
+                "DateOpened"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Account#"
+            ]
+        },
+        "Stock": {
+            "attributes": [
+                "StockSymbol",
+                "CompanyName",
+                "PricePerShare"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "StockSymbol"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Trade",
+            "entities": [
+                "Account",
+                "Stock",
+                "Transaction"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many",
+                "1..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Position",
+            "entities": [
+                "Account",
+                "Stock"
+            ],
+            "attributes": [
+                "Amount"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,418 @@
+{
+  "entities": [
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "line_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "line_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "line_3",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "zip_postcode",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_province_county",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_address_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "attributes": [
+        {
+          "name": "course_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "course_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "course_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "attributes": [
+        {
+          "name": "department_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "department_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "department_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Degree_Programs",
+      "attributes": [
+        {
+          "name": "degree_program_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "department_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "degree_summary_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "degree_summary_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Sections",
+      "attributes": [
+        {
+          "name": "section_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "course_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "section_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "section_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Semesters",
+      "attributes": [
+        {
+          "name": "semester_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "semester_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "semester_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "current_address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "permanent_address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "middle_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "cell_mobile_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ssn",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_first_registered",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_left",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_student_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Student_Enrolment",
+      "attributes": [
+        {
+          "name": "student_enrolment_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "degree_program_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "semester_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Student_Enrolment_Courses",
+      "attributes": [
+        {
+          "name": "student_course_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "course_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "student_enrolment_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Transcripts",
+      "attributes": [
+        {
+          "name": "transcript_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "transcript_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Transcript_Contents",
+      "attributes": [
+        {
+          "name": "student_course_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "transcript_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Degree_Programs",
+      "source_key": "department_id",
+      "target_entity": "Departments",
+      "target_key": "department_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Sections",
+      "source_key": "course_id",
+      "target_entity": "Courses",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Students",
+      "source_key": "permanent_address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Students",
+      "source_key": "current_address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Enrolment",
+      "source_key": "student_id",
+      "target_entity": "Students",
+      "target_key": "student_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Enrolment",
+      "source_key": "semester_id",
+      "target_entity": "Semesters",
+      "target_key": "semester_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Enrolment",
+      "source_key": "degree_program_id",
+      "target_entity": "Degree_Programs",
+      "target_key": "degree_program_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Enrolment_Courses",
+      "source_key": "student_enrolment_id",
+      "target_entity": "Student_Enrolment",
+      "target_key": "student_enrolment_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Enrolment_Courses",
+      "source_key": "course_id",
+      "target_entity": "Courses",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Transcript_Contents",
+      "source_key": "transcript_id",
+      "target_entity": "Transcripts",
+      "target_key": "transcript_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Transcript_Contents",
+      "source_key": "student_course_id",
+      "target_entity": "Student_Enrolment_Courses",
+      "target_key": "student_course_id",
+      "type": "foreign_key"
+    }
+  ]
+}

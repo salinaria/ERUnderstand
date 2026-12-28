@@ -1,0 +1,187 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "join_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "derived": [
+                "account_age"
+            ],
+            "weak": false
+        },
+        "Website": {
+            "attributes": [
+                "website_id",
+                "domain_name",
+                "creation_date",
+                "description"
+            ],
+            "primary_keys": [
+                "website_id"
+            ],
+            "multivalued": [
+                "keywords"
+            ],
+            "weak": false
+        },
+        "Page": {
+            "attributes": [
+                "page_id",
+                "title",
+                "content",
+                "last_updated"
+            ],
+            "primary_keys": [
+                "page_id"
+            ],
+            "weak": true
+        },
+        "Template": {
+            "attributes": [
+                "template_id",
+                "template_name",
+                "html_code",
+                "css_code"
+            ],
+            "primary_keys": [
+                "template_id"
+            ],
+            "weak": false
+        },
+        "Image": {
+            "attributes": [
+                "image_id",
+                "file_name",
+                "file_size",
+                "upload_date"
+            ],
+            "primary_keys": [
+                "image_id"
+            ],
+            "composite": {
+                "resolution": [
+                    "width",
+                    "height"
+                ]
+            },
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "comment_text",
+                "comment_date"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        },
+        "Role": {
+            "attributes": [
+                "role_id",
+                "role_name",
+                "permissions"
+            ],
+            "primary_keys": [
+                "role_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Website"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Website",
+                "Page"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Page",
+                "Template"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Page",
+                "Image"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "displays",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Page",
+                "User",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "receives",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "User",
+                "Role"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "User"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "follows",
+            "weak": false
+        }
+    ]
+}

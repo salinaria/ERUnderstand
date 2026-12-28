@@ -1,0 +1,142 @@
+{
+  "entities": [
+    {
+      "name": "train",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "train_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "origin",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "destination",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "time",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "interval",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "station",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "network_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "services",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "local_authority",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "route",
+      "attributes": [
+        {
+          "name": "train_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "station_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "weekly_weather",
+      "attributes": [
+        {
+          "name": "station_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "day_of_week",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "high_temperature",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "low_temperature",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "precipitation",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "wind_speed_mph",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "route",
+      "source_key": "station_id",
+      "target_entity": "station",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "route",
+      "source_key": "train_id",
+      "target_entity": "train",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "weekly_weather",
+      "source_key": "station_id",
+      "target_entity": "station",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

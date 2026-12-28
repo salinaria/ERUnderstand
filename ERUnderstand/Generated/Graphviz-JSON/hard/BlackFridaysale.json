@@ -1,0 +1,232 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ],
+                "address": [
+                    "street_address",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "original_price",
+                "discount_percentage",
+                "quantity_in_stock"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "derived": [
+                "sale_price"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Store": {
+            "attributes": [
+                "store_id",
+                "store_name",
+                "location"
+            ],
+            "primary_keys": [
+                "store_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Shipping": {
+            "attributes": [
+                "shipping_id",
+                "shipping_date",
+                "shipping_address",
+                "shipping_method",
+                "estimated_delivery_date"
+            ],
+            "primary_keys": [
+                "shipping_id"
+            ],
+            "weak": true
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false,
+            "attributes": [
+                "quantity"
+            ]
+        },
+        {
+            "entities": [
+                "Product",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "processes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Order",
+                "Shipping"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Product",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "writes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Product",
+                "Store"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Order",
+                "Store"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "orders_from",
+            "weak": false
+        }
+    ]
+}

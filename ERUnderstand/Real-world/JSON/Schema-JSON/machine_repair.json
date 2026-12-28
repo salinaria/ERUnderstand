@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "repair": {
+      "attributes": [
+        "repair_ID",
+        "name",
+        "Launch_Date",
+        "Notes"
+      ],
+      "primary_keys": [
+        "repair_ID"
+      ],
+      "weak": false
+    },
+    "machine": {
+      "attributes": [
+        "Machine_ID",
+        "Making_Year",
+        "Class",
+        "Team",
+        "Machine_series",
+        "value_points",
+        "quality_rank"
+      ],
+      "primary_keys": [
+        "Machine_ID"
+      ],
+      "weak": false
+    },
+    "technician": {
+      "attributes": [
+        "technician_id",
+        "Name",
+        "Team",
+        "Starting_Year",
+        "Age"
+      ],
+      "primary_keys": [
+        "technician_id"
+      ],
+      "weak": false
+    },
+    "repair_assignment": {
+      "attributes": [
+        "technician_id",
+        "repair_ID",
+        "Machine_ID"
+      ],
+      "primary_keys": [
+        "technician_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "repair_assignment",
+        "machine"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Machine_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "repair_assignment",
+        "repair"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "repair_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "repair_assignment",
+        "technician"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "technician_id",
+      "weak": false
+    }
+  ]
+}

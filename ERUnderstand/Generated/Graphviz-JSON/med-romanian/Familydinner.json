@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "IDPersoană",
+                "Prenume",
+                "NumeFamilie",
+                "Vârstă",
+                "NumărTelefon"
+            ],
+            "primary_keys": [
+                "IDPersoană"
+            ],
+            "multivalued": [
+                "NumărTelefon"
+            ],
+            "derived": [
+                "Vârstă"
+            ],
+            "composite": {
+                "Nume": [
+                    "Prenume",
+                    "NumeFamilie"
+                ]
+            },
+            "weak": false
+        },
+        "Fel": {
+            "attributes": [
+                "IDFel",
+                "NumeFel",
+                "Rețetă",
+                "Calorii"
+            ],
+            "primary_keys": [
+                "IDFel"
+            ],
+            "weak": false
+        },
+        "Masă": {
+            "attributes": [
+                "IDMasă",
+                "CapacitateLocuri",
+                "Locație"
+            ],
+            "primary_keys": [
+                "IDMasă"
+            ],
+            "weak": false
+        },
+        "Invitat": {
+            "attributes": [
+                "IDInvitat",
+                "StareRSVP",
+                "RestricțiiDietetice"
+            ],
+            "primary_keys": [
+                "IDInvitat"
+            ],
+            "weak": true
+        },
+        "Băutură": {
+            "attributes": [
+                "IDBăutură",
+                "NumeBăutură",
+                "Alcoolic",
+                "Volum"
+            ],
+            "primary_keys": [
+                "IDBăutură"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Invitat"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Este",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Fel"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Mănâncă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Masă"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Se Așează La",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Băutură"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Bea",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fel",
+                "Băutură",
+                "Persoană"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Pregătește",
+            "weak": false
+        }
+    ]
+}

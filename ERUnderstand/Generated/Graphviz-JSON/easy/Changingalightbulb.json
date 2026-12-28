@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Lightbulb": {
+            "attributes": [
+                "bulb_id",
+                "wattage",
+                "type"
+            ],
+            "primary_keys": [
+                "bulb_id"
+            ],
+            "weak": false
+        },
+        "Ladder": {
+            "attributes": [
+                "ladder_id",
+                "height",
+                "material"
+            ],
+            "primary_keys": [
+                "ladder_id"
+            ],
+            "weak": false
+        },
+        "Socket": {
+            "attributes": [
+                "socket_id",
+                "voltage",
+                "location",
+                "bulb_id"
+            ],
+            "primary_keys": [
+                "socket_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Lightbulb"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "replaces",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Ladder"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lightbulb",
+                "Socket"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "fits_into",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Socket",
+                "Ladder",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "accessed_by",
+            "weak": false
+        }
+    ]
+}

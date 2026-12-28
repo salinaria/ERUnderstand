@@ -1,0 +1,75 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "StudentID",
+                "Phone",
+                "DOB"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Lname"
+                ],
+                "Address": [
+                    "No",
+                    "City",
+                    "Street"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "StudentID"
+            ]
+        },
+        "Exam": {
+            "attributes": [
+                "StudentID",
+                "Subject",
+                "Exam No."
+            ],
+            "weak": false,
+            "primary_keys": [
+                "StudentID"
+            ]
+        },
+        "Record Card": {
+            "attributes": [
+                "Record No.",
+                "Subject",
+                "Name",
+                "Score"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "sit for",
+            "entities": [
+                "Student",
+                "Exam"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "record",
+            "entities": [
+                "Exam",
+                "Record Card"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

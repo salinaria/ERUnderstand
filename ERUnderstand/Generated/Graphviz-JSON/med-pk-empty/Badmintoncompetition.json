@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "Player": {
+      "attributes": [
+        "playerNo",
+        "name",
+        "date_of_birth",
+        "ranking"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Match": {
+      "attributes": [
+        "match_no",
+        "match_date",
+        "start_time",
+        "end_time"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "duration"
+      ]
+    },
+    "Tournament": {
+      "attributes": [
+        "tournament_no",
+        "name",
+        "start_date",
+        "end_date",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Referee": {
+      "attributes": [
+        "refereeNo",
+        "name",
+        "certification_level"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Score": {
+      "attributes": [
+        "matchNo",
+        "playerID",
+        "set_number",
+        "points"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player",
+        "Match"
+      ],
+      "cardinality": [
+        "2",
+        "1"
+      ],
+      "name": "PlaysIn",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Tournament"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PartOf",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Referee"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Oversees",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Player",
+        "Score"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "HasScore",
+      "weak": false
+    }
+  ]
+}

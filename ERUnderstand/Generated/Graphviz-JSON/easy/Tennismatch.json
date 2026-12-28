@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "country"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Set": {
+            "attributes": [
+                "set_id",
+                "set_number",
+                "player1_score",
+                "player2_score"
+            ],
+            "primary_keys": [
+                "set_id"
+            ],
+            "weak": true
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Match"
+            ],
+            "cardinality": [
+                "2",
+                "N"
+            ],
+            "name": "PlaysIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Set"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ConsistsOf",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Match",
+                "Tournament"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "HeldIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Tournament",
+                "Match"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "Participates",
+            "weak": false,
+            "ternary": true
+        }
+    ]
+}

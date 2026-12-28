@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Doctor": {
+            "attributes": [
+                "id_doctor",
+                "nume",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_doctor"
+            ],
+            "weak": false
+        },
+        "Tratament": {
+            "attributes": [
+                "id_tratament",
+                "data_tratament",
+                "descriere",
+                "cost"
+            ],
+            "primary_keys": [
+                "id_tratament"
+            ],
+            "derived": [
+                "insurance_covered_amount"
+            ],
+            "weak": false
+        },
+        "Diagnostic": {
+            "attributes": [
+                "id_diagnostic",
+                "cod_diagnostic",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_diagnostic"
+            ],
+            "weak": false
+        },
+        "Medicament": {
+            "attributes": [
+                "id_medicament",
+                "nume",
+                "doza"
+            ],
+            "primary_keys": [
+                "id_medicament"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Tratament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Primeste",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Tratament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tratament",
+                "Diagnostic"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tratament",
+                "Medicament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Prescrie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Diagnostic",
+                "Doctor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Diagnostic",
+            "weak": true
+        }
+    ]
+}

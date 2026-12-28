@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "userNo",
+        "username",
+        "registration_date"
+      ],
+      "primary_keys": [
+        "userNo"
+      ],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Game": {
+      "attributes": [
+        "game#",
+        "game_name",
+        "genre"
+      ],
+      "primary_keys": [
+        "game#"
+      ],
+      "weak": false
+    },
+    "ChatRoom": {
+      "attributes": [
+        "room_no",
+        "room_name",
+        "creation_date",
+        "max_users"
+      ],
+      "primary_keys": [
+        "room_no"
+      ],
+      "derived": [
+        "current_users"
+      ],
+      "weak": false
+    },
+    "Message": {
+      "attributes": [
+        "messageNo",
+        "content",
+        "timestamp",
+        "user_id",
+        "room_id"
+      ],
+      "primary_keys": [
+        "messageNo"
+      ],
+      "weak": true
+    },
+    "Moderator": {
+      "attributes": [
+        "mod#",
+        "start_date",
+        "end_date"
+      ],
+      "primary_keys": [
+        "mod#"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Game"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "plays",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "ChatRoom"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Message",
+        "User",
+        "ChatRoom"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "sends_to",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Moderator",
+        "ChatRoom"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "manages",
+      "weak": false
+    },
+    {
+      "subclasses": [
+        "Moderator"
+      ],
+      "rel_name": "IsA",
+      "superclass": "User"
+    }
+  ]
+}

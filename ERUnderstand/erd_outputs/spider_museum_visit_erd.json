@@ -1,0 +1,95 @@
+{
+  "entities": [
+    {
+      "name": "museum",
+      "attributes": [
+        {
+          "name": "Museum_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_Staff",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Open_Year",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "visitor",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Level_of_membership",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "visit",
+      "attributes": [
+        {
+          "name": "Museum_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "visitor_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_Ticket",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Total_spent",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "visit",
+      "source_key": "visitor_ID",
+      "target_entity": "visitor",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "visit",
+      "source_key": "Museum_ID",
+      "target_entity": "museum",
+      "target_key": "Museum_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

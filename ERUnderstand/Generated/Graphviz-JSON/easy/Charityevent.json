@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Donor": {
+            "attributes": [
+                "donor_id",
+                "name",
+                "contact_info"
+            ],
+            "primary_keys": [
+                "donor_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "estimated_value"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Auction": {
+            "attributes": [
+                "auction_id",
+                "start_time",
+                "end_time",
+                "event_id"
+            ],
+            "primary_keys": [
+                "auction_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Donor",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sponsors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Auction"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "hosts",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Auction",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donor",
+                "Item",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "donates",
+            "weak": false
+        }
+    ]
+}

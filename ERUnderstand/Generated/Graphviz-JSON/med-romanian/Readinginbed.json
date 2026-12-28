@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "ora_de_dormit"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "gen_preferat"
+            ],
+            "weak": false
+        },
+        "Carte": {
+            "attributes": [
+                "id_carte",
+                "titlu",
+                "autor",
+                "an_publicare"
+            ],
+            "primary_keys": [
+                "id_carte"
+            ],
+            "weak": false
+        },
+        "SesiuneDeCitire": {
+            "attributes": [
+                "id_sesiune",
+                "ora_incepere",
+                "ora_sfarsit",
+                "data",
+                "pagini_citite"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": true
+        },
+        "Locație": {
+            "attributes": [
+                "id_locatie",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_locatie"
+            ],
+            "weak": false
+        },
+        "SemnDeCarte": {
+            "attributes": [
+                "id_semn_de_carte",
+                "numar_pagina",
+                "note"
+            ],
+            "primary_keys": [
+                "id_semn_de_carte"
+            ],
+            "composite": {
+                "position": [
+                    "x",
+                    "y"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Carte"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "citește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "SesiuneDeCitire"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "SesiuneDeCitire",
+                "Carte"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "este_despre",
+            "weak": true
+        },
+        {
+            "entities": [
+                "SesiuneDeCitire",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are_loc_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Carte",
+                "SemnDeCarte"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": true
+        }
+    ]
+}

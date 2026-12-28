@@ -1,0 +1,1013 @@
+{
+  "entities": [
+    {
+      "name": "customer",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "store_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "address_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "activebool",
+          "type": "boolean",
+          "primary_key": false
+        },
+        {
+          "name": "create_date",
+          "type": "date",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        },
+        {
+          "name": "active",
+          "type": "integer",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "actor",
+      "attributes": [
+        {
+          "name": "actor_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "attributes": [
+        {
+          "name": "category_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "film",
+      "attributes": [
+        {
+          "name": "film_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "release_year",
+          "type": "public.year",
+          "primary_key": false
+        },
+        {
+          "name": "language_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "original_language_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_duration",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "rental_rate",
+          "type": "numeric(4",
+          "primary_key": false
+        },
+        {
+          "name": "length",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "replacement_cost",
+          "type": "numeric(5",
+          "primary_key": false
+        },
+        {
+          "name": "rating",
+          "type": "public.mpaa_rating",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        },
+        {
+          "name": "special_features",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "fulltext",
+          "type": "tsvector",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "film_actor",
+      "attributes": [
+        {
+          "name": "actor_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "film_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "film_category",
+      "attributes": [
+        {
+          "name": "film_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "category_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "address",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "address2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "district",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "postal_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "city",
+      "attributes": [
+        {
+          "name": "city_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "attributes": [
+        {
+          "name": "country_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "attributes": [
+        {
+          "name": "inventory_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "film_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "store_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "language",
+      "attributes": [
+        {
+          "name": "language_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "character(20)",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "payment",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "numeric(5",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "timestamp with time zone",
+          "primary_key": true
+        }
+      ]
+    },
+    {
+      "name": "payment_p2022_01",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "numeric(5",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "payment_p2022_02",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "numeric(5",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "payment_p2022_03",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "numeric(5",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "payment_p2022_04",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "numeric(5",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "payment_p2022_05",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "numeric(5",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "payment_p2022_06",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "numeric(5",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "payment_p2022_07",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "numeric(5",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "rental",
+      "attributes": [
+        {
+          "name": "rental_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "rental_date",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        },
+        {
+          "name": "inventory_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "return_date",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "address_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "store_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "primary_key": false
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "password",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        },
+        {
+          "name": "picture",
+          "type": "bytea",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "attributes": [
+        {
+          "name": "store_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "manager_staff_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "address_id",
+          "type": "integer",
+          "primary_key": false
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp with time zone",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "address",
+      "source_key": "city_id",
+      "target_entity": "city",
+      "target_key": "city_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "city",
+      "source_key": "country_id",
+      "target_entity": "country",
+      "target_key": "country_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "customer",
+      "source_key": "address_id",
+      "target_entity": "address",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "customer",
+      "source_key": "store_id",
+      "target_entity": "store",
+      "target_key": "store_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film_actor",
+      "source_key": "actor_id",
+      "target_entity": "actor",
+      "target_key": "actor_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film_actor",
+      "source_key": "film_id",
+      "target_entity": "film",
+      "target_key": "film_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film_category",
+      "source_key": "category_id",
+      "target_entity": "category",
+      "target_key": "category_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film_category",
+      "source_key": "film_id",
+      "target_entity": "film",
+      "target_key": "film_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film",
+      "source_key": "language_id",
+      "target_entity": "language",
+      "target_key": "language_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film",
+      "source_key": "original_language_id",
+      "target_entity": "language",
+      "target_key": "language_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "inventory",
+      "source_key": "film_id",
+      "target_entity": "film",
+      "target_key": "film_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "inventory",
+      "source_key": "store_id",
+      "target_entity": "store",
+      "target_key": "store_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_01",
+      "source_key": "customer_id",
+      "target_entity": "customer",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_01",
+      "source_key": "rental_id",
+      "target_entity": "rental",
+      "target_key": "rental_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_01",
+      "source_key": "staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_02",
+      "source_key": "customer_id",
+      "target_entity": "customer",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_02",
+      "source_key": "rental_id",
+      "target_entity": "rental",
+      "target_key": "rental_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_02",
+      "source_key": "staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_03",
+      "source_key": "customer_id",
+      "target_entity": "customer",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_03",
+      "source_key": "rental_id",
+      "target_entity": "rental",
+      "target_key": "rental_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_03",
+      "source_key": "staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_04",
+      "source_key": "customer_id",
+      "target_entity": "customer",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_04",
+      "source_key": "rental_id",
+      "target_entity": "rental",
+      "target_key": "rental_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_04",
+      "source_key": "staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_05",
+      "source_key": "customer_id",
+      "target_entity": "customer",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_05",
+      "source_key": "rental_id",
+      "target_entity": "rental",
+      "target_key": "rental_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_05",
+      "source_key": "staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_06",
+      "source_key": "customer_id",
+      "target_entity": "customer",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_06",
+      "source_key": "rental_id",
+      "target_entity": "rental",
+      "target_key": "rental_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "payment_p2022_06",
+      "source_key": "staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "rental",
+      "source_key": "customer_id",
+      "target_entity": "customer",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "rental",
+      "source_key": "inventory_id",
+      "target_entity": "inventory",
+      "target_key": "inventory_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "rental",
+      "source_key": "staff_id",
+      "target_entity": "staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "staff",
+      "source_key": "address_id",
+      "target_entity": "address",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "staff",
+      "source_key": "store_id",
+      "target_entity": "store",
+      "target_key": "store_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "store",
+      "source_key": "address_id",
+      "target_entity": "address",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    }
+  ]
+}

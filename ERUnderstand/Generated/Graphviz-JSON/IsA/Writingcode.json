@@ -1,0 +1,165 @@
+{
+    "entities": {
+        "Software": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Application": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Library": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Program": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Script": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Module": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Framework": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GUIApplication": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CommandLineApplication": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "WebFramework": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MobileFramework": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DataStructure": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Algorithm": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SortingAlgorithm": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SearchingAlgorithm": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LinkedList": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Array": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Stack": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Queue": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Tree": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Application",
+                "Library",
+                "Program"
+            ],
+            "rel_name": "IsA-Software",
+            "superclass": "Software"
+        },
+        {
+            "subclasses": [
+                "Script",
+                "Module"
+            ],
+            "rel_name": "IsA-Program",
+            "superclass": "Program"
+        },
+        {
+            "subclasses": [
+                "Framework"
+            ],
+            "rel_name": "IsA-Library",
+            "superclass": "Library"
+        },
+        {
+            "subclasses": [
+                "GUIApplication",
+                "CommandLineApplication"
+            ],
+            "rel_name": "IsA-Application",
+            "superclass": "Application"
+        },
+        {
+            "subclasses": [
+                "WebFramework",
+                "MobileFramework"
+            ],
+            "rel_name": "IsA-Framework",
+            "superclass": "Framework"
+        },
+        {
+            "subclasses": [
+                "SortingAlgorithm",
+                "SearchingAlgorithm"
+            ],
+            "rel_name": "IsA-Algorithm",
+            "superclass": "Algorithm"
+        },
+        {
+            "subclasses": [
+                "LinkedList",
+                "Array",
+                "Stack",
+                "Queue",
+                "Tree"
+            ],
+            "rel_name": "IsA-DataStructure",
+            "superclass": "DataStructure"
+        }
+    ]
+}

@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Services": {
+      "attributes": [
+        "Service_ID",
+        "Service_Type_Code"
+      ],
+      "primary_keys": [
+        "Service_ID"
+      ],
+      "weak": false
+    },
+    "Participants": {
+      "attributes": [
+        "Participant_ID",
+        "Participant_Type_Code",
+        "Participant_Details"
+      ],
+      "primary_keys": [
+        "Participant_ID"
+      ],
+      "weak": false
+    },
+    "Events": {
+      "attributes": [
+        "Event_ID",
+        "Service_ID",
+        "Event_Details"
+      ],
+      "primary_keys": [
+        "Event_ID"
+      ],
+      "weak": false
+    },
+    "Participants_in_Events": {
+      "attributes": [
+        "Event_ID",
+        "Participant_ID"
+      ],
+      "primary_keys": [
+        "Event_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Events",
+        "Services"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Service_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participants_in_Events",
+        "Events"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Event_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participants_in_Events",
+        "Participants"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Participant_ID",
+      "weak": false
+    }
+  ]
+}

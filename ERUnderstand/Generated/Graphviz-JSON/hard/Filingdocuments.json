@@ -1,0 +1,178 @@
+{
+    "entities": {
+        "Document": {
+            "attributes": [
+                "document_id",
+                "title",
+                "creation_date",
+                "last_modified"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "derived": [
+                "version"
+            ],
+            "weak": false
+        },
+        "Folder": {
+            "attributes": [
+                "folder_id",
+                "name",
+                "path"
+            ],
+            "primary_keys": [
+                "folder_id"
+            ],
+            "weak": false
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "email"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "FileType": {
+            "attributes": [
+                "type_id",
+                "extension",
+                "description"
+            ],
+            "primary_keys": [
+                "type_id"
+            ],
+            "weak": false
+        },
+        "Tag": {
+            "attributes": [
+                "tag_id",
+                "tag_name"
+            ],
+            "primary_keys": [
+                "tag_id"
+            ],
+            "weak": false
+        },
+        "SecurityLevel": {
+            "attributes": [
+                "level_id",
+                "level_name",
+                "description"
+            ],
+            "primary_keys": [
+                "level_id"
+            ],
+            "weak": false
+        },
+        "AccessLog": {
+            "attributes": [
+                "log_id",
+                "access_time",
+                "user_id",
+                "document_id",
+                "access_type"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Document",
+                "Folder"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "User"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "authored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "FileType"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has_type",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "Tag"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "tagged_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "SecurityLevel"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has_security",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AccessLog",
+                "User",
+                "Document"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "records_access",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Folder",
+                "User"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "owned_by",
+            "weak": false
+        }
+    ]
+}

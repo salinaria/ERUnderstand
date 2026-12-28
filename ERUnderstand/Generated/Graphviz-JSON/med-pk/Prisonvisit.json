@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "Prisoner": {
+      "attributes": [
+        "prisoner#",
+        "name",
+        "date_of_birth",
+        "crime"
+      ],
+      "primary_keys": [
+        "prisoner#"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Visitor": {
+      "attributes": [
+        "visitor#",
+        "name",
+        "relationship_to_prisoner",
+        "address"
+      ],
+      "primary_keys": [
+        "visitor#"
+      ],
+      "weak": false,
+      "multivalued": [
+        "phone_number"
+      ]
+    },
+    "Visit": {
+      "attributes": [
+        "visitNo",
+        "date",
+        "time",
+        "duration"
+      ],
+      "primary_keys": [
+        "visitNo"
+      ],
+      "weak": true
+    },
+    "Guard": {
+      "attributes": [
+        "guardID",
+        "name",
+        "rank"
+      ],
+      "primary_keys": [
+        "guardID"
+      ],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location_no",
+        "name",
+        "capacity"
+      ],
+      "primary_keys": [
+        "location_no"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Visitor",
+        "Visit"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Schedules",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prisoner",
+        "Visit"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Receives",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prisoner",
+        "Visitor",
+        "Visit"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "ParticipatesIn",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Guard",
+        "Visit",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "Supervises",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Visit",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "OccursAt",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "PersonID",
+        "FirstName",
+        "LastName",
+        "Age",
+        "PhoneNumber"
+      ],
+      "primary_keys": [
+        "PersonID"
+      ],
+      "multivalued": [
+        "PhoneNumber"
+      ],
+      "derived": [
+        "Age"
+      ],
+      "composite": {
+        "Name": [
+          "FirstName",
+          "LastName"
+        ]
+      },
+      "weak": false
+    },
+    "Dish": {
+      "attributes": [
+        "DishID",
+        "DishName",
+        "Recipe",
+        "Calories"
+      ],
+      "primary_keys": [
+        "DishID"
+      ],
+      "weak": false
+    },
+    "Table": {
+      "attributes": [
+        "TableID",
+        "SeatingCapacity",
+        "Location"
+      ],
+      "primary_keys": [
+        "TableID"
+      ],
+      "weak": false
+    },
+    "Guest": {
+      "attributes": [
+        "GuestID",
+        "RSVPStatus",
+        "DietaryRestrictions"
+      ],
+      "primary_keys": [
+        "GuestID"
+      ],
+      "weak": true
+    },
+    "Drink": {
+      "attributes": [
+        "DrinkID",
+        "DrinkName",
+        "Alcoholic",
+        "Volume"
+      ],
+      "primary_keys": [
+        "DrinkID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "Guest"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Is",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Person",
+        "Dish"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Eats",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Table"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Sits At",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Drink"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Drinks",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dish",
+        "Drink",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "Prepares",
+      "weak": false
+    }
+  ]
+}

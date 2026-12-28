@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "nume",
+                "dată",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locație",
+                "oraș",
+                "țară"
+            ],
+            "primary_keys": [
+                "id_locație"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Eră": {
+            "attributes": [
+                "id_era",
+                "nume",
+                "dată_început",
+                "dată_sfârșit"
+            ],
+            "primary_keys": [
+                "id_era"
+            ],
+            "weak": false
+        },
+        "Figură": {
+            "attributes": [
+                "id_figur",
+                "nume",
+                "dată_naștere",
+                "dată_deces"
+            ],
+            "primary_keys": [
+                "id_figur"
+            ],
+            "multivalued": [
+                "ocupație"
+            ],
+            "weak": false
+        },
+        "Prezentare": {
+            "attributes": [
+                "id_prezentare",
+                "titlu",
+                "dată_prezentată"
+            ],
+            "primary_keys": [
+                "id_prezentare"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Eveniment",
+                "Locație"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "are_loc_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Eveniment",
+                "Eră"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "aparține_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Figură",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "a_participat_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prezentare",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "acoperă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prezentare",
+                "Figură",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "prezintă",
+            "weak": false
+        }
+    ]
+}

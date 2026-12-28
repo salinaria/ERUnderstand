@@ -1,0 +1,210 @@
+{
+    "entities": {
+        "Defendant": {
+            "attributes": [
+                "defendant_id",
+                "name",
+                "address",
+                "DOB"
+            ],
+            "primary_keys": [
+                "defendant_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Charge": {
+            "attributes": [
+                "charge_id",
+                "description",
+                "severity",
+                "statute"
+            ],
+            "primary_keys": [
+                "charge_id"
+            ],
+            "weak": false
+        },
+        "BailHearing": {
+            "attributes": [
+                "hearing_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "weak": false
+        },
+        "BailConditions": {
+            "attributes": [
+                "condition_id",
+                "description"
+            ],
+            "primary_keys": [
+                "condition_id"
+            ],
+            "weak": false
+        },
+        "CourtOfficial": {
+            "attributes": [
+                "official_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "official_id"
+            ],
+            "weak": false
+        },
+        "Bond": {
+            "attributes": [
+                "bond_id",
+                "amount",
+                "type",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "bond_id"
+            ],
+            "weak": true
+        },
+        "Surety": {
+            "attributes": [
+                "surety_id",
+                "name",
+                "relationship_to_defendant",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "surety_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Appeal": {
+            "attributes": [
+                "appeal_id",
+                "date_filed",
+                "grounds"
+            ],
+            "primary_keys": [
+                "appeal_id"
+            ],
+            "derived": [
+                "appeal_outcome"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Defendant",
+                "Charge"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Faces",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defendant",
+                "BailHearing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BailHearing",
+                "BailConditions"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Imposes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BailHearing",
+                "CourtOfficial"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "PresidedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Bond",
+                "Surety"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "SecuredBy",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Appeal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Files",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BailHearing",
+                "Charge"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "RelatesTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Appeal"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Initiates",
+            "weak": false
+        }
+    ]
+}

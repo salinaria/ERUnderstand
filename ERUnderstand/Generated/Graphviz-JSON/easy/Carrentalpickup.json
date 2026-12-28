@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number",
+                "driver_license"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Rental_Agreement": {
+            "attributes": [
+                "agreement_id",
+                "pickup_date",
+                "return_date",
+                "total_cost"
+            ],
+            "primary_keys": [
+                "agreement_id"
+            ],
+            "weak": false
+        },
+        "Vehicle": {
+            "attributes": [
+                "vehicle_id",
+                "make",
+                "model",
+                "year",
+                "license_plate"
+            ],
+            "primary_keys": [
+                "vehicle_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "address",
+                "city",
+                "state",
+                "zip_code"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Rental_Agreement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Rents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rental_Agreement",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vehicle",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Located_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rental_Agreement",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Pick_up_at",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Report": {
+      "attributes": [
+        "report#",
+        "title",
+        "date_created"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Section": {
+      "attributes": [
+        "section#",
+        "title",
+        "word_count"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Author": {
+      "attributes": [
+        "authorNo",
+        "name",
+        "email"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Topic": {
+      "attributes": [
+        "topic#",
+        "topic_name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Reviewer": {
+      "attributes": [
+        "reviewer_no",
+        "name",
+        "expertise"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Report",
+        "Section"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Report",
+        "Author"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "written_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Report",
+        "Topic"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "covers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Report",
+        "Reviewer"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "reviewed_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Report",
+        "Reviewer",
+        "Author"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "feedback",
+      "weak": false
+    }
+  ]
+}

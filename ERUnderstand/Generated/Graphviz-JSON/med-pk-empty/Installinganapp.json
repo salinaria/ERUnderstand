@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "userNo",
+        "username",
+        "password"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "App": {
+      "attributes": [
+        "appID",
+        "app_name",
+        "version",
+        "size"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Device": {
+      "attributes": [
+        "deviceID",
+        "model",
+        "os"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "manufacturer"
+      ]
+    },
+    "OperatingSystem": {
+      "attributes": [
+        "os_name",
+        "version"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Installation": {
+      "attributes": [
+        "install_date",
+        "status",
+        "deviceID",
+        "app_no"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "location": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Device"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "App",
+        "OperatingSystem"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "compatible_with",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Device",
+        "OperatingSystem"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "runs_on",
+      "weak": false
+    },
+    {
+      "entities": [
+        "App",
+        "Device",
+        "Installation"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "installed_on",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Device",
+        "Installation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has_installations",
+      "weak": true
+    }
+  ]
+}

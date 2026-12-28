@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Deceased": {
+            "attributes": [
+                "deceased_id",
+                "name",
+                "date_of_birth",
+                "date_of_death"
+            ],
+            "primary_keys": [
+                "deceased_id"
+            ],
+            "weak": false
+        },
+        "Attendee": {
+            "attributes": [
+                "attendee_id",
+                "name",
+                "relationship_to_deceased"
+            ],
+            "primary_keys": [
+                "attendee_id"
+            ],
+            "weak": false
+        },
+        "Service": {
+            "attributes": [
+                "service_id",
+                "date_time",
+                "location",
+                "type"
+            ],
+            "primary_keys": [
+                "service_id"
+            ],
+            "weak": false
+        },
+        "Obituary": {
+            "attributes": [
+                "obituary_id",
+                "text",
+                "date_published",
+                "deceased_id"
+            ],
+            "primary_keys": [
+                "obituary_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Deceased",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "held_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attendee",
+                "Service"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Deceased",
+                "Obituary"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "written_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Deceased",
+                "Service",
+                "Attendee"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "honors",
+            "weak": false
+        }
+    ]
+}

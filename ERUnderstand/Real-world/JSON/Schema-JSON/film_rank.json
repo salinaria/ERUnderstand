@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "film": {
+      "attributes": [
+        "Film_ID",
+        "Title",
+        "Studio",
+        "Director",
+        "Gross_in_dollar"
+      ],
+      "primary_keys": [
+        "Film_ID"
+      ],
+      "weak": false
+    },
+    "market": {
+      "attributes": [
+        "Market_ID",
+        "Country",
+        "Number_cities"
+      ],
+      "primary_keys": [
+        "Market_ID"
+      ],
+      "weak": false
+    },
+    "film_market_estimation": {
+      "attributes": [
+        "Estimation_ID",
+        "Low_Estimate",
+        "High_Estimate",
+        "Film_ID",
+        "Type",
+        "Market_ID",
+        "Year"
+      ],
+      "primary_keys": [
+        "Estimation_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "film_market_estimation",
+        "market"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Market_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "film_market_estimation",
+        "film"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Film_ID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "username",
+                "skill_level"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "multivalued": [
+                "friends"
+            ],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "title",
+                "genre",
+                "max_players"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "VR_Headset": {
+            "attributes": [
+                "headset_id",
+                "model",
+                "manufacturer",
+                "tracking_type"
+            ],
+            "primary_keys": [
+                "headset_id"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "start_time",
+                "end_time",
+                "score"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": true
+        },
+        "Review": {
+            "attributes": [
+                "player_id",
+                "game_id",
+                "date",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "player_id",
+                "game_id",
+                "date"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Game",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Plays",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Player",
+                "VR_Headset"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "VR_Headset"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Supports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Belongs_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Player",
+                "Game",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Creates",
+            "weak": false
+        }
+    ]
+}

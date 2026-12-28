@@ -1,0 +1,124 @@
+{
+    "entities": {
+        "Holiday": {
+            "attributes": [
+                "holiday_id",
+                "holiday_name",
+                "date"
+            ],
+            "primary_keys": [
+                "holiday_id"
+            ],
+            "weak": false
+        },
+        "Decoration": {
+            "attributes": [
+                "decoration_id",
+                "decoration_type",
+                "color",
+                "quantity"
+            ],
+            "primary_keys": [
+                "decoration_id"
+            ],
+            "composite": {
+                "size": [
+                    "height",
+                    "width",
+                    "depth"
+                ]
+            },
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "location_name",
+                "room"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Decorating_Task": {
+            "attributes": [
+                "task_id",
+                "description",
+                "status"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "derived": [
+                "deadline"
+            ],
+            "weak": true
+        },
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Decoration",
+                "Holiday"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "associated_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Decoration",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "placed_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Location",
+                "Decorating_Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Holiday",
+                "Person",
+                "Decorating_Task"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "prepared_by",
+            "weak": false
+        }
+    ]
+}

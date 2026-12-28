@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Interpret": {
+            "attributes": [
+                "id_interpret",
+                "nume",
+                "gen"
+            ],
+            "primary_keys": [
+                "id_interpret"
+            ],
+            "multivalued": [
+                "site_web"
+            ],
+            "weak": false
+        },
+        "Locatie": {
+            "attributes": [
+                "id_locatie",
+                "nume",
+                "oras",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_locatie"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Concert": {
+            "attributes": [
+                "id_concert",
+                "data",
+                "ora_incepere"
+            ],
+            "primary_keys": [
+                "id_concert"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": false
+        },
+        "Bilet": {
+            "attributes": [
+                "id_bilet",
+                "pret",
+                "numar_scaun",
+                "id_concert"
+            ],
+            "primary_keys": [
+                "id_bilet"
+            ],
+            "weak": true
+        },
+        "Sponsor": {
+            "attributes": [
+                "id_sponsor",
+                "nume",
+                "suma_contributie"
+            ],
+            "primary_keys": [
+                "id_sponsor"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Interpret",
+                "Concert"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "interpreteaza_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Concert",
+                "Locatie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "tinut_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bilet",
+                "Concert"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "vandut_pentru",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Concert",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sponsorizat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interpret",
+                "Concert",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "participa",
+            "weak": true
+        }
+    ]
+}

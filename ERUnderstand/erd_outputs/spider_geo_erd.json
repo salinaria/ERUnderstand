@@ -1,0 +1,228 @@
+{
+  "entities": [
+    {
+      "name": "state",
+      "attributes": [
+        {
+          "name": "state_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "population",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "country_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "capital",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "city",
+      "attributes": [
+        {
+          "name": "city_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "population",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "country_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "border_info",
+      "attributes": [
+        {
+          "name": "state_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "border",
+          "type": "text",
+          "primary_key": true
+        }
+      ]
+    },
+    {
+      "name": "highlow",
+      "attributes": [
+        {
+          "name": "state_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "highest_elevation",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "lowest_point",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "highest_point",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "lowest_elevation",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "lake",
+      "attributes": [
+        {
+          "name": "lake_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "country_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "mountain",
+      "attributes": [
+        {
+          "name": "mountain_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "mountain_altitude",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "country_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "river",
+      "attributes": [
+        {
+          "name": "river_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "country_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "traverse",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "city",
+      "source_key": "state_name",
+      "target_entity": "state",
+      "target_key": "state_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "border_info",
+      "source_key": "border",
+      "target_entity": "state",
+      "target_key": "state_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "border_info",
+      "source_key": "state_name",
+      "target_entity": "state",
+      "target_key": "state_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "highlow",
+      "source_key": "state_name",
+      "target_entity": "state",
+      "target_key": "state_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "mountain",
+      "source_key": "state_name",
+      "target_entity": "state",
+      "target_key": "state_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "river",
+      "source_key": "traverse",
+      "target_entity": "state",
+      "target_key": "state_name",
+      "type": "foreign_key"
+    }
+  ]
+}

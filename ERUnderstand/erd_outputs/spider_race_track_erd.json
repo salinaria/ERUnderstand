@@ -1,0 +1,73 @@
+{
+  "entities": [
+    {
+      "name": "race",
+      "attributes": [
+        {
+          "name": "Race_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Class",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Track_ID",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "track",
+      "attributes": [
+        {
+          "name": "Track_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Seating",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Year_Opened",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "race",
+      "source_key": "Track_ID",
+      "target_entity": "track",
+      "target_key": "Track_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

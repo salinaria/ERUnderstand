@@ -1,0 +1,188 @@
+{
+    "entities": {
+        "Call Center": {
+            "attributes": [
+                "Logo",
+                "Name",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Customer": {
+            "attributes": [
+                "Cust ID",
+                "Name",
+                "Address",
+                "City",
+                "State",
+                "Zip Code"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Department": {
+            "attributes": [
+                "Dept ID",
+                "Dept Name",
+                "No. of Emp"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Employee": {
+            "attributes": [
+                "Emp ID",
+                "Name",
+                "Address",
+                "City",
+                "State",
+                "Zip Code",
+                "Dept ID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Problem": {
+            "attributes": [
+                "Problem ID",
+                "Problem Type",
+                "Problem Desc",
+                "Specialist ID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Call": {
+            "attributes": [
+                "Call ID",
+                "Cust ID",
+                "Phone No",
+                "Problem ID",
+                "Operator ID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Call Log": {
+            "attributes": [
+                "Call Log ID",
+                "Call ID",
+                "Date",
+                "Time",
+                "Duration"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Solution Desk": {
+            "attributes": [
+                "Specialist ID",
+                "Solution ID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "User": {
+            "attributes": [
+                "User ID",
+                "User Name",
+                "Password"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Has",
+            "entities": [
+                "Call Center",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Customer",
+                "Problem"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Make",
+            "entities": [
+                "Customer",
+                "Call"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Department",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Receive",
+            "entities": [
+                "Employee",
+                "Call"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Send",
+            "entities": [
+                "Problem",
+                "Solution Desk"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Call",
+                "Call Log"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Call Center",
+                "Solution Desk"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Log In",
+            "entities": [
+                "User",
+                "Call Center"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

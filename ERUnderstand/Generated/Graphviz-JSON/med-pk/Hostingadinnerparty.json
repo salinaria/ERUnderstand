@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Guest": {
+      "attributes": [
+        "guest#",
+        "name",
+        "rsvp_status"
+      ],
+      "primary_keys": [
+        "guest#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Dish": {
+      "attributes": [
+        "dish_no",
+        "name",
+        "cuisine"
+      ],
+      "primary_keys": [
+        "dish_no"
+      ],
+      "weak": false
+    },
+    "Ingredient": {
+      "attributes": [
+        "ingredientNo",
+        "name",
+        "is_allergen"
+      ],
+      "primary_keys": [
+        "ingredientNo"
+      ],
+      "weak": false
+    },
+    "Host": {
+      "attributes": [
+        "host_no",
+        "name",
+        "email"
+      ],
+      "primary_keys": [
+        "host_no"
+      ],
+      "weak": true,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip"
+        ]
+      }
+    },
+    "DinnerParty": {
+      "attributes": [
+        "partyID",
+        "date",
+        "theme",
+        "total_cost"
+      ],
+      "primary_keys": [
+        "partyID"
+      ],
+      "derived": [
+        "total_cost"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Guest",
+        "DinnerParty"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "DinnerParty",
+        "Dish"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "features",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dish",
+        "Ingredient"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "requires",
+      "weak": false
+    },
+    {
+      "entities": [
+        "DinnerParty",
+        "Host"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "organized_by",
+      "weak": true
+    }
+  ]
+}

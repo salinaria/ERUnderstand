@@ -1,0 +1,98 @@
+{
+    "entities": {
+        "Farmer": {
+            "attributes": [
+                "farmer_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "farmer_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Stand": {
+            "attributes": [
+                "stand_id",
+                "location",
+                "size"
+            ],
+            "primary_keys": [
+                "stand_id"
+            ],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Farmer",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "produces",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Farmer",
+                "Stand"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stand",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Product"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "buys",
+            "weak": false
+        }
+    ]
+}

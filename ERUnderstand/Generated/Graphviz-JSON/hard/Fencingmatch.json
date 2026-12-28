@@ -1,0 +1,201 @@
+{
+    "entities": {
+        "Fencer": {
+            "attributes": [
+                "fencer_id",
+                "name",
+                "rating"
+            ],
+            "primary_keys": [
+                "fencer_id"
+            ],
+            "weak": false
+        },
+        "Weapon": {
+            "attributes": [
+                "weapon_id",
+                "type",
+                "hand"
+            ],
+            "primary_keys": [
+                "weapon_id"
+            ],
+            "weak": false
+        },
+        "Bout": {
+            "attributes": [
+                "bout_id",
+                "bout_number",
+                "touch_limit"
+            ],
+            "primary_keys": [
+                "bout_id"
+            ],
+            "weak": false
+        },
+        "Touch": {
+            "attributes": [
+                "touch_id",
+                "timestamp",
+                "valid"
+            ],
+            "primary_keys": [
+                "touch_id"
+            ],
+            "weak": true
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "name",
+                "location",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "name",
+                "certification_level"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "name",
+                "division"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "multivalued": [
+                "member_ids"
+            ],
+            "weak": false
+        },
+        "Venue": {
+            "attributes": [
+                "venue_id",
+                "address",
+                "num_strips"
+            ],
+            "primary_keys": [
+                "venue_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Fencer",
+                "Weapon"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fencer",
+                "Bout"
+            ],
+            "cardinality": [
+                "2",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bout",
+                "Touch"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Fencer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Referee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bout",
+                "Referee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_officiated_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Fencer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Venue"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "takes_place_at",
+            "weak": false
+        }
+    ]
+}

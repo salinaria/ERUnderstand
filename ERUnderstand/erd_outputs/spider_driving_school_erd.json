@@ -1,0 +1,278 @@
+{
+  "entities": [
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "line_1_number_building",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "zip_postcode",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_province_county",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "staff_address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "nickname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "middle_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_birth",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_joined_staff",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_left_staff",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Vehicles",
+      "attributes": [
+        {
+          "name": "vehicle_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "vehicle_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "customer_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_became_customer",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_birth",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "amount_outstanding",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "phone_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "cell_mobile_phone_number",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Payments",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "datetime_payment",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "payment_method_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "amount_payment",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Lessons",
+      "attributes": [
+        {
+          "name": "lesson_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "lesson_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "vehicle_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "lesson_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "lesson_time",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Staff",
+      "source_key": "staff_address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customers",
+      "source_key": "customer_address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Payments",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Lessons",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Lessons",
+      "source_key": "staff_id",
+      "target_entity": "Staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Lessons",
+      "source_key": "vehicle_id",
+      "target_entity": "Vehicles",
+      "target_key": "vehicle_id",
+      "type": "foreign_key"
+    }
+  ]
+}

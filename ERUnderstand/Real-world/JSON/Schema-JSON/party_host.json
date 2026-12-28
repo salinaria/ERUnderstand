@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "party": {
+      "attributes": [
+        "Party_ID",
+        "Party_Theme",
+        "Location",
+        "First_year",
+        "Last_year",
+        "Number_of_hosts"
+      ],
+      "primary_keys": [
+        "Party_ID"
+      ],
+      "weak": false
+    },
+    "host": {
+      "attributes": [
+        "Host_ID",
+        "Name",
+        "Nationality",
+        "Age"
+      ],
+      "primary_keys": [
+        "Host_ID"
+      ],
+      "weak": false
+    },
+    "party_host": {
+      "attributes": [
+        "Party_ID",
+        "Host_ID",
+        "Is_Main_in_Charge"
+      ],
+      "primary_keys": [
+        "Party_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "party_host",
+        "party"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Party_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "party_host",
+        "host"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Host_ID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Room": {
+            "attributes": [
+                "room_number",
+                "room_type",
+                "capacity",
+                "rate"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "derived": [
+                "available"
+            ],
+            "weak": false
+        },
+        "Reservation": {
+            "attributes": [
+                "reservation_id",
+                "check_in_date",
+                "check_out_date",
+                "number_of_guests",
+                "room_number"
+            ],
+            "primary_keys": [
+                "reservation_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount",
+                "reservation_id"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Staff": {
+            "attributes": [
+                "staff_id",
+                "name",
+                "position"
+            ],
+            "primary_keys": [
+                "staff_id"
+            ],
+            "weak": false
+        },
+        "Service": {
+            "attributes": [
+                "service_id",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "service_id"
+            ],
+            "weak": false
+        },
+        "Invoice": {
+            "attributes": [
+                "invoice_id",
+                "issue_date",
+                "total_amount",
+                "reservation_id",
+                "guest_id"
+            ],
+            "primary_keys": [
+                "invoice_id"
+            ],
+            "weak": true
+        },
+        "LoyaltyProgram": {
+            "attributes": [
+                "program_id",
+                "program_name",
+                "discount_rate"
+            ],
+            "primary_keys": [
+                "program_id"
+            ],
+            "weak": false
+        },
+        "GuestReview": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment",
+                "guest_id"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Reservation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reservation",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Reserves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Payment",
+                "Reservation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "IsFor",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Staff",
+                "Reservation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Handles",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Service",
+                "Reservation"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Availed",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reservation",
+                "Invoice",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Guest",
+                "LoyaltyProgram"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "MemberOf",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "GuestReview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Invoice"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Has",
+            "weak": false
+        }
+    ]
+}

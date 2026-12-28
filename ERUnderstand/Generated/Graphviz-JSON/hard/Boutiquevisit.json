@@ -1,0 +1,203 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Visit": {
+            "attributes": [
+                "visit_id",
+                "date",
+                "time",
+                "duration"
+            ],
+            "primary_keys": [
+                "visit_id"
+            ],
+            "weak": true,
+            "derived": [
+                "duration"
+            ]
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "role",
+                "salary"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "size",
+                "color",
+                "price"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Purchase": {
+            "attributes": [
+                "purchase_id",
+                "date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "purchase_id"
+            ],
+            "weak": true
+        },
+        "Supplier": {
+            "attributes": [
+                "supplier_id",
+                "name",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "supplier_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Discount": {
+            "attributes": [
+                "discount_id",
+                "percentage",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "discount_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Visit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Visit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assists",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visit",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "leads_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false,
+            "attributes": [
+                "quantity"
+            ]
+        },
+        {
+            "entities": [
+                "Item",
+                "Supplier"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "supplied_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Discount"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "applies",
+            "weak": false
+        }
+    ]
+}

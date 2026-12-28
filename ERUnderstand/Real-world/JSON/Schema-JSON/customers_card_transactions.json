@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "Accounts": {
+      "attributes": [
+        "account_id",
+        "customer_id",
+        "account_name",
+        "other_account_details"
+      ],
+      "primary_keys": [
+        "account_id"
+      ],
+      "weak": false
+    },
+    "Customers": {
+      "attributes": [
+        "customer_id",
+        "customer_first_name",
+        "customer_last_name",
+        "customer_address",
+        "customer_phone",
+        "customer_email",
+        "other_customer_details"
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "weak": false
+    },
+    "Customers_Cards": {
+      "attributes": [
+        "card_id",
+        "customer_id",
+        "card_type_code",
+        "card_number",
+        "date_valid_from",
+        "date_valid_to",
+        "other_card_details"
+      ],
+      "primary_keys": [
+        "card_id"
+      ],
+      "weak": false
+    },
+    "Financial_Transactions": {
+      "attributes": [
+        "transaction_id",
+        "previous_transaction_id",
+        "account_id",
+        "card_id",
+        "transaction_type",
+        "transaction_date",
+        "transaction_amount",
+        "transaction_comment",
+        "other_transaction_details"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Financial_Transactions",
+        "Accounts"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "account_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Financial_Transactions",
+        "Customers_Cards"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "card_id",
+      "weak": false
+    }
+  ]
+}

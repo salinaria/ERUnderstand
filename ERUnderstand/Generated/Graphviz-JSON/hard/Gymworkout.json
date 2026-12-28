@@ -1,0 +1,186 @@
+{
+    "entities": {
+        "Member": {
+            "attributes": [
+                "member_id",
+                "name",
+                "join_date"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false,
+            "multivalued": [
+                "phone_number"
+            ]
+        },
+        "WorkoutRoutine": {
+            "attributes": [
+                "routine_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "routine_id"
+            ],
+            "weak": false
+        },
+        "Exercise": {
+            "attributes": [
+                "exercise_id",
+                "name",
+                "muscle_group",
+                "description"
+            ],
+            "primary_keys": [
+                "exercise_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "name",
+                "type",
+                "condition"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "Trainer": {
+            "attributes": [
+                "trainer_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "trainer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "WorkoutSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "duration"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": true
+        },
+        "Set": {
+            "attributes": [
+                "set_id",
+                "reps",
+                "weight"
+            ],
+            "primary_keys": [
+                "set_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Member",
+                "WorkoutRoutine"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "follows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "WorkoutRoutine",
+                "Exercise"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Exercise",
+                "Equipment"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Member",
+                "Trainer"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "trained_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Member",
+                "WorkoutSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "WorkoutSession",
+                "WorkoutRoutine"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "WorkoutSession",
+                "Exercise",
+                "Set"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        }
+    ]
+}

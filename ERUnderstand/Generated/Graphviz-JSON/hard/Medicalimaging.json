@@ -1,0 +1,199 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "birthdate",
+                "gender"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Image": {
+            "attributes": [
+                "image_id",
+                "image_date",
+                "image_type",
+                "file_size"
+            ],
+            "primary_keys": [
+                "image_id"
+            ],
+            "derived": [
+                "resolution"
+            ],
+            "weak": false
+        },
+        "Study": {
+            "attributes": [
+                "study_id",
+                "accession_number",
+                "study_date",
+                "study_description"
+            ],
+            "primary_keys": [
+                "study_id"
+            ],
+            "weak": false
+        },
+        "Radiologist": {
+            "attributes": [
+                "radiologist_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "radiologist_id"
+            ],
+            "weak": false
+        },
+        "Finding": {
+            "attributes": [
+                "finding_id",
+                "finding_description",
+                "severity"
+            ],
+            "primary_keys": [
+                "finding_id"
+            ],
+            "weak": true
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "manufacturer",
+                "model",
+                "calibration_date"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "Report": {
+            "attributes": [
+                "report_id",
+                "report_date",
+                "report_text"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": true
+        },
+        "Series": {
+            "attributes": [
+                "series_id",
+                "series_number",
+                "series_description",
+                "body_part_examined"
+            ],
+            "primary_keys": [
+                "series_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Study"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Study",
+                "Radiologist"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_performed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Study",
+                "Series"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Series",
+                "Image"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Radiologist",
+                "Report",
+                "Study"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "creates_report_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Report",
+                "Finding"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "describes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Image",
+                "Equipment"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "captured_by",
+            "weak": false
+        }
+    ]
+}

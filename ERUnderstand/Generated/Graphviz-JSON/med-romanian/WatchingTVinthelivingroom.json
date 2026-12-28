@@ -1,0 +1,146 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "composite": {
+                "locație": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Televizor": {
+            "attributes": [
+                "id_televizor",
+                "marcă",
+                "model",
+                "dimensiune"
+            ],
+            "primary_keys": [
+                "id_televizor"
+            ],
+            "weak": false
+        },
+        "Telecomandă": {
+            "attributes": [
+                "id_telecomandă",
+                "tip",
+                "nivel_baterie"
+            ],
+            "primary_keys": [
+                "id_telecomandă"
+            ],
+            "weak": true,
+            "derived": [
+                "putere_semn"
+            ]
+        },
+        "Canal": {
+            "attributes": [
+                "număr_canal",
+                "nume",
+                "gen"
+            ],
+            "primary_keys": [
+                "număr_canal"
+            ],
+            "weak": false
+        },
+        "Program": {
+            "attributes": [
+                "id_program",
+                "titlu",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_program"
+            ],
+            "weak": false
+        },
+        "Cameră de zi": {
+            "attributes": [
+                "id_camera",
+                "suprafață",
+                "culoare"
+            ],
+            "primary_keys": [
+                "id_camera"
+            ],
+            "weak": false
+        },
+        "Sesiune de vizionare": {
+            "attributes": [
+                "id_sesiune",
+                "timp_start",
+                "timp_sfârșit"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Televizor",
+                "Telecomandă"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Televizor",
+                "Canal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Difuzează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Canal",
+                "Program"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Prezintă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Program",
+                "Sesiune de vizionare"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Urmărește",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "primary_keys": [
+        "StuID"
+      ],
+      "weak": false
+    },
+    "Has_Pet": {
+      "attributes": [
+        "StuID",
+        "PetID"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Pets": {
+      "attributes": [
+        "PetID",
+        "PetType",
+        "pet_age",
+        "weight"
+      ],
+      "primary_keys": [
+        "PetID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Has_Pet",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StuID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Has_Pet",
+        "Pets"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PetID",
+      "weak": false
+    }
+  ]
+}

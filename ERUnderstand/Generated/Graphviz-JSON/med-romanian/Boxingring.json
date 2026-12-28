@@ -1,0 +1,150 @@
+{
+    "entities": {
+        "Pugilist": {
+            "attributes": [
+                "id_pugilist",
+                "nume",
+                "greutate",
+                "envergură"
+            ],
+            "primary_keys": [
+                "id_pugilist"
+            ],
+            "multivalued": [
+                "porecla"
+            ],
+            "weak": false,
+            "composite": {
+                "dată_naștere": [
+                    "zi_naștere",
+                    "lună_naștere",
+                    "an_naștere"
+                ]
+            }
+        },
+        "Meci": {
+            "attributes": [
+                "id_meci",
+                "dată",
+                "locație",
+                "runde",
+                "rezultat"
+            ],
+            "primary_keys": [
+                "id_meci"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Rundă": {
+            "attributes": [
+                "id_meci",
+                "număr_rundă",
+                "căderi",
+                "încălcări"
+            ],
+            "primary_keys": [
+                "id_meci",
+                "număr_rundă"
+            ],
+            "weak": true
+        },
+        "Arbitru": {
+            "attributes": [
+                "id_arbitru",
+                "nume",
+                "experiență"
+            ],
+            "primary_keys": [
+                "id_arbitru"
+            ],
+            "weak": false
+        },
+        "Sală": {
+            "attributes": [
+                "id_sală",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_sală"
+            ],
+            "weak": false
+        },
+        "Antrenor": {
+            "attributes": [
+                "id_antrenor",
+                "nume",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_antrenor"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pugilist",
+                "Meci"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arbitru",
+                "Meci"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "arbitrează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pugilist",
+                "Sală"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "antrenează_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meci",
+                "Rundă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "constă_din",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pugilist",
+                "Antrenor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "este_antrenat_de",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,157 @@
+{
+    "entities": {
+        "Surfist": {
+            "attributes": [
+                "id_surfist",
+                "nume",
+                "nivel_abil"
+            ],
+            "primary_keys": [
+                "id_surfist"
+            ],
+            "multivalued": [
+                "sponsori"
+            ],
+            "weak": false
+        },
+        "Planșă de surf": {
+            "attributes": [
+                "id_planșă",
+                "tip",
+                "lungime"
+            ],
+            "primary_keys": [
+                "id_planșă"
+            ],
+            "weak": false
+        },
+        "Loc de surf": {
+            "attributes": [
+                "id_loc",
+                "nume",
+                "locație",
+                "înălțime_val"
+            ],
+            "primary_keys": [
+                "id_loc"
+            ],
+            "weak": false
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "dată",
+                "oră_îndepline",
+                "oră_sfârșit",
+                "id_loc"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Vreme": {
+            "attributes": [
+                "id_vreme",
+                "temperatură",
+                "viteză_vânt"
+            ],
+            "primary_keys": [
+                "id_vreme"
+            ],
+            "weak": false
+        },
+        "Truc": {
+            "attributes": [
+                "id_truc",
+                "nume",
+                "dificultate"
+            ],
+            "primary_keys": [
+                "id_truc"
+            ],
+            "weak": false
+        },
+        "Sesiune_Truc": {
+            "attributes": [
+                "id_sesiune",
+                "id_truc",
+                "număr_încercare",
+                "succes"
+            ],
+            "primary_keys": [
+                "id_sesiune",
+                "id_truc",
+                "număr_încercare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Surfist",
+                "Planșă de surf"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surfist",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Loc de surf"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are_loc_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Vreme"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are_vreme",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Truc",
+                "Sesiune_Truc"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "încearcă_truc",
+            "weak": true
+        }
+    ]
+}

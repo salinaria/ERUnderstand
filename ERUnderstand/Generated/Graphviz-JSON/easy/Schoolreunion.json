@@ -1,0 +1,87 @@
+{
+    "entities": {
+        "Attendee": {
+            "attributes": [
+                "attendee_id",
+                "name",
+                "contact_info"
+            ],
+            "primary_keys": [
+                "attendee_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Donation": {
+            "attributes": [
+                "donation_id",
+                "amount",
+                "date"
+            ],
+            "primary_keys": [
+                "donation_id"
+            ],
+            "weak": true
+        },
+        "Memory": {
+            "attributes": [
+                "memory_id",
+                "description",
+                "photo_url"
+            ],
+            "primary_keys": [
+                "memory_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Attendee",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attendee",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Attendee",
+                "Memory"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "shares",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,340 @@
+{
+  "entities": [
+    {
+      "name": "Breeds",
+      "attributes": [
+        {
+          "name": "breed_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "breed_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Charges",
+      "attributes": [
+        {
+          "name": "charge_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "charge_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "charge_amount",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Sizes",
+      "attributes": [
+        {
+          "name": "size_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "size_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Treatment_Types",
+      "attributes": [
+        {
+          "name": "treatment_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "treatment_type_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Owners",
+      "attributes": [
+        {
+          "name": "owner_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "street",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "zip_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "home_phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "cell_number",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Dogs",
+      "attributes": [
+        {
+          "name": "dog_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "owner_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "abandoned_yn",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "breed_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "size_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "age",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_birth",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "weight",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_arrived",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_adopted",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_departed",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Professionals",
+      "attributes": [
+        {
+          "name": "professional_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "role_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "street",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "zip_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "home_phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "cell_number",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Treatments",
+      "attributes": [
+        {
+          "name": "treatment_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "dog_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "professional_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "treatment_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_treatment",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "cost_of_treatment",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Dogs",
+      "source_key": "owner_id",
+      "target_entity": "Owners",
+      "target_key": "owner_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Dogs",
+      "source_key": "owner_id",
+      "target_entity": "Owners",
+      "target_key": "owner_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Dogs",
+      "source_key": "size_code",
+      "target_entity": "Sizes",
+      "target_key": "size_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Dogs",
+      "source_key": "breed_code",
+      "target_entity": "Breeds",
+      "target_key": "breed_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Treatments",
+      "source_key": "dog_id",
+      "target_entity": "Dogs",
+      "target_key": "dog_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Treatments",
+      "source_key": "professional_id",
+      "target_entity": "Professionals",
+      "target_key": "professional_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Treatments",
+      "source_key": "treatment_type_code",
+      "target_entity": "Treatment_Types",
+      "target_key": "treatment_type_code",
+      "type": "foreign_key"
+    }
+  ]
+}

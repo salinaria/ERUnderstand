@@ -1,0 +1,191 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "price",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "shipping_address",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "derived": [
+                "total_amount"
+            ],
+            "weak": false
+        },
+        "OrderItem": {
+            "attributes": [
+                "order_id",
+                "product_id",
+                "quantity",
+                "unit_price"
+            ],
+            "primary_keys": [
+                "order_id",
+                "product_id"
+            ],
+            "weak": true
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name",
+                "description"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Supplier": {
+            "attributes": [
+                "supplier_id",
+                "company_name",
+                "contact_name",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "supplier_id"
+            ],
+            "weak": false
+        },
+        "Warranty": {
+            "attributes": [
+                "warranty_id",
+                "product_id",
+                "start_date",
+                "end_date",
+                "terms"
+            ],
+            "primary_keys": [
+                "warranty_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Product",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "Supplier"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "supplies",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "Warranty"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "Product",
+                "Warranty"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "claims",
+            "weak": false,
+            "ternary": true
+        }
+    ]
+}

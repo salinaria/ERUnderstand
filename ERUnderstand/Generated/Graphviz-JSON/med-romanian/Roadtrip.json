@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Călătorie": {
+            "attributes": [
+                "id_călătorie",
+                "dată_început",
+                "dată_sfârșit",
+                "cost_total"
+            ],
+            "primary_keys": [
+                "id_călătorie"
+            ],
+            "weak": false
+        },
+        "Călător": {
+            "attributes": [
+                "id_călător",
+                "nume",
+                "număr_licență"
+            ],
+            "primary_keys": [
+                "id_călător"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Vehicul": {
+            "attributes": [
+                "id_vehicul",
+                "marcă",
+                "model",
+                "an",
+                "id_asigurare"
+            ],
+            "primary_keys": [
+                "id_vehicul"
+            ],
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locație",
+                "nume",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_locație"
+            ],
+            "weak": false
+        },
+        "Cheltuială": {
+            "attributes": [
+                "id_cheltuială",
+                "dată",
+                "tip",
+                "sumă",
+                "id_călătorie"
+            ],
+            "primary_keys": [
+                "id_cheltuială"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Călător",
+                "Călătorie"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călător",
+                "Vehicul"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "conduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călătorie",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "cuprinde",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călătorie",
+                "Cheltuială"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contabilizează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Vehicul",
+                "Călătorie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizat_în",
+            "weak": false
+        }
+    ]
+}

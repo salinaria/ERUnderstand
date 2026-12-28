@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "client_id",
+                "name",
+                "address",
+                "phone"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "weak": false
+        },
+        "Case": {
+            "attributes": [
+                "case_id",
+                "case_type",
+                "date_opened",
+                "description"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "weak": false
+        },
+        "Lawyer": {
+            "attributes": [
+                "lawyer_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "lawyer_id"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "doc_id",
+                "file_name",
+                "upload_date",
+                "case_id"
+            ],
+            "primary_keys": [
+                "doc_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lawyer",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "handles",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Lawyer",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        }
+    ]
+}

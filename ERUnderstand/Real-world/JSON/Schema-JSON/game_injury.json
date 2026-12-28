@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "stadium": {
+      "attributes": [
+        "id",
+        "name",
+        "Home_Games",
+        "Average_Attendance",
+        "Total_Attendance",
+        "Capacity_Percentage"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "game": {
+      "attributes": [
+        "stadium_id",
+        "id",
+        "Season",
+        "Date",
+        "Home_team",
+        "Away_team",
+        "Score",
+        "Competition"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "injury_accident": {
+      "attributes": [
+        "game_id",
+        "id",
+        "Player",
+        "Injury",
+        "Number_of_matches",
+        "Source"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "game",
+        "stadium"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "stadium_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "injury_accident",
+        "game"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "game_id",
+      "weak": false
+    }
+  ]
+}

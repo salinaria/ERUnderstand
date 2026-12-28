@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employeeID",
+        "employee_name",
+        "phone_number",
+        "skill_set"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number",
+        "skill_set"
+      ],
+      "weak": false
+    },
+    "Team": {
+      "attributes": [
+        "teamNo",
+        "team_name",
+        "team_size"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "team_size"
+      ],
+      "weak": false
+    },
+    "Activity": {
+      "attributes": [
+        "activity#",
+        "activity_name",
+        "activity_description",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Event": {
+      "attributes": [
+        "eventID",
+        "event_date",
+        "budget"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "event_date": [
+          "start_date",
+          "end_date"
+        ]
+      },
+      "weak": false
+    },
+    "Prize": {
+      "attributes": [
+        "prize#",
+        "prize_description",
+        "prize_value"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team",
+        "Activity"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Event",
+        "Activity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team",
+        "Prize",
+        "Event"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "wins",
+      "weak": true
+    }
+  ]
+}

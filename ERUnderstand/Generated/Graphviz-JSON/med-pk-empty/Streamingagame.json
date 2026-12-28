@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Streamer": {
+      "attributes": [
+        "streamerID",
+        "username",
+        "stream_quality"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Game": {
+      "attributes": [
+        "gameID",
+        "game_name",
+        "genre"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Viewer": {
+      "attributes": [
+        "viewerID",
+        "viewer_name",
+        "join_time"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "favorite_games"
+      ],
+      "weak": false
+    },
+    "Platform": {
+      "attributes": [
+        "platformID",
+        "platform_name",
+        "max_resolution"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Stream": {
+      "attributes": [
+        "streamNo",
+        "start_time",
+        "end_time",
+        "viewer_count"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "stream_duration"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Streamer",
+        "Game"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Plays",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Streamer",
+        "Platform"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Streams_On",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Stream",
+        "Streamer"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Hosted_By",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Viewer",
+        "Stream"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Watches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Stream",
+        "Game"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Features",
+      "weak": true
+    }
+  ]
+}

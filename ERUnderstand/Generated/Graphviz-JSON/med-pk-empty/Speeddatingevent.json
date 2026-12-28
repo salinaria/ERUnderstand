@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "Participant": {
+      "attributes": [
+        "participantID",
+        "name",
+        "gender"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Session": {
+      "attributes": [
+        "sessionID",
+        "date",
+        "location"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "location": [
+          "address",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "DatingRound": {
+      "attributes": [
+        "roundID",
+        "duration",
+        "session_id"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "end_time"
+      ]
+    },
+    "Match": {
+      "attributes": [
+        "match#",
+        "participant1_id",
+        "participant2_id",
+        "date_time"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Feedback": {
+      "attributes": [
+        "feedback_no",
+        "participant_id",
+        "round_id",
+        "rating",
+        "comment"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Participant",
+        "Session"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Session",
+        "DatingRound"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "consists_of",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participant",
+        "Match"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participant",
+        "DatingRound",
+        "Feedback"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "gives",
+      "weak": true
+    }
+  ]
+}

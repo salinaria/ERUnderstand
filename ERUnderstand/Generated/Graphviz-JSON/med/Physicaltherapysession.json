@@ -1,0 +1,143 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Therapist": {
+            "attributes": [
+                "therapist_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "therapist_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "date",
+                "time",
+                "duration"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Exercise": {
+            "attributes": [
+                "exercise_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "exercise_id"
+            ],
+            "weak": false
+        },
+        "ProgressReport": {
+            "attributes": [
+                "report_id",
+                "date",
+                "notes",
+                "session_id"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Therapist",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Exercise"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "attributes": [
+                "repetitions",
+                "sets"
+            ],
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "ProgressReport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Therapist",
+                "Exercise"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "prescribes",
+            "weak": true,
+            "attributes": [
+                "dosage"
+            ]
+        }
+    ]
+}

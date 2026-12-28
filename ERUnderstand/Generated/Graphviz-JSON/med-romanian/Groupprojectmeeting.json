@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "GrupProiect": {
+            "attributes": [
+                "id_grup",
+                "nume",
+                "tema"
+            ],
+            "primary_keys": [
+                "id_grup"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "id_student",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_student"
+            ],
+            "multivalued": [
+                "skills"
+            ],
+            "weak": false
+        },
+        "Întâlnire": {
+            "attributes": [
+                "id_întâlnire",
+                "dată",
+                "ora_început",
+                "ora_sfârșit",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_întâlnire"
+            ],
+            "composite": {
+                "time": [
+                    "ora_început",
+                    "ora_sfârșit"
+                ]
+            },
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Sarcină": {
+            "attributes": [
+                "id_sarcină",
+                "descriere",
+                "dată_limita",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_sarcină"
+            ],
+            "weak": true
+        },
+        "Contribuție": {
+            "attributes": [
+                "id_contribuție",
+                "ore_cheltuite"
+            ],
+            "primary_keys": [
+                "id_contribuție"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "GrupProiect"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "aparține_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "GrupProiect",
+                "Întâlnire"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Întâlnire",
+                "Sarcină"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Sarcină",
+                "Întâlnire"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "atribuie",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Sarcină",
+                "Contribuție"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "creează_contribuție",
+            "weak": true
+        }
+    ]
+}

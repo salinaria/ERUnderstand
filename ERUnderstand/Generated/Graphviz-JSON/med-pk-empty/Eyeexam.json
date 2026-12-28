@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patient#",
+        "name",
+        "date_of_birth",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Doctor": {
+      "attributes": [
+        "doctor_no",
+        "name",
+        "specialty"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Appointment": {
+      "attributes": [
+        "appointment#",
+        "date",
+        "time",
+        "notes",
+        "patient_id",
+        "doctor_id"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "duration"
+      ]
+    },
+    "Eye_Exam": {
+      "attributes": [
+        "examNo",
+        "vision_right",
+        "vision_left",
+        "date",
+        "appointment_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "LensPrescription": {
+      "attributes": [
+        "prescriptionID",
+        "sphere",
+        "cylinder",
+        "axis",
+        "add",
+        "exam_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "schedules",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Doctor",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Eye_Exam"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Eye_Exam",
+        "LensPrescription"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "results_in",
+      "weak": true
+    }
+  ]
+}

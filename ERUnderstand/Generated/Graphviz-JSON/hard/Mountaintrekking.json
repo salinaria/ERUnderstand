@@ -1,0 +1,203 @@
+{
+    "entities": {
+        "Trekker": {
+            "attributes": [
+                "trekker_id",
+                "name",
+                "phone_number",
+                "medical_conditions"
+            ],
+            "primary_keys": [
+                "trekker_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Guide": {
+            "attributes": [
+                "guide_id",
+                "license_number",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "guide_id"
+            ],
+            "weak": false
+        },
+        "Mountain": {
+            "attributes": [
+                "mountain_id",
+                "name",
+                "height",
+                "location"
+            ],
+            "primary_keys": [
+                "mountain_id"
+            ],
+            "weak": false
+        },
+        "Trail": {
+            "attributes": [
+                "trail_id",
+                "name",
+                "difficulty",
+                "distance",
+                "mountain_id"
+            ],
+            "primary_keys": [
+                "trail_id"
+            ],
+            "weak": true,
+            "derived": [
+                "estimated_time"
+            ]
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "name",
+                "type",
+                "cost_per_day"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "EmergencyContact": {
+            "attributes": [
+                "contact_id",
+                "name",
+                "relationship",
+                "phone_number",
+                "trekker_id"
+            ],
+            "primary_keys": [
+                "contact_id"
+            ],
+            "weak": true
+        },
+        "Trip": {
+            "attributes": [
+                "trip_id",
+                "start_date",
+                "end_date",
+                "group_size",
+                "guide_id",
+                "trail_id"
+            ],
+            "primary_keys": [
+                "trip_id"
+            ],
+            "weak": false
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment",
+                "trip_id"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Trekker",
+                "Trip"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guide",
+                "Trip"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "leads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Trail"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "follows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trekker",
+                "EmergencyContact"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Equipment",
+                "Trekker"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Mountain",
+                "Trail"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Pașaport": {
+            "attributes": [
+                "număr_de_pașaport",
+                "data_emiterii",
+                "data_expirării",
+                "naționalitate"
+            ],
+            "primary_keys": [
+                "număr_de_pașaport"
+            ],
+            "weak": false
+        },
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "prenume",
+                "nume_de_familie",
+                "data_nașterii"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "multivalued": [
+                "alta_naționalitate"
+            ],
+            "weak": false
+        },
+        "Zbor": {
+            "attributes": [
+                "număr_de_zbor",
+                "aeroport_de_plecare",
+                "aeroport_de_sosire",
+                "ora_plecării",
+                "ora_sosirii"
+            ],
+            "primary_keys": [
+                "număr_de_zbor"
+            ],
+            "weak": false
+        },
+        "Țară": {
+            "attributes": [
+                "cod_țară",
+                "nume_țară",
+                "viză_necessară"
+            ],
+            "primary_keys": [
+                "cod_țară"
+            ],
+            "weak": false
+        },
+        "TraversareFrontieră": {
+            "attributes": [
+                "id_traversare",
+                "dată",
+                "oră",
+                "scop"
+            ],
+            "primary_keys": [
+                "id_traversare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Pașaport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Zbor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "îmbarcă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pașaport",
+                "Țară"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "emis_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Țară",
+                "TraversareFrontieră"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "traversează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pașaport",
+                "TraversareFrontieră"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "utilizat_în",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,135 @@
+{
+  "entities": [
+    {
+      "name": "grapes",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Grape",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Color",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "appellations",
+      "attributes": [
+        {
+          "name": "No",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Appelation",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "County",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "State",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Area",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "isAVA",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "wine",
+      "attributes": [
+        {
+          "name": "No",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Grape",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Winery",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Appelation",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "State",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Score",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Cases",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Drink",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "wine",
+      "source_key": "Appelation",
+      "target_entity": "appellations",
+      "target_key": "Appelation",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "wine",
+      "source_key": "Grape",
+      "target_entity": "grapes",
+      "target_key": "Grape",
+      "type": "foreign_key"
+    }
+  ]
+}

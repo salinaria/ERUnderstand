@@ -1,0 +1,129 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade_level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Supply": {
+            "attributes": [
+                "supply_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "supply_id"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Purchase": {
+            "attributes": [
+                "purchase_id",
+                "date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "purchase_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "ShoppingCart": {
+            "attributes": [
+                "cart_id"
+            ],
+            "primary_keys": [
+                "cart_id"
+            ],
+            "derived": [
+                "total_items"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Supply",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Supply"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "ShoppingCart"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ShoppingCart",
+                "Supply"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        }
+    ]
+}

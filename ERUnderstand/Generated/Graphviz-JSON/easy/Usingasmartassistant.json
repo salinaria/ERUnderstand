@@ -1,0 +1,98 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "name"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "Device": {
+            "attributes": [
+                "device_id",
+                "device_name",
+                "device_type"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "weak": false
+        },
+        "Command": {
+            "attributes": [
+                "command_id",
+                "command_text",
+                "execution_time"
+            ],
+            "primary_keys": [
+                "command_id"
+            ],
+            "weak": false
+        },
+        "Assistant": {
+            "attributes": [
+                "assistant_id",
+                "assistant_name",
+                "version"
+            ],
+            "primary_keys": [
+                "assistant_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Command"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "issues",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Device",
+                "Assistant"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "runs_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Assistant",
+                "Command"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "executes",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,196 @@
+{
+  "entities": [
+    {
+      "name": "club",
+      "attributes": [
+        {
+          "name": "Club_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Region",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Start_year",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "club_rank",
+      "attributes": [
+        {
+          "name": "Rank",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Club_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Gold",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Silver",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Bronze",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Total",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "player",
+      "attributes": [
+        {
+          "name": "Player_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Position",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Club_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Apps",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Tries",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Goals",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Points",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "competition",
+      "attributes": [
+        {
+          "name": "Competition_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Competition_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "competition_result",
+      "attributes": [
+        {
+          "name": "Competition_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Club_ID_1",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Club_ID_2",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Score",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "club_rank",
+      "source_key": "Club_ID",
+      "target_entity": "club",
+      "target_key": "Club_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "player",
+      "source_key": "Club_ID",
+      "target_entity": "club",
+      "target_key": "Club_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "competition_result",
+      "source_key": "Competition_ID",
+      "target_entity": "competition",
+      "target_key": "Competition_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "competition_result",
+      "source_key": "Club_ID_2",
+      "target_entity": "club",
+      "target_key": "Club_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "competition_result",
+      "source_key": "Club_ID_1",
+      "target_entity": "club",
+      "target_key": "Club_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "titlu_job"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "adresa": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Evaluare": {
+            "attributes": [
+                "id_evaluare",
+                "dată_evaluare",
+                "scor_performanță"
+            ],
+            "primary_keys": [
+                "id_evaluare"
+            ],
+            "derived": [
+                "comentariu_general"
+            ],
+            "weak": false
+        },
+        "Manager": {
+            "attributes": [
+                "id_manager",
+                "departament"
+            ],
+            "primary_keys": [
+                "id_manager"
+            ],
+            "weak": false
+        },
+        "Obiectiv": {
+            "attributes": [
+                "id_obiectiv",
+                "descriere",
+                "dată_țintă",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_obiectiv"
+            ],
+            "weak": true
+        },
+        "Competență": {
+            "attributes": [
+                "id_competență",
+                "nume_competență",
+                "nivel_proficiență"
+            ],
+            "primary_keys": [
+                "id_competență"
+            ],
+            "multivalued": [
+                "certificat"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "Evaluare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Primește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Manager",
+                "Angajat"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Supervizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Obiectiv"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Stabilește",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Competență",
+                "Evaluare"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Demonstrează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Manager"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "RaporteazăLa",
+            "weak": false
+        }
+    ]
+}

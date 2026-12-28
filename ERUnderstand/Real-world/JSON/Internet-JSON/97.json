@@ -1,0 +1,198 @@
+{
+    "entities": {
+        "Category": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Description",
+                "Picture"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID",
+                "Name"
+            ]
+        },
+        "Product": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Discontinued?"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Supplier": {
+            "attributes": [
+                "ID",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Order": {
+            "attributes": [
+                "ID",
+                "Date"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Customer": {
+            "attributes": [
+                "ID",
+                "Company Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Employee": {
+            "attributes": [
+                "ID",
+                "First Name",
+                "Last Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Territory": {
+            "attributes": [
+                "ID",
+                "Description"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Office": {
+            "attributes": [
+                "ID",
+                "Address Line"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "U.S. State": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Abbreviation"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID",
+                "Name",
+                "Abbreviation"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Categorizes",
+            "entities": [
+                "Category",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Supplies",
+            "entities": [
+                "Supplier",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has Many",
+            "entities": [
+                "Product",
+                "Order"
+            ],
+            "attributes": [
+                "Quantity",
+                "Discount"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Belongs To",
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Worked By",
+            "entities": [
+                "Order",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Works In",
+            "entities": [
+                "Employee",
+                "Territory"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has One",
+            "entities": [
+                "Territory",
+                "Office"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

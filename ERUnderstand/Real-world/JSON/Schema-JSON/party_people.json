@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "region": {
+      "attributes": [
+        "Region_ID",
+        "Region_name",
+        "Date",
+        "Label",
+        "Format",
+        "Catalogue"
+      ],
+      "primary_keys": [
+        "Region_ID"
+      ],
+      "weak": false
+    },
+    "party": {
+      "attributes": [
+        "Party_ID",
+        "Minister",
+        "Took_office",
+        "Left_office",
+        "Region_ID",
+        "Party_name"
+      ],
+      "primary_keys": [
+        "Party_ID"
+      ],
+      "weak": false
+    },
+    "member": {
+      "attributes": [
+        "Member_ID",
+        "Member_Name",
+        "Party_ID",
+        "In_office"
+      ],
+      "primary_keys": [
+        "Member_ID"
+      ],
+      "weak": false
+    },
+    "party_events": {
+      "attributes": [
+        "Event_ID",
+        "Event_Name",
+        "Party_ID",
+        "Member_in_charge_ID"
+      ],
+      "primary_keys": [
+        "Event_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "party",
+        "region"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Region_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "member",
+        "party"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Party_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "party_events",
+        "member"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Member_in_charge_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "party_events",
+        "party"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Party_ID_2",
+      "weak": false
+    }
+  ]
+}

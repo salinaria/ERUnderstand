@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Prezentare": {
+            "attributes": [
+                "id_prezentare",
+                "titlu",
+                "dată"
+            ],
+            "primary_keys": [
+                "id_prezentare"
+            ],
+            "weak": false
+        },
+        "Prezentator": {
+            "attributes": [
+                "id_prezentator",
+                "nume",
+                "afiliere"
+            ],
+            "primary_keys": [
+                "id_prezentator"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "MembruAudiență": {
+            "attributes": [
+                "id_membru",
+                "nume",
+                "ocupație"
+            ],
+            "primary_keys": [
+                "id_membru"
+            ],
+            "weak": false
+        },
+        "Temă": {
+            "attributes": [
+                "id_temă",
+                "nume_temă",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_temă"
+            ],
+            "weak": false
+        },
+        "Reacție": {
+            "attributes": [
+                "id_reacție",
+                "id_membru",
+                "id_prezentare",
+                "comentariu",
+                "evaluare"
+            ],
+            "primary_keys": [
+                "id_reacție"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Prezentare",
+                "Prezentator"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Prezintă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "MembruAudiență",
+                "Prezentare"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Asistă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prezentare",
+                "Temă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Acoperă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "MembruAudiență",
+                "Prezentare",
+                "Reacție"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Furnizează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Reacție",
+                "Prezentare"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "AparțineDe",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,130 @@
+{
+  "entities": [
+    {
+      "name": "county",
+      "attributes": [
+        {
+          "name": "County_Id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "County_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Population",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Zip_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "party",
+      "attributes": [
+        {
+          "name": "Party_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Party",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Governor",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Lieutenant_Governor",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Comptroller",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Attorney_General",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "US_Senate",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "election",
+      "attributes": [
+        {
+          "name": "Election_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Counties_Represented",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "District",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Delegate",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Party",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "First_Elected",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Committee",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "election",
+      "source_key": "District",
+      "target_entity": "county",
+      "target_key": "County_Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "election",
+      "source_key": "Party",
+      "target_entity": "party",
+      "target_key": "Party_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

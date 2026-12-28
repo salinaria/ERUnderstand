@@ -1,0 +1,180 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Family": {
+            "attributes": [
+                "family_id",
+                "family_name"
+            ],
+            "primary_keys": [
+                "family_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "event_date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "RSVP": {
+            "attributes": [
+                "rsvp_id",
+                "response"
+            ],
+            "primary_keys": [
+                "rsvp_id"
+            ],
+            "weak": true
+        },
+        "Gift": {
+            "attributes": [
+                "gift_id",
+                "description",
+                "value"
+            ],
+            "primary_keys": [
+                "gift_id"
+            ],
+            "weak": true
+        },
+        "Address": {
+            "attributes": [
+                "address_id",
+                "street",
+                "city",
+                "state",
+                "zip_code"
+            ],
+            "primary_keys": [
+                "address_id"
+            ],
+            "weak": false
+        },
+        "Relationship": {
+            "attributes": [
+                "relationship_id",
+                "relationship_type"
+            ],
+            "primary_keys": [
+                "relationship_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Family"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Event",
+                "RSVP"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "Gift",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "brings",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Family",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "hosts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Address"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "lives_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Person",
+                "Relationship"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "related_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Address"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_at",
+            "weak": false
+        }
+    ]
+}

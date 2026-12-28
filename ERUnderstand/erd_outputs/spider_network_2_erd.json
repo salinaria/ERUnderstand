@@ -1,0 +1,70 @@
+{
+  "entities": [
+    {
+      "name": "Person",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "job",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "PersonFriend",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "friend",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "PersonFriend",
+      "source_key": "friend",
+      "target_entity": "Person",
+      "target_key": "name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "PersonFriend",
+      "source_key": "name",
+      "target_entity": "Person",
+      "target_key": "name",
+      "type": "foreign_key"
+    }
+  ]
+}

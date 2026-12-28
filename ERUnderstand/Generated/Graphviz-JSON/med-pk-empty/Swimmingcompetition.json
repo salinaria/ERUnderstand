@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Swimmer": {
+      "attributes": [
+        "swimmerNo",
+        "name",
+        "birthdate",
+        "nationality"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Coach": {
+      "attributes": [
+        "coach_no",
+        "name",
+        "expertise"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Event": {
+      "attributes": [
+        "event#",
+        "event_type",
+        "distance",
+        "stroke"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Competition": {
+      "attributes": [
+        "competitionID",
+        "name",
+        "location",
+        "start_date",
+        "end_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Performance": {
+      "attributes": [
+        "swimmerID",
+        "event#",
+        "competitionID",
+        "time",
+        "ranking"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "speed"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Swimmer",
+        "Coach"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "trained_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Swimmer",
+        "Performance",
+        "Event",
+        "Competition"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "participates_in",
+      "weak": true,
+      "ternary": true
+    },
+    {
+      "entities": [
+        "Swimmer",
+        "Competition"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Performance",
+        "Swimmer"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "achieves",
+      "weak": false
+    }
+  ]
+}

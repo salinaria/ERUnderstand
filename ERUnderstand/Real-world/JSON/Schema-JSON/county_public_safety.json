@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "county_public_safety": {
+      "attributes": [
+        "County_ID",
+        "Name",
+        "Population",
+        "Police_officers",
+        "Residents_per_officer",
+        "Case_burden",
+        "Crime_rate",
+        "Police_force",
+        "Location"
+      ],
+      "primary_keys": [
+        "County_ID"
+      ],
+      "weak": false
+    },
+    "city": {
+      "attributes": [
+        "City_ID",
+        "County_ID",
+        "Name",
+        "White",
+        "Black",
+        "Amerindian",
+        "Asian",
+        "Multiracial",
+        "Hispanic"
+      ],
+      "primary_keys": [
+        "City_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "city",
+        "county_public_safety"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "County_ID",
+      "weak": false
+    }
+  ]
+}

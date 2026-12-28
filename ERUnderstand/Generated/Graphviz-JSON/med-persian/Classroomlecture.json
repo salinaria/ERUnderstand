@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "دانشجو": {
+            "attributes": [
+                "شناسه_دانشجو",
+                "نام",
+                "رشته"
+            ],
+            "primary_keys": [
+                "شناسه_دانشجو"
+            ],
+            "derived": [
+                "سن"
+            ],
+            "weak": false
+        },
+        "جلسه": {
+            "attributes": [
+                "شناسه_جلسه",
+                "تاریخ",
+                "زمان"
+            ],
+            "primary_keys": [
+                "شناسه_جلسه"
+            ],
+            "weak": false
+        },
+        "استاد": {
+            "attributes": [
+                "شناسه_استاد",
+                "نام",
+                "بخش"
+            ],
+            "primary_keys": [
+                "شناسه_استاد"
+            ],
+            "composite": {
+                "name": [
+                    "نام_اولی",
+                    "نام_خانوادگی"
+                ]
+            },
+            "weak": false
+        },
+        "دوره": {
+            "attributes": [
+                "شناسه_دوره",
+                "عنوان",
+                "واحد"
+            ],
+            "primary_keys": [
+                "شناسه_دوره"
+            ],
+            "weak": false
+        },
+        "حضور": {
+            "attributes": [
+                "شناسه_دانشجو",
+                "شناسه_جلسه",
+                "وضعیت"
+            ],
+            "primary_keys": [
+                "شناسه_دانشجو",
+                "شناسه_جلسه"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "دانشجو",
+                "حضور"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ثبت‌ها",
+            "weak": false
+        },
+        {
+            "entities": [
+                "دانشجو",
+                "دوره"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "شرکت",
+            "weak": false
+        },
+        {
+            "entities": [
+                "استاد",
+                "دوره"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "تدریس",
+            "weak": false
+        },
+        {
+            "entities": [
+                "دوره",
+                "جلسه"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "جلسه",
+                "حضور"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ثبت_در",
+            "weak": true
+        }
+    ]
+}

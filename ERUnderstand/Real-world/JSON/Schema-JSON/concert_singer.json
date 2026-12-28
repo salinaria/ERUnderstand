@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "stadium": {
+      "attributes": [
+        "Stadium_ID",
+        "Location",
+        "Name",
+        "Capacity",
+        "Highest",
+        "Lowest",
+        "Average"
+      ],
+      "primary_keys": [
+        "Stadium_ID"
+      ],
+      "weak": false
+    },
+    "singer": {
+      "attributes": [
+        "Singer_ID",
+        "Name",
+        "Country",
+        "Song_Name",
+        "Song_release_year",
+        "Age",
+        "Is_male"
+      ],
+      "primary_keys": [
+        "Singer_ID"
+      ],
+      "weak": false
+    },
+    "concert": {
+      "attributes": [
+        "concert_ID",
+        "concert_Name",
+        "Theme",
+        "Stadium_ID",
+        "Year"
+      ],
+      "primary_keys": [
+        "concert_ID"
+      ],
+      "weak": false
+    },
+    "singer_in_concert": {
+      "attributes": [
+        "concert_ID",
+        "Singer_ID"
+      ],
+      "primary_keys": [
+        "concert_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "concert",
+        "stadium"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Stadium_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "singer_in_concert",
+        "singer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Singer_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "singer_in_concert",
+        "concert"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "concert_ID",
+      "weak": false
+    }
+  ]
+}

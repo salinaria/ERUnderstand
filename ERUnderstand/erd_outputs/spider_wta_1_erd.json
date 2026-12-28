@@ -1,0 +1,257 @@
+{
+  "entities": [
+    {
+      "name": "players",
+      "attributes": [
+        {
+          "name": "player_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "hand",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "birth_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "country_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "matches",
+      "attributes": [
+        {
+          "name": "best_of",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "draw_size",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "loser_age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "loser_entry",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "loser_hand",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "loser_ht",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "loser_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "loser_ioc",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "loser_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "loser_rank",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "loser_rank_points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "loser_seed",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "match_num",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "minutes",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "round",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "score",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "surface",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "tourney_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "tourney_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "tourney_level",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "tourney_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "winner_age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "winner_entry",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "winner_hand",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "winner_ht",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "winner_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "winner_ioc",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "winner_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "winner_rank",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "winner_rank_points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "winner_seed",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "rankings",
+      "attributes": [
+        {
+          "name": "ranking_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "ranking",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "player_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "ranking_points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "tours",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "matches",
+      "source_key": "winner_id",
+      "target_entity": "players",
+      "target_key": "player_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "matches",
+      "source_key": "loser_id",
+      "target_entity": "players",
+      "target_key": "player_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "rankings",
+      "source_key": "player_id",
+      "target_entity": "players",
+      "target_key": "player_id",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "student_no",
+        "name",
+        "major",
+        "email"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "derived": [],
+      "weak": false
+    },
+    "Tutor": {
+      "attributes": [
+        "tutorNo",
+        "name",
+        "expertise"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Session": {
+      "attributes": [
+        "sessionID",
+        "date",
+        "duration",
+        "location"
+      ],
+      "primary_keys": [],
+      "derived": [],
+      "weak": false
+    },
+    "Topic": {
+      "attributes": [
+        "topicNo",
+        "topic_name",
+        "difficulty"
+      ],
+      "primary_keys": [],
+      "derived": [],
+      "weak": false
+    },
+    "Payment": {
+      "attributes": [
+        "payment#",
+        "amount",
+        "payment_date"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": []
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Session"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tutor",
+        "Session"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "conducts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Session",
+        "Topic"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "covers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Session",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Student",
+        "Tutor",
+        "Topic"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "N"
+      ],
+      "name": "seeks_help",
+      "weak": false
+    }
+  ]
+}

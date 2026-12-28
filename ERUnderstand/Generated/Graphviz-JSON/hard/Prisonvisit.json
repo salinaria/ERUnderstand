@@ -1,0 +1,202 @@
+{
+    "entities": {
+        "Visitor": {
+            "attributes": [
+                "visitor_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "address",
+                "relationship_to_prisoner"
+            ],
+            "primary_keys": [
+                "visitor_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Prisoner": {
+            "attributes": [
+                "prisoner_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "crime",
+                "sentence_length"
+            ],
+            "primary_keys": [
+                "prisoner_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Visit": {
+            "attributes": [
+                "visit_id",
+                "date",
+                "start_time",
+                "end_time",
+                "duration"
+            ],
+            "primary_keys": [
+                "visit_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": true
+        },
+        "Visiting_Room": {
+            "attributes": [
+                "room_number",
+                "capacity",
+                "location"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Guard": {
+            "attributes": [
+                "guard_id",
+                "first_name",
+                "last_name",
+                "badge_number"
+            ],
+            "primary_keys": [
+                "guard_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Approval": {
+            "attributes": [
+                "approval_id",
+                "date_approved",
+                "notes"
+            ],
+            "primary_keys": [
+                "approval_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "quantity"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Visitor",
+                "Prisoner",
+                "Visit"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "ARRANGES",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visit",
+                "Prisoner"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "HELD_FOR",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visit",
+                "Visiting_Room"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "OCCURS_IN",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guard",
+                "Visit"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "SUPERVISES",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visit",
+                "Approval"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "REQUIRES",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prisoner",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "RECEIVES",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visitor",
+                "Approval"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "SUBMITS",
+            "weak": false
+        }
+    ]
+}

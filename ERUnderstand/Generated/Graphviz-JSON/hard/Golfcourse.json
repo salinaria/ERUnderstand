@@ -1,0 +1,195 @@
+{
+    "entities": {
+        "Golfer": {
+            "attributes": [
+                "golfer_id",
+                "name",
+                "handicap"
+            ],
+            "primary_keys": [
+                "golfer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Hole": {
+            "attributes": [
+                "hole_number",
+                "par",
+                "yardage",
+                "course_id"
+            ],
+            "primary_keys": [
+                "hole_number",
+                "course_id"
+            ],
+            "weak": true
+        },
+        "TeeTime": {
+            "attributes": [
+                "time_slot",
+                "date",
+                "course_id"
+            ],
+            "primary_keys": [
+                "time_slot",
+                "date",
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Round": {
+            "attributes": [
+                "round_id",
+                "date",
+                "score",
+                "time_slot",
+                "course_id"
+            ],
+            "primary_keys": [
+                "round_id"
+            ],
+            "derived": [
+                "net_score"
+            ],
+            "weak": false
+        },
+        "Membership": {
+            "attributes": [
+                "membership_id",
+                "type",
+                "fee"
+            ],
+            "primary_keys": [
+                "membership_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "type",
+                "brand"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Golfer",
+                "Round"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plays",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Hole"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Golfer",
+                "Membership"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "holds",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Round",
+                "TeeTime",
+                "Golfer"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "scheduled_for",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Golfer",
+                "Equipment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TeeTime",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "available_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Round",
+                "Hole"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true,
+            "identifying": [
+                "round_id",
+                "hole_number",
+                "course_id"
+            ]
+        }
+    ]
+}

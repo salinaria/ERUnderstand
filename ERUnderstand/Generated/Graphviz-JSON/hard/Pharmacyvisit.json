@@ -1,0 +1,228 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "weak": false
+        },
+        "Pharmacist": {
+            "attributes": [
+                "pharmacist_id",
+                "name",
+                "license_number"
+            ],
+            "primary_keys": [
+                "pharmacist_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Prescription": {
+            "attributes": [
+                "prescription_id",
+                "date_written",
+                "dosage",
+                "refills"
+            ],
+            "primary_keys": [
+                "prescription_id"
+            ],
+            "weak": true
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "name",
+                "form",
+                "strength"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Pharmacy": {
+            "attributes": [
+                "pharmacy_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "pharmacy_id"
+            ],
+            "weak": false
+        },
+        "Insurance": {
+            "attributes": [
+                "insurance_id",
+                "company_name",
+                "policy_number"
+            ],
+            "primary_keys": [
+                "insurance_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "derived": [
+                "remaining_balance"
+            ],
+            "weak": true
+        },
+        "Visit": {
+            "attributes": [
+                "visit_id",
+                "visit_date",
+                "reason"
+            ],
+            "primary_keys": [
+                "visit_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Doctor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "sees",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Prescription"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Prescription"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prescription",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pharmacist",
+                "Pharmacy"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "works_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prescription",
+                "Pharmacy",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "fulfills_with",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Insurance"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "covered_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Visit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Pharmacist",
+                "Doctor"
+            ],
+            "rel_name": "IsA",
+            "superclass": "HealthcareProfessional"
+        }
+    ]
+}

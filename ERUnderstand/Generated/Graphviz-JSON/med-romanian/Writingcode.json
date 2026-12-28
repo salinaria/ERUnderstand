@@ -1,0 +1,140 @@
+{
+    "entities": {
+        "Dezvoltator": {
+            "attributes": [
+                "id_dezvoltator",
+                "nume",
+                "ani_experienta"
+            ],
+            "primary_keys": [
+                "id_dezvoltator"
+            ],
+            "multivalued": [
+                "limbi_programare"
+            ],
+            "weak": false
+        },
+        "Proiect": {
+            "attributes": [
+                "id_proiect",
+                "nume_proiect",
+                "data_inceput",
+                "data_sfarsit"
+            ],
+            "primary_keys": [
+                "id_proiect"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": false
+        },
+        "DepozitCod": {
+            "attributes": [
+                "id_depozit",
+                "url",
+                "data_creare",
+                "data_ultimul_commit"
+            ],
+            "primary_keys": [
+                "id_depozit"
+            ],
+            "weak": false
+        },
+        "Defect": {
+            "attributes": [
+                "id_defect",
+                "descriere",
+                "severitate",
+                "data_raportare"
+            ],
+            "primary_keys": [
+                "id_defect"
+            ],
+            "composite": {
+                "raportor": [
+                    "nume_raportor",
+                    "contact_raportor"
+                ]
+            },
+            "weak": true
+        },
+        "Sarcină": {
+            "attributes": [
+                "id_sarcina",
+                "titlu",
+                "descriere",
+                "status",
+                "prioritate"
+            ],
+            "primary_keys": [
+                "id_sarcina"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Dezvoltator",
+                "Proiect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "lucreaza_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proiect",
+                "DepozitCod"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "utilizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defect",
+                "Dezvoltator"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "atribuit_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proiect",
+                "Sarcină"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "cuprinde",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defect",
+                "Sarcină",
+                "Dezvoltator"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "rezolva",
+            "weak": true
+        }
+    ]
+}

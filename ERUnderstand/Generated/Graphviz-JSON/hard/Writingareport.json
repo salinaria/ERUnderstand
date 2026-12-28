@@ -1,0 +1,181 @@
+{
+    "entities": {
+        "Report": {
+            "attributes": [
+                "report_id",
+                "title",
+                "submission_date"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": false
+        },
+        "Section": {
+            "attributes": [
+                "section_id",
+                "section_number",
+                "content"
+            ],
+            "primary_keys": [
+                "section_id"
+            ],
+            "weak": true,
+            "derived": [
+                "word_count"
+            ]
+        },
+        "Author": {
+            "attributes": [
+                "author_id",
+                "name",
+                "affiliation"
+            ],
+            "primary_keys": [
+                "author_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "middle_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "Reference": {
+            "attributes": [
+                "reference_id",
+                "citation",
+                "publication_date"
+            ],
+            "primary_keys": [
+                "reference_id"
+            ],
+            "weak": false
+        },
+        "Keyword": {
+            "attributes": [
+                "keyword_id",
+                "keyword_text"
+            ],
+            "primary_keys": [
+                "keyword_id"
+            ],
+            "weak": true
+        },
+        "FundingSource": {
+            "attributes": [
+                "funding_id",
+                "source_name",
+                "amount"
+            ],
+            "primary_keys": [
+                "funding_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Report",
+                "Author"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "written_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Report",
+                "Section"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Report",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "addresses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Section",
+                "Reference"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "cites",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Topic",
+                "Keyword"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "associated_with",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Report",
+                "FundingSource",
+                "Author"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "funded_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Report",
+                "Keyword"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_keyword",
+            "weak": false
+        }
+    ]
+}

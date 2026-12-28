@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "station": {
+      "attributes": [
+        "Station_ID",
+        "Name",
+        "Annual_entry_exit",
+        "Annual_interchanges",
+        "Total_Passengers",
+        "Location",
+        "Main_Services",
+        "Number_of_Platforms"
+      ],
+      "primary_keys": [
+        "Station_ID"
+      ],
+      "weak": false
+    },
+    "train": {
+      "attributes": [
+        "Train_ID",
+        "Name",
+        "Time",
+        "Service"
+      ],
+      "primary_keys": [
+        "Train_ID"
+      ],
+      "weak": false
+    },
+    "train_station": {
+      "attributes": [
+        "Train_ID",
+        "Station_ID"
+      ],
+      "primary_keys": [
+        "Train_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "train_station",
+        "station"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Station_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "train_station",
+        "train"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Train_ID",
+      "weak": false
+    }
+  ]
+}

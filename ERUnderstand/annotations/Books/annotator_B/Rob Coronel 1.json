@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "COURSE": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "PROFESSOR": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "CLASS": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "CONTRIBUTOR": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "RECIPIENT": {
+      "attributes": [
+        "pilot_attr_245_1"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "FUND": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    }
+  },
+  "relationships": [
+    {
+      "name": "prerequisite",
+      "entities": [
+        "COURSE",
+        "COURSE"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "teaches",
+      "entities": [
+        "PROFESSOR",
+        "CLASS"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "CFR",
+      "entities": [
+        "CONTRIBUTOR",
+        "RECIPIENT",
+        "FUND"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

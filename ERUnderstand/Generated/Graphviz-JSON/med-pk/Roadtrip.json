@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Trip": {
+      "attributes": [
+        "tripNo",
+        "start_date",
+        "end_date",
+        "total_cost"
+      ],
+      "primary_keys": [
+        "tripNo"
+      ],
+      "weak": false
+    },
+    "Traveler": {
+      "attributes": [
+        "travelerNo",
+        "name",
+        "license_number"
+      ],
+      "primary_keys": [
+        "travelerNo"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip"
+        ]
+      },
+      "weak": false
+    },
+    "Vehicle": {
+      "attributes": [
+        "vehicle_no",
+        "make",
+        "model",
+        "year",
+        "insurance_id"
+      ],
+      "primary_keys": [
+        "vehicle_no"
+      ],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location#",
+        "name",
+        "type"
+      ],
+      "primary_keys": [
+        "location#"
+      ],
+      "weak": false
+    },
+    "Expense": {
+      "attributes": [
+        "expense_no",
+        "date",
+        "type",
+        "amount",
+        "trip_id"
+      ],
+      "primary_keys": [
+        "expense_no"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Traveler",
+        "Trip"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Traveler",
+        "Vehicle"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "drives",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trip",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trip",
+        "Expense"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "accounts_for",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Vehicle",
+        "Trip"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "used_on",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "job_title",
+                "department"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "multivalued": [
+                "emergency_contact"
+            ],
+            "weak": false
+        },
+        "Drill": {
+            "attributes": [
+                "drill_id",
+                "drill_type",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "drill_id"
+            ],
+            "weak": false
+        },
+        "AssemblyPoint": {
+            "attributes": [
+                "point_id",
+                "location_description",
+                "capacity"
+            ],
+            "primary_keys": [
+                "point_id"
+            ],
+            "weak": false
+        },
+        "EvacuationRoute": {
+            "attributes": [
+                "route_id",
+                "start_point",
+                "end_point",
+                "length"
+            ],
+            "primary_keys": [
+                "route_id"
+            ],
+            "weak": false
+        },
+        "IncidentReport": {
+            "attributes": [
+                "report_id",
+                "description",
+                "time_reported",
+                "injured_party"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": true
+        },
+        "Floor": {
+            "attributes": [
+                "floor_number",
+                "layout"
+            ],
+            "primary_keys": [
+                "floor_number"
+            ],
+            "weak": false
+        },
+        "Building": {
+            "attributes": [
+                "building_id",
+                "building_name",
+                "address"
+            ],
+            "primary_keys": [
+                "building_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Drill"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Drill",
+                "AssemblyPoint"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ends_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Drill",
+                "EvacuationRoute"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "IncidentReport",
+                "Drill"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "files",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Floor",
+                "EvacuationRoute"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Floor",
+                "Building"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Drill",
+                "Building"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_in",
+            "weak": false
+        }
+    ]
+}

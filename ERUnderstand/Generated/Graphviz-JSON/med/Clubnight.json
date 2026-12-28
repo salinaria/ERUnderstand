@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "age"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_numbers"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Member": {
+            "attributes": [
+                "member_id",
+                "membership_type",
+                "join_date"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "derived": [
+                "membership_expiry_date"
+            ],
+            "weak": true
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "entry_time"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": true
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Drink": {
+            "attributes": [
+                "drink_id",
+                "drink_name",
+                "price",
+                "volume"
+            ],
+            "primary_keys": [
+                "drink_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Member",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Drink",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "provides",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "subclasses": [
+                "Member",
+                "Guest"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Drink",
+                "Person"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "serves",
+            "weak": false
+        }
+    ]
+}

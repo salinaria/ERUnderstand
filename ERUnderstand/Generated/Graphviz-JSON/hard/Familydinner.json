@@ -1,0 +1,173 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name",
+                "birthdate"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "rsvp_status"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "derived": [
+                "arrival_time"
+            ],
+            "weak": true
+        },
+        "Host": {
+            "attributes": [
+                "host_id",
+                "address"
+            ],
+            "primary_keys": [
+                "host_id"
+            ],
+            "weak": true
+        },
+        "Dish": {
+            "attributes": [
+                "dish_id",
+                "name",
+                "recipe_link"
+            ],
+            "primary_keys": [
+                "dish_id"
+            ],
+            "weak": false
+        },
+        "Ingredient": {
+            "attributes": [
+                "ingredient_id",
+                "name",
+                "allergen_info"
+            ],
+            "primary_keys": [
+                "ingredient_id"
+            ],
+            "multivalued": [
+                "possible_substitutions"
+            ],
+            "weak": false
+        },
+        "SeatingArrangement": {
+            "attributes": [
+                "arrangement_id",
+                "table_size"
+            ],
+            "primary_keys": [
+                "arrangement_id"
+            ],
+            "weak": false
+        },
+        "DietaryRestriction": {
+            "attributes": [
+                "restriction_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "restriction_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Dish"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "eats",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Host",
+                "Dish"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prepares",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dish",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SeatingArrangement",
+                "Guest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "DietaryRestriction"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Host",
+                "SeatingArrangement"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Guest",
+                "Host"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

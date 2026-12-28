@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personID",
+        "name",
+        "age"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_numbers"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Member": {
+      "attributes": [
+        "memberNo",
+        "membership_type",
+        "join_date"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "membership_expiry_date"
+      ],
+      "weak": true
+    },
+    "Guest": {
+      "attributes": [
+        "guest_no",
+        "entry_time"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Event": {
+      "attributes": [
+        "eventNo",
+        "event_name",
+        "date",
+        "time"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Drink": {
+      "attributes": [
+        "drink_no",
+        "drink_name",
+        "price",
+        "volume"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Member",
+        "Event"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Guest",
+        "Event"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Event",
+        "Drink",
+        "Person"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "provides",
+      "weak": false,
+      "ternary": true
+    },
+    {
+      "subclasses": [
+        "Member",
+        "Guest"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Person"
+    },
+    {
+      "entities": [
+        "Drink",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "serves",
+      "weak": false
+    }
+  ]
+}

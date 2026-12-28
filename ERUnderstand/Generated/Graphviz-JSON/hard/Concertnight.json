@@ -1,0 +1,181 @@
+{
+    "entities": {
+        "Artist": {
+            "attributes": [
+                "artist_id",
+                "artist_name",
+                "genre"
+            ],
+            "primary_keys": [
+                "artist_id"
+            ],
+            "weak": false
+        },
+        "Venue": {
+            "attributes": [
+                "venue_id",
+                "venue_name",
+                "capacity",
+                "address"
+            ],
+            "primary_keys": [
+                "venue_id"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_id",
+                "price",
+                "seat_number"
+            ],
+            "primary_keys": [
+                "ticket_id"
+            ],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Concert": {
+            "attributes": [
+                "concert_id",
+                "date",
+                "start_time"
+            ],
+            "primary_keys": [
+                "concert_id"
+            ],
+            "weak": false
+        },
+        "Staff": {
+            "attributes": [
+                "staff_id",
+                "name",
+                "job_title"
+            ],
+            "primary_keys": [
+                "staff_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "sponsor_name",
+                "contribution"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Artist",
+                "Concert"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "performs_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Concert",
+                "Venue"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "purchases",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ticket",
+                "Concert"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Concert",
+                "Staff"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "managed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Concert",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Concert",
+                "Artist",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "supported_by",
+            "weak": true
+        }
+    ]
+}

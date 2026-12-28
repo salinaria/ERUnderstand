@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "college": {
+      "attributes": [
+        "College_ID",
+        "Name",
+        "Leader_Name",
+        "College_Location"
+      ],
+      "primary_keys": [
+        "College_ID"
+      ],
+      "weak": false
+    },
+    "member": {
+      "attributes": [
+        "Member_ID",
+        "Name",
+        "Country",
+        "College_ID"
+      ],
+      "primary_keys": [
+        "Member_ID"
+      ],
+      "weak": false
+    },
+    "round": {
+      "attributes": [
+        "Round_ID",
+        "Member_ID",
+        "Decoration_Theme",
+        "Rank_in_Round"
+      ],
+      "primary_keys": [
+        "Member_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "member",
+        "college"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "College_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "round",
+        "member"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Member_ID",
+      "weak": false
+    }
+  ]
+}

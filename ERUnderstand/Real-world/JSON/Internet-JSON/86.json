@@ -1,0 +1,116 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "Name",
+                "Branch",
+                "Address",
+                "Mobile No.",
+                "Library ID",
+                "No. of Books issued"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Login": {
+            "attributes": [
+                "Login ID",
+                "Password"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Admin": {
+            "attributes": [
+                "Admin ID",
+                "Name",
+                "Phone no"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [
+                "Author",
+                "Status",
+                "Place",
+                "Title",
+                "Book barcode no"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Book Record": {
+            "attributes": [
+                "Total Books Available",
+                "Add Record",
+                "Delete Record",
+                "Update Record"
+            ],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "name": "Have to",
+            "entities": [
+                "User",
+                "Login"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Have to",
+            "entities": [
+                "Login",
+                "Admin"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "get books issued from",
+            "entities": [
+                "User",
+                "Admin"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Borrow",
+            "entities": [
+                "User",
+                "Book"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Issued by",
+            "entities": [
+                "Book",
+                "Admin"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Maintains",
+            "entities": [
+                "Admin",
+                "Book Record"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

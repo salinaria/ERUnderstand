@@ -1,0 +1,225 @@
+{
+    "entities": {
+        "Surfer": {
+            "attributes": [
+                "surfer_id",
+                "name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "surfer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Surfboard": {
+            "attributes": [
+                "board_id",
+                "board_type",
+                "length",
+                "volume"
+            ],
+            "primary_keys": [
+                "board_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "name",
+                "latitude",
+                "longitude"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Wave": {
+            "attributes": [
+                "wave_id",
+                "wave_height",
+                "wave_type"
+            ],
+            "primary_keys": [
+                "wave_id"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "start_time",
+                "end_time",
+                "wave_count"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "derived": [
+                "session_duration"
+            ],
+            "weak": true
+        },
+        "Trick": {
+            "attributes": [
+                "trick_id",
+                "trick_name",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "trick_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Competition": {
+            "attributes": [
+                "competition_id",
+                "name",
+                "date"
+            ],
+            "primary_keys": [
+                "competition_id"
+            ],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "judge_id",
+                "name",
+                "experience"
+            ],
+            "primary_keys": [
+                "judge_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            }
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Surfer",
+                "Surfboard"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Surfer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Location",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "takes_place_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Wave",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "occurs_during",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surfer",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trick",
+                "Session"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "performed_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surfer",
+                "Competition"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "competes_in",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Judge",
+                "Surfer"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Competition",
+                "Judge"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "judged_by",
+            "weak": false
+        }
+    ]
+}

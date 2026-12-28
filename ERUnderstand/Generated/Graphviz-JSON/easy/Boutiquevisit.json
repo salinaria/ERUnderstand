@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Sales_Associate": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "position"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Visit": {
+            "attributes": [
+                "visit_id",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "visit_id"
+            ],
+            "weak": false
+        },
+        "Purchase_Order": {
+            "attributes": [
+                "po_number",
+                "date_placed",
+                "total_amount",
+                "customer_id"
+            ],
+            "primary_keys": [
+                "po_number"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Visit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sales_Associate",
+                "Visit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assists",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visit",
+                "Item",
+                "Quantity"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "includes",
+            "weak": true,
+            "attributes": [
+                "quantity"
+            ]
+        },
+        {
+            "entities": [
+                "Customer",
+                "Purchase_Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Purchase_Order"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "contains",
+            "weak": false
+        }
+    ]
+}

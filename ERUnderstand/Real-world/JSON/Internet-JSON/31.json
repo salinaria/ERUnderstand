@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "Contact",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Project": {
+            "attributes": [
+                "ID",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Software Development Company": {
+            "attributes": [
+                "Name",
+                "Location"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Developer": {
+            "attributes": [
+                "Name",
+                "Hourly rate",
+                "Technology"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Orders",
+            "entities": [
+                "Customer",
+                "Project"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Pays",
+            "entities": [
+                "Customer",
+                "Software Development Company"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Employs",
+            "entities": [
+                "Software Development Company",
+                "Developer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Works",
+            "entities": [
+                "Developer",
+                "Project"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Specializes",
+            "entities": [
+                "Project",
+                "Software Development Company"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

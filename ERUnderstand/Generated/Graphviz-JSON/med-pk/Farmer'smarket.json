@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Farmer": {
+      "attributes": [
+        "farmer#",
+        "name",
+        "address"
+      ],
+      "primary_keys": [
+        "farmer#"
+      ],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "productNo",
+        "name",
+        "description",
+        "price"
+      ],
+      "primary_keys": [
+        "productNo"
+      ],
+      "composite": {
+        "price": [
+          "amount",
+          "currency"
+        ]
+      },
+      "weak": false
+    },
+    "Customer": {
+      "attributes": [
+        "customer#",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "customer#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Market_Stall": {
+      "attributes": [
+        "stall_no",
+        "location",
+        "rent_fee"
+      ],
+      "primary_keys": [
+        "stall_no"
+      ],
+      "derived": [
+        "open_days"
+      ],
+      "weak": false
+    },
+    "Sale": {
+      "attributes": [
+        "saleNo",
+        "sale_date",
+        "quantity",
+        "payment_method"
+      ],
+      "primary_keys": [
+        "saleNo"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Farmer",
+        "Market_Stall"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Rents",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Farmer",
+        "Product"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Produces",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Sale",
+        "Customer"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Purchases",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product",
+        "Sale",
+        "Customer"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "Includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Market_Stall",
+        "Sale"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Occurs_at",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+    "entities": {
+        "Reclamant": {
+            "attributes": [
+                "id_reclamant",
+                "nume",
+                "adresă",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_reclamant"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Pârât": {
+            "attributes": [
+                "id_pârât",
+                "nume",
+                "adresă",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_pârât"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Proces": {
+            "attributes": [
+                "id_proces",
+                "număr_caz",
+                "dată_depunere",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_proces"
+            ],
+            "derived": [
+                "zile_în_asteptare"
+            ],
+            "weak": false
+        },
+        "Curte": {
+            "attributes": [
+                "id_curte",
+                "nume",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_curte"
+            ],
+            "weak": false
+        },
+        "Dovadă": {
+            "attributes": [
+                "id_dovadă",
+                "descriere",
+                "tip",
+                "dată_depusă"
+            ],
+            "primary_keys": [
+                "id_dovadă"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Reclamant",
+                "Proces"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "depune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pârât",
+                "Proces"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "este_împotriva",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proces",
+                "Curte"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "este_audiata_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proces",
+                "Dovadă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Proces",
+                "Reclamant",
+                "Pârât"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "implică",
+            "weak": false
+        }
+    ]
+}

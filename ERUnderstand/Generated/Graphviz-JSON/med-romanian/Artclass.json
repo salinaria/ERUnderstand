@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "id_student",
+                "nume",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_student"
+            ],
+            "derived": [
+                "vârsta"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Instructor": {
+            "attributes": [
+                "id_profesor",
+                "nume",
+                "expertiză"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "composite": {
+                "address": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Artwork": {
+            "attributes": [
+                "id_operă",
+                "titlu",
+                "mediu",
+                "data_creării"
+            ],
+            "primary_keys": [
+                "id_operă"
+            ],
+            "weak": false
+        },
+        "Class": {
+            "attributes": [
+                "id_curs",
+                "nume",
+                "număr_camera",
+                "orar"
+            ],
+            "primary_keys": [
+                "id_curs"
+            ],
+            "weak": false
+        },
+        "Critique": {
+            "attributes": [
+                "id_critică",
+                "dată",
+                "comentariu"
+            ],
+            "primary_keys": [
+                "id_critică"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "Curs"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "Participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Curs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Predă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Elev",
+                "Operă"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Creează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Operă",
+                "Curs",
+                "Critică"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Parte_din",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Elev",
+                "Operă"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Critică",
+            "weak": false
+        }
+    ]
+}

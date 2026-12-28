@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Pasager": {
+            "attributes": [
+                "id_pasager",
+                "nume",
+                "număr_telefon"
+            ],
+            "primary_keys": [
+                "id_pasager"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Stație": {
+            "attributes": [
+                "id_stație",
+                "nume_stație",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_stație"
+            ],
+            "weak": false
+        },
+        "Tren": {
+            "attributes": [
+                "id_tren",
+                "capacitate",
+                "linie"
+            ],
+            "primary_keys": [
+                "id_tren"
+            ],
+            "weak": false
+        },
+        "Călătorie": {
+            "attributes": [
+                "id_călătorie",
+                "ora_început",
+                "ora_sfârșit",
+                "tarif"
+            ],
+            "primary_keys": [
+                "id_călătorie"
+            ],
+            "derived": [
+                "tarif"
+            ],
+            "weak": true
+        },
+        "Rută": {
+            "attributes": [
+                "id_rută",
+                "origine",
+                "destinație",
+                "distanță"
+            ],
+            "primary_keys": [
+                "id_rută"
+            ],
+            "composite": {
+                "origine": [
+                    "id_stație",
+                    "timp"
+                ],
+                "destinație": [
+                    "id_stație",
+                    "timp"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pasager",
+                "Călătorie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călătorie",
+                "Tren"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are_loc_pe",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Tren",
+                "Rută"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "urmează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rută",
+                "Stație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "se_oprește_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pasager",
+                "Stație"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        }
+    ]
+}

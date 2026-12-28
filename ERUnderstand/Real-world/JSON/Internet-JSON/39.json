@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "Customer ID",
+                "Name",
+                "Phone no",
+                "Email"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Room": {
+            "attributes": [
+                "Number"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Hotel": {
+            "attributes": [
+                "Hotel ID",
+                "Location",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Employee": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Gender"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Bill": {
+            "attributes": [
+                "Bill ID",
+                "Date",
+                "Amount",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Today_price": {
+            "attributes": [
+                "Room availability",
+                "Room price list",
+                "Date"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Check in Check out",
+            "entities": [
+                "Customer",
+                "Room"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Own",
+            "entities": [
+                "Hotel",
+                "Room"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Works",
+            "entities": [
+                "Hotel",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Reservation",
+            "entities": [
+                "Customer",
+                "Today price"
+            ],
+            "attributes": [
+                "Start date",
+                "End date",
+                "Reservation"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Payment",
+            "entities": [
+                "Customer",
+                "Bill"
+            ],
+            "attributes": [
+                "Payment method",
+                "Date"
+            ],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

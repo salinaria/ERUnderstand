@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "POS": {
+            "attributes": [
+                "INV No",
+                "ProductID",
+                "supplierID",
+                "BILL_AMT",
+                "Price",
+                "Quantity",
+                "SubTotal"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Users": {
+            "attributes": [
+                "USERID",
+                "Username",
+                "Password",
+                "Name",
+                "Designation"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Supplier": {
+            "attributes": [
+                "SupplierID",
+                "SupplierName",
+                "Address",
+                "Material",
+                "Contact No."
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Product": {
+            "attributes": [
+                "Product Name",
+                "ProductID",
+                "Last Updated",
+                "Stock",
+                "Unit Price",
+                "Selling Price"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Bill": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Login",
+            "entities": [
+                "Users",
+                "POS"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Generates",
+            "entities": [
+                "Users",
+                "Bill"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Supplier",
+                "POS",
+                "Product",
+                "Bill"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..*",
+                "1",
+                "many",
+                "1..*"
+            ],
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+{
+    "entities": {
+        "Exam": {
+            "attributes": [
+                "Subject",
+                "Class"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Admin": {
+            "attributes": [
+                "UserName",
+                "Password"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Staff": {
+            "attributes": [
+                "ID",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "RollNo",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Updated",
+            "entities": [
+                "Exam",
+                "Admin"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Evaluate",
+            "entities": [
+                "Exam",
+                "Staff"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Appears",
+            "entities": [
+                "Exam",
+                "Student"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Teaches",
+            "entities": [
+                "Staff",
+                "Student"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

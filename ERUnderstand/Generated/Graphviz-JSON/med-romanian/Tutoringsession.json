@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Elev": {
+            "attributes": [
+                "id_elev",
+                "nume",
+                "specialitate",
+                "email"
+            ],
+            "primary_keys": [
+                "id_elev"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "derived": [],
+            "weak": false
+        },
+        "Tutor": {
+            "attributes": [
+                "id_tutor",
+                "nume",
+                "expertiză"
+            ],
+            "primary_keys": [
+                "id_tutor"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "dată",
+                "durată",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "derived": [],
+            "weak": false
+        },
+        "Subiect": {
+            "attributes": [
+                "id_subiect",
+                "nume_subiect",
+                "dificultate"
+            ],
+            "primary_keys": [
+                "id_subiect"
+            ],
+            "derived": [],
+            "weak": false
+        },
+        "Plată": {
+            "attributes": [
+                "id_plată",
+                "sumă",
+                "dată_plată"
+            ],
+            "primary_keys": [
+                "id_plată"
+            ],
+            "weak": true,
+            "derived": []
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tutor",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Subiect"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "acoperă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Plată"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Elev",
+                "Tutor",
+                "Subiect"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "caută_ajutor",
+            "weak": false
+        }
+    ]
+}

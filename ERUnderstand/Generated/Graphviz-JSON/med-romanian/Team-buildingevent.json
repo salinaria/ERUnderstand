@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume_angajat",
+                "numar_telefon",
+                "set_competențe"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "multivalued": [
+                "numar_telefon",
+                "set_competențe"
+            ],
+            "weak": false
+        },
+        "Echipă": {
+            "attributes": [
+                "id_echipa",
+                "nume_echipa",
+                "marime_echipa"
+            ],
+            "primary_keys": [
+                "id_echipa"
+            ],
+            "derived": [
+                "marime_echipa"
+            ],
+            "weak": false
+        },
+        "Activitate": {
+            "attributes": [
+                "id_activitate",
+                "nume_activitate",
+                "descriere_activitate",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_activitate"
+            ],
+            "weak": false
+        },
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "data_eveniment",
+                "buget"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "composite": {
+                "data_eveniment": [
+                    "data_inceput",
+                    "data_sfarsit"
+                ]
+            },
+            "weak": false
+        },
+        "Premiu": {
+            "attributes": [
+                "id_premiu",
+                "descriere_premiu",
+                "valoare_premiu"
+            ],
+            "primary_keys": [
+                "id_premiu"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "Echipă"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "apartine_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Echipă",
+                "Activitate"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participa_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Eveniment",
+                "Activitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Echipă",
+                "Premiu",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "castiga",
+            "weak": true
+        }
+    ]
+}

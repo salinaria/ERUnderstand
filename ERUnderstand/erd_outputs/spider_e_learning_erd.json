@@ -1,0 +1,231 @@
+{
+  "entities": [
+    {
+      "name": "Course_Authors_and_Tutors",
+      "attributes": [
+        {
+          "name": "author_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "author_tutor_ATB",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "login_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "password",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "personal_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "middle_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "family_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "gender_mf",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "address_line_1",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "date_of_registration",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_latest_logon",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "login_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "password",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "personal_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "middle_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "family_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Subjects",
+      "attributes": [
+        {
+          "name": "subject_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "subject_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "attributes": [
+        {
+          "name": "course_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "author_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "subject_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "course_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "course_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Student_Course_Enrolment",
+      "attributes": [
+        {
+          "name": "registration_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "course_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_enrolment",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_completion",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Student_Tests_Taken",
+      "attributes": [
+        {
+          "name": "registration_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_test_taken",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "test_result",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Courses",
+      "source_key": "subject_id",
+      "target_entity": "Subjects",
+      "target_key": "subject_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Courses",
+      "source_key": "author_id",
+      "target_entity": "Course_Authors_and_Tutors",
+      "target_key": "author_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Course_Enrolment",
+      "source_key": "student_id",
+      "target_entity": "Students",
+      "target_key": "student_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Course_Enrolment",
+      "source_key": "course_id",
+      "target_entity": "Courses",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Tests_Taken",
+      "source_key": "registration_id",
+      "target_entity": "Student_Course_Enrolment",
+      "target_key": "registration_id",
+      "type": "foreign_key"
+    }
+  ]
+}

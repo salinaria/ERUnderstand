@@ -1,0 +1,244 @@
+{
+    "entities": {
+        "Review": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Manager": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Peer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SelfReview": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TeamMember": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DirectReport": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SeniorManager": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ProjectManager": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "IndividualContributor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Executive": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HRRepresentative": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ExternalConsultant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "NewHire": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ExperiencedEmployee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HighPerformer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "NeedsImprovement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DepartmentHead": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TeamLead": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PerformanceDocument": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GoalsSection": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CompetenciesSection": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DevelopmentPlan": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FeedbackSection": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SummarySection": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PositiveFeedback": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ConstructiveFeedback": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ConfidentialComments": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AnnualReview": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "QuarterlyReview": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Manager",
+                "IndividualContributor"
+            ],
+            "rel_name": "IsA-Employee",
+            "superclass": "Employee"
+        },
+        {
+            "subclasses": [
+                "Peer",
+                "SelfReview",
+                "DirectReport",
+                "TeamMember"
+            ],
+            "rel_name": "IsA-Review",
+            "superclass": "Review"
+        },
+        {
+            "subclasses": [
+                "SeniorManager",
+                "ProjectManager",
+                "TeamLead"
+            ],
+            "rel_name": "IsA-Manager",
+            "superclass": "Manager"
+        },
+        {
+            "subclasses": [
+                "Executive",
+                "HRRepresentative",
+                "ExternalConsultant"
+            ],
+            "rel_name": "IsA-IndividualContributor",
+            "superclass": "IndividualContributor"
+        },
+        {
+            "subclasses": [
+                "NewHire",
+                "ExperiencedEmployee"
+            ],
+            "rel_name": "IsA-EmployeeStage",
+            "superclass": "Employee"
+        },
+        {
+            "subclasses": [
+                "HighPerformer",
+                "NeedsImprovement"
+            ],
+            "rel_name": "IsA-PerformanceRating",
+            "superclass": "Employee"
+        },
+        {
+            "subclasses": [
+                "DepartmentHead",
+                "TeamLead"
+            ],
+            "rel_name": "IsA-ManagerialRole",
+            "superclass": "Manager"
+        },
+        {
+            "subclasses": [
+                "GoalsSection",
+                "CompetenciesSection",
+                "DevelopmentPlan",
+                "FeedbackSection",
+                "SummarySection"
+            ],
+            "rel_name": "IsA-Section",
+            "superclass": "PerformanceDocument"
+        },
+        {
+            "subclasses": [
+                "PositiveFeedback",
+                "ConstructiveFeedback",
+                "ConfidentialComments"
+            ],
+            "rel_name": "IsA-FeedbackType",
+            "superclass": "FeedbackSection"
+        },
+        {
+            "subclasses": [
+                "AnnualReview",
+                "QuarterlyReview"
+            ],
+            "rel_name": "IsA-ReviewCycle",
+            "superclass": "Review"
+        }
+    ]
+}

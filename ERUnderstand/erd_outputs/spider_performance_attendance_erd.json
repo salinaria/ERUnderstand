@@ -1,0 +1,95 @@
+{
+  "entities": [
+    {
+      "name": "member",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Role",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "performance",
+      "attributes": [
+        {
+          "name": "Performance_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Host",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Attendance",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "member_attendance",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Performance_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_Pieces",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "member_attendance",
+      "source_key": "Performance_ID",
+      "target_entity": "performance",
+      "target_key": "Performance_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "member_attendance",
+      "source_key": "Member_ID",
+      "target_entity": "member",
+      "target_key": "Member_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

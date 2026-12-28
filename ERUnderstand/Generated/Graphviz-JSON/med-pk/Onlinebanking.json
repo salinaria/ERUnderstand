@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer#",
+        "name",
+        "address"
+      ],
+      "primary_keys": [
+        "customer#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Account": {
+      "attributes": [
+        "account_number",
+        "account_type",
+        "balance"
+      ],
+      "primary_keys": [
+        "account_number"
+      ],
+      "derived": [
+        "available_funds"
+      ],
+      "weak": false
+    },
+    "Transaction": {
+      "attributes": [
+        "transaction#",
+        "transaction_date",
+        "transaction_type",
+        "amount"
+      ],
+      "primary_keys": [
+        "transaction#"
+      ],
+      "weak": true
+    },
+    "Loan": {
+      "attributes": [
+        "loan_number",
+        "loan_amount",
+        "interest_rate",
+        "start_date"
+      ],
+      "primary_keys": [
+        "loan_number"
+      ],
+      "weak": false
+    },
+    "Branch": {
+      "attributes": [
+        "branchID",
+        "branch_name",
+        "branch_address"
+      ],
+      "primary_keys": [
+        "branchID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Account"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Account",
+        "Transaction"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "records",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Customer",
+        "Loan"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "takes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Loan",
+        "Account"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "pays_into",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Account",
+        "Branch"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "located_at",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "product_name",
+                "price",
+                "quantity_in_stock"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount",
+                "customer_id"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "OrderItem": {
+            "attributes": [
+                "order_id",
+                "product_id",
+                "quantity",
+                "subtotal"
+            ],
+            "primary_keys": [
+                "order_id",
+                "product_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Product",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "included_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Product",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "purchases",
+            "weak": false
+        }
+    ]
+}

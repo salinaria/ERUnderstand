@@ -1,0 +1,330 @@
+{
+  "entities": {
+    "actor": {
+      "attributes": [
+        "aid",
+        "gender",
+        "name",
+        "nationality",
+        "birth_city",
+        "birth_year"
+      ],
+      "primary_keys": [
+        "aid"
+      ],
+      "weak": false
+    },
+    "copyright": {
+      "attributes": [
+        "id",
+        "msid",
+        "cid"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "cast": {
+      "attributes": [
+        "id",
+        "msid",
+        "aid",
+        "role"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "genre": {
+      "attributes": [
+        "gid",
+        "genre"
+      ],
+      "primary_keys": [
+        "gid"
+      ],
+      "weak": false
+    },
+    "classification": {
+      "attributes": [
+        "id",
+        "msid",
+        "gid"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "company": {
+      "attributes": [
+        "id",
+        "name",
+        "country_code"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "director": {
+      "attributes": [
+        "did",
+        "gender",
+        "name",
+        "nationality",
+        "birth_city",
+        "birth_year"
+      ],
+      "primary_keys": [
+        "did"
+      ],
+      "weak": false
+    },
+    "producer": {
+      "attributes": [
+        "pid",
+        "gender",
+        "name",
+        "nationality",
+        "birth_city",
+        "birth_year"
+      ],
+      "primary_keys": [
+        "pid"
+      ],
+      "weak": false
+    },
+    "directed_by": {
+      "attributes": [
+        "id",
+        "msid",
+        "did"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "keyword": {
+      "attributes": [
+        "id",
+        "keyword"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "made_by": {
+      "attributes": [
+        "id",
+        "msid",
+        "pid"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "movie": {
+      "attributes": [
+        "mid",
+        "title",
+        "release_year",
+        "title_aka",
+        "budget"
+      ],
+      "primary_keys": [
+        "mid"
+      ],
+      "weak": false
+    },
+    "tags": {
+      "attributes": [
+        "id",
+        "msid",
+        "kid"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "tv_series": {
+      "attributes": [
+        "sid",
+        "title",
+        "release_year",
+        "num_of_seasons",
+        "num_of_episodes",
+        "title_aka",
+        "budget"
+      ],
+      "primary_keys": [
+        "sid"
+      ],
+      "weak": false
+    },
+    "writer": {
+      "attributes": [
+        "wid",
+        "gender",
+        "name",
+        "nationality",
+        "num_of_episodes",
+        "birth_city",
+        "birth_year"
+      ],
+      "primary_keys": [
+        "wid"
+      ],
+      "weak": false
+    },
+    "written_by": {
+      "attributes": [
+        "id",
+        "msid",
+        "wid"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "cast",
+        "copyright"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "msid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "cast",
+        "actor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "aid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "classification",
+        "copyright"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "msid_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "classification",
+        "genre"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "gid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "directed_by",
+        "director"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "did",
+      "weak": false
+    },
+    {
+      "entities": [
+        "directed_by",
+        "copyright"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "msid_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "made_by",
+        "producer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "pid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "made_by",
+        "copyright"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "msid_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "tags",
+        "copyright"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "msid_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "written_by",
+        "writer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "wid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "written_by",
+        "copyright"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "msid_6",
+      "weak": false
+    }
+  ]
+}

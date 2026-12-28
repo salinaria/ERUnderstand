@@ -1,0 +1,187 @@
+{
+    "entities": {
+        "Notary": {
+            "attributes": [
+                "notary_id",
+                "first_name",
+                "last_name",
+                "commission_expiry_date"
+            ],
+            "primary_keys": [
+                "notary_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Signer": {
+            "attributes": [
+                "signer_id",
+                "first_name",
+                "last_name",
+                "address"
+            ],
+            "primary_keys": [
+                "signer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "creation_date",
+                "description"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Signing": {
+            "attributes": [
+                "signing_id",
+                "signing_date",
+                "signing_location",
+                "fee"
+            ],
+            "primary_keys": [
+                "signing_id"
+            ],
+            "derived": [
+                "fee_after_discount"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Witness": {
+            "attributes": [
+                "witness_id",
+                "first_name",
+                "last_name",
+                "address"
+            ],
+            "primary_keys": [
+                "witness_id"
+            ],
+            "weak": false
+        },
+        "State": {
+            "attributes": [
+                "state_code",
+                "state_name",
+                "notary_regulations"
+            ],
+            "primary_keys": [
+                "state_code"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Notary",
+                "Signing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Signer",
+                "Signing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "signs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "Signing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "concerns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Signing",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Witness",
+                "Signing"
+            ],
+            "cardinality": [
+                "0,N",
+                "1"
+            ],
+            "name": "attests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Notary",
+                "State"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "licensed_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Notary",
+                "Signer",
+                "Document"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "involved_in",
+            "weak": false
+        }
+    ]
+}

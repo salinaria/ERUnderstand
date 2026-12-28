@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Skier": {
+            "attributes": [
+                "skier_id",
+                "name",
+                "birthdate"
+            ],
+            "primary_keys": [
+                "skier_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "name",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Registration": {
+            "attributes": [
+                "skier_id",
+                "event_id",
+                "registration_date",
+                "ranking"
+            ],
+            "primary_keys": [
+                "skier_id",
+                "event_id"
+            ],
+            "weak": true
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "coach"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Skier",
+                "Event",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Skier",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "member_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Skier",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "registers",
+            "weak": true,
+            "identifying_entity": "Registration"
+        }
+    ]
+}

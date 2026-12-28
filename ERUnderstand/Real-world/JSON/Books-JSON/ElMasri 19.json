@@ -1,0 +1,161 @@
+{
+    "entities": {
+        "Ship": {
+            "attributes": [
+                "Sname",
+                "Owner"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Sname"
+            ]
+        },
+        "Ship_movement": {
+            "attributes": [
+                "Longitude",
+                "Latitude"
+            ],
+            "composite": {
+                "Time_stamp": [
+                    "Date",
+                    "Time"
+                ]
+            },
+            "weak": true,
+            "primary_keys": [
+                "Time_stamp"
+            ]
+        },
+        "Ship_Type": {
+            "attributes": [
+                "Type",
+                "Tonnage",
+                "Hull"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Type"
+            ]
+        },
+        "Port": {
+            "attributes": [
+                "Pname"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Pname"
+            ]
+        },
+        "Port_Visit": {
+            "attributes": [
+                "Start_date",
+                "End_date"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Start_date"
+            ]
+        },
+        "State/Country": {
+            "attributes": [
+                "Name",
+                "Continent"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name"
+            ]
+        },
+        "Sea/Ocean/Lake": {
+            "attributes": [
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "History",
+            "entities": [
+                "Ship",
+                "Ship_movement"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        },
+        {
+            "name": "Type",
+            "entities": [
+                "Ship",
+                "Ship_Type"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Home_Port",
+            "entities": [
+                "Ship",
+                "Port"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Ship_at_Port",
+            "entities": [
+                "Ship",
+                "Port",
+                "Port_Visit"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "(0,*)",
+                "(0,*)",
+                "(1,1)"
+            ],
+            "weak": true
+        },
+        {
+            "name": "In",
+            "entities": [
+                "Port",
+                "State/Country"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": true
+        },
+        {
+            "name": "On",
+            "entities": [
+                "Port",
+                "Sea/Ocean/Lake"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,85 @@
+{
+  "entities": [
+    {
+      "name": "Movie",
+      "attributes": [
+        {
+          "name": "mID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "director",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Reviewer",
+      "attributes": [
+        {
+          "name": "rID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Rating",
+      "attributes": [
+        {
+          "name": "rID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "mID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "stars",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "ratingDate",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Rating",
+      "source_key": "rID",
+      "target_entity": "Reviewer",
+      "target_key": "rID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Rating",
+      "source_key": "mID",
+      "target_entity": "Movie",
+      "target_key": "mID",
+      "type": "foreign_key"
+    }
+  ]
+}

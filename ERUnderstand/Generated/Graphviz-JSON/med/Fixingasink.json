@@ -1,0 +1,147 @@
+{
+    "entities": {
+        "Homeowner": {
+            "attributes": [
+                "homeowner_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "homeowner_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Plumber": {
+            "attributes": [
+                "plumber_id",
+                "name",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "plumber_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Sink": {
+            "attributes": [
+                "sink_id",
+                "brand",
+                "model",
+                "installation_date"
+            ],
+            "primary_keys": [
+                "sink_id"
+            ],
+            "weak": false
+        },
+        "Problem": {
+            "attributes": [
+                "problem_id",
+                "description",
+                "date_reported"
+            ],
+            "primary_keys": [
+                "problem_id"
+            ],
+            "weak": true
+        },
+        "Part": {
+            "attributes": [
+                "part_id",
+                "name",
+                "cost"
+            ],
+            "primary_keys": [
+                "part_id"
+            ],
+            "weak": false
+        },
+        "Repair": {
+            "attributes": [
+                "repair_id",
+                "date_performed",
+                "duration"
+            ],
+            "primary_keys": [
+                "repair_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Homeowner",
+                "Sink"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sink",
+                "Problem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "experiences",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Repair",
+                "Plumber",
+                "Problem"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "resolves",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Repair",
+                "Part"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Repair",
+                "Sink"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "fixes",
+            "weak": false
+        }
+    ]
+}

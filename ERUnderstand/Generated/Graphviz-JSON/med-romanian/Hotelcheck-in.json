@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Oaspete": {
+            "attributes": [
+                "id_oaspete",
+                "prenume",
+                "nume_de_familie",
+                "numar_telefon",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_oaspete"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Cameră": {
+            "attributes": [
+                "numar_camera",
+                "tip_camera",
+                "pret_pe_noapte",
+                "disponibilitate"
+            ],
+            "primary_keys": [
+                "numar_camera"
+            ],
+            "weak": false
+        },
+        "Rezervare": {
+            "attributes": [
+                "id_rezervare",
+                "data_check_in",
+                "data_check_out",
+                "numar_oaspeti",
+                "cost_total"
+            ],
+            "primary_keys": [
+                "id_rezervare"
+            ],
+            "derived": [
+                "cost_total"
+            ],
+            "weak": false
+        },
+        "Plată": {
+            "attributes": [
+                "id_plata",
+                "data_plata",
+                "metoda_plata",
+                "suma"
+            ],
+            "primary_keys": [
+                "id_plata"
+            ],
+            "weak": true
+        },
+        "Serviciu": {
+            "attributes": [
+                "id_serviciu",
+                "nume_serviciu",
+                "cost_serviciu"
+            ],
+            "primary_keys": [
+                "id_serviciu"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Oaspete",
+                "Rezervare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Realizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Cameră"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Rezervă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plată",
+                "Rezervare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Asociat_cu",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Serviciu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Oaspete",
+                "Cameră"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Rezervă",
+            "weak": false
+        }
+    ]
+}

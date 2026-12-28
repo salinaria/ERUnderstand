@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ],
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "price",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "shipping_address"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "derived": [
+                "total_amount"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": false
+        },
+        "Delivery": {
+            "attributes": [
+                "delivery_id",
+                "delivery_date",
+                "status"
+            ],
+            "primary_keys": [
+                "delivery_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "made_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Delivery"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "associated_with",
+            "weak": false
+        }
+    ]
+}

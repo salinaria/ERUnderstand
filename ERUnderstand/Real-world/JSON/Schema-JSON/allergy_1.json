@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "Allergy_Type": {
+      "attributes": [
+        "Allergy",
+        "AllergyType"
+      ],
+      "primary_keys": [
+        "Allergy"
+      ],
+      "weak": false
+    },
+    "Has_Allergy": {
+      "attributes": [
+        "StuID",
+        "Allergy"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Student": {
+      "attributes": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "primary_keys": [
+        "StuID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Has_Allergy",
+        "Allergy_Type"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Allergy",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Has_Allergy",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StuID",
+      "weak": false
+    }
+  ]
+}

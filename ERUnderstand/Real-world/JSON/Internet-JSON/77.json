@@ -1,0 +1,197 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "name",
+                "email",
+                "country",
+                "GId#",
+                "SSN",
+                "payment methods"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        },
+        "Today Price": {
+            "attributes": [
+                "price",
+                "available rooms",
+                "date",
+                "hotel_id"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "hotel_id",
+                "date"
+            ]
+        },
+        "Rooms": {
+            "attributes": [],
+            "weak": true,
+            "primary_keys": []
+        },
+        "Rooms_categoy": {
+            "attributes": [
+                "Cus_id",
+                "hotel_id"
+            ],
+            "composite": {
+                "name": [
+                    "lname",
+                    "fname"
+                ]
+            },
+            "weak": true,
+            "primary_keys": [
+                "hotel_id"
+            ]
+        },
+        "Hotel": {
+            "attributes": [
+                "name",
+                "Gid",
+                "hotel_id",
+                "location"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "hotel_id"
+            ]
+        },
+        "Invoice": {
+            "attributes": [
+                "invoice id",
+                "status",
+                "invoice_discription"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "invoice id"
+            ]
+        },
+        "Bill": {
+            "attributes": [
+                "amounts",
+                "type",
+                "bill id",
+                "date"
+            ],
+            "composite": {
+                "name": [
+                    "fname",
+                    "lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "bill id"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Reservation",
+            "entities": [
+                "Customer",
+                "Today price"
+            ],
+            "attributes": [
+                "Reservation_id",
+                "period",
+                "date",
+                "start_date",
+                "end_date"
+            ],
+            "cardinality": [
+                "one",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "of",
+            "entities": [
+                "Rooms",
+                "Rooms_categoy"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "of",
+            "entities": [
+                "Today_price",
+                "Rooms_categoy"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "own",
+            "entities": [
+                "Rooms",
+                "Hotel"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Payment",
+            "entities": [
+                "Customer",
+                "Invoice"
+            ],
+            "attributes": [
+                "date",
+                "payment_methods"
+            ],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Invoice",
+                "Bill"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Chekin_out",
+            "entities": [
+                "Rooms",
+                "Customer"
+            ],
+            "attributes": [
+                "date"
+            ],
+            "cardinality": [
+                "1..N",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

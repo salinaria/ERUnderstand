@@ -1,0 +1,240 @@
+{
+    "entities": {
+        "ConversationEntity": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Message": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "UserMessage": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BotMessage": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Action": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Intent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Entity": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DialogTurn": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SystemAction": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "UserAction": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Response": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TextMessage": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ImageMessage": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "QuickReply": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "UserInput": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Context": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CurrentContext": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PreviousContext": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "NLU_Component": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "NER_Component": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DialogState": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InitialState": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TerminalState": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "IntermediateState": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "QuestionAnsweringAction": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DatabaseQueryAction": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ApiCallAction": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InformationRetrievalAction": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FollowUpIntent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RootIntent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GreetingIntent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GoodbyeIntent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InformationSeekingIntent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "UserMessage",
+                "BotMessage"
+            ],
+            "rel_name": "IsA-Message",
+            "superclass": "Message"
+        },
+        {
+            "subclasses": [
+                "SystemAction",
+                "UserAction"
+            ],
+            "rel_name": "IsA-Action",
+            "superclass": "Action"
+        },
+        {
+            "subclasses": [
+                "TextMessage",
+                "ImageMessage"
+            ],
+            "rel_name": "IsA-Response",
+            "superclass": "Response"
+        },
+        {
+            "subclasses": [
+                "CurrentContext",
+                "PreviousContext"
+            ],
+            "rel_name": "IsA-Context",
+            "superclass": "Context"
+        },
+        {
+            "subclasses": [
+                "NER_Component"
+            ],
+            "rel_name": "IsA-NLU_Component",
+            "superclass": "NLU_Component"
+        },
+        {
+            "subclasses": [
+                "InitialState",
+                "TerminalState",
+                "IntermediateState"
+            ],
+            "rel_name": "IsA-DialogState",
+            "superclass": "DialogState"
+        },
+        {
+            "subclasses": [
+                "QuestionAnsweringAction",
+                "DatabaseQueryAction",
+                "ApiCallAction",
+                "InformationRetrievalAction"
+            ],
+            "rel_name": "IsA-SystemAction",
+            "superclass": "SystemAction"
+        },
+        {
+            "subclasses": [
+                "FollowUpIntent",
+                "RootIntent",
+                "GreetingIntent",
+                "GoodbyeIntent",
+                "InformationSeekingIntent"
+            ],
+            "rel_name": "IsA-Intent",
+            "superclass": "Intent"
+        }
+    ]
+}

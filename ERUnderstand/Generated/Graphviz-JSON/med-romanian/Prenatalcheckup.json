@@ -1,0 +1,147 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Medic": {
+            "attributes": [
+                "id_medic",
+                "nume",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_medic"
+            ],
+            "weak": false,
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Programare": {
+            "attributes": [
+                "id_programare",
+                "data_ora",
+                "tip",
+                "greutate",
+                "tensiune_arteriala"
+            ],
+            "primary_keys": [
+                "id_programare"
+            ],
+            "weak": true,
+            "derived": [
+                "varsta_gestationala"
+            ]
+        },
+        "Test": {
+            "attributes": [
+                "id_test",
+                "nume_test",
+                "rezultat"
+            ],
+            "primary_keys": [
+                "id_test"
+            ],
+            "weak": false
+        },
+        "Medicament": {
+            "attributes": [
+                "id_medicament",
+                "nume",
+                "doza",
+                "ruta"
+            ],
+            "primary_keys": [
+                "id_medicament"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Medic",
+                "Programare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "programeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Test"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "necesita",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Medic",
+                "Pacient",
+                "Medicament"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "prescrie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Programare",
+                "Medicament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        }
+    ]
+}

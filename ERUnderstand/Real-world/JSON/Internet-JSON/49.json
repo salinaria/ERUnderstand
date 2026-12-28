@@ -1,0 +1,77 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "Student_ID",
+                "Age",
+                "student_name",
+                "DOB",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Class": {
+            "attributes": [
+                "Class_I",
+                "Class_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Class_I"
+            ]
+        },
+        "Subject": {
+            "attributes": [
+                "Subject_id",
+                "subject name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Subject_id"
+            ]
+        },
+        "Section": {
+            "attributes": [
+                "Section_ID",
+                "Section_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Section_ID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Attends",
+            "entities": [
+                "Student",
+                "Class"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Studies",
+            "entities": [
+                "Student",
+                "Subject"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Class",
+                "Section"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

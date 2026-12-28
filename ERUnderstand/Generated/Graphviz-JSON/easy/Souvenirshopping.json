@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Souvenir": {
+            "attributes": [
+                "souvenir_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "souvenir_id"
+            ],
+            "weak": false
+        },
+        "Store": {
+            "attributes": [
+                "store_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "store_id"
+            ],
+            "weak": false
+        },
+        "Purchase": {
+            "attributes": [
+                "purchase_id",
+                "date",
+                "quantity"
+            ],
+            "primary_keys": [
+                "purchase_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Souvenir"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Store",
+                "Souvenir"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Customer",
+                "Store"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        }
+    ]
+}

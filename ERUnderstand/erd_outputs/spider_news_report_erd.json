@@ -1,0 +1,100 @@
+{
+  "entities": [
+    {
+      "name": "event",
+      "attributes": [
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Venue",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Event_Attendance",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "journalist",
+      "attributes": [
+        {
+          "name": "journalist_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Years_working",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "news_report",
+      "attributes": [
+        {
+          "name": "journalist_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Work_Type",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "news_report",
+      "source_key": "Event_ID",
+      "target_entity": "event",
+      "target_key": "Event_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "news_report",
+      "source_key": "journalist_ID",
+      "target_entity": "journalist",
+      "target_key": "journalist_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

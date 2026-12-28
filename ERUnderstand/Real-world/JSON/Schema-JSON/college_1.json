@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "CLASS": {
+      "attributes": [
+        "CLASS_CODE",
+        "CRS_CODE",
+        "CLASS_SECTION",
+        "CLASS_TIME",
+        "CLASS_ROOM",
+        "PROF_NUM"
+      ],
+      "primary_keys": [
+        "CLASS_CODE"
+      ],
+      "weak": false
+    },
+    "COURSE": {
+      "attributes": [
+        "CRS_CODE",
+        "DEPT_CODE",
+        "CRS_DESCRIPTION",
+        "CRS_CREDIT"
+      ],
+      "primary_keys": [
+        "CRS_CODE"
+      ],
+      "weak": false
+    },
+    "DEPARTMENT": {
+      "attributes": [
+        "DEPT_CODE",
+        "DEPT_NAME",
+        "SCHOOL_CODE",
+        "EMP_NUM",
+        "DEPT_ADDRESS",
+        "DEPT_EXTENSION"
+      ],
+      "primary_keys": [
+        "DEPT_CODE"
+      ],
+      "weak": false
+    },
+    "EMPLOYEE": {
+      "attributes": [
+        "EMP_NUM",
+        "EMP_LNAME",
+        "EMP_FNAME",
+        "EMP_INITIAL",
+        "EMP_JOBCODE",
+        "EMP_HIREDATE",
+        "EMP_DOB"
+      ],
+      "primary_keys": [
+        "EMP_NUM"
+      ],
+      "weak": false
+    },
+    "ENROLL": {
+      "attributes": [
+        "CLASS_CODE",
+        "STU_NUM",
+        "ENROLL_GRADE"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PROFESSOR": {
+      "attributes": [
+        "EMP_NUM",
+        "DEPT_CODE",
+        "PROF_OFFICE",
+        "PROF_EXTENSION",
+        "PROF_HIGH_DEGREE"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "STUDENT": {
+      "attributes": [
+        "STU_NUM",
+        "STU_LNAME",
+        "STU_FNAME",
+        "STU_INIT",
+        "STU_DOB",
+        "STU_HRS",
+        "STU_CLASS",
+        "STU_GPA",
+        "STU_TRANSFER",
+        "DEPT_CODE",
+        "STU_PHONE",
+        "PROF_NUM"
+      ],
+      "primary_keys": [
+        "STU_NUM"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "CLASS",
+        "EMPLOYEE"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PROF_NUM",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CLASS",
+        "COURSE"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CRS_CODE",
+      "weak": false
+    },
+    {
+      "entities": [
+        "COURSE",
+        "DEPARTMENT"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DEPT_CODE",
+      "weak": false
+    },
+    {
+      "entities": [
+        "DEPARTMENT",
+        "EMPLOYEE"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "EMP_NUM",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ENROLL",
+        "STUDENT"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "STU_NUM",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ENROLL",
+        "CLASS"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CLASS_CODE",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PROFESSOR",
+        "DEPARTMENT"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DEPT_CODE_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PROFESSOR",
+        "EMPLOYEE"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "EMP_NUM_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "STUDENT",
+        "DEPARTMENT"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DEPT_CODE_3",
+      "weak": false
+    }
+  ]
+}

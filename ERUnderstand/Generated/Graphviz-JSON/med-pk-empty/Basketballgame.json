@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "Team": {
+      "attributes": [
+        "teamNo",
+        "team_name",
+        "city"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Player": {
+      "attributes": [
+        "playerNo",
+        "player_name",
+        "jersey_number",
+        "position"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "awards"
+      ],
+      "weak": false,
+      "composite": {
+        "player_name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Game": {
+      "attributes": [
+        "game_no",
+        "date",
+        "location",
+        "attendance"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "quarter"
+      ]
+    },
+    "Stat": {
+      "attributes": [
+        "stat#",
+        "points",
+        "rebounds",
+        "assists",
+        "minutes_played"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Official": {
+      "attributes": [
+        "official#",
+        "official_name",
+        "experience"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "plays_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team",
+        "Game"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Player",
+        "Game",
+        "Stat"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Official",
+        "Game"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "officiates",
+      "weak": false
+    }
+  ]
+}

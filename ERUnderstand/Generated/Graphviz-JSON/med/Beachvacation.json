@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Vacationer": {
+            "attributes": [
+                "vacationer_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "vacationer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Accommodation": {
+            "attributes": [
+                "accommodation_id",
+                "type",
+                "address",
+                "price_per_night"
+            ],
+            "primary_keys": [
+                "accommodation_id"
+            ],
+            "derived": [
+                "total_price"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "name",
+                "description",
+                "cost"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Booking": {
+            "attributes": [
+                "booking_id",
+                "check_in_date",
+                "check_out_date",
+                "number_of_guests"
+            ],
+            "primary_keys": [
+                "booking_id"
+            ],
+            "composite": {
+                "dates": [
+                    "check_in_date",
+                    "check_out_date"
+                ]
+            },
+            "weak": true
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment",
+                "review_date"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Vacationer",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Accommodation",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "reserved_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vacationer",
+                "Accommodation",
+                "Review"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "writes_review",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vacationer",
+                "Activity"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "concerns",
+            "weak": true
+        }
+    ]
+}

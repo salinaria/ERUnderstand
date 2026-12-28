@@ -1,0 +1,186 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "city"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "player_name",
+                "position",
+                "jersey_number"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "composite": {
+                "player_name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Coach": {
+            "attributes": [
+                "coach_id",
+                "coach_name",
+                "experience"
+            ],
+            "primary_keys": [
+                "coach_id"
+            ],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "game_date",
+                "location"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "derived": [
+                "attendance"
+            ],
+            "weak": false
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "referee_name",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "weak": false
+        },
+        "Score": {
+            "attributes": [
+                "score_id",
+                "quarter",
+                "time",
+                "points"
+            ],
+            "primary_keys": [
+                "score_id"
+            ],
+            "weak": true
+        },
+        "Statistic": {
+            "attributes": [
+                "stat_id",
+                "rebounds",
+                "assists",
+                "steals",
+                "blocks"
+            ],
+            "primary_keys": [
+                "stat_id"
+            ],
+            "multivalued": [
+                "fouls"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Coach",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "coaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Game"
+            ],
+            "cardinality": [
+                "2",
+                "1"
+            ],
+            "name": "plays_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Referee",
+                "Game"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "officiates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Score"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Player",
+                "Statistic",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "records",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Player",
+                "Score"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "makes",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Abonat": {
+            "attributes": [
+                "id_abonat",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_abonat"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Carte": {
+            "attributes": [
+                "id_carte",
+                "titlu",
+                "autor",
+                "ISBN"
+            ],
+            "primary_keys": [
+                "id_carte"
+            ],
+            "derived": [
+                "an_publicare"
+            ],
+            "weak": false
+        },
+        "Bibliotecă": {
+            "attributes": [
+                "id_bibliotecă",
+                "nume",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_bibliotecă"
+            ],
+            "weak": false
+        },
+        "Birou": {
+            "attributes": [
+                "id_birou",
+                "număr_birou"
+            ],
+            "primary_keys": [
+                "id_birou"
+            ],
+            "composite": {
+                "dimension": [
+                    "lățime",
+                    "înălțime"
+                ]
+            },
+            "weak": true
+        },
+        "Rezervare": {
+            "attributes": [
+                "id_rezervare",
+                "dată"
+            ],
+            "primary_keys": [
+                "id_rezervare"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Abonat",
+                "Carte"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "împrumută",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Abonat",
+                "Rezervare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bibliotecă",
+                "Carte"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bibliotecă",
+                "Birou"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Birou",
+                "Abonat"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "rezervă",
+            "weak": true
+        }
+    ]
+}

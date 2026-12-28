@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "student_no",
+        "date_of_birth",
+        "belt_level"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "age"
+      ],
+      "weak": false
+    },
+    "Instructor": {
+      "attributes": [
+        "instructor#",
+        "rank",
+        "years_of_experience"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip"
+        ]
+      },
+      "weak": false
+    },
+    "Dojo": {
+      "attributes": [
+        "dojoNo",
+        "name",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Class": {
+      "attributes": [
+        "classNo",
+        "schedule",
+        "duration"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Attendance": {
+      "attributes": [
+        "studentID",
+        "classID",
+        "date"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Technique": {
+      "attributes": [
+        "technique_no",
+        "name",
+        "description"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "kata_names"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Class"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Instructor",
+        "Class"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dojo",
+        "Class"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Hosts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Instructor",
+        "Technique"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Specializes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Class",
+        "Technique"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Practices",
+      "weak": false
+    }
+  ]
+}

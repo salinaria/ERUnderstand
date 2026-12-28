@@ -1,0 +1,197 @@
+{
+    "entities": {
+        "Funeral": {
+            "attributes": [
+                "funeral_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "funeral_id"
+            ],
+            "weak": false
+        },
+        "Deceased": {
+            "attributes": [
+                "deceased_id",
+                "name",
+                "date_of_birth",
+                "date_of_death",
+                "cause_of_death"
+            ],
+            "primary_keys": [
+                "deceased_id"
+            ],
+            "derived": [
+                "age_at_death"
+            ],
+            "weak": false
+        },
+        "Attendee": {
+            "attributes": [
+                "attendee_id",
+                "name",
+                "relationship_to_deceased"
+            ],
+            "primary_keys": [
+                "attendee_id"
+            ],
+            "weak": false
+        },
+        "Service": {
+            "attributes": [
+                "service_id",
+                "type",
+                "description"
+            ],
+            "primary_keys": [
+                "service_id"
+            ],
+            "weak": true
+        },
+        "Obituary": {
+            "attributes": [
+                "obituary_id",
+                "text",
+                "publication_date"
+            ],
+            "primary_keys": [
+                "obituary_id"
+            ],
+            "weak": true
+        },
+        "MemorialContribution": {
+            "attributes": [
+                "contribution_id",
+                "amount",
+                "date_received"
+            ],
+            "primary_keys": [
+                "contribution_id"
+            ],
+            "weak": false
+        },
+        "Organization": {
+            "attributes": [
+                "organization_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "organization_id"
+            ],
+            "weak": false
+        },
+        "Eulogy": {
+            "attributes": [
+                "eulogy_id",
+                "speaker",
+                "text"
+            ],
+            "primary_keys": [
+                "eulogy_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Funeral",
+                "Deceased"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "honors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Funeral",
+                "Attendee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Funeral",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Deceased",
+                "Obituary"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Funeral",
+                "MemorialContribution",
+                "Organization"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attendee",
+                "Eulogy"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "delivers",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Funeral",
+                "Eulogy"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Funeral",
+                "Obituary"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "publishes",
+            "weak": true
+        }
+    ]
+}

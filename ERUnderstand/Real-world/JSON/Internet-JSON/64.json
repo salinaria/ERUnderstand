@@ -1,0 +1,123 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "user_name",
+                "user_mobile",
+                "user_email",
+                "user_address"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "user_id"
+            ]
+        },
+        "Roles": {
+            "attributes": [
+                "role_id",
+                "role_name",
+                "role_desc"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "role_id"
+            ]
+        },
+        "Permission": {
+            "attributes": [
+                "role_id",
+                "per_role_id",
+                "per_module",
+                "per_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "role_id"
+            ]
+        },
+        "Course": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "stu_id",
+                "stu_name",
+                "stu_pass",
+                "stu_mobile",
+                "stu_add",
+                "stu_email"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "stu_id"
+            ]
+        },
+        "Collage": {
+            "attributes": [
+                "col_id",
+                "col_type",
+                "col_desc"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "col_id"
+            ]
+        },
+        "Registration": {
+            "attributes": [
+                "reg_stu_id",
+                "reg_id",
+                "reg_desc",
+                "reg_type",
+                "reg_date"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "reg_id"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Has",
+            "entities": [
+                "User",
+                "Roles",
+                "Login"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Manage",
+            "entities": [
+                "User",
+                "Registration"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Student",
+                "Course",
+                "Collage"
+            ],
+            "attributes": [
+                "crs_desc",
+                "crs_type",
+                "crs_id",
+                "crs_name",
+                "crs_stu_id"
+            ],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

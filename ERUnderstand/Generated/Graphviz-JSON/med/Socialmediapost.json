@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "registration_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Post": {
+            "attributes": [
+                "post_id",
+                "content",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "post_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "comment_date",
+                "post_id",
+                "user_id"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        },
+        "Hashtag": {
+            "attributes": [
+                "hashtag_id",
+                "tag_name"
+            ],
+            "primary_keys": [
+                "hashtag_id"
+            ],
+            "weak": false,
+            "derived": [
+                "trending_score"
+            ]
+        },
+        "Reaction": {
+            "attributes": [
+                "reaction_id",
+                "type",
+                "reaction_date",
+                "user_id",
+                "post_id"
+            ],
+            "primary_keys": [
+                "reaction_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Post"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Post",
+                "Hashtag"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Comment",
+                "Post"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "writes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Reaction"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "gives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Post",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        }
+    ]
+}

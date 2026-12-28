@@ -1,0 +1,305 @@
+{
+  "entities": [
+    {
+      "name": "Premises",
+      "attributes": [
+        {
+          "name": "premise_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "premises_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "premise_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "product_category",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "payment_method",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_email",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_login",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_password",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Mailshot_Campaigns",
+      "attributes": [
+        {
+          "name": "mailshot_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "product_category",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "mailshot_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "mailshot_start_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "mailshot_end_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Addresses",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "premise_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_address_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "address_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_address_to",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Orders",
+      "attributes": [
+        {
+          "name": "order_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "order_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "shipping_method_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "order_placed_datetime",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "order_delivered_datetime",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "order_shipping_charges",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Mailshot_Customers",
+      "attributes": [
+        {
+          "name": "mailshot_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "outcome_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "mailshot_customer_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Order_Items",
+      "attributes": [
+        {
+          "name": "item_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "order_item_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "order_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "item_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "item_delivered_datetime",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "item_order_quantity",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Customer_Addresses",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Addresses",
+      "source_key": "premise_id",
+      "target_entity": "Premises",
+      "target_key": "premise_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Orders",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Mailshot_Customers",
+      "source_key": "mailshot_id",
+      "target_entity": "Mailshot_Campaigns",
+      "target_key": "mailshot_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Mailshot_Customers",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Items",
+      "source_key": "order_id",
+      "target_entity": "Customer_Orders",
+      "target_key": "order_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Items",
+      "source_key": "product_id",
+      "target_entity": "Products",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    }
+  ]
+}

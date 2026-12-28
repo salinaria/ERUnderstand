@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Tourist": {
+            "attributes": [
+                "tourist_id",
+                "name",
+                "nationality",
+                "contact_number"
+            ],
+            "primary_keys": [
+                "tourist_id"
+            ],
+            "weak": false
+        },
+        "Safari": {
+            "attributes": [
+                "safari_id",
+                "date",
+                "time",
+                "location",
+                "price"
+            ],
+            "primary_keys": [
+                "safari_id"
+            ],
+            "weak": false
+        },
+        "Guide": {
+            "attributes": [
+                "guide_id",
+                "name",
+                "language",
+                "experience"
+            ],
+            "primary_keys": [
+                "guide_id"
+            ],
+            "weak": false
+        },
+        "Vehicle": {
+            "attributes": [
+                "vehicle_id",
+                "type",
+                "capacity",
+                "model"
+            ],
+            "primary_keys": [
+                "vehicle_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Tourist",
+                "Safari"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ParticipatesIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Safari",
+                "Guide"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "AssignedTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Safari",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guide",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Drives",
+            "weak": false
+        }
+    ]
+}

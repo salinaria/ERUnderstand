@@ -1,0 +1,480 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name",
+                "birthdate"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "arrival_time",
+                "rsvp_status"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "derived": [
+                "travel_distance"
+            ],
+            "weak": false
+        },
+        "FamilyMember": {
+            "attributes": [
+                "member_id",
+                "relationship_to_host",
+                "dietary_restrictions"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "multivalued": [
+                "allergies"
+            ],
+            "weak": true
+        },
+        "Host": {
+            "attributes": [
+                "host_id",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "host_id"
+            ],
+            "weak": false
+        },
+        "Dinner": {
+            "attributes": [
+                "dinner_id",
+                "date",
+                "time",
+                "theme"
+            ],
+            "primary_keys": [
+                "dinner_id"
+            ],
+            "derived": [
+                "total_cost"
+            ],
+            "weak": false
+        },
+        "Dish": {
+            "attributes": [
+                "dish_id",
+                "name",
+                "recipe_link"
+            ],
+            "primary_keys": [
+                "dish_id"
+            ],
+            "weak": false
+        },
+        "Ingredient": {
+            "attributes": [
+                "ingredient_id",
+                "name",
+                "quantity"
+            ],
+            "primary_keys": [
+                "ingredient_id"
+            ],
+            "weak": false
+        },
+        "Recipe": {
+            "attributes": [
+                "recipe_id",
+                "instructions",
+                "prep_time"
+            ],
+            "primary_keys": [
+                "recipe_id"
+            ],
+            "weak": false
+        },
+        "GroceryList": {
+            "attributes": [
+                "list_id",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "list_id"
+            ],
+            "weak": false
+        },
+        "Store": {
+            "attributes": [
+                "store_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "store_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "type",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Invitation": {
+            "attributes": [
+                "invitation_id",
+                "sent_date",
+                "response"
+            ],
+            "primary_keys": [
+                "invitation_id"
+            ],
+            "weak": true
+        },
+        "SeatingArrangement": {
+            "attributes": [
+                "arrangement_id",
+                "table_number",
+                "seat_number"
+            ],
+            "primary_keys": [
+                "arrangement_id"
+            ],
+            "weak": true
+        },
+        "Entertainment": {
+            "attributes": [
+                "entertainment_id",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "entertainment_id"
+            ],
+            "weak": false
+        },
+        "Gift": {
+            "attributes": [
+                "gift_id",
+                "description",
+                "value"
+            ],
+            "primary_keys": [
+                "gift_id"
+            ],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "name",
+                "rules"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "Drink": {
+            "attributes": [
+                "drink_id",
+                "name",
+                "type"
+            ],
+            "primary_keys": [
+                "drink_id"
+            ],
+            "weak": false
+        },
+        "Decoration": {
+            "attributes": [
+                "decoration_id",
+                "type",
+                "color"
+            ],
+            "primary_keys": [
+                "decoration_id"
+            ],
+            "weak": false
+        },
+        "Playlist": {
+            "attributes": [
+                "playlist_id",
+                "name",
+                "creator"
+            ],
+            "primary_keys": [
+                "playlist_id"
+            ],
+            "weak": false
+        },
+        "Song": {
+            "attributes": [
+                "song_id",
+                "title",
+                "artist"
+            ],
+            "primary_keys": [
+                "song_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Guest",
+                "FamilyMember"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Host",
+                "Dinner"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Dinner"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dish",
+                "Dinner"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "served_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dish",
+                "Recipe"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses_recipe",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "GroceryList",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "GroceryList",
+                "Store"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "purchased_from",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Invitation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dinner",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_an",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "SeatingArrangement"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dinner",
+                "Entertainment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Gift",
+                "Dinner"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "brings_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Dinner",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes_game",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dish",
+                "Drink"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "pairs_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dinner",
+                "Decoration"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "decorated_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Host",
+                "Playlist"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Playlist",
+                "Song"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Drink"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "enjoys",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dinner",
+                "FamilyMember"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attended_by",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresă_livrare"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Comandă": {
+            "attributes": [
+                "id_comandă",
+                "dată_comandă",
+                "sumă_totală"
+            ],
+            "primary_keys": [
+                "id_comandă"
+            ],
+            "derived": [
+                "dată_livrare"
+            ],
+            "weak": false
+        },
+        "Plată": {
+            "attributes": [
+                "id_plată",
+                "dată_plată",
+                "metodă_plată",
+                "sumă"
+            ],
+            "primary_keys": [
+                "id_plată"
+            ],
+            "composite": {
+                "informații_card_de_credit": [
+                    "număr_card",
+                    "dată_expirare",
+                    "cvv"
+                ]
+            },
+            "weak": true
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume",
+                "descriere",
+                "preț",
+                "cantitate_stoc"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "weak": false
+        },
+        "CoșDeCumpărături": {
+            "attributes": [
+                "id_coș",
+                "dată_creare"
+            ],
+            "primary_keys": [
+                "id_coș"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Comandă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plasează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Plată"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "CoșDeCumpărături"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CoșDeCumpărături",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "Customers": {
+      "attributes": [
+        "Customer_ID",
+        "Customer_name"
+      ],
+      "primary_keys": [
+        "Customer_ID"
+      ],
+      "weak": false
+    },
+    "Services": {
+      "attributes": [
+        "Service_ID",
+        "Service_name"
+      ],
+      "primary_keys": [
+        "Service_ID"
+      ],
+      "weak": false
+    },
+    "Available_Policies": {
+      "attributes": [
+        "Policy_ID",
+        "policy_type_code",
+        "Customer_Phone"
+      ],
+      "primary_keys": [
+        "Policy_ID"
+      ],
+      "weak": false
+    },
+    "Customers_Policies": {
+      "attributes": [
+        "Customer_ID",
+        "Policy_ID",
+        "Date_Opened",
+        "Date_Closed"
+      ],
+      "primary_keys": [
+        "Customer_ID"
+      ],
+      "weak": false
+    },
+    "First_Notification_of_Loss": {
+      "attributes": [
+        "FNOL_ID",
+        "Customer_ID",
+        "Policy_ID",
+        "Service_ID"
+      ],
+      "primary_keys": [
+        "FNOL_ID"
+      ],
+      "weak": false
+    },
+    "Claims": {
+      "attributes": [
+        "Claim_ID",
+        "FNOL_ID",
+        "Effective_Date"
+      ],
+      "primary_keys": [
+        "Claim_ID"
+      ],
+      "weak": false
+    },
+    "Settlements": {
+      "attributes": [
+        "Settlement_ID",
+        "Claim_ID",
+        "Effective_Date",
+        "Settlement_Amount"
+      ],
+      "primary_keys": [
+        "Settlement_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customers_Policies",
+        "Available_Policies"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Policy_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customers_Policies",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Customer_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "First_Notification_of_Loss",
+        "Customers_Policies"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Customer_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "First_Notification_of_Loss",
+        "Customers_Policies"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Policy_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "First_Notification_of_Loss",
+        "Services"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Service_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claims",
+        "First_Notification_of_Loss"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "FNOL_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Settlements",
+        "Claims"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Claim_ID",
+      "weak": false
+    }
+  ]
+}

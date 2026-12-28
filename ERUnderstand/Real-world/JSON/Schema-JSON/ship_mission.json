@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "mission": {
+      "attributes": [
+        "Mission_ID",
+        "Ship_ID",
+        "Code",
+        "Launched_Year",
+        "Location",
+        "Speed_knots",
+        "Fate"
+      ],
+      "primary_keys": [
+        "Mission_ID"
+      ],
+      "weak": false
+    },
+    "ship": {
+      "attributes": [
+        "Ship_ID",
+        "Name",
+        "Type",
+        "Nationality",
+        "Tonnage"
+      ],
+      "primary_keys": [
+        "Ship_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "mission",
+        "ship"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Ship_ID",
+      "weak": false
+    }
+  ]
+}

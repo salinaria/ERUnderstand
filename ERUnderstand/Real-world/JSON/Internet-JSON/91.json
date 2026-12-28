@@ -1,0 +1,190 @@
+{
+    "entities": {
+        "Course": {
+            "attributes": [
+                "Course ID",
+                "Title",
+                "Credits"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Department": {
+            "attributes": [
+                "Department",
+                "name",
+                "Building",
+                "Budget"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Instructor": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Salary"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Total Credit"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Section": {
+            "attributes": [
+                "Section ID",
+                "Semester",
+                "Year"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Section ID"
+            ]
+        },
+        "Time slot": {
+            "attributes": [
+                "time slot ID",
+                "Start time",
+                "End time",
+                "day"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Classroom": {
+            "attributes": [
+                "Building",
+                "Room number",
+                "Capacity"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Course department",
+            "entities": [
+                "Course",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Instructor department",
+            "entities": [
+                "Instructor",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Student department",
+            "entities": [
+                "Student",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Teaches",
+            "entities": [
+                "Instructor",
+                "Section"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Takes",
+            "entities": [
+                "Student",
+                "Section"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Section Course",
+            "entities": [
+                "Section",
+                "Course"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Section time slot",
+            "entities": [
+                "Section",
+                "Time slot"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Section Class",
+            "entities": [
+                "Section",
+                "Classroom"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Prerequisites",
+            "entities": [
+                "Course",
+                "Course"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

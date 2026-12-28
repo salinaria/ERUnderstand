@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "parolă"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Aplicație": {
+            "attributes": [
+                "id_aplicație",
+                "nume_aplicație",
+                "versiune",
+                "dimensiune"
+            ],
+            "primary_keys": [
+                "id_aplicație"
+            ],
+            "weak": false
+        },
+        "Dispozitiv": {
+            "attributes": [
+                "id_dispozitiv",
+                "model",
+                "sistem_de_operare"
+            ],
+            "primary_keys": [
+                "id_dispozitiv"
+            ],
+            "weak": false,
+            "derived": [
+                "producător"
+            ]
+        },
+        "SistemDeOperare": {
+            "attributes": [
+                "nume_sistem_de_operare",
+                "versiune"
+            ],
+            "primary_keys": [
+                "nume_sistem_de_operare",
+                "versiune"
+            ],
+            "weak": false
+        },
+        "Instalare": {
+            "attributes": [
+                "data_instalare",
+                "stare",
+                "id_dispozitiv",
+                "id_aplicație"
+            ],
+            "primary_keys": [
+                "id_dispozitiv",
+                "id_aplicație"
+            ],
+            "composite": {
+                "locație": [
+                    "latitudine",
+                    "longitudine"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Utilizator",
+                "Dispozitiv"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Aplicație",
+                "SistemDeOperare"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "compatibil_cu",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dispozitiv",
+                "SistemDeOperare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "rulează_pe",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Aplicație",
+                "Dispozitiv",
+                "Instalare"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "instalat_pe",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Dispozitiv",
+                "Instalare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are_instalări",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,331 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "SSN",
+                "Bdate",
+                "Sex"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Minit",
+                    "Lname"
+                ],
+                "Address": [
+                    "Zip",
+                    "State",
+                    "City",
+                    "Apt_no",
+                    "Street",
+                    "No"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        },
+        "Faculty": {
+            "attributes": [
+                "Rank",
+                "Foffice",
+                "Fphone",
+                "Salary"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Grad_student": {
+            "attributes": [],
+            "composite": {
+                "Degrees": [
+                    "College",
+                    "Degree",
+                    "Year"
+                ]
+            },
+            "multivalued": [
+                "Degrees"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "Class"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Department": {
+            "attributes": [
+                "Dname",
+                "Dphone",
+                "Office"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Dname"
+            ]
+        },
+        "College": {
+            "attributes": [
+                "Cname",
+                "Dean",
+                "Coffice"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Cname"
+            ]
+        },
+        "Course": {
+            "attributes": [
+                "C#",
+                "Cname",
+                "Cdesc"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "C#"
+            ]
+        },
+        "Section": {
+            "attributes": [
+                "Sec#",
+                "Year",
+                "Qtr"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Sec#"
+            ]
+        },
+        "Grant": {
+            "attributes": [
+                "No",
+                "Title",
+                "Agency",
+                "St_date"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "No"
+            ]
+        },
+        "Instructor_researcher": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Current_section": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "PI",
+            "entities": [
+                "Grant",
+                "Faculty"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Advisor",
+            "entities": [
+                "Faculty",
+                "Grad_student"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Support",
+            "entities": [
+                "Grant",
+                "Instructor_researcher"
+            ],
+            "attributes": [
+                "Start",
+                "End",
+                "Time"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Belongs",
+            "entities": [
+                "Faculty",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Teach",
+            "entities": [
+                "Instructor_researcher",
+                "Section"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Registered",
+            "entities": [
+                "Student",
+                "Current_section"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Transcript",
+            "entities": [
+                "Student",
+                "Section"
+            ],
+            "attributes": [
+                "Grade"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Major",
+            "entities": [
+                "Student",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Minor",
+            "entities": [
+                "Student",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "CD",
+            "entities": [
+                "College",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "DC",
+            "entities": [
+                "Course",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "CS",
+            "entities": [
+                "Course",
+                "Section"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Chairs",
+            "entities": [
+                "Faculty",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Committee",
+            "entities": [
+                "Faculty",
+                "Grad_student"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA-Instructor_researcher",
+            "subclasses": null,
+            "superclass": "Instructor_researcher"
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Faculty",
+            "subclasses": [
+                "Student",
+                "Person"
+            ]
+        }
+    ]
+}

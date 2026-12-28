@@ -1,0 +1,133 @@
+{
+    "entities": {
+        "Taxpayer": {
+            "attributes": [
+                "taxpayer_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "taxpayer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "TaxForm": {
+            "attributes": [
+                "form_id",
+                "form_type",
+                "submission_date"
+            ],
+            "primary_keys": [
+                "form_id"
+            ],
+            "weak": false
+        },
+        "TaxYear": {
+            "attributes": [
+                "year",
+                "filing_deadline"
+            ],
+            "primary_keys": [
+                "year"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "taxpayer_id"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": true
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "position"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Taxpayer",
+                "TaxForm",
+                "TaxYear"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "files_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Taxpayer",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "schedules",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Taxpayer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assists",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "TaxForm"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "processes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Taxpayer",
+                "TaxYear"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_subject_to",
+            "weak": false
+        }
+    ]
+}

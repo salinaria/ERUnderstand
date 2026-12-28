@@ -1,0 +1,113 @@
+{
+    "entities": {
+        "Ingredient": {
+            "attributes": [
+                "ingredient_id",
+                "name",
+                "calories_per_gram"
+            ],
+            "primary_keys": [
+                "ingredient_id"
+            ],
+            "multivalued": [],
+            "weak": false
+        },
+        "Recipe": {
+            "attributes": [
+                "recipe_id",
+                "name",
+                "instructions",
+                "prep_time",
+                "cook_time"
+            ],
+            "primary_keys": [
+                "recipe_id"
+            ],
+            "derived": [
+                "total_time"
+            ],
+            "weak": false
+        },
+        "Utensil": {
+            "attributes": [
+                "utensil_id",
+                "name",
+                "material"
+            ],
+            "primary_keys": [
+                "utensil_id"
+            ],
+            "weak": false
+        },
+        "Measurement": {
+            "attributes": [
+                "recipe_id",
+                "ingredient_id",
+                "quantity",
+                "unit"
+            ],
+            "primary_keys": [
+                "recipe_id",
+                "ingredient_id"
+            ],
+            "weak": true
+        },
+        "Chef": {
+            "attributes": [
+                "chef_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "chef_id"
+            ],
+            "composite": {
+                "contact": [
+                    "phone_number",
+                    "email"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Recipe",
+                "Ingredient",
+                "Measurement"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Utensil"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chef",
+                "Recipe"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        }
+    ]
+}

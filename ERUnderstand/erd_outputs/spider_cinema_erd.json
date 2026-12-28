@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "name": "film",
+      "attributes": [
+        {
+          "name": "Film_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Rank_in_series",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Number_in_season",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Directed_by",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Original_air_date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Production_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "cinema",
+      "attributes": [
+        {
+          "name": "Cinema_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Openning_year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Capacity",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "attributes": [
+        {
+          "name": "Cinema_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Film_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Show_times_per_day",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Price",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "schedule",
+      "source_key": "Cinema_ID",
+      "target_entity": "cinema",
+      "target_key": "Cinema_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "schedule",
+      "source_key": "Film_ID",
+      "target_entity": "film",
+      "target_key": "Film_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

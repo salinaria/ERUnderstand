@@ -1,0 +1,142 @@
+{
+  "entities": [
+    {
+      "name": "repair",
+      "attributes": [
+        {
+          "name": "repair_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Launch_Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Notes",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "machine",
+      "attributes": [
+        {
+          "name": "Machine_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Making_Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Class",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Team",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Machine_series",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "value_points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "quality_rank",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "technician",
+      "attributes": [
+        {
+          "name": "technician_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Team",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Starting_Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "repair_assignment",
+      "attributes": [
+        {
+          "name": "technician_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "repair_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Machine_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "repair_assignment",
+      "source_key": "Machine_ID",
+      "target_entity": "machine",
+      "target_key": "Machine_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "repair_assignment",
+      "source_key": "repair_ID",
+      "target_entity": "repair",
+      "target_key": "repair_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "repair_assignment",
+      "source_key": "technician_id",
+      "target_entity": "technician",
+      "target_key": "technician_id",
+      "type": "foreign_key"
+    }
+  ]
+}

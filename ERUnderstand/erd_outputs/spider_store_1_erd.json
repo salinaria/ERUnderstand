@@ -1,0 +1,473 @@
+{
+  "entities": [
+    {
+      "name": "artists",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "sqlite_sequence",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "seq",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "albums",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "artist_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "employees",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "reports_to",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "birth_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "hire_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "postal_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "fax",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "customers",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "company",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "postal_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "fax",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "support_rep_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "genres",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "invoices",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "invoice_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "billing_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "billing_city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "billing_state",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "billing_country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "billing_postal_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "media_types",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "tracks",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "album_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "media_type_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "genre_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "composer",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "milliseconds",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "bytes",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "unit_price",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "invoice_lines",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "invoice_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "track_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "unit_price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "playlists",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "playlist_tracks",
+      "attributes": [
+        {
+          "name": "playlist_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "track_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "albums",
+      "source_key": "artist_id",
+      "target_entity": "artists",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "employees",
+      "source_key": "reports_to",
+      "target_entity": "employees",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "customers",
+      "source_key": "support_rep_id",
+      "target_entity": "employees",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "invoices",
+      "source_key": "customer_id",
+      "target_entity": "customers",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "tracks",
+      "source_key": "media_type_id",
+      "target_entity": "media_types",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "tracks",
+      "source_key": "genre_id",
+      "target_entity": "genres",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "tracks",
+      "source_key": "album_id",
+      "target_entity": "albums",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "invoice_lines",
+      "source_key": "track_id",
+      "target_entity": "tracks",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "invoice_lines",
+      "source_key": "invoice_id",
+      "target_entity": "invoices",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "playlist_tracks",
+      "source_key": "track_id",
+      "target_entity": "tracks",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "playlist_tracks",
+      "source_key": "playlist_id",
+      "target_entity": "playlists",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

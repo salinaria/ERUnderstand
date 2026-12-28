@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Covor": {
+            "attributes": [
+                "id_covor",
+                "material",
+                "dimensiune"
+            ],
+            "primary_keys": [
+                "id_covor"
+            ],
+            "weak": false
+        },
+        "Cameră": {
+            "attributes": [
+                "id_camera",
+                "nume_camera",
+                "tip_podea"
+            ],
+            "primary_keys": [
+                "id_camera"
+            ],
+            "weak": false
+        },
+        "Aspirator": {
+            "attributes": [
+                "id_aspirator",
+                "model",
+                "putere",
+                "capacitate_sac"
+            ],
+            "primary_keys": [
+                "id_aspirator"
+            ],
+            "weak": false,
+            "composite": {
+                "putere": [
+                    "tensiune",
+                    "putere"
+                ]
+            }
+        },
+        "SesiuneAspirare": {
+            "attributes": [
+                "id_sesiune",
+                "data",
+                "durata",
+                "murdarie_colectata"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "weak": true,
+            "derived": [
+                "rata_colectare_murdarie"
+            ]
+        },
+        "JurnalDeMentenanta": {
+            "attributes": [
+                "id_jurnal",
+                "data",
+                "descriere",
+                "cost"
+            ],
+            "primary_keys": [
+                "id_jurnal"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Cameră",
+                "Covor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Aspirator",
+                "SesiuneAspirare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "folosit_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SesiuneAspirare",
+                "Covor"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "curăță",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Aspirator",
+                "JurnalDeMentenanta"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "se_supune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SesiuneAspirare",
+                "JurnalDeMentenanta",
+                "Aspirator"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "declanșează",
+            "weak": true
+        }
+    ]
+}

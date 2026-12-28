@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "shipping_address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "derived": [
+                "delivery_date"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "composite": {
+                "credit_card_info": [
+                    "card_number",
+                    "expiration_date",
+                    "cvv"
+                ]
+            },
+            "weak": true
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "price",
+                "stock_quantity"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "ShoppingCart": {
+            "attributes": [
+                "cart_id",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "cart_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "ShoppingCart"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ShoppingCart",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        }
+    ]
+}

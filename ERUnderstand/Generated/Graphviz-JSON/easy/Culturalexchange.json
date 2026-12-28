@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "nationality"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "ExchangeProgram": {
+            "attributes": [
+                "program_id",
+                "name",
+                "country",
+                "duration"
+            ],
+            "primary_keys": [
+                "program_id"
+            ],
+            "weak": false
+        },
+        "University": {
+            "attributes": [
+                "university_id",
+                "name",
+                "city"
+            ],
+            "primary_keys": [
+                "university_id"
+            ],
+            "weak": false
+        },
+        "Language": {
+            "attributes": [
+                "language_id",
+                "name",
+                "proficiency_level"
+            ],
+            "primary_keys": [
+                "language_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "ExchangeProgram"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ExchangeProgram",
+                "University"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "hosted_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Language"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "speaks",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "University",
+                "ExchangeProgram"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        }
+    ]
+}

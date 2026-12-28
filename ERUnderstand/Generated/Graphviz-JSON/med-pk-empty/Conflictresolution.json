@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Conflict": {
+      "attributes": [
+        "conflictNo",
+        "description",
+        "date_initiated"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Party": {
+      "attributes": [
+        "party#",
+        "name",
+        "contact_info"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "contact_info"
+      ],
+      "weak": false
+    },
+    "Mediator": {
+      "attributes": [
+        "mediatorID",
+        "expertise",
+        "availability"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Resolution": {
+      "attributes": [
+        "resolutionNo",
+        "date_resolved",
+        "terms",
+        "effectiveness"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "terms": [
+          "agreement",
+          "consequences"
+        ]
+      },
+      "derived": [
+        "effectiveness"
+      ],
+      "weak": false
+    },
+    "Outcome": {
+      "attributes": [
+        "outcomeNo",
+        "type",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Conflict",
+        "Party"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Involves",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Mediator",
+        "Conflict"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Mediates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Conflict",
+        "Resolution"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Leads_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Resolution",
+        "Outcome"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Results_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Conflict",
+        "Party",
+        "Mediator"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "Assigns",
+      "weak": true
+    }
+  ]
+}

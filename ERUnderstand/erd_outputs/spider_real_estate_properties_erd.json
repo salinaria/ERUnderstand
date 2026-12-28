@@ -1,0 +1,244 @@
+{
+  "entities": [
+    {
+      "name": "Ref_Feature_Types",
+      "attributes": [
+        {
+          "name": "feature_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "feature_type_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Property_Types",
+      "attributes": [
+        {
+          "name": "property_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "property_type_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Other_Available_Features",
+      "attributes": [
+        {
+          "name": "feature_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "feature_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "feature_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "feature_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "attributes": [
+        {
+          "name": "property_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "property_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_on_market",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_sold",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "property_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "property_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "room_count",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "vendor_requested_price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "buyer_offered_price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "agreed_selling_price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "apt_feature_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "apt_feature_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "apt_feature_3",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "fld_feature_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "fld_feature_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "fld_feature_3",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "hse_feature_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "hse_feature_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "hse_feature_3",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "oth_feature_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "oth_feature_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "oth_feature_3",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "shp_feature_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "shp_feature_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "shp_feature_3",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_property_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Other_Property_Features",
+      "attributes": [
+        {
+          "name": "property_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "feature_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "property_feature_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Other_Available_Features",
+      "source_key": "feature_type_code",
+      "target_entity": "Ref_Feature_Types",
+      "target_key": "feature_type_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Properties",
+      "source_key": "property_type_code",
+      "target_entity": "Ref_Property_Types",
+      "target_key": "property_type_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Other_Property_Features",
+      "source_key": "property_id",
+      "target_entity": "Properties",
+      "target_key": "property_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Other_Property_Features",
+      "source_key": "feature_id",
+      "target_entity": "Other_Available_Features",
+      "target_key": "feature_id",
+      "type": "foreign_key"
+    }
+  ]
+}

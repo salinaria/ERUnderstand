@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Scientists": {
+      "attributes": [
+        "SSN",
+        "Name"
+      ],
+      "primary_keys": [
+        "SSN"
+      ],
+      "weak": false
+    },
+    "Projects": {
+      "attributes": [
+        "Code",
+        "Name",
+        "Hours"
+      ],
+      "primary_keys": [
+        "Code"
+      ],
+      "weak": false
+    },
+    "AssignedTo": {
+      "attributes": [
+        "Scientist",
+        "Project"
+      ],
+      "primary_keys": [
+        "Scientist"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "AssignedTo",
+        "Projects"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Project",
+      "weak": false
+    },
+    {
+      "entities": [
+        "AssignedTo",
+        "Scientists"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Scientist",
+      "weak": false
+    }
+  ]
+}

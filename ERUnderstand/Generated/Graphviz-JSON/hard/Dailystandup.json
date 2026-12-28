@@ -1,0 +1,178 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Developer": {
+            "attributes": [
+                "developer_id",
+                "specialty"
+            ],
+            "primary_keys": [
+                "developer_id"
+            ],
+            "weak": true
+        },
+        "Manager": {
+            "attributes": [
+                "manager_id",
+                "responsibility"
+            ],
+            "primary_keys": [
+                "manager_id"
+            ],
+            "weak": true
+        },
+        "StandupMeeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "UpdateItem": {
+            "attributes": [
+                "item_id",
+                "description",
+                "status"
+            ],
+            "primary_keys": [
+                "item_id",
+                "meeting_id"
+            ],
+            "weak": true
+        },
+        "Blocker": {
+            "attributes": [
+                "blocker_id",
+                "blocker_description",
+                "resolution"
+            ],
+            "primary_keys": [
+                "blocker_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Developer",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Manager",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "leads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "StandupMeeting",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "StandupMeeting",
+                "UpdateItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Developer",
+                "UpdateItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "reports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "UpdateItem",
+                "Blocker"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "identifies",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Developer",
+                "Manager"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Manager",
+                "Blocker"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "resolves",
+            "weak": false
+        }
+    ]
+}

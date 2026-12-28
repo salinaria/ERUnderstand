@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Skater": {
+      "attributes": [
+        "skaterID",
+        "name",
+        "date_of_birth",
+        "level"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Coach": {
+      "attributes": [
+        "coachNo",
+        "name",
+        "specialty",
+        "hourly_rate"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Lesson": {
+      "attributes": [
+        "lessonID",
+        "date",
+        "time",
+        "duration"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "cost"
+      ],
+      "weak": true
+    },
+    "IceRink": {
+      "attributes": [
+        "rinkNo",
+        "name",
+        "address",
+        "size"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Competition": {
+      "attributes": [
+        "competition#",
+        "name",
+        "location",
+        "date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Sponsorship": {
+      "attributes": [
+        "sponsorshipNo",
+        "sponsor_name",
+        "amount"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Skater",
+        "Coach",
+        "Lesson"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "TakesLesson",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Skater",
+        "IceRink"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PracticesAt",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Skater",
+        "Competition"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "ParticipatesIn",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Competition",
+        "Sponsorship"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Receives",
+      "weak": false
+    }
+  ]
+}

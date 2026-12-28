@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Fencer": {
+      "attributes": [
+        "fencer#",
+        "name",
+        "rating"
+      ],
+      "primary_keys": [
+        "fencer#"
+      ],
+      "multivalued": [
+        "weapon_preference"
+      ],
+      "weak": false
+    },
+    "Weapon": {
+      "attributes": [
+        "weaponNo",
+        "type",
+        "manufacturer"
+      ],
+      "primary_keys": [
+        "weaponNo"
+      ],
+      "weak": false
+    },
+    "Match": {
+      "attributes": [
+        "match#",
+        "date",
+        "location",
+        "round"
+      ],
+      "primary_keys": [
+        "match#"
+      ],
+      "composite": {
+        "date": [
+          "day",
+          "month",
+          "year"
+        ]
+      },
+      "weak": false
+    },
+    "Bout": {
+      "attributes": [
+        "boutID",
+        "score_fencer1",
+        "score_fencer2"
+      ],
+      "primary_keys": [
+        "boutID"
+      ],
+      "weak": true
+    },
+    "Referee": {
+      "attributes": [
+        "refereeNo",
+        "name",
+        "experience"
+      ],
+      "primary_keys": [
+        "refereeNo"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Fencer",
+        "Weapon"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Fencer",
+        "Match",
+        "Bout"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "participates_in",
+      "weak": false,
+      "attributes": [
+        "result"
+      ]
+    },
+    {
+      "entities": [
+        "Match",
+        "Referee"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "officiated_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Bout",
+        "Match"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "part_of",
+      "weak": true
+    }
+  ]
+}

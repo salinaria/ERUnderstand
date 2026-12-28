@@ -1,0 +1,112 @@
+{
+  "entities": [
+    {
+      "name": "people",
+      "attributes": [
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Is_Male",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "church",
+      "attributes": [
+        {
+          "name": "Church_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Organized_by",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Open_Date",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Continuation_of",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "wedding",
+      "attributes": [
+        {
+          "name": "Church_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Male_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Female_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "wedding",
+      "source_key": "Female_ID",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "wedding",
+      "source_key": "Male_ID",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "wedding",
+      "source_key": "Church_ID",
+      "target_entity": "church",
+      "target_key": "Church_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

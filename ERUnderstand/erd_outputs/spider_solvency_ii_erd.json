@@ -1,0 +1,296 @@
+{
+  "entities": [
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "Address_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "address_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "attributes": [
+        {
+          "name": "Location_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "Product_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Product_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Product_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Product_Price",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Parties",
+      "attributes": [
+        {
+          "name": "Party_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Party_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Assets",
+      "attributes": [
+        {
+          "name": "Asset_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Channels",
+      "attributes": [
+        {
+          "name": "Channel_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Finances",
+      "attributes": [
+        {
+          "name": "Finance_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "attributes": [
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Address_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Channel_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Event_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Finance_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Location_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products_in_Events",
+      "attributes": [
+        {
+          "name": "Product_in_Event_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Product_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Parties_in_Events",
+      "attributes": [
+        {
+          "name": "Party_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Role_Code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Agreements",
+      "attributes": [
+        {
+          "name": "Document_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Assets_in_Events",
+      "attributes": [
+        {
+          "name": "Asset_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Events",
+      "source_key": "Finance_ID",
+      "target_entity": "Finances",
+      "target_key": "Finance_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Events",
+      "source_key": "Address_ID",
+      "target_entity": "Addresses",
+      "target_key": "Address_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Events",
+      "source_key": "Location_ID",
+      "target_entity": "Locations",
+      "target_key": "Location_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Products_in_Events",
+      "source_key": "Product_ID",
+      "target_entity": "Products",
+      "target_key": "Product_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Products_in_Events",
+      "source_key": "Event_ID",
+      "target_entity": "Events",
+      "target_key": "Event_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Parties_in_Events",
+      "source_key": "Event_ID",
+      "target_entity": "Events",
+      "target_key": "Event_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Parties_in_Events",
+      "source_key": "Party_ID",
+      "target_entity": "Parties",
+      "target_key": "Party_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Agreements",
+      "source_key": "Event_ID",
+      "target_entity": "Events",
+      "target_key": "Event_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Assets_in_Events",
+      "source_key": "Event_ID",
+      "target_entity": "Events",
+      "target_key": "Event_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Assets_in_Events",
+      "source_key": "Event_ID",
+      "target_entity": "Events",
+      "target_key": "Event_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

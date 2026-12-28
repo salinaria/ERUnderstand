@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "studentNo",
+        "name",
+        "email",
+        "grade_level"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "AI_Tutor": {
+      "attributes": [
+        "tutorID",
+        "specialization",
+        "rating"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "rating"
+      ],
+      "weak": false
+    },
+    "Learning_Module": {
+      "attributes": [
+        "module_no",
+        "title",
+        "content",
+        "difficulty"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "content": [
+          "text",
+          "video",
+          "exercises"
+        ]
+      },
+      "weak": false
+    },
+    "Question": {
+      "attributes": [
+        "question_no",
+        "text",
+        "topic"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Session": {
+      "attributes": [
+        "sessionNo",
+        "date",
+        "duration"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "AI_Tutor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "AI_Tutor",
+        "Learning_Module"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Learning_Module",
+        "Question"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Student",
+        "Session",
+        "AI_Tutor"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "participates_in",
+      "weak": false,
+      "attributes": [
+        "feedback"
+      ]
+    },
+    {
+      "entities": [
+        "Session",
+        "Learning_Module"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "covers",
+      "weak": false
+    }
+  ]
+}

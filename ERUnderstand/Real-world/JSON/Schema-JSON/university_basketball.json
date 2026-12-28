@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "basketball_match": {
+      "attributes": [
+        "Team_ID",
+        "School_ID",
+        "Team_Name",
+        "ACC_Regular_Season",
+        "ACC_Percent",
+        "ACC_Home",
+        "ACC_Road",
+        "All_Games",
+        "All_Games_Percent",
+        "All_Home",
+        "All_Road",
+        "All_Neutral"
+      ],
+      "primary_keys": [
+        "Team_ID"
+      ],
+      "weak": false
+    },
+    "university": {
+      "attributes": [
+        "School_ID",
+        "School",
+        "Location",
+        "Founded",
+        "Affiliation",
+        "Enrollment",
+        "Nickname",
+        "Primary_conference"
+      ],
+      "primary_keys": [
+        "School_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "basketball_match",
+        "university"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "School_ID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "position",
+                "team_id"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Score": {
+            "attributes": [
+                "score_id",
+                "match_id",
+                "team_id",
+                "points",
+                "try_number"
+            ],
+            "primary_keys": [
+                "score_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Team",
+                "Player"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "participates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Score",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "includes",
+            "weak": false
+        }
+    ]
+}

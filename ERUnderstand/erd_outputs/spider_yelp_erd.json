@@ -1,0 +1,280 @@
+{
+  "entities": [
+    {
+      "name": "business",
+      "attributes": [
+        {
+          "name": "bid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "full_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "latitude",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "longitude",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "review_count",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "is_open",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "category_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "attributes": [
+        {
+          "name": "uid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "user_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "checkin",
+      "attributes": [
+        {
+          "name": "cid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "day",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "neighbourhood",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "neighbourhood_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "review",
+      "attributes": [
+        {
+          "name": "rid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "user_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "month",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "tip",
+      "attributes": [
+        {
+          "name": "tip_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "user_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "likes",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "month",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "category",
+      "source_key": "business_id",
+      "target_entity": "business",
+      "target_key": "business_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "checkin",
+      "source_key": "business_id",
+      "target_entity": "business",
+      "target_key": "business_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "neighbourhood",
+      "source_key": "business_id",
+      "target_entity": "business",
+      "target_key": "business_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "review",
+      "source_key": "user_id",
+      "target_entity": "user",
+      "target_key": "user_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "review",
+      "source_key": "business_id",
+      "target_entity": "business",
+      "target_key": "business_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "tip",
+      "source_key": "user_id",
+      "target_entity": "user",
+      "target_key": "user_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "tip",
+      "source_key": "business_id",
+      "target_entity": "business",
+      "target_key": "business_id",
+      "type": "foreign_key"
+    }
+  ]
+}

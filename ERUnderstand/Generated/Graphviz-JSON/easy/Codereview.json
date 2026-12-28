@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "CodeReview": {
+            "attributes": [
+                "review_id",
+                "date",
+                "status"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": false
+        },
+        "Developer": {
+            "attributes": [
+                "developer_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "developer_id"
+            ],
+            "weak": false
+        },
+        "CodeSnippet": {
+            "attributes": [
+                "snippet_id",
+                "code",
+                "language"
+            ],
+            "primary_keys": [
+                "snippet_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "timestamp",
+                "developer_id",
+                "review_id"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "CodeReview",
+                "Developer"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CodeReview",
+                "CodeSnippet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Developer",
+                "CodeSnippet"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "contributes_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comment",
+                "Developer",
+                "CodeReview"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "makes",
+            "weak": true
+        }
+    ]
+}

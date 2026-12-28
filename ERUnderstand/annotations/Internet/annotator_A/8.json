@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "Airplane": {
+      "attributes": [
+        "Red No"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Entity": {
+      "attributes": [
+        "ID",
+        "Capacity"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ID"
+      ]
+    },
+    "Airplane Type": {
+      "attributes": [
+        "Name",
+        "Size"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "based",
+      "entities": [
+        "Airplane",
+        "Entity"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "neighbor",
+      "entities": [
+        "Entity",
+        "Entity"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "M"
+      ],
+      "weak": false
+    },
+    {
+      "name": "is...of",
+      "entities": [
+        "Airplane",
+        "Airplane Type"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    }
+  ]
+}

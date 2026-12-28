@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Food_Vendor": {
+            "attributes": [
+                "vendor_id",
+                "vendor_name",
+                "cuisine_type"
+            ],
+            "primary_keys": [
+                "vendor_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount",
+                "customer_id"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "Food_Item": {
+            "attributes": [
+                "item_id",
+                "item_name",
+                "price",
+                "vendor_id"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Food_Vendor",
+                "Food_Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Food_Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Food_Vendor",
+                "Order",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "transaction",
+            "weak": true
+        }
+    ]
+}

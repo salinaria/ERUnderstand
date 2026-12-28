@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "Software": {
+      "attributes": [
+        "software_no",
+        "name",
+        "version"
+      ],
+      "primary_keys": [
+        "software_no"
+      ],
+      "weak": false
+    },
+    "Update": {
+      "attributes": [
+        "updateNo",
+        "description",
+        "release_date",
+        "size"
+      ],
+      "primary_keys": [
+        "updateNo"
+      ],
+      "derived": [
+        "time_to_install"
+      ],
+      "weak": false
+    },
+    "User": {
+      "attributes": [
+        "userNo",
+        "username",
+        "operating_system"
+      ],
+      "primary_keys": [
+        "userNo"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Device": {
+      "attributes": [
+        "device_no",
+        "type",
+        "manufacturer"
+      ],
+      "primary_keys": [
+        "device_no"
+      ],
+      "multivalued": [
+        "supported_software"
+      ],
+      "weak": false
+    },
+    "InstallationLog": {
+      "attributes": [
+        "installation#",
+        "installation_date",
+        "status",
+        "device_id",
+        "update_id"
+      ],
+      "primary_keys": [
+        "installation#"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Software",
+        "Update"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Update",
+        "User"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "installs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Device"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Device",
+        "Update",
+        "InstallationLog"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "records",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Software",
+        "Device"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "runs_on",
+      "weak": false
+    }
+  ]
+}

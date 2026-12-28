@@ -1,0 +1,95 @@
+{
+  "entities": [
+    {
+      "name": "festival_detail",
+      "attributes": [
+        {
+          "name": "Festival_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Festival_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Chair_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_Audience",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "artwork",
+      "attributes": [
+        {
+          "name": "Artwork_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "nomination",
+      "attributes": [
+        {
+          "name": "Artwork_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Festival_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "nomination",
+      "source_key": "Festival_ID",
+      "target_entity": "festival_detail",
+      "target_key": "Festival_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "nomination",
+      "source_key": "Artwork_ID",
+      "target_entity": "artwork",
+      "target_key": "Artwork_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

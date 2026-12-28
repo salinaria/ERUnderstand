@@ -1,0 +1,106 @@
+{
+    "entities": {
+        "Applicant": {
+            "attributes": [
+                "application_id",
+                "name",
+                "date_of_birth",
+                "nationality",
+                "passport_number"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "weak": false
+        },
+        "Visa": {
+            "attributes": [
+                "visa_id",
+                "visa_type",
+                "issue_date",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "visa_id"
+            ],
+            "weak": false
+        },
+        "SupportingDocument": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "upload_date",
+                "filename"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Interview": {
+            "attributes": [
+                "interview_id",
+                "date",
+                "time",
+                "interviewer_name",
+                "outcome"
+            ],
+            "primary_keys": [
+                "interview_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Applicant",
+                "Visa"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "AppliesFor",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "SupportingDocument"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visa",
+                "SupportingDocument",
+                "Applicant"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Requires",
+            "weak": true
+        }
+    ]
+}

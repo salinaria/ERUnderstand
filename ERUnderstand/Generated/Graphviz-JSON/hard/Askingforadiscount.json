@@ -1,0 +1,178 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "contact_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "address"
+            ],
+            "weak": false
+        },
+        "DiscountRequest": {
+            "attributes": [
+                "request_id",
+                "request_date",
+                "reason"
+            ],
+            "primary_keys": [
+                "request_id"
+            ],
+            "weak": false,
+            "derived": [
+                "approval_status"
+            ]
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "product_name",
+                "original_price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Discount": {
+            "attributes": [
+                "discount_id",
+                "discount_percentage",
+                "discount_amount",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "discount_id"
+            ],
+            "composite": {
+                "discount_value": [
+                    "discount_percentage",
+                    "discount_amount"
+                ]
+            },
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "employee_name",
+                "position"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Manager": {
+            "attributes": [
+                "manager_id",
+                "department",
+                "authority_level"
+            ],
+            "primary_keys": [
+                "manager_id"
+            ],
+            "weak": true
+        },
+        "ApprovalLog": {
+            "attributes": [
+                "log_id",
+                "timestamp",
+                "comment"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "DiscountRequest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "DiscountRequest",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "applies_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "DiscountRequest",
+                "Discount"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "results_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "DiscountRequest",
+                "ApprovalLog"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "reviews",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "ApprovalLog"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Manager"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Employee"
+        },
+        {
+            "entities": [
+                "Manager",
+                "DiscountRequest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "approves",
+            "weak": false
+        }
+    ]
+}

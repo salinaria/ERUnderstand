@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Thesis": {
+            "attributes": [
+                "thesis_id",
+                "title",
+                "submission_date"
+            ],
+            "primary_keys": [
+                "thesis_id"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Professor": {
+            "attributes": [
+                "professor_id",
+                "name",
+                "department"
+            ],
+            "primary_keys": [
+                "professor_id"
+            ],
+            "weak": false
+        },
+        "Defense": {
+            "attributes": [
+                "defense_id",
+                "date",
+                "time",
+                "room"
+            ],
+            "primary_keys": [
+                "defense_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Thesis"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Professor",
+                "Thesis",
+                "Defense"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "evaluates",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Thesis",
+                "Defense"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "isSubjectOf",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Professor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "isAdvisedBy",
+            "weak": false
+        }
+    ]
+}

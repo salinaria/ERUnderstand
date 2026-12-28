@@ -1,0 +1,124 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "citizenship"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "middle_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Booking": {
+            "attributes": [
+                "booking_id",
+                "booking_date",
+                "total_price"
+            ],
+            "primary_keys": [
+                "booking_id"
+            ],
+            "derived": [
+                "total_price"
+            ],
+            "weak": false
+        },
+        "Cabin": {
+            "attributes": [
+                "cabin_number",
+                "capacity",
+                "cabin_type"
+            ],
+            "primary_keys": [
+                "cabin_number"
+            ],
+            "weak": false
+        },
+        "CruiseShip": {
+            "attributes": [
+                "ship_id",
+                "ship_name",
+                "max_capacity"
+            ],
+            "primary_keys": [
+                "ship_id"
+            ],
+            "weak": false
+        },
+        "Port": {
+            "attributes": [
+                "port_code",
+                "port_name",
+                "country"
+            ],
+            "primary_keys": [
+                "port_code"
+            ],
+            "multivalued": [
+                "amenities"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "Cabin"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CruiseShip",
+                "Cabin"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CruiseShip",
+                "Port",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        }
+    ]
+}

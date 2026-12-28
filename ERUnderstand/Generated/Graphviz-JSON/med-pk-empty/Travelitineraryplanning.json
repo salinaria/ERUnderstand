@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Traveler": {
+      "attributes": [
+        "traveler#",
+        "name",
+        "dob"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip"
+        ]
+      }
+    },
+    "Destination": {
+      "attributes": [
+        "destination_no",
+        "name",
+        "country"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Accommodation": {
+      "attributes": [
+        "accommodation_no",
+        "name",
+        "type",
+        "rating",
+        "destination_id"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "price_per_night"
+      ]
+    },
+    "Activity": {
+      "attributes": [
+        "activityNo",
+        "name",
+        "description",
+        "duration"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Booking": {
+      "attributes": [
+        "booking_no",
+        "booking_date",
+        "traveler_id",
+        "accommodation_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Traveler",
+        "Destination"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "visits",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Traveler",
+        "Activity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Destination",
+        "Activity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "offers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Accommodation",
+        "Destination"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "located_in",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Activity",
+        "Booking"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    }
+  ]
+}

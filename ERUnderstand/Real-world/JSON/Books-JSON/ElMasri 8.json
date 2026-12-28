@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Bank": {
+            "attributes": [
+                "Code",
+                "Name",
+                "Addr"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Code"
+            ]
+        },
+        "Bank_branch": {
+            "attributes": [
+                "Branch_no",
+                "Addr"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Branch_no"
+            ]
+        },
+        "Account": {
+            "attributes": [
+                "Acct_no",
+                "Balance",
+                "Type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Acct_no"
+            ]
+        },
+        "Loan": {
+            "attributes": [
+                "Loan_no",
+                "Amount",
+                "Type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Loan_no"
+            ]
+        },
+        "Customer": {
+            "attributes": [
+                "SSN",
+                "Name",
+                "Phone",
+                "Addr"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Branches",
+            "entities": [
+                "Bank",
+                "Bank_branch"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        },
+        {
+            "name": "Accts",
+            "entities": [
+                "Bank_branch",
+                "Account"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Loans",
+            "entities": [
+                "Bank_branch",
+                "Loan"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "A_C",
+            "entities": [
+                "Customer",
+                "Account"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "L_C",
+            "entities": [
+                "Customer",
+                "Loan"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

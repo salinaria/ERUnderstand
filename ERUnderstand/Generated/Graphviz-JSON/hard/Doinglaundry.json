@@ -1,0 +1,187 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "LaundryBasket": {
+            "attributes": [
+                "basket_id",
+                "material",
+                "capacity"
+            ],
+            "primary_keys": [
+                "basket_id"
+            ],
+            "weak": false
+        },
+        "Clothes": {
+            "attributes": [
+                "clothing_id",
+                "material",
+                "color",
+                "type"
+            ],
+            "primary_keys": [
+                "clothing_id"
+            ],
+            "derived": [
+                "cleaning_instructions"
+            ],
+            "weak": true
+        },
+        "WashingMachine": {
+            "attributes": [
+                "machine_id",
+                "model",
+                "capacity_kg"
+            ],
+            "primary_keys": [
+                "machine_id"
+            ],
+            "composite": {
+                "location": [
+                    "building",
+                    "floor",
+                    "room_number"
+                ]
+            },
+            "weak": false
+        },
+        "Detergent": {
+            "attributes": [
+                "detergent_id",
+                "brand",
+                "type",
+                "volume_ml"
+            ],
+            "primary_keys": [
+                "detergent_id"
+            ],
+            "weak": false
+        },
+        "Dryer": {
+            "attributes": [
+                "dryer_id",
+                "model",
+                "capacity_kg"
+            ],
+            "primary_keys": [
+                "dryer_id"
+            ],
+            "weak": false
+        },
+        "LaundryCycle": {
+            "attributes": [
+                "cycle_id",
+                "start_time",
+                "end_time",
+                "temperature_celsius"
+            ],
+            "primary_keys": [
+                "cycle_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "LaundryBasket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "LaundryBasket",
+                "Clothes"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "identifying": true,
+            "weak": true
+        },
+        {
+            "entities": [
+                "WashingMachine",
+                "LaundryCycle"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "LaundryCycle",
+                "Detergent"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "LaundryCycle",
+                "Clothes"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "washes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "LaundryCycle",
+                "Dryer"
+            ],
+            "cardinality": [
+                "0..1",
+                "1"
+            ],
+            "name": "followed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "LaundryCycle"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "initiates",
+            "weak": false
+        }
+    ]
+}

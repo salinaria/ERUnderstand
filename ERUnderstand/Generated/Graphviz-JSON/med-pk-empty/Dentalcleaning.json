@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patient#",
+        "first_name",
+        "last_name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Dentist": {
+      "attributes": [
+        "dentistNo",
+        "first_name",
+        "last_name",
+        "specialty"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Appointment": {
+      "attributes": [
+        "appointment_no",
+        "date",
+        "time",
+        "duration"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Procedure": {
+      "attributes": [
+        "procedure_code",
+        "procedure_name",
+        "cost"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Payment": {
+      "attributes": [
+        "payment#",
+        "amount",
+        "payment_date",
+        "payment_method"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Schedules",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dentist",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Procedure"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Involves",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Payment",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "Makes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Related_to",
+      "weak": false
+    }
+  ]
+}

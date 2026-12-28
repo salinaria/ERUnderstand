@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "User mst": {
+      "attributes": [
+        "Email",
+        "View id",
+        "FName",
+        "Password",
+        "pilot_attr_681_1"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Product mst": {
+      "attributes": [
+        "PID",
+        "PName",
+        "Price"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Order mst": {
+      "attributes": [
+        "Email",
+        "PName",
+        "Quantity"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Payment mst": {
+      "attributes": [
+        "PID",
+        "CCV",
+        "Bank",
+        "Email"
+      ],
+      "weak": false,
+      "primary_keys": []
+    }
+  },
+  "relationships": [
+    {
+      "name": "have",
+      "entities": [
+        "User mst",
+        "Order mst"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "M"
+      ],
+      "weak": false
+    },
+    {
+      "name": "have",
+      "entities": [
+        "Order mst",
+        "Products mst"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "M"
+      ],
+      "weak": false
+    },
+    {
+      "name": "has",
+      "entities": [
+        "Order mst",
+        "Payment mst"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    }
+  ]
+}

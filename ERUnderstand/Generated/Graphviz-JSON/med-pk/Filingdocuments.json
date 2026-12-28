@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "Document": {
+      "attributes": [
+        "document#",
+        "title",
+        "date_created",
+        "file_size"
+      ],
+      "primary_keys": [
+        "document#"
+      ],
+      "weak": false
+    },
+    "FileCabinet": {
+      "attributes": [
+        "cabinet#",
+        "location",
+        "capacity"
+      ],
+      "primary_keys": [
+        "cabinet#"
+      ],
+      "weak": false
+    },
+    "Folder": {
+      "attributes": [
+        "folder#",
+        "label"
+      ],
+      "primary_keys": [
+        "folder#"
+      ],
+      "derived": [
+        "date_last_accessed"
+      ],
+      "weak": true
+    },
+    "User": {
+      "attributes": [
+        "user_no",
+        "username",
+        "password",
+        "role"
+      ],
+      "primary_keys": [
+        "user_no"
+      ],
+      "multivalued": [
+        "email"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Keyword": {
+      "attributes": [
+        "keyword#",
+        "word"
+      ],
+      "primary_keys": [
+        "keyword#"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Document",
+        "Folder"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contained_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Folder",
+        "FileCabinet"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "stored_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Document"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document",
+        "Keyword"
+      ],
+      "cardinality": [
+        "M",
+        "N"
+      ],
+      "name": "associated_with",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "FileCabinet"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "manages",
+      "weak": false
+    }
+  ]
+}

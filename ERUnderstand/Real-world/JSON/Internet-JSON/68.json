@@ -1,0 +1,83 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "Last name",
+                "First name",
+                "MIS",
+                "Address",
+                "B date"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Admission": {
+            "attributes": [
+                "Student Num",
+                "Date of enrollment",
+                "Course name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Time table": {
+            "attributes": [
+                "Time",
+                "Date",
+                "Teacher's name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Lecturer": {
+            "attributes": [
+                "Last name",
+                "First name",
+                "email",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Subjects": {
+            "attributes": [
+                "Subject code",
+                "subject unit"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Take admission",
+            "entities": [
+                "Student",
+                "Admission",
+                "Time table"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Lectures",
+            "entities": [
+                "Lecturer",
+                "Subjects",
+                "Time table"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

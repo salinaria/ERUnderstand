@@ -1,0 +1,184 @@
+{
+  "entities": [
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "Customer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Customer_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Policies",
+      "attributes": [
+        {
+          "name": "Policy_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Customer_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Policy_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Start_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "End_Date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Claims",
+      "attributes": [
+        {
+          "name": "Claim_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Policy_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date_Claim_Made",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Date_Claim_Settled",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Amount_Claimed",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Amount_Settled",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Settlements",
+      "attributes": [
+        {
+          "name": "Settlement_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Claim_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date_Claim_Made",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Date_Claim_Settled",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Amount_Claimed",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Amount_Settled",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Policy_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "attributes": [
+        {
+          "name": "Payment_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Settlement_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Payment_Method_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date_Payment_Made",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Amount_Payment",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Customer_Policies",
+      "source_key": "Customer_ID",
+      "target_entity": "Customers",
+      "target_key": "Customer_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Claims",
+      "source_key": "Policy_ID",
+      "target_entity": "Customer_Policies",
+      "target_key": "Policy_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Settlements",
+      "source_key": "Claim_ID",
+      "target_entity": "Claims",
+      "target_key": "Claim_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Payments",
+      "source_key": "Settlement_ID",
+      "target_entity": "Settlements",
+      "target_key": "Settlement_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

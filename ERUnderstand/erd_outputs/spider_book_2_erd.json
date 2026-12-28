@@ -1,0 +1,68 @@
+{
+  "entities": [
+    {
+      "name": "publication",
+      "attributes": [
+        {
+          "name": "Publication_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Book_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Publisher",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Publication_Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Price",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "book",
+      "attributes": [
+        {
+          "name": "Book_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Issues",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Writer",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "publication",
+      "source_key": "Book_ID",
+      "target_entity": "book",
+      "target_key": "Book_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

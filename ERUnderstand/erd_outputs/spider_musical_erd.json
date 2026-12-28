@@ -1,0 +1,88 @@
+{
+  "entities": [
+    {
+      "name": "musical",
+      "attributes": [
+        {
+          "name": "Musical_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Award",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Category",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Nominee",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "actor",
+      "attributes": [
+        {
+          "name": "Actor_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Musical_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Character",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Duration",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "actor",
+      "source_key": "Musical_ID",
+      "target_entity": "actor",
+      "target_key": "Actor_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

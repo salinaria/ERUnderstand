@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "job_title",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "guest_name",
+                "affiliation",
+                "email"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": false
+        },
+        "Party": {
+            "attributes": [
+                "party_id",
+                "date",
+                "location",
+                "theme"
+            ],
+            "primary_keys": [
+                "party_id"
+            ],
+            "weak": false
+        },
+        "Food": {
+            "attributes": [
+                "food_id",
+                "food_name",
+                "description"
+            ],
+            "primary_keys": [
+                "food_id"
+            ],
+            "weak": false
+        },
+        "RSVP": {
+            "attributes": [
+                "rsvp_id",
+                "response",
+                "note"
+            ],
+            "primary_keys": [
+                "rsvp_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Party"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Party",
+                "RSVP"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Invited",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Party",
+                "Food"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "serves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Guest",
+                "Party"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Party"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "hosting_for",
+            "weak": false
+        }
+    ]
+}

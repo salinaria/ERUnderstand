@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "chip_model": {
+      "attributes": [
+        "Model_name",
+        "Launch_year",
+        "RAM_MiB",
+        "ROM_MiB",
+        "Slots",
+        "WiFi",
+        "Bluetooth"
+      ],
+      "primary_keys": [
+        "Model_name"
+      ],
+      "weak": false
+    },
+    "screen_mode": {
+      "attributes": [
+        "Graphics_mode",
+        "Char_cells",
+        "Pixels",
+        "Hardware_colours",
+        "used_kb",
+        "map",
+        "Type"
+      ],
+      "primary_keys": [
+        "Graphics_mode"
+      ],
+      "weak": false
+    },
+    "phone": {
+      "attributes": [
+        "Company_name",
+        "Hardware_Model_name",
+        "Accreditation_type",
+        "Accreditation_level",
+        "Date",
+        "chip_model",
+        "screen_mode"
+      ],
+      "primary_keys": [
+        "Hardware_Model_name"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "phone",
+        "chip_model"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "chip_model",
+      "weak": false
+    },
+    {
+      "entities": [
+        "phone",
+        "screen_mode"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "screen_mode",
+      "weak": false
+    }
+  ]
+}

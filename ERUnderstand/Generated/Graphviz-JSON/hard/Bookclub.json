@@ -1,0 +1,174 @@
+{
+    "entities": {
+        "Member": {
+            "attributes": [
+                "member_id",
+                "join_date",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [
+                "book_id",
+                "title",
+                "author",
+                "isbn"
+            ],
+            "primary_keys": [
+                "book_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Discussion": {
+            "attributes": [
+                "discussion_id",
+                "summary"
+            ],
+            "primary_keys": [
+                "discussion_id"
+            ],
+            "weak": true
+        },
+        "Genre": {
+            "attributes": [
+                "genre_id",
+                "genre_name"
+            ],
+            "primary_keys": [
+                "genre_id"
+            ],
+            "weak": false
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "derived": [
+                "date_posted"
+            ],
+            "weak": true
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "award_name",
+                "year"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Member",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "borrows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Book",
+                "Genre"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Discussion"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "creates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Member",
+                "Discussion"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Book",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Book",
+                "Award"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "wins",
+            "weak": false
+        }
+    ]
+}

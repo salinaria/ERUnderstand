@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "Meeting": {
+      "attributes": [
+        "meeting#",
+        "start_time",
+        "end_time",
+        "topic"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "duration"
+      ]
+    },
+    "Participant": {
+      "attributes": [
+        "participantNo",
+        "name",
+        "email"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Host": {
+      "attributes": [
+        "hostNo",
+        "username"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Recording": {
+      "attributes": [
+        "recordingID",
+        "file_name",
+        "upload_date"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "ChatLog": {
+      "attributes": [
+        "logNo",
+        "timestamp",
+        "message",
+        "participant_id"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "timestamp": [
+          "date",
+          "time"
+        ]
+      },
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Meeting",
+        "Participant"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Host"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "hosts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Recording"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "subclasses": [
+        "Host"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Participant"
+    },
+    {
+      "entities": [
+        "Participant",
+        "Meeting",
+        "ChatLog"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "sends",
+      "weak": true
+    }
+  ]
+}

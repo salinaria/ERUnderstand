@@ -1,0 +1,107 @@
+{
+  "entities": [
+    {
+      "name": "Inst",
+      "attributes": [
+        {
+          "name": "instID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Authors",
+      "attributes": [
+        {
+          "name": "authID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "lname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "fname",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Papers",
+      "attributes": [
+        {
+          "name": "paperID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Authorship",
+      "attributes": [
+        {
+          "name": "authID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "instID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "paperID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "authOrder",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Authorship",
+      "source_key": "paperID",
+      "target_entity": "Papers",
+      "target_key": "paperID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Authorship",
+      "source_key": "instID",
+      "target_entity": "Inst",
+      "target_key": "instID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Authorship",
+      "source_key": "authID",
+      "target_entity": "Authors",
+      "target_key": "authID",
+      "type": "foreign_key"
+    }
+  ]
+}

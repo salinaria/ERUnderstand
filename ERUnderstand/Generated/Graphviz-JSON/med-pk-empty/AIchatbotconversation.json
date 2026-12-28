@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "user_no",
+        "username"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "device_id"
+      ],
+      "weak": false
+    },
+    "ChatMessage": {
+      "attributes": [
+        "message_no",
+        "content",
+        "timestamp"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "timestamp": [
+          "date",
+          "time"
+        ]
+      },
+      "weak": true
+    },
+    "Intent": {
+      "attributes": [
+        "intentID",
+        "name",
+        "confidence_score"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "success_rate"
+      ],
+      "weak": false
+    },
+    "BotResponse": {
+      "attributes": [
+        "response_no",
+        "response_text"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "KnowledgeBaseArticle": {
+      "attributes": [
+        "article_no",
+        "title",
+        "content",
+        "last_updated"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "ChatMessage"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "sends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ChatMessage",
+        "Intent"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "detects",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Intent",
+        "BotResponse"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "triggers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BotResponse",
+        "ChatMessage"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Intent",
+        "KnowledgeBaseArticle"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "refers_to",
+      "weak": false
+    }
+  ]
+}

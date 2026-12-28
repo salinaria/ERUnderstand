@@ -1,0 +1,199 @@
+{
+  "entities": [
+    {
+      "name": "pilot",
+      "attributes": [
+        {
+          "name": "Pilot_Id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "aircraft",
+      "attributes": [
+        {
+          "name": "Aircraft_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Aircraft",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Max_Gross_Weight",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Total_disk_area",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Max_disk_Loading",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "match",
+      "attributes": [
+        {
+          "name": "Round",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fastest_Qualifying",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Winning_Pilot",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Winning_Aircraft",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "airport",
+      "attributes": [
+        {
+          "name": "Airport_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Airport_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Total_Passengers",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "%_Change_2007",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "International_Passengers",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Domestic_Passengers",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Transit_Passengers",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Aircraft_Movements",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Freight_Metric_Tonnes",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "airport_aircraft",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Airport_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Aircraft_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "match",
+      "source_key": "Winning_Pilot",
+      "target_entity": "pilot",
+      "target_key": "Pilot_Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "match",
+      "source_key": "Winning_Aircraft",
+      "target_entity": "aircraft",
+      "target_key": "Aircraft_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "airport_aircraft",
+      "source_key": "Aircraft_ID",
+      "target_entity": "aircraft",
+      "target_key": "Aircraft_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "airport_aircraft",
+      "source_key": "Airport_ID",
+      "target_entity": "airport",
+      "target_key": "Airport_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

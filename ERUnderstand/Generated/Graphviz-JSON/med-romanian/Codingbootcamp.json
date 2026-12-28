@@ -1,0 +1,116 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "id_student",
+                "data_înmatriculare"
+            ],
+            "primary_keys": [
+                "id_student"
+            ],
+            "derived": [
+                "vârstă"
+            ],
+            "weak": true
+        },
+        "Profesor": {
+            "attributes": [
+                "id_profesor",
+                "expertiză"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": true
+        },
+        "Curs": {
+            "attributes": [
+                "cod_curs",
+                "titlu",
+                "credite"
+            ],
+            "primary_keys": [
+                "cod_curs"
+            ],
+            "weak": false
+        },
+        "Temă": {
+            "attributes": [
+                "id_temă",
+                "titlu",
+                "data_limita",
+                "cod_curs"
+            ],
+            "primary_keys": [
+                "id_temă"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Curs"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "se_înscrie_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Curs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "predă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Temă",
+                "Curs"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "aparține_de",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Student",
+                "Profesor"
+            ],
+            "rel_name": "Este",
+            "superclass": "Persoană"
+        }
+    ]
+}

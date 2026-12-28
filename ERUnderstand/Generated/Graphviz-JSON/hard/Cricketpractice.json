@@ -1,0 +1,194 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "date_of_birth",
+                "batting_style",
+                "bowling_style"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Coach": {
+            "attributes": [
+                "coach_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "coach_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "PracticeSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "start_time",
+                "duration"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Drill": {
+            "attributes": [
+                "drill_id",
+                "name",
+                "description",
+                "equipment_needed"
+            ],
+            "primary_keys": [
+                "drill_id"
+            ],
+            "multivalued": [
+                "equipment_needed"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "name",
+                "quantity_available",
+                "condition"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "TrainingPlan": {
+            "attributes": [
+                "plan_id",
+                "name",
+                "description",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "plan_id"
+            ],
+            "weak": false
+        },
+        "PerformanceRecord": {
+            "attributes": [
+                "record_id",
+                "date",
+                "metrics"
+            ],
+            "primary_keys": [
+                "record_id"
+            ],
+            "weak": true,
+            "derived": [
+                "average"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Coach"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_coached_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PracticeSession",
+                "Drill"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PracticeSession",
+                "Equipment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "TrainingPlan"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "follows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TrainingPlan",
+                "Drill"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "PracticeSession",
+                "PerformanceRecord"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "PerformanceRecord"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        }
+    ]
+}

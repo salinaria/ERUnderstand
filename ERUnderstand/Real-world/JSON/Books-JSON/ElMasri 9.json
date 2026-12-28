@@ -1,0 +1,74 @@
+{
+    "entities": {
+        "Department": {
+            "attributes": [
+                "Name",
+                "Number",
+                "Manager",
+                "Manager_start_date"
+            ],
+            "multivalued": [
+                "Locations"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name",
+                "Number"
+            ]
+        },
+        "Project": {
+            "attributes": [
+                "Name",
+                "Number",
+                "Location",
+                "Controlling_department"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name",
+                "Number"
+            ]
+        },
+        "Employee": {
+            "attributes": [
+                "SSN",
+                "Sex",
+                "Salary",
+                "Department",
+                "Address",
+                "Supervisor",
+                "Birth_date"
+            ],
+            "composite": {
+                "Works_on": [
+                    "Hours",
+                    "Project"
+                ],
+                "Name": [
+                    "Fname",
+                    "Minit",
+                    "Lname"
+                ]
+            },
+            "multivalued": [
+                "Works_on"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        },
+        "Dependent": {
+            "attributes": [
+                "Employee",
+                "Sex",
+                "Birth_date",
+                "Relationship",
+                "Dependent_name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": []
+}

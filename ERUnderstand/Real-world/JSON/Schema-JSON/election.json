@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "county": {
+      "attributes": [
+        "County_Id",
+        "County_name",
+        "Population",
+        "Zip_code"
+      ],
+      "primary_keys": [
+        "County_Id"
+      ],
+      "weak": false
+    },
+    "party": {
+      "attributes": [
+        "Party_ID",
+        "Year",
+        "Party",
+        "Governor",
+        "Lieutenant_Governor",
+        "Comptroller",
+        "Attorney_General",
+        "US_Senate"
+      ],
+      "primary_keys": [
+        "Party_ID"
+      ],
+      "weak": false
+    },
+    "election": {
+      "attributes": [
+        "Election_ID",
+        "Counties_Represented",
+        "District",
+        "Delegate",
+        "Party",
+        "First_Elected",
+        "Committee"
+      ],
+      "primary_keys": [
+        "Election_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "election",
+        "county"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "District",
+      "weak": false
+    },
+    {
+      "entities": [
+        "election",
+        "party"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Party",
+      "weak": false
+    }
+  ]
+}

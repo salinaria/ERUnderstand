@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customerID",
+        "first_name",
+        "last_name",
+        "address"
+      ],
+      "primary_keys": [
+        "customerID"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "product#",
+        "name",
+        "description",
+        "original_price"
+      ],
+      "primary_keys": [
+        "product#"
+      ],
+      "derived": [
+        "discounted_price"
+      ],
+      "weak": false
+    },
+    "Category": {
+      "attributes": [
+        "category#",
+        "category_name"
+      ],
+      "primary_keys": [
+        "category#"
+      ],
+      "weak": false
+    },
+    "Sale": {
+      "attributes": [
+        "sale#",
+        "date",
+        "total_amount"
+      ],
+      "primary_keys": [
+        "sale#"
+      ],
+      "weak": false
+    },
+    "Coupon": {
+      "attributes": [
+        "coupon_code",
+        "discount_percentage",
+        "expiration_date"
+      ],
+      "primary_keys": [
+        "coupon_code"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Sale"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Sale",
+        "Product"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product",
+        "Category"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Sale",
+        "Coupon",
+        "Customer"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "applies",
+      "weak": true,
+      "ternary": true
+    },
+    {
+      "entities": [
+        "Sale",
+        "Product"
+      ],
+      "attributes": [
+        "quantity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Contains",
+      "weak": false
+    }
+  ]
+}

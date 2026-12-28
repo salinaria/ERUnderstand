@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personID",
+        "name",
+        "age"
+      ],
+      "primary_keys": [
+        "personID"
+      ],
+      "derived": [
+        "date_of_birth"
+      ],
+      "weak": false
+    },
+    "Bedroom": {
+      "attributes": [
+        "room_number",
+        "size",
+        "type"
+      ],
+      "primary_keys": [
+        "room_number"
+      ],
+      "weak": false
+    },
+    "Bed": {
+      "attributes": [
+        "bed#",
+        "size",
+        "material"
+      ],
+      "primary_keys": [
+        "bed#"
+      ],
+      "weak": false
+    },
+    "SleepSession": {
+      "attributes": [
+        "sessionNo",
+        "start_time",
+        "end_time"
+      ],
+      "primary_keys": [
+        "sessionNo"
+      ],
+      "weak": true
+    },
+    "Dream": {
+      "attributes": [
+        "dreamID",
+        "description",
+        "intensity"
+      ],
+      "primary_keys": [
+        "dreamID"
+      ],
+      "multivalued": [
+        "themes"
+      ],
+      "weak": false
+    },
+    "SleepQuality": {
+      "attributes": [
+        "quality_no",
+        "rating",
+        "description"
+      ],
+      "primary_keys": [
+        "quality_no"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "SleepSession",
+        "Bedroom"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "sleeps_in",
+      "weak": true
+    },
+    {
+      "entities": [
+        "SleepSession",
+        "Bed"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "uses",
+      "weak": true
+    },
+    {
+      "entities": [
+        "SleepSession",
+        "Dream"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "dreams_of",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SleepSession",
+        "SleepQuality"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "has",
+      "weak": false
+    }
+  ]
+}

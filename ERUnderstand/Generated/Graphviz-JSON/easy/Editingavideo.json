@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Video": {
+            "attributes": [
+                "video_id",
+                "title",
+                "duration"
+            ],
+            "primary_keys": [
+                "video_id"
+            ],
+            "weak": false
+        },
+        "Editor": {
+            "attributes": [
+                "editor_id",
+                "name",
+                "experience"
+            ],
+            "primary_keys": [
+                "editor_id"
+            ],
+            "weak": false
+        },
+        "Effect": {
+            "attributes": [
+                "effect_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "effect_id"
+            ],
+            "weak": false
+        },
+        "Timeline": {
+            "attributes": [
+                "timeline_id",
+                "start_time",
+                "end_time",
+                "video_id"
+            ],
+            "primary_keys": [
+                "timeline_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Video",
+                "Editor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "edited_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Timeline",
+                "Effect"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "applies",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Video",
+                "Timeline"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Editor",
+                "Video",
+                "Effect"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        }
+    ]
+}

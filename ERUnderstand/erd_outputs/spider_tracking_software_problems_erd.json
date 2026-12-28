@@ -1,0 +1,225 @@
+{
+  "entities": [
+    {
+      "name": "Problem_Category_Codes",
+      "attributes": [
+        {
+          "name": "problem_category_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "problem_category_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Problem_Log",
+      "attributes": [
+        {
+          "name": "problem_log_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "assigned_to_staff_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "problem_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "problem_category_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "problem_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "log_entry_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "log_entry_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "log_entry_fix",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_log_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Problem_Status_Codes",
+      "attributes": [
+        {
+          "name": "problem_status_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "problem_status_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "staff_first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "staff_last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_staff_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Problems",
+      "attributes": [
+        {
+          "name": "problem_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "closure_authorised_by_staff_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "reported_by_staff_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_problem_reported",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_problem_closed",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "problem_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_problem_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Problem_Log",
+      "source_key": "problem_status_code",
+      "target_entity": "Problem_Status_Codes",
+      "target_key": "problem_status_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Problem_Log",
+      "source_key": "problem_id",
+      "target_entity": "Problems",
+      "target_key": "problem_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Problem_Log",
+      "source_key": "assigned_to_staff_id",
+      "target_entity": "Staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Problem_Log",
+      "source_key": "problem_category_code",
+      "target_entity": "Problem_Category_Codes",
+      "target_key": "problem_category_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Problems",
+      "source_key": "reported_by_staff_id",
+      "target_entity": "Staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Problems",
+      "source_key": "product_id",
+      "target_entity": "Product",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Problems",
+      "source_key": "closure_authorised_by_staff_id",
+      "target_entity": "Staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    }
+  ]
+}

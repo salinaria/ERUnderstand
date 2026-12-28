@@ -1,0 +1,254 @@
+{
+  "entities": {
+    "Addresses": {
+      "attributes": [
+        "Address_ID",
+        "address_details"
+      ],
+      "primary_keys": [
+        "Address_ID"
+      ],
+      "weak": false
+    },
+    "Locations": {
+      "attributes": [
+        "Location_ID",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Location_ID"
+      ],
+      "weak": false
+    },
+    "Products": {
+      "attributes": [
+        "Product_ID",
+        "Product_Type_Code",
+        "Product_Name",
+        "Product_Price"
+      ],
+      "primary_keys": [
+        "Product_ID"
+      ],
+      "weak": false
+    },
+    "Parties": {
+      "attributes": [
+        "Party_ID",
+        "Party_Details"
+      ],
+      "primary_keys": [
+        "Party_ID"
+      ],
+      "weak": false
+    },
+    "Assets": {
+      "attributes": [
+        "Asset_ID",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Asset_ID"
+      ],
+      "weak": false
+    },
+    "Channels": {
+      "attributes": [
+        "Channel_ID",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Channel_ID"
+      ],
+      "weak": false
+    },
+    "Finances": {
+      "attributes": [
+        "Finance_ID",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Finance_ID"
+      ],
+      "weak": false
+    },
+    "Events": {
+      "attributes": [
+        "Event_ID",
+        "Address_ID",
+        "Channel_ID",
+        "Event_Type_Code",
+        "Finance_ID",
+        "Location_ID"
+      ],
+      "primary_keys": [
+        "Event_ID"
+      ],
+      "weak": false
+    },
+    "Products_in_Events": {
+      "attributes": [
+        "Product_in_Event_ID",
+        "Event_ID",
+        "Product_ID"
+      ],
+      "primary_keys": [
+        "Product_in_Event_ID"
+      ],
+      "weak": false
+    },
+    "Parties_in_Events": {
+      "attributes": [
+        "Party_ID",
+        "Event_ID",
+        "Role_Code"
+      ],
+      "primary_keys": [
+        "Party_ID"
+      ],
+      "weak": false
+    },
+    "Agreements": {
+      "attributes": [
+        "Document_ID",
+        "Event_ID"
+      ],
+      "primary_keys": [
+        "Document_ID"
+      ],
+      "weak": false
+    },
+    "Assets_in_Events": {
+      "attributes": [
+        "Asset_ID",
+        "Event_ID"
+      ],
+      "primary_keys": [
+        "Asset_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Events",
+        "Finances"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Finance_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Events",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Address_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Events",
+        "Locations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Location_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Products_in_Events",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Product_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Products_in_Events",
+        "Events"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Event_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Parties_in_Events",
+        "Events"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Event_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Parties_in_Events",
+        "Parties"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Party_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Agreements",
+        "Events"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Event_ID_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Assets_in_Events",
+        "Events"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Event_ID_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Assets_in_Events",
+        "Events"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Event_ID_5",
+      "weak": false
+    }
+  ]
+}

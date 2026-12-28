@@ -1,0 +1,65 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "CNR",
+                "Price"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "CNR"
+            ]
+        },
+        "Order": {
+            "attributes": [
+                "ONR",
+                "ODate"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ONR"
+            ]
+        },
+        "Article": {
+            "attributes": [
+                "ANR",
+                "Name",
+                "Price"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ANR"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Places",
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "OPOS",
+            "entities": [
+                "Order",
+                "Article"
+            ],
+            "attributes": [
+                "Quantity"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

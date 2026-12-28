@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "Customers": {
+      "attributes": [
+        "Customer_ID",
+        "Customer_Details"
+      ],
+      "primary_keys": [
+        "Customer_ID"
+      ],
+      "weak": false
+    },
+    "Customer_Policies": {
+      "attributes": [
+        "Policy_ID",
+        "Customer_ID",
+        "Policy_Type_Code",
+        "Start_Date",
+        "End_Date"
+      ],
+      "primary_keys": [
+        "Policy_ID"
+      ],
+      "weak": false
+    },
+    "Claims": {
+      "attributes": [
+        "Claim_ID",
+        "Policy_ID",
+        "Date_Claim_Made",
+        "Date_Claim_Settled",
+        "Amount_Claimed",
+        "Amount_Settled"
+      ],
+      "primary_keys": [
+        "Claim_ID"
+      ],
+      "weak": false
+    },
+    "Settlements": {
+      "attributes": [
+        "Settlement_ID",
+        "Claim_ID",
+        "Date_Claim_Made",
+        "Date_Claim_Settled",
+        "Amount_Claimed",
+        "Amount_Settled",
+        "Customer_Policy_ID"
+      ],
+      "primary_keys": [
+        "Settlement_ID"
+      ],
+      "weak": false
+    },
+    "Payments": {
+      "attributes": [
+        "Payment_ID",
+        "Settlement_ID",
+        "Payment_Method_Code",
+        "Date_Payment_Made",
+        "Amount_Payment"
+      ],
+      "primary_keys": [
+        "Payment_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer_Policies",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Customer_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claims",
+        "Customer_Policies"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Policy_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Settlements",
+        "Claims"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Claim_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Payments",
+        "Settlements"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Settlement_ID",
+      "weak": false
+    }
+  ]
+}

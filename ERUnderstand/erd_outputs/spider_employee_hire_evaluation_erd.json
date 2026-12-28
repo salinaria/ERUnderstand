@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "name": "employee",
+      "attributes": [
+        {
+          "name": "Employee_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "City",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "shop",
+      "attributes": [
+        {
+          "name": "Shop_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "District",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Number_products",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Manager_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "hiring",
+      "attributes": [
+        {
+          "name": "Shop_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Employee_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Start_from",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Is_full_time",
+          "type": "others",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "evaluation",
+      "attributes": [
+        {
+          "name": "Employee_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Year_awarded",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Bonus",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "hiring",
+      "source_key": "Employee_ID",
+      "target_entity": "employee",
+      "target_key": "Employee_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "hiring",
+      "source_key": "Shop_ID",
+      "target_entity": "shop",
+      "target_key": "Shop_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "evaluation",
+      "source_key": "Employee_ID",
+      "target_entity": "employee",
+      "target_key": "Employee_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ],
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "first_name",
+                "last_name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "name",
+                "dosage",
+                "form"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Prescription": {
+            "attributes": [
+                "prescription_id",
+                "date_written",
+                "quantity",
+                "refills_allowed",
+                "doctor_id",
+                "patient_id"
+            ],
+            "primary_keys": [
+                "prescription_id"
+            ],
+            "weak": false
+        },
+        "Pharmacy": {
+            "attributes": [
+                "pharmacy_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "pharmacy_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Refill": {
+            "attributes": [
+                "refill_number",
+                "date_filled",
+                "quantity_filled",
+                "prescription_id",
+                "pharmacy_id"
+            ],
+            "primary_keys": [
+                "prescription_id",
+                "refill_number"
+            ],
+            "weak": true
+        },
+        "InsurancePlan": {
+            "attributes": [
+                "plan_id",
+                "plan_name",
+                "copay",
+                "deductible"
+            ],
+            "primary_keys": [
+                "plan_id"
+            ],
+            "weak": false,
+            "multivalued": [
+                "phone_number"
+            ]
+        },
+        "Coverage": {
+            "attributes": [
+                "patient_id",
+                "plan_id",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "patient_id",
+                "plan_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Prescription",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prescribes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Prescription"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Prescription"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Refill",
+                "Prescription"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_a_refill_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pharmacy",
+                "Refill"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "fills",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "InsurancePlan"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "covered_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Coverage",
+                "Patient",
+                "InsurancePlan"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "coverage_details",
+            "weak": true,
+            "ternary": true
+        }
+    ]
+}

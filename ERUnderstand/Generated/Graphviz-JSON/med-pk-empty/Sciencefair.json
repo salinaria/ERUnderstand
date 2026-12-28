@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "Project": {
+      "attributes": [
+        "projectID",
+        "title",
+        "abstract"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Student": {
+      "attributes": [
+        "student#",
+        "grade_level"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Teacher": {
+      "attributes": [
+        "teacher#",
+        "subject"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Category": {
+      "attributes": [
+        "category_no",
+        "name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Award": {
+      "attributes": [
+        "awardNo",
+        "name",
+        "description",
+        "amount"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Project"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "works_on",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Teacher",
+        "Project"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "advises",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project",
+        "Category"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project",
+        "Award"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "wins",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Teacher",
+        "Student"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "mentors",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Address",
+                "Email",
+                "Age",
+                "Password",
+                "Voiceprint"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Candidate": {
+            "attributes": [
+                "authrization code",
+                "voting history",
+                "current votes"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Voter": {
+            "attributes": [
+                "cuurent vote",
+                "voting history"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Question": {
+            "attributes": [
+                "ID",
+                "answer ID",
+                "sender_Email"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Answer": {
+            "attributes": [
+                "ID",
+                "reciept_Email",
+                "question_ID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Vote": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Category": {
+            "attributes": [
+                "ID",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID",
+                "Name"
+            ]
+        },
+        "Admin": {
+            "attributes": [
+                "authrization code"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "makes",
+            "entities": [
+                "Candidate",
+                "Voter",
+                "Question"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "0..1",
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "makes",
+            "entities": [
+                "Voter",
+                "Vote"
+            ],
+            "attributes": [
+                "voter_ID",
+                "vote_ID",
+                "candidate_ID"
+            ],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Question",
+                "Answer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "makes",
+            "entities": [
+                "Answer",
+                "Admin"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Vote",
+                "Category"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "creates",
+            "entities": [
+                "Admin",
+                "Vote"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "User",
+            "subclasses": [
+                "Voter",
+                "Admin",
+                "Candidate"
+            ]
+        }
+    ]
+}

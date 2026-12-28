@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Donor": {
+            "attributes": [
+                "donor_id",
+                "name",
+                "blood_type",
+                "date_of_birth",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "donor_id"
+            ],
+            "weak": false
+        },
+        "Blood_Bank": {
+            "attributes": [
+                "bank_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "bank_id"
+            ],
+            "weak": false
+        },
+        "Donation": {
+            "attributes": [
+                "donation_id",
+                "donation_date",
+                "quantity"
+            ],
+            "primary_keys": [
+                "donation_id"
+            ],
+            "weak": false
+        },
+        "Blood_Bag": {
+            "attributes": [
+                "bag_id",
+                "collection_date",
+                "expiration_date",
+                "status"
+            ],
+            "primary_keys": [
+                "bag_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Donor",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "donates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donation",
+                "Blood_Bank"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "conducted_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donation",
+                "Blood_Bag"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "results_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Blood_Bank",
+                "Blood_Bag"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "stores",
+            "weak": false
+        }
+    ]
+}

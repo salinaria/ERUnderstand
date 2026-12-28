@@ -1,0 +1,243 @@
+{
+    "entities": {
+        "LegalEntity": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Individual": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Client": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Staff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Case": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CriminalCase": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CivilCase": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FamilyCase": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HousingCase": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PleadingsDocument": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EvidenceDocument": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Hearing": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TrialHearing": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AppealHearing": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Consultation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InitialConsultation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FollowUpConsultation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Court": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DistrictCourt": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AppealsCourt": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SupremeCourt": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LawStudent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Paralegal": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Attorney": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SeniorAttorney": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "JuniorAttorney": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CaseReview": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ConflictCheck": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Individual",
+                "LegalEntity"
+            ],
+            "rel_name": "IsA-Client",
+            "superclass": "Client"
+        },
+        {
+            "subclasses": [
+                "Volunteer",
+                "Staff"
+            ],
+            "rel_name": "IsA-ClinicMember",
+            "superclass": "Staff"
+        },
+        {
+            "subclasses": [
+                "CriminalCase",
+                "CivilCase"
+            ],
+            "rel_name": "IsA-Case",
+            "superclass": "Case"
+        },
+        {
+            "subclasses": [
+                "FamilyCase",
+                "HousingCase"
+            ],
+            "rel_name": "IsA-CivilCase",
+            "superclass": "CivilCase"
+        },
+        {
+            "subclasses": [
+                "PleadingsDocument",
+                "EvidenceDocument"
+            ],
+            "rel_name": "IsA-Document",
+            "superclass": "Document"
+        },
+        {
+            "subclasses": [
+                "TrialHearing",
+                "AppealHearing"
+            ],
+            "rel_name": "IsA-Hearing",
+            "superclass": "Hearing"
+        },
+        {
+            "subclasses": [
+                "InitialConsultation",
+                "FollowUpConsultation"
+            ],
+            "rel_name": "IsA-Consultation",
+            "superclass": "Consultation"
+        },
+        {
+            "subclasses": [
+                "DistrictCourt",
+                "AppealsCourt",
+                "SupremeCourt"
+            ],
+            "rel_name": "IsA-Court",
+            "superclass": "Court"
+        },
+        {
+            "subclasses": [
+                "LawStudent",
+                "Paralegal",
+                "Attorney"
+            ],
+            "rel_name": "IsA-Staff",
+            "superclass": "Staff"
+        },
+        {
+            "subclasses": [
+                "SeniorAttorney",
+                "JuniorAttorney"
+            ],
+            "rel_name": "IsA-Attorney",
+            "superclass": "Attorney"
+        }
+    ]
+}

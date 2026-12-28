@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Player": {
+      "attributes": [
+        "playerID",
+        "name",
+        "date_of_birth",
+        "ranking"
+      ],
+      "primary_keys": [
+        "playerID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Match": {
+      "attributes": [
+        "matchID",
+        "match_date",
+        "start_time",
+        "end_time"
+      ],
+      "primary_keys": [
+        "matchID"
+      ],
+      "weak": false,
+      "derived": [
+        "duration"
+      ]
+    },
+    "Tournament": {
+      "attributes": [
+        "tournament#",
+        "name",
+        "start_date",
+        "end_date",
+        "location"
+      ],
+      "primary_keys": [
+        "tournament#"
+      ],
+      "weak": false
+    },
+    "Referee": {
+      "attributes": [
+        "referee#",
+        "name",
+        "certification_level"
+      ],
+      "primary_keys": [
+        "referee#"
+      ],
+      "weak": false
+    },
+    "Score": {
+      "attributes": [
+        "match_no",
+        "playerNo",
+        "set_number",
+        "points"
+      ],
+      "primary_keys": [
+        "match_no",
+        "playerNo",
+        "set_number"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player",
+        "Match"
+      ],
+      "cardinality": [
+        "2",
+        "1"
+      ],
+      "name": "PlaysIn",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Tournament"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PartOf",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Referee"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Oversees",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Player",
+        "Score"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "HasScore",
+      "weak": false
+    }
+  ]
+}

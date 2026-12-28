@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "user#",
+        "name",
+        "date_joined"
+      ],
+      "primary_keys": [
+        "user#"
+      ],
+      "multivalued": [
+        "email",
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Device": {
+      "attributes": [
+        "device#",
+        "device_name",
+        "operating_system",
+        "location"
+      ],
+      "primary_keys": [
+        "device#"
+      ],
+      "weak": false
+    },
+    "Command": {
+      "attributes": [
+        "commandNo",
+        "command_text",
+        "execution_time"
+      ],
+      "primary_keys": [
+        "commandNo"
+      ],
+      "weak": false,
+      "derived": [
+        "date"
+      ]
+    },
+    "Service": {
+      "attributes": [
+        "service#",
+        "service_name",
+        "api_endpoint",
+        "service_category"
+      ],
+      "primary_keys": [
+        "service#"
+      ],
+      "weak": false
+    },
+    "Log": {
+      "attributes": [
+        "logNo",
+        "timestamp",
+        "status",
+        "error_message",
+        "command_id"
+      ],
+      "primary_keys": [
+        "logNo"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Device"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Command"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "issues",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Command",
+        "Service"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Command",
+        "Log"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Device",
+        "Service",
+        "User"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "manages",
+      "weak": false
+    }
+  ]
+}

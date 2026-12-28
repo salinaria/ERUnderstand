@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "data_inregistrare"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "adresa_email"
+            ],
+            "weak": false
+        },
+        "Joc": {
+            "attributes": [
+                "id_joc",
+                "nume_joc",
+                "gen"
+            ],
+            "primary_keys": [
+                "id_joc"
+            ],
+            "weak": false
+        },
+        "SalaDeDiscutii": {
+            "attributes": [
+                "id_sala",
+                "nume_sala",
+                "data_creare",
+                "maxim_utilizatori"
+            ],
+            "primary_keys": [
+                "id_sala"
+            ],
+            "derived": [
+                "utilizatori_actuali"
+            ],
+            "weak": false
+        },
+        "Mesaj": {
+            "attributes": [
+                "id_mesaj",
+                "continut",
+                "data_ora",
+                "id_utilizator",
+                "id_sala"
+            ],
+            "primary_keys": [
+                "id_mesaj"
+            ],
+            "weak": true
+        },
+        "Moderator": {
+            "attributes": [
+                "id_moderator",
+                "data_incepere",
+                "data_sfarsit"
+            ],
+            "primary_keys": [
+                "id_moderator"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Utilizator",
+                "Joc"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Joaca",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "SalaDeDiscutii"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ParticipaIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Mesaj",
+                "Utilizator",
+                "SalaDeDiscutii"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "TrimiteLa",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Moderator",
+                "SalaDeDiscutii"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Gestioneaza",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Moderator"
+            ],
+            "rel_name": "EsteA",
+            "superclass": "Utilizator"
+        }
+    ]
+}

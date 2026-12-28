@@ -1,0 +1,160 @@
+{
+    "entities": {
+        "Event": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FootballMatch": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Official": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Stadium": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Goal": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Foul": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Card": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Substitution": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Referee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AssistantReferee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Goalkeeper": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Defender": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Midfielder": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Forward": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "YellowCard": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RedCard": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HomeTeam": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AwayTeam": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "FootballMatch"
+            ],
+            "rel_name": "IsA-Event",
+            "superclass": "Event"
+        },
+        {
+            "subclasses": [
+                "Official",
+                "Player"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "Referee",
+                "AssistantReferee"
+            ],
+            "rel_name": "IsA-Official",
+            "superclass": "Official"
+        },
+        {
+            "subclasses": [
+                "Goalkeeper",
+                "Defender",
+                "Midfielder",
+                "Forward"
+            ],
+            "rel_name": "IsA-Player",
+            "superclass": "Player"
+        },
+        {
+            "subclasses": [
+                "YellowCard",
+                "RedCard"
+            ],
+            "rel_name": "IsA-Card",
+            "superclass": "Card"
+        },
+        {
+            "subclasses": [
+                "HomeTeam",
+                "AwayTeam"
+            ],
+            "rel_name": "IsA-Team",
+            "superclass": "Team"
+        }
+    ]
+}

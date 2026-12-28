@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "profile_name",
+                "join_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "Post": {
+            "attributes": [
+                "post_id",
+                "content",
+                "timestamp",
+                "likes_count"
+            ],
+            "primary_keys": [
+                "post_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "comment_text",
+                "comment_time"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        },
+        "Hashtag": {
+            "attributes": [
+                "hashtag_id",
+                "hashtag_text"
+            ],
+            "primary_keys": [
+                "hashtag_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Post"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Post",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Post",
+                "Hashtag"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,163 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Patient": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HealthcareWorker": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Nurse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Staff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Administrator": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Vaccine": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PfizerVaccine": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ModernaVaccine": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "JohnsonVaccine": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ScheduledAppointment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "WalkInAppointment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Dose": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FirstDose": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SecondDose": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BoosterDose": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Patient",
+                "Employee"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "HealthcareWorker",
+                "Staff",
+                "Administrator",
+                "Volunteer"
+            ],
+            "rel_name": "IsA-Employee",
+            "superclass": "Employee"
+        },
+        {
+            "subclasses": [
+                "Doctor",
+                "Nurse"
+            ],
+            "rel_name": "IsA-HealthcareWorker",
+            "superclass": "HealthcareWorker"
+        },
+        {
+            "subclasses": [
+                "PfizerVaccine",
+                "ModernaVaccine",
+                "JohnsonVaccine"
+            ],
+            "rel_name": "IsA-Vaccine",
+            "superclass": "Vaccine"
+        },
+        {
+            "subclasses": [
+                "ScheduledAppointment",
+                "WalkInAppointment"
+            ],
+            "rel_name": "IsA-Appointment",
+            "superclass": "Appointment"
+        },
+        {
+            "subclasses": [
+                "FirstDose",
+                "SecondDose",
+                "BoosterDose"
+            ],
+            "rel_name": "IsA-Dose",
+            "superclass": "Dose"
+        }
+    ]
+}

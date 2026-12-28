@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Passport": {
+            "attributes": [
+                "passport_number",
+                "issue_date",
+                "expiry_date",
+                "nationality"
+            ],
+            "primary_keys": [
+                "passport_number"
+            ],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Border_Crossing": {
+            "attributes": [
+                "crossing_id",
+                "date_time",
+                "crossing_point"
+            ],
+            "primary_keys": [
+                "crossing_id"
+            ],
+            "weak": false
+        },
+        "Visa": {
+            "attributes": [
+                "visa_id",
+                "visa_type",
+                "issue_date",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "visa_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Passport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "possesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passport",
+                "Border_Crossing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "used_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Visa",
+                "Passport"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "granted_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Visa",
+                "Border_Crossing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "used_at",
+            "weak": false
+        }
+    ]
+}

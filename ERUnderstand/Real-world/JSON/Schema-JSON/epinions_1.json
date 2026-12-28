@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "item": {
+      "attributes": [
+        "i_id",
+        "title"
+      ],
+      "primary_keys": [
+        "i_id"
+      ],
+      "weak": false
+    },
+    "review": {
+      "attributes": [
+        "a_id",
+        "u_id",
+        "i_id",
+        "rating",
+        "rank"
+      ],
+      "primary_keys": [
+        "a_id"
+      ],
+      "weak": false
+    },
+    "useracct": {
+      "attributes": [
+        "u_id",
+        "name"
+      ],
+      "primary_keys": [
+        "u_id"
+      ],
+      "weak": false
+    },
+    "trust": {
+      "attributes": [
+        "source_u_id",
+        "target_u_id",
+        "trust"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "review",
+        "item"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "i_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "review",
+        "useracct"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "u_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "trust",
+        "useracct"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "target_u_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "trust",
+        "useracct"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "source_u_id",
+      "weak": false
+    }
+  ]
+}

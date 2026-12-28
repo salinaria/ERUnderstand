@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "dietary_restrictions"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "InLaw": {
+            "attributes": [
+                "inlaw_id",
+                "relationship_to_spouse",
+                "gift_preference"
+            ],
+            "primary_keys": [
+                "inlaw_id"
+            ],
+            "weak": true
+        },
+        "Dinner": {
+            "attributes": [
+                "dinner_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "dinner_id"
+            ],
+            "weak": false
+        },
+        "Dish": {
+            "attributes": [
+                "dish_id",
+                "name",
+                "ingredients"
+            ],
+            "primary_keys": [
+                "dish_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "InLaw",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Is",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Dinner"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dinner",
+                "Dish"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dinner",
+                "Dish",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "IsPreparedBy",
+            "weak": false
+        }
+    ]
+}

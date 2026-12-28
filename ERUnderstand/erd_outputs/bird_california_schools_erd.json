@@ -1,0 +1,53 @@
+{
+  "entities": [
+    {
+      "name": "frpm",
+      "attributes": [
+        {
+          "name": "CDSCode",
+          "type": "TEXT",
+          "primary_key": true
+        },
+        {
+          "name": "AcademicYear",
+          "type": "TEXT",
+          "primary_key": false
+        },
+        {
+          "name": "FreeMealCount",
+          "type": "REAL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "schools",
+      "attributes": [
+        {
+          "name": "CDSCode",
+          "type": "TEXT",
+          "primary_key": true
+        },
+        {
+          "name": "SchoolName",
+          "type": "TEXT",
+          "primary_key": false
+        },
+        {
+          "name": "County",
+          "type": "TEXT",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "frpm",
+      "source_key": "CDSCode",
+      "target_entity": "schools",
+      "target_key": "CDSCode",
+      "type": "foreign_key"
+    }
+  ]
+}

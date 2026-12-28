@@ -1,0 +1,230 @@
+{
+    "entities": {
+        "Event": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SkiingEvent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RaceEvent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FreestyleEvent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SlalomCourse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GiantSlalomCourse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SuperG": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Downhill": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Participant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Skier": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Skis": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Boots": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Helmet": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Bindings": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ProtectiveGear": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Goggles": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SkiSuit": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CompetitionLevel": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Beginner": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Intermediate": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Advanced": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Professional": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SnowCondition": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Powder": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Icy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Packed": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MogulsCourse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "SkiingEvent",
+                "RaceEvent",
+                "FreestyleEvent"
+            ],
+            "rel_name": "IsA-Event",
+            "superclass": "Event"
+        },
+        {
+            "subclasses": [
+                "SlalomCourse",
+                "GiantSlalomCourse",
+                "SuperG",
+                "Downhill",
+                "MogulsCourse"
+            ],
+            "rel_name": "IsA-Course",
+            "superclass": "Course"
+        },
+        {
+            "subclasses": [
+                "Skier",
+                "Judge",
+                "Volunteer"
+            ],
+            "rel_name": "IsA-Participant",
+            "superclass": "Participant"
+        },
+        {
+            "subclasses": [
+                "Skis",
+                "Boots",
+                "Helmet",
+                "Bindings",
+                "ProtectiveGear",
+                "Goggles",
+                "SkiSuit"
+            ],
+            "rel_name": "IsA-Equipment",
+            "superclass": "Equipment"
+        },
+        {
+            "subclasses": [
+                "Beginner",
+                "Intermediate",
+                "Advanced",
+                "Professional"
+            ],
+            "rel_name": "IsA-Level",
+            "superclass": "CompetitionLevel"
+        },
+        {
+            "subclasses": [
+                "Powder",
+                "Icy",
+                "Packed"
+            ],
+            "rel_name": "IsA-Snow",
+            "superclass": "SnowCondition"
+        },
+        {
+            "subclasses": [
+                "RaceEvent",
+                "FreestyleEvent"
+            ],
+            "rel_name": "IsA-SkiingEvent",
+            "superclass": "SkiingEvent"
+        }
+    ]
+}

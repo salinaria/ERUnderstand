@@ -1,0 +1,193 @@
+{
+    "entities": {
+        "Activity": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Resting": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Reading": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "IndoorLocation": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Bedroom": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Furniture": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Bed": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PhysicalObject": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PrintedMaterial": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Novel": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Magazine": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LightSource": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Lamp": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ElectricalAppliance": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Clothing": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Pajamas": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Bedding": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Blanket": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Resting",
+                "Reading"
+            ],
+            "rel_name": "IsA-Activity",
+            "superclass": "Activity"
+        },
+        {
+            "subclasses": [
+                "IndoorLocation"
+            ],
+            "rel_name": "IsA-Location",
+            "superclass": "Location"
+        },
+        {
+            "subclasses": [
+                "Bedroom"
+            ],
+            "rel_name": "IsA-IndoorLocation",
+            "superclass": "IndoorLocation"
+        },
+        {
+            "subclasses": [
+                "Bed"
+            ],
+            "rel_name": "IsA-Furniture",
+            "superclass": "Furniture"
+        },
+        {
+            "subclasses": [
+                "Book",
+                "Magazine"
+            ],
+            "rel_name": "IsA-PrintedMaterial",
+            "superclass": "PrintedMaterial"
+        },
+        {
+            "subclasses": [
+                "PrintedMaterial",
+                "Lamp"
+            ],
+            "rel_name": "IsA-PhysicalObject",
+            "superclass": "PhysicalObject"
+        },
+        {
+            "subclasses": [
+                "Lamp"
+            ],
+            "rel_name": "IsA-LightSource",
+            "superclass": "LightSource"
+        },
+        {
+            "subclasses": [
+                "Lamp"
+            ],
+            "rel_name": "IsA-ElectricalAppliance",
+            "superclass": "ElectricalAppliance"
+        },
+        {
+            "subclasses": [
+                "Pajamas"
+            ],
+            "rel_name": "IsA-Clothing",
+            "superclass": "Clothing"
+        },
+        {
+            "subclasses": [
+                "Blanket"
+            ],
+            "rel_name": "IsA-Bedding",
+            "superclass": "Bedding"
+        },
+        {
+            "subclasses": [
+                "Novel"
+            ],
+            "rel_name": "IsA-Book",
+            "superclass": "Book"
+        },
+        {
+            "subclasses": [
+                "Reading"
+            ],
+            "rel_name": "IsA-Resting",
+            "superclass": "Resting"
+        }
+    ]
+}

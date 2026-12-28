@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Întâlnire": {
+            "attributes": [
+                "id_întâlnire",
+                "timp_start",
+                "timp_sfârșit",
+                "subiect"
+            ],
+            "primary_keys": [
+                "id_întâlnire"
+            ],
+            "weak": false,
+            "derived": [
+                "durată"
+            ]
+        },
+        "Participant": {
+            "attributes": [
+                "id_participant",
+                "nume",
+                "email"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Gazdă": {
+            "attributes": [
+                "id_gazdă",
+                "nume_utilizator"
+            ],
+            "primary_keys": [
+                "id_gazdă"
+            ],
+            "weak": true
+        },
+        "Înregistrare": {
+            "attributes": [
+                "id_înregistrare",
+                "nume_fișier",
+                "dată_încărcare"
+            ],
+            "primary_keys": [
+                "id_înregistrare"
+            ],
+            "weak": true
+        },
+        "JurnalChat": {
+            "attributes": [
+                "id_jurnal",
+                "marcă_temporală",
+                "mesaj",
+                "id_participant"
+            ],
+            "primary_keys": [
+                "id_jurnal"
+            ],
+            "composite": {
+                "marcă_temporală": [
+                    "dată",
+                    "timp"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Întâlnire",
+                "Participant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Întâlnire",
+                "Gazdă"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "găzduiește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Întâlnire",
+                "Înregistrare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generează",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Gazdă"
+            ],
+            "rel_name": "Este",
+            "superclass": "Participant"
+        },
+        {
+            "entities": [
+                "Participant",
+                "Întâlnire",
+                "JurnalChat"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "trimite",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,185 @@
+{
+    "entities": {
+        "Citizen": {
+            "attributes": [
+                "citizen_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "citizen_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Council_Member": {
+            "attributes": [
+                "member_id",
+                "term_start_date",
+                "committee_assignment"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "derived": [
+                "term_end_date"
+            ],
+            "weak": false
+        },
+        "Agenda_Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "priority"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "composite": {
+                "time": [
+                    "start_time",
+                    "end_time"
+                ]
+            },
+            "weak": false
+        },
+        "Public_Comment": {
+            "attributes": [
+                "comment_id",
+                "comment_text",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        },
+        "Vote": {
+            "attributes": [
+                "vote_id",
+                "vote_date",
+                "vote_result"
+            ],
+            "primary_keys": [
+                "vote_id"
+            ],
+            "weak": true
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Citizen",
+                "Public_Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Agenda_Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Council_Member",
+                "Vote"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "casts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Agenda_Item",
+                "Vote"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "results_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Council_Member",
+                "Meeting"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Public_Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Agenda_Item",
+                "Topic"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "pertains_to",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Council_Member"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Citizen"
+        }
+    ]
+}

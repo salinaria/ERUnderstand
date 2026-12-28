@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Bază de date": {
+            "attributes": [
+                "id_bazei",
+                "nume",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_bazei"
+            ],
+            "weak": false
+        },
+        "Tabel": {
+            "attributes": [
+                "id_tabel",
+                "nume_tabel",
+                "dată_creare"
+            ],
+            "primary_keys": [
+                "id_tabel"
+            ],
+            "weak": true
+        },
+        "Coloană": {
+            "attributes": [
+                "id_coloanei",
+                "nume_coloanei",
+                "tip_date",
+                "constrângeri"
+            ],
+            "primary_keys": [
+                "id_coloanei"
+            ],
+            "weak": true
+        },
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "parolă",
+                "dată_creare"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal",
+                    "țară"
+                ]
+            },
+            "weak": false
+        },
+        "Privilegiu": {
+            "attributes": [
+                "id_privilegiu",
+                "nume_privilegiu",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_privilegiu"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Bază de date",
+                "Tabel"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tabel",
+                "Coloană"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "cuprinde",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Bază de date"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "accesează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Privilegiu",
+                "Bază de date"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "are_privilegiu_pe",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tabel",
+                "Utilizator"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "auditează",
+            "weak": false
+        }
+    ]
+}

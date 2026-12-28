@@ -1,0 +1,202 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Holiday": {
+            "attributes": [
+                "holiday_id",
+                "name",
+                "date"
+            ],
+            "primary_keys": [
+                "holiday_id"
+            ],
+            "weak": false
+        },
+        "Decoration": {
+            "attributes": [
+                "decoration_id",
+                "type",
+                "description",
+                "cost"
+            ],
+            "primary_keys": [
+                "decoration_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "type",
+                "description"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Theme": {
+            "attributes": [
+                "theme_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "theme_id"
+            ],
+            "weak": false
+        },
+        "Gift": {
+            "attributes": [
+                "gift_id",
+                "name",
+                "description",
+                "estimated_value"
+            ],
+            "primary_keys": [
+                "gift_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "DecorationArrangement": {
+            "attributes": [
+                "arrangement_id",
+                "arrangement_date"
+            ],
+            "primary_keys": [
+                "arrangement_id"
+            ],
+            "weak": true,
+            "derived": [
+                "total_cost"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Holiday"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "celebrates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Holiday",
+                "Theme"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has_theme",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Decoration",
+                "Theme"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "follows_theme",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Decoration",
+                "Location",
+                "DecorationArrangement"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "is_placed_at",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "Gift",
+                "Holiday"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "gives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Holiday",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "DecorationArrangement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "arranges",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Decoration",
+                "DecorationArrangement"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": true
+        }
+    ]
+}

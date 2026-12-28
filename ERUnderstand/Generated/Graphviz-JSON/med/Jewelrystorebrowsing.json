@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Jewelry": {
+            "attributes": [
+                "jewelry_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "jewelry_id"
+            ],
+            "derived": [
+                "discounted_price"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "derived": [
+                "delivery_date"
+            ],
+            "weak": true
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Jewelry"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Jewelry",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Jewelry",
+                "Review",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "rates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "Jewelry"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "favorites",
+            "weak": false
+        }
+    ]
+}

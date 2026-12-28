@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "Gardener": {
+      "attributes": [
+        "gardenerNo",
+        "name",
+        "gardening_experience"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Plant": {
+      "attributes": [
+        "plantID",
+        "species",
+        "variety",
+        "watering_frequency"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "days_until_harvest"
+      ],
+      "weak": false
+    },
+    "Garden_Bed": {
+      "attributes": [
+        "bed_no",
+        "location",
+        "soil_type",
+        "sun_exposure"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Tool": {
+      "attributes": [
+        "tool_no",
+        "tool_type",
+        "condition"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Watering_Log": {
+      "attributes": [
+        "log_no",
+        "date",
+        "quantity",
+        "plant_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Gardener",
+        "Garden_Bed"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "manages",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Plant",
+        "Garden_Bed"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "planted_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Gardener",
+        "Plant",
+        "Tool"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Plant",
+        "Watering_Log"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "watered",
+      "weak": true
+    }
+  ]
+}

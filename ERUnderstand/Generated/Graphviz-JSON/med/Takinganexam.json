@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Exam": {
+            "attributes": [
+                "exam_id",
+                "exam_date",
+                "total_marks"
+            ],
+            "primary_keys": [
+                "exam_id"
+            ],
+            "weak": false
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "question_text",
+                "marks"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": false
+        },
+        "Answer": {
+            "attributes": [
+                "answer_id",
+                "answer_text",
+                "score"
+            ],
+            "primary_keys": [
+                "answer_id"
+            ],
+            "weak": true
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "course_name",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Exam"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Takes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Exam",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ConsistsOf",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Answer",
+                "Question"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "Answers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Answer",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Addresses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Exam"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        }
+    ]
+}

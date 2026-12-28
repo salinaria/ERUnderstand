@@ -1,0 +1,161 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "ssn",
+                "email",
+                "phone",
+                "startDate",
+                "wantToRecruit"
+            ],
+            "composite": {
+                "name": [
+                    "fname",
+                    "lname"
+                ],
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "ssn"
+            ]
+        },
+        "Trainee": {
+            "attributes": [
+                "license",
+                "email",
+                "phone"
+            ],
+            "composite": {
+                "name": [
+                    "fname",
+                    "lname"
+                ],
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "license"
+            ]
+        },
+        "Agent": {
+            "attributes": [
+                "license",
+                "email",
+                "phone",
+                "allowedToMentor"
+            ],
+            "composite": {
+                "name": [
+                    "fname",
+                    "lname"
+                ],
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "license"
+            ]
+        },
+        "LicensingCourse": {
+            "attributes": [
+                "courseNumber"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "courseNumber"
+            ]
+        },
+        "TrainingCourse": {
+            "attributes": [
+                "courseNumber"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "courseNumber"
+            ]
+        },
+        "sale": {
+            "attributes": [
+                "MLS",
+                "date",
+                "value"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "MLS"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "pass",
+            "entities": [
+                "Trainee",
+                "TrainingCourse"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "pass",
+            "entities": [
+                "Student",
+                "LicensingCourse"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "mentor",
+            "entities": [
+                "Agent",
+                "Trainee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "make",
+            "entities": [
+                "Agent",
+                "Sale",
+                "Trainee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many",
+                "one"
+            ],
+            "weak": true
+        }
+    ]
+}

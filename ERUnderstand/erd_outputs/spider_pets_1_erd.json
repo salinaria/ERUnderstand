@@ -1,0 +1,105 @@
+{
+  "entities": [
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "LName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Major",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Advisor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Has_Pet",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "PetID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Pets",
+      "attributes": [
+        {
+          "name": "PetID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "PetType",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "pet_age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "weight",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Has_Pet",
+      "source_key": "StuID",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Has_Pet",
+      "source_key": "PetID",
+      "target_entity": "Pets",
+      "target_key": "PetID",
+      "type": "foreign_key"
+    }
+  ]
+}

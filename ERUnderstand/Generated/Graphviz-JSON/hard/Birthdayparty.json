@@ -1,0 +1,196 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Gift": {
+            "attributes": [
+                "gift_id",
+                "description",
+                "estimated_value"
+            ],
+            "primary_keys": [
+                "gift_id"
+            ],
+            "weak": false
+        },
+        "Party": {
+            "attributes": [
+                "party_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "party_id"
+            ],
+            "weak": false
+        },
+        "Cake": {
+            "attributes": [
+                "flavor",
+                "decorations"
+            ],
+            "primary_keys": [
+                "flavor"
+            ],
+            "weak": true
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Host": {
+            "attributes": [
+                "host_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "host_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Invitation": {
+            "attributes": [
+                "invitation_id",
+                "RSVP_status",
+                "sent_date"
+            ],
+            "primary_keys": [
+                "invitation_id"
+            ],
+            "derived": [
+                "RSVP_deadline"
+            ],
+            "weak": false
+        },
+        "Child": {
+            "attributes": [
+                "child_id",
+                "age"
+            ],
+            "primary_keys": [
+                "child_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Gift"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "brings",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Guest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Host",
+                "Party"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Cake"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Guest",
+                "Invitation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Child"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Guest"
+        },
+        {
+            "entities": [
+                "Child",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates",
+            "weak": false
+        }
+    ]
+}

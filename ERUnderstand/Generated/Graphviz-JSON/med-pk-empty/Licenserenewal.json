@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "License": {
+      "attributes": [
+        "license_number",
+        "issue_date",
+        "expiry_date",
+        "license_type"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "years_valid"
+      ],
+      "weak": false
+    },
+    "Applicant": {
+      "attributes": [
+        "applicantID",
+        "name",
+        "address",
+        "date_of_birth"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "RenewalApplication": {
+      "attributes": [
+        "application_no",
+        "submission_date",
+        "status",
+        "payment_amount"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Requirement": {
+      "attributes": [
+        "requirement_no",
+        "description",
+        "is_mandatory"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Document": {
+      "attributes": [
+        "document#",
+        "document_type",
+        "upload_date",
+        "file_location"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "License",
+        "Applicant"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Holds",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Applicant",
+        "RenewalApplication"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Submits",
+      "weak": false
+    },
+    {
+      "entities": [
+        "RenewalApplication",
+        "Requirement"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Requires",
+      "weak": false
+    },
+    {
+      "entities": [
+        "RenewalApplication",
+        "Document"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "License",
+        "RenewalApplication"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "RenewsWith",
+      "weak": true
+    }
+  ]
+}

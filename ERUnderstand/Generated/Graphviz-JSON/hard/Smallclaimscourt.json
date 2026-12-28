@@ -1,0 +1,237 @@
+{
+    "entities": {
+        "Plaintiff": {
+            "attributes": [
+                "PlaintiffID",
+                "Name",
+                "Address",
+                "Phone_Number"
+            ],
+            "primary_keys": [
+                "PlaintiffID"
+            ],
+            "multivalued": [
+                "Phone_Number"
+            ],
+            "weak": false
+        },
+        "Defendant": {
+            "attributes": [
+                "DefendantID",
+                "Name",
+                "Address",
+                "Phone_Number"
+            ],
+            "primary_keys": [
+                "DefendantID"
+            ],
+            "multivalued": [
+                "Phone_Number"
+            ],
+            "weak": false
+        },
+        "Case": {
+            "attributes": [
+                "CaseID",
+                "FilingDate",
+                "CaseType",
+                "AmountClaimed",
+                "Status"
+            ],
+            "primary_keys": [
+                "CaseID"
+            ],
+            "derived": [
+                "ResolutionDate"
+            ],
+            "weak": false
+        },
+        "Hearing": {
+            "attributes": [
+                "HearingID",
+                "Date",
+                "Time",
+                "Location"
+            ],
+            "primary_keys": [
+                "HearingID"
+            ],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "JudgeID",
+                "Name",
+                "Department"
+            ],
+            "primary_keys": [
+                "JudgeID"
+            ],
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [
+                "WitnessID",
+                "Name",
+                "Statement"
+            ],
+            "primary_keys": [
+                "WitnessID"
+            ],
+            "composite": {
+                "Name": [
+                    "FirstName",
+                    "LastName"
+                ]
+            },
+            "weak": false
+        },
+        "ClaimItem": {
+            "attributes": [
+                "ClaimItemID",
+                "Description",
+                "Value"
+            ],
+            "primary_keys": [
+                "ClaimItemID"
+            ],
+            "weak": true
+        },
+        "Document": {
+            "attributes": [
+                "DocumentID",
+                "DocumentType",
+                "Description",
+                "URL"
+            ],
+            "primary_keys": [
+                "DocumentID"
+            ],
+            "weak": false
+        },
+        "Settlement": {
+            "attributes": [
+                "SettlementID",
+                "SettlementDate",
+                "SettlementAmount",
+                "Terms"
+            ],
+            "primary_keys": [
+                "SettlementID"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Plaintiff",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Files",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "IsAgainst",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Hearing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hearing",
+                "Judge"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "PresidedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "ClaimItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Witness"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Settlement"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ResultsIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plaintiff",
+                "Defendant",
+                "Case"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Dispute",
+            "weak": false
+        }
+    ]
+}

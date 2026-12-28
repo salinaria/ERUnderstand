@@ -1,0 +1,237 @@
+{
+  "entities": [
+    {
+      "name": "venue",
+      "attributes": [
+        {
+          "name": "venueId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "venueName",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "author",
+      "attributes": [
+        {
+          "name": "authorId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "authorName",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "dataset",
+      "attributes": [
+        {
+          "name": "datasetId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "datasetName",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "journal",
+      "attributes": [
+        {
+          "name": "journalId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "journalName",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "keyphrase",
+      "attributes": [
+        {
+          "name": "keyphraseId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "keyphraseName",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "paper",
+      "attributes": [
+        {
+          "name": "paperId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "venueId",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "numCiting",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "numCitedBy",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "journalId",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "cite",
+      "attributes": [
+        {
+          "name": "citingPaperId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "citedPaperId",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "paperDataset",
+      "attributes": [
+        {
+          "name": "paperId",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "datasetId",
+          "type": "number",
+          "primary_key": true
+        }
+      ]
+    },
+    {
+      "name": "paperKeyphrase",
+      "attributes": [
+        {
+          "name": "paperId",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "keyphraseId",
+          "type": "number",
+          "primary_key": true
+        }
+      ]
+    },
+    {
+      "name": "writes",
+      "attributes": [
+        {
+          "name": "paperId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "authorId",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "paper",
+      "source_key": "venueId",
+      "target_entity": "venue",
+      "target_key": "venueId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "paper",
+      "source_key": "journalId",
+      "target_entity": "journal",
+      "target_key": "journalId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "cite",
+      "source_key": "citingPaperId",
+      "target_entity": "paper",
+      "target_key": "paperId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "cite",
+      "source_key": "citedPaperId",
+      "target_entity": "paper",
+      "target_key": "paperId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "paperKeyphrase",
+      "source_key": "keyphraseId",
+      "target_entity": "keyphrase",
+      "target_key": "keyphraseId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "paperKeyphrase",
+      "source_key": "paperId",
+      "target_entity": "paper",
+      "target_key": "paperId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "writes",
+      "source_key": "authorId",
+      "target_entity": "author",
+      "target_key": "authorId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "writes",
+      "source_key": "paperId",
+      "target_entity": "paper",
+      "target_key": "paperId",
+      "type": "foreign_key"
+    }
+  ]
+}

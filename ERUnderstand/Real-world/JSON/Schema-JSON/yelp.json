@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "business": {
+      "attributes": [
+        "bid",
+        "business_id",
+        "name",
+        "full_address",
+        "city",
+        "latitude",
+        "longitude",
+        "review_count",
+        "is_open",
+        "rating",
+        "state"
+      ],
+      "primary_keys": [
+        "bid"
+      ],
+      "weak": false
+    },
+    "category": {
+      "attributes": [
+        "id",
+        "business_id",
+        "category_name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "user": {
+      "attributes": [
+        "uid",
+        "user_id",
+        "name"
+      ],
+      "primary_keys": [
+        "uid"
+      ],
+      "weak": false
+    },
+    "checkin": {
+      "attributes": [
+        "cid",
+        "business_id",
+        "count",
+        "day"
+      ],
+      "primary_keys": [
+        "cid"
+      ],
+      "weak": false
+    },
+    "neighbourhood": {
+      "attributes": [
+        "id",
+        "business_id",
+        "neighbourhood_name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "review": {
+      "attributes": [
+        "rid",
+        "business_id",
+        "user_id",
+        "rating",
+        "text",
+        "year",
+        "month"
+      ],
+      "primary_keys": [
+        "rid"
+      ],
+      "weak": false
+    },
+    "tip": {
+      "attributes": [
+        "tip_id",
+        "business_id",
+        "text",
+        "user_id",
+        "likes",
+        "year",
+        "month"
+      ],
+      "primary_keys": [
+        "tip_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "category",
+        "business"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "business_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "checkin",
+        "business"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "business_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "neighbourhood",
+        "business"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "business_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "review",
+        "user"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "user_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "review",
+        "business"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "business_id_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "tip",
+        "user"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "user_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "tip",
+        "business"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "business_id_5",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "Hiker": {
+      "attributes": [
+        "hiker_no",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "emergency_contact"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Hike": {
+      "attributes": [
+        "hikeNo",
+        "name",
+        "date",
+        "difficulty"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "distance"
+      ],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "locationID",
+        "latitude",
+        "longitude",
+        "altitude"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Gear": {
+      "attributes": [
+        "gear_no",
+        "item_name",
+        "quantity"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Leader": {
+      "attributes": [
+        "leaderID",
+        "certification"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Hiker",
+        "Hike"
+      ],
+      "cardinality": [
+        "M",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Hike",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Hiker",
+        "Gear",
+        "Hike"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "brings",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Leader",
+        "Hike"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "leads",
+      "weak": false
+    },
+    {
+      "subclasses": [
+        "Leader"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Hiker"
+    }
+  ]
+}

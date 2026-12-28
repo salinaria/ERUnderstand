@@ -1,0 +1,176 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "Last Name",
+                "Age"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Graduate Student": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "Name",
+                "Phone"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Professor": {
+            "attributes": [
+                "Tenure",
+                "Status",
+                "Title"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "Title",
+                "Description",
+                "Credits"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "City": {
+            "attributes": [
+                "Name",
+                "State"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Time": {
+            "attributes": [
+                "Day",
+                "Hour"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Room": {
+            "attributes": [
+                "Number",
+                "Building"
+            ],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "name": "Birth Place",
+            "entities": [
+                "Person",
+                "City"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Resident",
+            "entities": [
+                "Student",
+                "City"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Enrolled",
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Planned",
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Belongs to",
+            "entities": [
+                "Department",
+                "Professor"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Advised By",
+            "entities": [
+                "Graduate Student",
+                "Professor"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Taught by",
+            "entities": [
+                "Course",
+                "Professor"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Meets",
+            "entities": [
+                "Course",
+                "Time",
+                "Room"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Student",
+            "subclasses": [
+                "Graduate Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Person",
+            "subclasses": [
+                "Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Student",
+            "subclasses": [
+                "Graduate Student"
+            ]
+        }
+    ]
+}

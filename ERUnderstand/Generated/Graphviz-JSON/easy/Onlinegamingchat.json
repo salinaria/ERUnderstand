@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "email"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "game_name",
+                "genre"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "ChatMessage": {
+            "attributes": [
+                "message_id",
+                "content",
+                "timestamp",
+                "user_id",
+                "channel_id"
+            ],
+            "primary_keys": [
+                "message_id"
+            ],
+            "weak": true
+        },
+        "Channel": {
+            "attributes": [
+                "channel_id",
+                "channel_name",
+                "channel_type"
+            ],
+            "primary_keys": [
+                "channel_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Game"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Plays",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Channel"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ParticipatesIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ChatMessage",
+                "User"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Sends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ChatMessage",
+                "Channel"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "BelongsTo",
+            "weak": true
+        }
+    ]
+}

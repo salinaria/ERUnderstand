@@ -1,0 +1,197 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "status"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "start_time",
+                "end_time",
+                "title"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "join_time",
+                "leave_time",
+                "role"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": true
+        },
+        "Device": {
+            "attributes": [
+                "device_id",
+                "type",
+                "model"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "weak": false
+        },
+        "Network": {
+            "attributes": [
+                "network_id",
+                "network_type",
+                "bandwidth"
+            ],
+            "primary_keys": [
+                "network_id"
+            ],
+            "weak": false
+        },
+        "ScreenShare": {
+            "attributes": [
+                "share_id",
+                "start_time",
+                "end_time",
+                "application_name"
+            ],
+            "primary_keys": [
+                "share_id"
+            ],
+            "weak": true
+        },
+        "Recording": {
+            "attributes": [
+                "record_id",
+                "start_time",
+                "end_time",
+                "file_size"
+            ],
+            "primary_keys": [
+                "record_id"
+            ],
+            "weak": false
+        },
+        "ChatMessage": {
+            "attributes": [
+                "message_id",
+                "timestamp",
+                "content"
+            ],
+            "primary_keys": [
+                "message_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Meeting",
+                "Participant"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Participant",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Device",
+                "Network"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "connects_through",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Recording"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has_recording",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "ScreenShare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "shares_screen",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Participant",
+                "ChatMessage"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sends_message",
+            "weak": true
+        }
+    ]
+}

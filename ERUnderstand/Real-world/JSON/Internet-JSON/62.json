@@ -1,0 +1,154 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "email_id",
+                "address",
+                "password",
+                "last_name",
+                "first_name",
+                "username"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "email_id"
+            ]
+        },
+        "Online Shopping": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "category_id"
+            ]
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "amount",
+                "payment_type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "payment_id"
+            ]
+        },
+        "Products": {
+            "attributes": [
+                "p_id",
+                "p_price",
+                "p_name",
+                "p_model"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "p_id"
+            ]
+        },
+        "Cart": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Cart Item": {
+            "attributes": [
+                "cart_id",
+                "total_cost",
+                "quantity"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "cart_id"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "belongs to",
+            "entities": [
+                "Customer",
+                "Online Shopping"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "has1",
+            "entities": [
+                "Online Shopping",
+                "Category"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Category",
+                "Products"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "does",
+            "entities": [
+                "Customer",
+                "Payment"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "buys",
+            "entities": [
+                "Customer",
+                "Products"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "done for",
+            "entities": [
+                "Payment",
+                "Cart"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "added to",
+            "entities": [
+                "Products",
+                "Cart Item"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "made of",
+            "entities": [
+                "Cart",
+                "Cart Item"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

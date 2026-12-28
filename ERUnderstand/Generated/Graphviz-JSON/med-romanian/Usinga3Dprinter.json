@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Imprimantă": {
+            "attributes": [
+                "id_imprimantă",
+                "model",
+                "capacitate_material"
+            ],
+            "primary_keys": [
+                "id_imprimantă"
+            ],
+            "weak": false
+        },
+        "Filament": {
+            "attributes": [
+                "id_filament",
+                "tip_material",
+                "culoare",
+                "greutate_kg"
+            ],
+            "primary_keys": [
+                "id_filament"
+            ],
+            "weak": false
+        },
+        "SarcinăImprimare": {
+            "attributes": [
+                "id_sarcină",
+                "timp_start",
+                "timp_sfârșit",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_sarcină"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": true
+        },
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "departament"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Proiect": {
+            "attributes": [
+                "id_proiect",
+                "nume_fișier",
+                "dată_creată",
+                "scară"
+            ],
+            "primary_keys": [
+                "id_proiect"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Imprimantă",
+                "Filament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SarcinăImprimare",
+                "Imprimantă"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "executat_pe",
+            "weak": true
+        },
+        {
+            "entities": [
+                "SarcinăImprimare",
+                "Proiect",
+                "Utilizator"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "asociat_cu",
+            "weak": true
+        },
+        {
+            "entities": [
+                "SarcinăImprimare",
+                "Filament"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "consumă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Proiect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creează",
+            "weak": false
+        }
+    ]
+}

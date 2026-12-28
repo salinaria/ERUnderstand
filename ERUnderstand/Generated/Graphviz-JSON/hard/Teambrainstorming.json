@@ -1,0 +1,184 @@
+{
+    "entities": {
+        "BrainstormingSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "time",
+                "duration"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false,
+            "multivalued": [
+                "skill"
+            ]
+        },
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "name",
+                "role"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Idea": {
+            "attributes": [
+                "idea_id",
+                "description",
+                "creation_timestamp"
+            ],
+            "primary_keys": [
+                "idea_id"
+            ],
+            "weak": true,
+            "derived": [
+                "score"
+            ]
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "Voting": {
+            "attributes": [
+                "voting_id",
+                "vote_value",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "voting_id"
+            ],
+            "weak": false
+        },
+        "ActionItem": {
+            "attributes": [
+                "item_id",
+                "description",
+                "due_date",
+                "status"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Team",
+                "BrainstormingSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BrainstormingSession",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "focuses_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BrainstormingSession",
+                "Participant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Idea"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "suggests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Idea",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "relates_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Participant",
+                "Idea",
+                "Voting"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "votes_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BrainstormingSession",
+                "ActionItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": false
+        }
+    ]
+}

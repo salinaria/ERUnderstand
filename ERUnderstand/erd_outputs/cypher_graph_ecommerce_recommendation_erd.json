@@ -1,0 +1,89 @@
+{
+  "entities": [
+    {
+      "name": "Customer",
+      "attributes": [
+        {
+          "name": "customerId",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "attributes": [
+        {
+          "name": "productId",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "primary_key": false
+        },
+        {
+          "name": "category",
+          "type": "STRING",
+          "primary_key": false
+        },
+        {
+          "name": "price",
+          "type": "FLOAT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "attributes": [
+        {
+          "name": "orderId",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "placedAt",
+          "type": "DATETIME",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Customer",
+      "source_key": "customerId",
+      "target_entity": "Order",
+      "target_key": "orderId",
+      "type": "PLACED_RELATIONSHIP"
+    },
+    {
+      "source_entity": "Order",
+      "source_key": "orderId",
+      "target_entity": "Product",
+      "target_key": "productId",
+      "type": "CONTAINS_RELATIONSHIP"
+    },
+    {
+      "source_entity": "Customer",
+      "source_key": "customerId",
+      "target_entity": "Product",
+      "target_key": "productId",
+      "type": "VIEWED_RELATIONSHIP"
+    },
+    {
+      "source_entity": "Product",
+      "source_key": "productId",
+      "target_entity": "Product",
+      "target_key": "productId",
+      "type": "SIMILAR_TO_RELATIONSHIP"
+    }
+  ]
+}

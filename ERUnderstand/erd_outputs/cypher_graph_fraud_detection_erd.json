@@ -1,0 +1,82 @@
+{
+  "entities": [
+    {
+      "name": "Account",
+      "attributes": [
+        {
+          "name": "accountId",
+          "type": "STRING",
+          "primary_key": true
+        },
+        {
+          "name": "openedAt",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "riskScore",
+          "type": "FLOAT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Transaction",
+      "attributes": [
+        {
+          "name": "transactionId",
+          "type": "STRING",
+          "primary_key": true
+        },
+        {
+          "name": "amount",
+          "type": "FLOAT",
+          "primary_key": false
+        },
+        {
+          "name": "timestamp",
+          "type": "DATETIME",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Device",
+      "attributes": [
+        {
+          "name": "deviceId",
+          "type": "STRING",
+          "primary_key": true
+        },
+        {
+          "name": "fingerprint",
+          "type": "STRING",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Account",
+      "source_key": "accountId",
+      "target_entity": "Transaction",
+      "target_key": "transactionId",
+      "type": "SENT_RELATIONSHIP"
+    },
+    {
+      "source_entity": "Transaction",
+      "source_key": "transactionId",
+      "target_entity": "Account",
+      "target_key": "accountId",
+      "type": "RECEIVED_BY_RELATIONSHIP"
+    },
+    {
+      "source_entity": "Account",
+      "source_key": "accountId",
+      "target_entity": "Device",
+      "target_key": "deviceId",
+      "type": "USED_DEVICE_RELATIONSHIP"
+    }
+  ]
+}

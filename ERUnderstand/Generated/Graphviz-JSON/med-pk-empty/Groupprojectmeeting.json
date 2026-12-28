@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "ProjectGroup": {
+      "attributes": [
+        "group_no",
+        "name",
+        "topic"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Student": {
+      "attributes": [
+        "student_no",
+        "major"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "skills"
+      ],
+      "weak": false
+    },
+    "Meeting": {
+      "attributes": [
+        "meeting#",
+        "date",
+        "start_time",
+        "end_time",
+        "location"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "time": [
+          "start_time",
+          "end_time"
+        ]
+      },
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Task": {
+      "attributes": [
+        "task#",
+        "description",
+        "due_date",
+        "status"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Contribution": {
+      "attributes": [
+        "contribution#",
+        "hours_spent"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "ProjectGroup"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ProjectGroup",
+        "Meeting"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "organizes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Task"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student",
+        "Task",
+        "Meeting"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "assigns",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Student",
+        "Task",
+        "Contribution"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "creates_contribution",
+      "weak": true
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Bus": {
+            "attributes": [
+                "bus_id",
+                "model",
+                "capacity"
+            ],
+            "primary_keys": [
+                "bus_id"
+            ],
+            "weak": false
+        },
+        "Route": {
+            "attributes": [
+                "route_number",
+                "start_location",
+                "end_location",
+                "distance"
+            ],
+            "primary_keys": [
+                "route_number"
+            ],
+            "weak": false
+        },
+        "Trip": {
+            "attributes": [
+                "trip_id",
+                "departure_time",
+                "arrival_time",
+                "driver_name"
+            ],
+            "primary_keys": [
+                "trip_id"
+            ],
+            "weak": false
+        },
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Bus",
+                "Route"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "operates_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Bus"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Route"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "follows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Trip"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        }
+    ]
+}

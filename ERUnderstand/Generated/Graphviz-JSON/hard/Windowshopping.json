@@ -1,0 +1,200 @@
+{
+    "entities": {
+        "Shopper": {
+            "attributes": [
+                "shopper_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "shopper_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Store": {
+            "attributes": [
+                "store_id",
+                "store_name",
+                "location"
+            ],
+            "primary_keys": [
+                "store_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "item_name",
+                "price",
+                "description"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "DisplayWindow": {
+            "attributes": [
+                "window_id",
+                "theme",
+                "date_created",
+                "store_id"
+            ],
+            "primary_keys": [
+                "window_id"
+            ],
+            "weak": true
+        },
+        "Reflection": {
+            "attributes": [
+                "reflection_id",
+                "time_spent",
+                "shopper_id",
+                "window_id"
+            ],
+            "primary_keys": [
+                "reflection_id"
+            ],
+            "derived": [
+                "estimated_purchase_likelihood"
+            ],
+            "weak": true
+        },
+        "Advertisement": {
+            "attributes": [
+                "ad_id",
+                "ad_type",
+                "content",
+                "store_id"
+            ],
+            "primary_keys": [
+                "ad_id"
+            ],
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "rating",
+                "comments",
+                "reflection_id"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Shopper",
+                "Reflection"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Store",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Store",
+                "DisplayWindow"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "DisplayWindow",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reflection",
+                "DisplayWindow"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "views",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Store",
+                "Advertisement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "publishes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reflection",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "provides",
+            "weak": true
+        }
+    ]
+}

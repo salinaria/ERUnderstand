@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "student_no",
+        "name",
+        "grade_level"
+      ],
+      "primary_keys": [
+        "student_no"
+      ],
+      "multivalued": [
+        "extracurricular_activities"
+      ],
+      "weak": false
+    },
+    "Teacher": {
+      "attributes": [
+        "teacherNo",
+        "name",
+        "subject_taught"
+      ],
+      "primary_keys": [
+        "teacherNo"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Assembly": {
+      "attributes": [
+        "assemblyNo",
+        "date",
+        "topic"
+      ],
+      "primary_keys": [
+        "assemblyNo"
+      ],
+      "weak": false
+    },
+    "Performance": {
+      "attributes": [
+        "performance_no",
+        "type",
+        "description",
+        "duration"
+      ],
+      "primary_keys": [
+        "performance_no"
+      ],
+      "weak": false
+    },
+    "Attendance": {
+      "attributes": [
+        "assembly_no",
+        "student_no",
+        "attendance_status"
+      ],
+      "primary_keys": [
+        "assembly_no",
+        "student_no"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Attendance",
+        "Assembly"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "attends",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Teacher",
+        "Assembly"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "organizes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Performance",
+        "Assembly"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "featured_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student",
+        "Performance"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "email",
+                "grade_level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "AI_Tutor": {
+            "attributes": [
+                "tutor_id",
+                "specialization",
+                "rating"
+            ],
+            "primary_keys": [
+                "tutor_id"
+            ],
+            "derived": [
+                "rating"
+            ],
+            "weak": false
+        },
+        "Learning_Module": {
+            "attributes": [
+                "module_id",
+                "title",
+                "content",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "module_id"
+            ],
+            "composite": {
+                "content": [
+                    "text",
+                    "video",
+                    "exercises"
+                ]
+            },
+            "weak": false
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "topic"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": true
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "date",
+                "duration"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "AI_Tutor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AI_Tutor",
+                "Learning_Module"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Learning_Module",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Session",
+                "AI_Tutor"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": false,
+            "attributes": [
+                "feedback"
+            ]
+        },
+        {
+            "entities": [
+                "Session",
+                "Learning_Module"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "covers",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+{
+    "entities": {
+        "Ticket": {
+            "attributes": [
+                "tnumber",
+                "t_id",
+                "T_date",
+                "t_amount"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Passenger": {
+            "attributes": [
+                "pname",
+                "p_id",
+                "p_no",
+                "p_age",
+                "p_sitenumber"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Conductor": {
+            "attributes": [
+                "C_ID",
+                "C_name",
+                "C_address",
+                "C_age"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Bus": {
+            "attributes": [
+                "B_number",
+                "B_time",
+                "B_route",
+                "B_sites",
+                "B_windows"
+            ],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "name": "Buy",
+            "entities": [
+                "Ticket",
+                "Passenger"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Check",
+            "entities": [
+                "Ticket",
+                "Conductor"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Travel",
+            "entities": [
+                "Passenger",
+                "Bus"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

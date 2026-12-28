@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "primary_keys": [
+        "StuID"
+      ],
+      "weak": false
+    },
+    "Club": {
+      "attributes": [
+        "ClubID",
+        "ClubName",
+        "ClubDesc",
+        "ClubLocation"
+      ],
+      "primary_keys": [
+        "ClubID"
+      ],
+      "weak": false
+    },
+    "Member_of_club": {
+      "attributes": [
+        "StuID",
+        "ClubID",
+        "Position"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Member_of_club",
+        "Club"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ClubID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Member_of_club",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StuID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "entities": {
+    "Products": {
+      "attributes": [
+        "product_id",
+        "product_name",
+        "product_price",
+        "product_description"
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "weak": false
+    },
+    "Addresses": {
+      "attributes": [
+        "address_id",
+        "address_details",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country"
+      ],
+      "primary_keys": [
+        "address_id"
+      ],
+      "weak": false
+    },
+    "Customers": {
+      "attributes": [
+        "customer_id",
+        "payment_method",
+        "customer_name",
+        "customer_phone",
+        "customer_email",
+        "date_became_customer"
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "weak": false
+    },
+    "Regular_Orders": {
+      "attributes": [
+        "regular_order_id",
+        "distributer_id"
+      ],
+      "primary_keys": [
+        "regular_order_id"
+      ],
+      "weak": false
+    },
+    "Regular_Order_Products": {
+      "attributes": [
+        "regular_order_id",
+        "product_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Actual_Orders": {
+      "attributes": [
+        "actual_order_id",
+        "order_status_code",
+        "regular_order_id",
+        "actual_order_date"
+      ],
+      "primary_keys": [
+        "actual_order_id"
+      ],
+      "weak": false
+    },
+    "Actual_Order_Products": {
+      "attributes": [
+        "actual_order_id",
+        "product_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Customer_Addresses": {
+      "attributes": [
+        "customer_id",
+        "address_id",
+        "date_from",
+        "address_type",
+        "date_to"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Delivery_Routes": {
+      "attributes": [
+        "route_id",
+        "route_name",
+        "other_route_details"
+      ],
+      "primary_keys": [
+        "route_id"
+      ],
+      "weak": false
+    },
+    "Delivery_Route_Locations": {
+      "attributes": [
+        "location_code",
+        "route_id",
+        "location_address_id",
+        "location_name"
+      ],
+      "primary_keys": [
+        "location_code"
+      ],
+      "weak": false
+    },
+    "Trucks": {
+      "attributes": [
+        "truck_id",
+        "truck_licence_number",
+        "truck_details"
+      ],
+      "primary_keys": [
+        "truck_id"
+      ],
+      "weak": false
+    },
+    "Employees": {
+      "attributes": [
+        "employee_id",
+        "employee_address_id",
+        "employee_name",
+        "employee_phone"
+      ],
+      "primary_keys": [
+        "employee_id"
+      ],
+      "weak": false
+    },
+    "Order_Deliveries": {
+      "attributes": [
+        "location_code",
+        "actual_order_id",
+        "delivery_status_code",
+        "driver_employee_id",
+        "truck_id",
+        "delivery_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Regular_Orders",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "distributer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Regular_Order_Products",
+        "Regular_Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "regular_order_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Regular_Order_Products",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Actual_Orders",
+        "Regular_Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "regular_order_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Actual_Order_Products",
+        "Actual_Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "actual_order_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Actual_Order_Products",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Addresses",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Addresses",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Delivery_Route_Locations",
+        "Delivery_Routes"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "route_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Delivery_Route_Locations",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "location_address_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employees",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "employee_address_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Deliveries",
+        "Employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "driver_employee_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Deliveries",
+        "Delivery_Route_Locations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "location_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Deliveries",
+        "Actual_Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "actual_order_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Deliveries",
+        "Trucks"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "truck_id",
+      "weak": false
+    }
+  ]
+}

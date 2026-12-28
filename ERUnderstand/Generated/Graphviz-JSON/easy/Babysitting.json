@@ -1,0 +1,106 @@
+{
+    "entities": {
+        "Parent": {
+            "attributes": [
+                "parent_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "parent_id"
+            ],
+            "weak": false
+        },
+        "Child": {
+            "attributes": [
+                "child_id",
+                "name",
+                "age",
+                "allergies"
+            ],
+            "primary_keys": [
+                "child_id"
+            ],
+            "weak": false
+        },
+        "Babysitter": {
+            "attributes": [
+                "babysitter_id",
+                "name",
+                "age",
+                "phone_number",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "babysitter_id"
+            ],
+            "weak": false
+        },
+        "Booking": {
+            "attributes": [
+                "booking_id",
+                "start_time",
+                "end_time",
+                "location",
+                "notes"
+            ],
+            "primary_keys": [
+                "booking_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Parent",
+                "Child"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Babysitter",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "Child"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Parent",
+                "Babysitter",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "schedules",
+            "weak": false
+        }
+    ]
+}

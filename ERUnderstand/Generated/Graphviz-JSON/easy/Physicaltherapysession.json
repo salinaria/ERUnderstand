@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "medical_history"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Therapist": {
+            "attributes": [
+                "therapist_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "therapist_id"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "date",
+                "time",
+                "notes"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Exercise": {
+            "attributes": [
+                "exercise_id",
+                "name",
+                "description",
+                "sets",
+                "reps"
+            ],
+            "primary_keys": [
+                "exercise_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Therapist",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Exercise"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Patient",
+                "Therapist"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Scheduled",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Appliance": {
+            "attributes": [
+                "appliance_id",
+                "name",
+                "model",
+                "price"
+            ],
+            "primary_keys": [
+                "appliance_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "delivery_address"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "OrderItem": {
+            "attributes": [
+                "order_id",
+                "appliance_id",
+                "quantity",
+                "price"
+            ],
+            "primary_keys": [
+                "order_id",
+                "appliance_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Appliance",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Appliance",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "CustomerReviewAppliance",
+            "weak": false
+        }
+    ]
+}

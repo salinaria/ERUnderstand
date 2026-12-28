@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Taxpayer": {
+      "attributes": [
+        "taxpayer#",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "TaxForm": {
+      "attributes": [
+        "form#",
+        "form_type",
+        "submission_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "TaxYear": {
+      "attributes": [
+        "year",
+        "filing_deadline"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Appointment": {
+      "attributes": [
+        "appointmentID",
+        "date",
+        "time",
+        "taxpayer_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Employee": {
+      "attributes": [
+        "employee_no",
+        "name",
+        "position"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Taxpayer",
+        "TaxForm",
+        "TaxYear"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "files_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Taxpayer",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "schedules",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "Taxpayer"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "assists",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "TaxForm"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "processes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Taxpayer",
+        "TaxYear"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "is_subject_to",
+      "weak": false
+    }
+  ]
+}

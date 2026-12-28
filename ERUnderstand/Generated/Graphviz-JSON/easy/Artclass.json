@@ -1,0 +1,112 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "weak": false
+        },
+        "Artwork": {
+            "attributes": [
+                "artwork_id",
+                "title",
+                "medium"
+            ],
+            "primary_keys": [
+                "artwork_id"
+            ],
+            "weak": false
+        },
+        "Assignment": {
+            "attributes": [
+                "assignment_id",
+                "description",
+                "due_date",
+                "artwork_id",
+                "course_id"
+            ],
+            "primary_keys": [
+                "assignment_id"
+            ],
+            "weak": true
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "name",
+                "credits",
+                "teacher_id"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "Enrolls_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Assignment",
+                "Artwork"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Creates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Course",
+                "Assignment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        }
+    ]
+}

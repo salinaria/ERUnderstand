@@ -1,0 +1,183 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "date_of_birth",
+                "dominant_hand"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "name",
+                "start_date",
+                "end_date",
+                "location"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "match_date",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Set": {
+            "attributes": [
+                "set_number",
+                "player1_score",
+                "player2_score"
+            ],
+            "primary_keys": [
+                "set_number"
+            ],
+            "weak": true,
+            "derived": [
+                "winner"
+            ]
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "name",
+                "certification_level"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Ranking": {
+            "attributes": [
+                "ranking_date",
+                "rank",
+                "points"
+            ],
+            "primary_keys": [
+                "ranking_date"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Ranking"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_ranking",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Set"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Player",
+                "Match"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "plays_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Referee",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "officiates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Player"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attracts",
+            "weak": false
+        }
+    ]
+}

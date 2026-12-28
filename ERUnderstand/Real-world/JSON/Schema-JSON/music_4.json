@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "artist": {
+      "attributes": [
+        "Artist_ID",
+        "Artist",
+        "Age",
+        "Famous_Title",
+        "Famous_Release_date"
+      ],
+      "primary_keys": [
+        "Artist_ID"
+      ],
+      "weak": false
+    },
+    "volume": {
+      "attributes": [
+        "Volume_ID",
+        "Volume_Issue",
+        "Issue_Date",
+        "Weeks_on_Top",
+        "Song",
+        "Artist_ID"
+      ],
+      "primary_keys": [
+        "Volume_ID"
+      ],
+      "weak": false
+    },
+    "music_festival": {
+      "attributes": [
+        "ID",
+        "Music_Festival",
+        "Date_of_ceremony",
+        "Category",
+        "Volume",
+        "Result"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "volume",
+        "artist"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Artist_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "music_festival",
+        "volume"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Volume",
+      "weak": false
+    }
+  ]
+}

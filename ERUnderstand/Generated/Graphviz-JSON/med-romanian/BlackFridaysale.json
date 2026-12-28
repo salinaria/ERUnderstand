@@ -1,0 +1,140 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "prenume",
+                "nume_de_familie",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume",
+                "descriere",
+                "pret_original"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "derived": [
+                "pret_redus"
+            ],
+            "weak": false
+        },
+        "Categorie": {
+            "attributes": [
+                "id_categorie",
+                "nume_categorie"
+            ],
+            "primary_keys": [
+                "id_categorie"
+            ],
+            "weak": false
+        },
+        "Vânzare": {
+            "attributes": [
+                "id_vânzare",
+                "data",
+                "suma_totala"
+            ],
+            "primary_keys": [
+                "id_vânzare"
+            ],
+            "weak": false
+        },
+        "Cupon": {
+            "attributes": [
+                "cod_cupon",
+                "procent_reducere",
+                "data_expirare"
+            ],
+            "primary_keys": [
+                "cod_cupon"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Vânzare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vânzare",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Produs",
+                "Categorie"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "apartine_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vânzare",
+                "Cupon",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "aplica",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Vânzare",
+                "Produs"
+            ],
+            "attributes": [
+                "cantitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Contine",
+            "weak": false
+        }
+    ]
+}

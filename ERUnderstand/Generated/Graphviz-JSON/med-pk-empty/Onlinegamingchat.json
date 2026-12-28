@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "userID",
+        "username",
+        "registration_date"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Game": {
+      "attributes": [
+        "game_no",
+        "game_name",
+        "genre"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ChatRoom": {
+      "attributes": [
+        "room#",
+        "room_name",
+        "creation_date",
+        "max_users"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "current_users"
+      ],
+      "weak": false
+    },
+    "Message": {
+      "attributes": [
+        "messageID",
+        "content",
+        "timestamp",
+        "user_id",
+        "room_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Moderator": {
+      "attributes": [
+        "modNo",
+        "start_date",
+        "end_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Game"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "plays",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "ChatRoom"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Message",
+        "User",
+        "ChatRoom"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "sends_to",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Moderator",
+        "ChatRoom"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "manages",
+      "weak": false
+    },
+    {
+      "subclasses": [
+        "Moderator"
+      ],
+      "rel_name": "IsA",
+      "superclass": "User"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "Climber": {
+      "attributes": [
+        "climberID",
+        "name",
+        "experience_level"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Route": {
+      "attributes": [
+        "route_no",
+        "name",
+        "difficulty",
+        "type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Climbing_Gym": {
+      "attributes": [
+        "gymNo",
+        "name",
+        "location",
+        "opening_hours"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Gear": {
+      "attributes": [
+        "gearNo",
+        "name",
+        "type",
+        "condition"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Session": {
+      "attributes": [
+        "sessionNo",
+        "date",
+        "duration"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Climber",
+        "Route"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Attempts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Climber",
+        "Climbing_Gym",
+        "Session"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "Attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Climber",
+        "Gear"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Climber",
+        "Session"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Participates_In",
+      "weak": true
+    }
+  ]
+}

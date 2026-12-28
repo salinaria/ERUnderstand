@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer_no",
+        "name",
+        "phone_number",
+        "address"
+      ],
+      "primary_keys": [
+        "customer_no"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip"
+        ]
+      }
+    },
+    "Car": {
+      "attributes": [
+        "VIN",
+        "make",
+        "model",
+        "year",
+        "license_plate"
+      ],
+      "primary_keys": [
+        "VIN"
+      ],
+      "weak": false
+    },
+    "RentalAgreement": {
+      "attributes": [
+        "agreementNo",
+        "pickup_date",
+        "return_date",
+        "total_cost",
+        "miles_driven"
+      ],
+      "primary_keys": [
+        "agreementNo"
+      ],
+      "derived": [
+        "total_cost"
+      ],
+      "weak": false
+    },
+    "PickupLocation": {
+      "attributes": [
+        "locationID",
+        "address",
+        "city",
+        "state",
+        "zip_code"
+      ],
+      "primary_keys": [
+        "locationID"
+      ],
+      "weak": false
+    },
+    "CarCondition": {
+      "attributes": [
+        "conditionID",
+        "description",
+        "date_inspected"
+      ],
+      "primary_keys": [
+        "conditionID"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "RentalAgreement"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "rents",
+      "weak": false
+    },
+    {
+      "entities": [
+        "RentalAgreement",
+        "Car"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "RentalAgreement",
+        "PickupLocation"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "occurs_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Car",
+        "CarCondition",
+        "RentalAgreement"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "related_to",
+      "weak": true
+    },
+    {
+      "entities": [
+        "CarCondition",
+        "Car"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "describes",
+      "weak": true
+    }
+  ]
+}

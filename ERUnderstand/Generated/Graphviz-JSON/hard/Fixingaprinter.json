@@ -1,0 +1,189 @@
+{
+    "entities": {
+        "Printer": {
+            "attributes": [
+                "printer_id",
+                "model",
+                "location"
+            ],
+            "primary_keys": [
+                "printer_id"
+            ],
+            "weak": false
+        },
+        "Issue": {
+            "attributes": [
+                "issue_id",
+                "description",
+                "date_reported",
+                "status"
+            ],
+            "primary_keys": [
+                "issue_id"
+            ],
+            "weak": false
+        },
+        "Technician": {
+            "attributes": [
+                "technician_id",
+                "name",
+                "phone_number",
+                "expertise"
+            ],
+            "primary_keys": [
+                "technician_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "multivalued": [
+                "certification"
+            ],
+            "weak": false
+        },
+        "RepairLog": {
+            "attributes": [
+                "log_id",
+                "date_repaired",
+                "description_of_repair",
+                "cost"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true,
+            "derived": [
+                "warranty_expiration"
+            ]
+        },
+        "Part": {
+            "attributes": [
+                "part_number",
+                "name",
+                "manufacturer",
+                "price"
+            ],
+            "primary_keys": [
+                "part_number"
+            ],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "email",
+                "phone"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "ServiceContract": {
+            "attributes": [
+                "contract_id",
+                "start_date",
+                "end_date",
+                "coverage_level"
+            ],
+            "primary_keys": [
+                "contract_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Printer",
+                "Issue"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "reports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Issue",
+                "Technician"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Technician",
+                "RepairLog"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RepairLog",
+                "Part"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RepairLog",
+                "Issue"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "addresses",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Printer",
+                "Customer",
+                "ServiceContract"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "covered_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Issue"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "files",
+            "weak": false
+        }
+    ]
+}

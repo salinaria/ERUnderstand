@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "username",
+                "level"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "weak": false
+        },
+        "VRGame": {
+            "attributes": [
+                "game_id",
+                "title",
+                "genre"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "VRHeadset": {
+            "attributes": [
+                "headset_id",
+                "model",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "headset_id"
+            ],
+            "weak": false
+        },
+        "Score": {
+            "attributes": [
+                "player_id",
+                "game_id",
+                "score_value",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "player_id",
+                "game_id",
+                "timestamp"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "VRGame"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plays",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "VRHeadset"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "VRGame",
+                "Score"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "achieves",
+            "weak": true
+        },
+        {
+            "entities": [
+                "VRGame",
+                "VRHeadset"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "compatibleWith",
+            "weak": false
+        }
+    ]
+}

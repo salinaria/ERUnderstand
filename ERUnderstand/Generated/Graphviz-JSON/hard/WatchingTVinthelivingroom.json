@@ -1,0 +1,192 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "favorite_genre"
+            ],
+            "weak": false
+        },
+        "Remote": {
+            "attributes": [
+                "remote_id",
+                "brand"
+            ],
+            "primary_keys": [
+                "remote_id"
+            ],
+            "weak": false
+        },
+        "TV": {
+            "attributes": [
+                "tv_id",
+                "brand",
+                "screen_size"
+            ],
+            "primary_keys": [
+                "tv_id"
+            ],
+            "weak": false
+        },
+        "Channel": {
+            "attributes": [
+                "channel_number",
+                "name",
+                "genre"
+            ],
+            "primary_keys": [
+                "channel_number"
+            ],
+            "weak": false
+        },
+        "LivingRoom": {
+            "attributes": [
+                "room_id",
+                "size",
+                "color"
+            ],
+            "primary_keys": [
+                "room_id"
+            ],
+            "weak": false
+        },
+        "Sofa": {
+            "attributes": [
+                "sofa_id",
+                "material",
+                "num_seats"
+            ],
+            "primary_keys": [
+                "sofa_id"
+            ],
+            "weak": true,
+            "derived": [
+                "comfort_level"
+            ]
+        },
+        "Program": {
+            "attributes": [
+                "program_id",
+                "title",
+                "duration",
+                "air_time"
+            ],
+            "primary_keys": [
+                "program_id"
+            ],
+            "composite": {
+                "air_time": [
+                    "time",
+                    "day"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Remote"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Remote",
+                "TV"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "controls",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TV",
+                "Channel"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "broadcasts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "TV"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "watches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TV",
+                "LivingRoom"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "located_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Sofa"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "sits_on",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Channel",
+                "Program"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "shows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Program",
+                "TV"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "chooses",
+            "weak": false
+        }
+    ]
+}

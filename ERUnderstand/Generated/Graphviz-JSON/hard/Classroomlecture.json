@@ -1,0 +1,191 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "major",
+                "GPA"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "department",
+                "rank"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "course_name",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Lecture": {
+            "attributes": [
+                "lecture_id",
+                "date",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "lecture_id"
+            ],
+            "weak": true
+        },
+        "Classroom": {
+            "attributes": [
+                "room_number",
+                "capacity",
+                "building"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Attendance": {
+            "attributes": [
+                "student_id",
+                "lecture_id",
+                "attendance_status"
+            ],
+            "primary_keys": [
+                "student_id",
+                "lecture_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Enrolls_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Lecture"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lecture",
+                "Classroom"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Held_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lecture",
+                "Teacher"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Given_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attendance",
+                "Student",
+                "Lecture"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Records",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Student",
+                "Teacher"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Advises",
+            "weak": false
+        }
+    ]
+}

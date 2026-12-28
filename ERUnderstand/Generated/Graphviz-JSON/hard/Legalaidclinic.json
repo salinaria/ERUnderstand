@@ -1,0 +1,220 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "client_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Case": {
+            "attributes": [
+                "case_id",
+                "case_type",
+                "opening_date",
+                "closing_date"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Attorney": {
+            "attributes": [
+                "attorney_id",
+                "name",
+                "bar_number",
+                "specialization"
+            ],
+            "primary_keys": [
+                "attorney_id"
+            ],
+            "weak": false
+        },
+        "Paralegal": {
+            "attributes": [
+                "paralegal_id",
+                "name",
+                "years_experience"
+            ],
+            "primary_keys": [
+                "paralegal_id"
+            ],
+            "weak": true
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "title",
+                "date_created",
+                "content_type"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": true
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date_time",
+                "location",
+                "notes"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": true
+        },
+        "FundingSource": {
+            "attributes": [
+                "source_id",
+                "name",
+                "contact_person",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "source_id"
+            ],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [
+                "volunteer_id",
+                "name",
+                "skills"
+            ],
+            "primary_keys": [
+                "volunteer_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attorney",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Client",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "schedules",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Attorney",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Case",
+                "FundingSource"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "is_funded_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Paralegal",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assists_on",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Paralegal",
+                "Volunteer"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Attorney"
+        },
+        {
+            "entities": [
+                "Attorney",
+                "Case",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "represents",
+            "weak": true
+        }
+    ]
+}

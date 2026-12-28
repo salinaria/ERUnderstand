@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Entity": {
+      "attributes": [
+        "entityId",
+        "label",
+        "type"
+      ],
+      "primary_keys": [
+        "entityId"
+      ],
+      "weak": false
+    },
+    "Document": {
+      "attributes": [
+        "docId",
+        "title",
+        "source"
+      ],
+      "primary_keys": [
+        "docId"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Entity",
+        "Entity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "related_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Document",
+        "Entity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "mentions",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "Campuses": {
+      "attributes": [
+        "Id",
+        "Campus",
+        "Location",
+        "County",
+        "Year"
+      ],
+      "primary_keys": [
+        "Id"
+      ],
+      "weak": false
+    },
+    "csu_fees": {
+      "attributes": [
+        "Campus",
+        "Year",
+        "CampusFee"
+      ],
+      "primary_keys": [
+        "Campus"
+      ],
+      "weak": false
+    },
+    "degrees": {
+      "attributes": [
+        "Year",
+        "Campus",
+        "Degrees"
+      ],
+      "primary_keys": [
+        "Year"
+      ],
+      "weak": false
+    },
+    "discipline_enrollments": {
+      "attributes": [
+        "Campus",
+        "Discipline",
+        "Year",
+        "Undergraduate",
+        "Graduate"
+      ],
+      "primary_keys": [
+        "Campus"
+      ],
+      "weak": false
+    },
+    "enrollments": {
+      "attributes": [
+        "Campus",
+        "Year",
+        "TotalEnrollment_AY",
+        "FTE_AY"
+      ],
+      "primary_keys": [
+        "Campus"
+      ],
+      "weak": false
+    },
+    "faculty": {
+      "attributes": [
+        "Campus",
+        "Year",
+        "Faculty"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "csu_fees",
+        "Campuses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Campus",
+      "weak": false
+    },
+    {
+      "entities": [
+        "degrees",
+        "Campuses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Campus_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "discipline_enrollments",
+        "Campuses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Campus_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "enrollments",
+        "Campuses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Campus_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "faculty",
+        "Campuses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Campus_5",
+      "weak": false
+    }
+  ]
+}

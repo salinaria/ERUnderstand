@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "derived": [
+                "remaining_spots"
+            ],
+            "weak": false
+        },
+        "Booth": {
+            "attributes": [
+                "booth_number",
+                "type",
+                "fee"
+            ],
+            "primary_keys": [
+                "booth_number"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contact_person",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [
+                "volunteer_id",
+                "availability",
+                "skills"
+            ],
+            "primary_keys": [
+                "volunteer_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zipcode"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participant",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Booth"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sponsors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Volunteer",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "assists",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Booth",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "exhibits_at",
+            "weak": true
+        }
+    ]
+}

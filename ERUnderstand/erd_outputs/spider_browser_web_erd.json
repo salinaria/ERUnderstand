@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "name": "Web_client_accelerator",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Operating_system",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Client",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Connection",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "browser",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "market_share",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "accelerator_compatible_browser",
+      "attributes": [
+        {
+          "name": "accelerator_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "browser_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "compatible_since_year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "accelerator_compatible_browser",
+      "source_key": "browser_id",
+      "target_entity": "browser",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "accelerator_compatible_browser",
+      "source_key": "accelerator_id",
+      "target_entity": "Web_client_accelerator",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

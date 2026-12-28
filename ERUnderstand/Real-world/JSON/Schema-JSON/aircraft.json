@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "pilot": {
+      "attributes": [
+        "Pilot_Id",
+        "Name",
+        "Age"
+      ],
+      "primary_keys": [
+        "Pilot_Id"
+      ],
+      "weak": false
+    },
+    "aircraft": {
+      "attributes": [
+        "Aircraft_ID",
+        "Aircraft",
+        "Description",
+        "Max_Gross_Weight",
+        "Total_disk_area",
+        "Max_disk_Loading"
+      ],
+      "primary_keys": [
+        "Aircraft_ID"
+      ],
+      "weak": false
+    },
+    "match": {
+      "attributes": [
+        "Round",
+        "Location",
+        "Country",
+        "Date",
+        "Fastest_Qualifying",
+        "Winning_Pilot",
+        "Winning_Aircraft"
+      ],
+      "primary_keys": [
+        "Round"
+      ],
+      "weak": false
+    },
+    "airport": {
+      "attributes": [
+        "Airport_ID",
+        "Airport_Name",
+        "Total_Passengers",
+        "%_Change_2007",
+        "International_Passengers",
+        "Domestic_Passengers",
+        "Transit_Passengers",
+        "Aircraft_Movements",
+        "Freight_Metric_Tonnes"
+      ],
+      "primary_keys": [
+        "Airport_ID"
+      ],
+      "weak": false
+    },
+    "airport_aircraft": {
+      "attributes": [
+        "ID",
+        "Airport_ID",
+        "Aircraft_ID"
+      ],
+      "primary_keys": [
+        "Airport_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "match",
+        "pilot"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Winning_Pilot",
+      "weak": false
+    },
+    {
+      "entities": [
+        "match",
+        "aircraft"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Winning_Aircraft",
+      "weak": false
+    },
+    {
+      "entities": [
+        "airport_aircraft",
+        "aircraft"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Aircraft_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "airport_aircraft",
+        "airport"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Airport_ID",
+      "weak": false
+    }
+  ]
+}

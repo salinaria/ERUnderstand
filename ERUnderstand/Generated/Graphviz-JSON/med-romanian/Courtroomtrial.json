@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Proces": {
+            "attributes": [
+                "id_proces",
+                "dată",
+                "tip",
+                "număr_caz"
+            ],
+            "primary_keys": [
+                "id_proces"
+            ],
+            "weak": false
+        },
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "adresă",
+                "dată_naștere"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Martor": {
+            "attributes": [
+                "id_martor",
+                "mărturie"
+            ],
+            "primary_keys": [
+                "id_martor"
+            ],
+            "derived": [
+                "scor_credibilitate"
+            ],
+            "weak": true
+        },
+        "Dovadă": {
+            "attributes": [
+                "id_dovadă",
+                "descriere",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_dovadă"
+            ],
+            "weak": false
+        },
+        "Acuzație": {
+            "attributes": [
+                "id_acuzație",
+                "descriere",
+                "severitate"
+            ],
+            "primary_keys": [
+                "id_acuzație"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Proces",
+                "Persoană"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "implică",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Martor"
+            ],
+            "rel_name": "EsteA",
+            "superclass": "Persoană"
+        },
+        {
+            "entities": [
+                "Proces",
+                "Dovadă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prezentat_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proces",
+                "Acuzație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Martor",
+                "Proces"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "depune_mărturie_în",
+            "weak": true
+        }
+    ]
+}

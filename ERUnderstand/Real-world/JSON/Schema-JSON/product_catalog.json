@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "Attribute_Definitions": {
+      "attributes": [
+        "attribute_id",
+        "attribute_name",
+        "attribute_data_type"
+      ],
+      "primary_keys": [
+        "attribute_id"
+      ],
+      "weak": false
+    },
+    "Catalogs": {
+      "attributes": [
+        "catalog_id",
+        "catalog_name",
+        "catalog_publisher",
+        "date_of_publication",
+        "date_of_latest_revision"
+      ],
+      "primary_keys": [
+        "catalog_id"
+      ],
+      "weak": false
+    },
+    "Catalog_Structure": {
+      "attributes": [
+        "catalog_level_number",
+        "catalog_id",
+        "catalog_level_name"
+      ],
+      "primary_keys": [
+        "catalog_level_number"
+      ],
+      "weak": false
+    },
+    "Catalog_Contents": {
+      "attributes": [
+        "catalog_entry_id",
+        "catalog_level_number",
+        "parent_entry_id",
+        "previous_entry_id",
+        "next_entry_id",
+        "catalog_entry_name",
+        "product_stock_number",
+        "price_in_dollars",
+        "price_in_euros",
+        "price_in_pounds",
+        "capacity",
+        "length",
+        "height",
+        "width"
+      ],
+      "primary_keys": [
+        "catalog_entry_id"
+      ],
+      "weak": false
+    },
+    "Catalog_Contents_Additional_Attributes": {
+      "attributes": [
+        "catalog_entry_id",
+        "catalog_level_number",
+        "attribute_id",
+        "attribute_value"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Catalog_Structure",
+        "Catalogs"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "catalog_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Catalog_Contents",
+        "Catalog_Structure"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "catalog_level_number",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Catalog_Contents_Additional_Attributes",
+        "Catalog_Structure"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "catalog_level_number_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Catalog_Contents_Additional_Attributes",
+        "Catalog_Contents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "catalog_entry_id",
+      "weak": false
+    }
+  ]
+}

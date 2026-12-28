@@ -1,0 +1,89 @@
+{
+    "entities": {
+        "Citizen": {
+            "attributes": [
+                "citizen_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "citizen_id"
+            ],
+            "weak": false
+        },
+        "Summons": {
+            "attributes": [
+                "summons_id",
+                "date_issued",
+                "reporting_date"
+            ],
+            "primary_keys": [
+                "summons_id"
+            ],
+            "weak": false
+        },
+        "Courtroom": {
+            "attributes": [
+                "courtroom_id",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "courtroom_id"
+            ],
+            "weak": false
+        },
+        "Trial": {
+            "attributes": [
+                "trial_id",
+                "case_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "trial_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Citizen",
+                "Summons"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Summons",
+                "Courtroom",
+                "Trial"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "concerns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Citizen",
+                "Trial"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "serves_on",
+            "weak": false
+        }
+    ]
+}

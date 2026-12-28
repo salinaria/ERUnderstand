@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "VacuumCleaner": {
+            "attributes": [
+                "cleaner_id",
+                "brand",
+                "model"
+            ],
+            "primary_keys": [
+                "cleaner_id"
+            ],
+            "weak": false
+        },
+        "Carpet": {
+            "attributes": [
+                "carpet_id",
+                "material",
+                "size"
+            ],
+            "primary_keys": [
+                "carpet_id"
+            ],
+            "weak": false
+        },
+        "CleaningSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "duration"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Dirt": {
+            "attributes": [
+                "dirt_id",
+                "type",
+                "quantity",
+                "session_id"
+            ],
+            "primary_keys": [
+                "dirt_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "VacuumCleaner",
+                "CleaningSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CleaningSession",
+                "Carpet"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "cleans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dirt",
+                "CleaningSession"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "found_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "VacuumCleaner",
+                "Carpet",
+                "CleaningSession"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "utilizes",
+            "weak": false
+        }
+    ]
+}

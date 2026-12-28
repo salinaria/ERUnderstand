@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "FirstAider": {
+            "attributes": [
+                "first_aider_id",
+                "certification",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "first_aider_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Injury": {
+            "attributes": [
+                "injury_id",
+                "type",
+                "severity"
+            ],
+            "primary_keys": [
+                "injury_id"
+            ],
+            "weak": false
+        },
+        "Treatment": {
+            "attributes": [
+                "treatment_id",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "treatment_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "address",
+                "type"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Injury"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "suffers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "FirstAider",
+                "Patient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "FirstAider",
+                "Treatment",
+                "Patient"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "administers",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Injury",
+                "Treatment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "located_at",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,95 @@
+{
+  "entities": [
+    {
+      "name": "college",
+      "attributes": [
+        {
+          "name": "College_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Leader_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "College_Location",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "member",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "College_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "round",
+      "attributes": [
+        {
+          "name": "Round_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Member_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Decoration_Theme",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Rank_in_Round",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "member",
+      "source_key": "College_ID",
+      "target_entity": "college",
+      "target_key": "College_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "round",
+      "source_key": "Member_ID",
+      "target_entity": "member",
+      "target_key": "Member_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

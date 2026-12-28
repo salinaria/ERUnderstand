@@ -1,0 +1,146 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Donation": {
+            "attributes": [
+                "donation_id",
+                "date_received",
+                "donor_name",
+                "estimated_value"
+            ],
+            "primary_keys": [
+                "donation_id"
+            ],
+            "derived": [
+                "estimated_value"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "category",
+                "condition",
+                "price"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": true
+        },
+        "Purchase": {
+            "attributes": [
+                "purchase_id",
+                "purchase_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "purchase_id"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "position",
+                "hourly_wage",
+                "hours_worked"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false,
+            "derived": [
+                "weekly_salary"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donation",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Employee",
+                "Purchase"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "processes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "records",
+            "weak": false
+        }
+    ]
+}

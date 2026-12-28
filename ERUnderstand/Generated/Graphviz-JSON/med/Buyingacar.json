@@ -1,0 +1,140 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Car": {
+            "attributes": [
+                "vin",
+                "make",
+                "model",
+                "year",
+                "color",
+                "price"
+            ],
+            "primary_keys": [
+                "vin"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Salesperson": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "commission_rate"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Dealership": {
+            "attributes": [
+                "dealership_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "dealership_id"
+            ],
+            "weak": false
+        },
+        "Financing": {
+            "attributes": [
+                "loan_id",
+                "interest_rate",
+                "loan_amount",
+                "term_length"
+            ],
+            "primary_keys": [
+                "loan_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Car",
+                "Salesperson"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Sells",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "Financing"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Applies for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Car",
+                "Dealership"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Is located at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Dealership"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Financing",
+                "Car"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Is for",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,218 @@
+{
+    "entities": {
+        "Plane_type": {
+            "attributes": [
+                "Model",
+                "Capacity",
+                "Weight"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Model"
+            ]
+        },
+        "Airplane": {
+            "attributes": [
+                "#Reg"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "#Reg"
+            ]
+        },
+        "Hangar": {
+            "attributes": [
+                "Number",
+                "Capacity",
+                "Location"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Number"
+            ]
+        },
+        "Employee": {
+            "attributes": [
+                "Salary",
+                "Shift"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Pilot": {
+            "attributes": [
+                "Restr",
+                "Lic_num"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Person": {
+            "attributes": [
+                "SSN",
+                "Name",
+                "Phone",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        },
+        "Corporation": {
+            "attributes": [
+                "Name",
+                "Phone",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name"
+            ]
+        },
+        "Service": {
+            "attributes": [
+                "Hours"
+            ],
+            "composite": {
+                "Date/workcode": [
+                    "Date",
+                    "Workcode"
+                ]
+            },
+            "weak": true,
+            "primary_keys": [
+                "Date/workcode"
+            ]
+        },
+        "Owner": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Of_type",
+            "entities": [
+                "Plane_type",
+                "Airplane"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Stored_in",
+            "entities": [
+                "Airplane",
+                "Hangar"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Flies",
+            "entities": [
+                "Plane_type",
+                "Pilot"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Works_on",
+            "entities": [
+                "Employee",
+                "Plane_type"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Maintain",
+            "entities": [
+                "Employee",
+                "Service"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Plane_Service",
+            "entities": [
+                "Airplane",
+                "Service"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        },
+        {
+            "name": "Owns",
+            "entities": [
+                "Owner",
+                "Airplane"
+            ],
+            "attributes": [
+                "Pdate"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Pilot",
+            "subclasses": [
+                "Person"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Owner",
+            "subclasses": [
+                "Corporation",
+                "Person"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Pilot",
+            "subclasses": [
+                "Person"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Employee",
+            "subclasses": [
+                "Person"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customerNo",
+        "name",
+        "phone_number",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Item": {
+      "attributes": [
+        "item#",
+        "description",
+        "price",
+        "size"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Purchase": {
+      "attributes": [
+        "purchase_no",
+        "date",
+        "total_amount"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "total_amount"
+      ],
+      "weak": false
+    },
+    "Employee": {
+      "attributes": [
+        "employeeID",
+        "name",
+        "position"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Review": {
+      "attributes": [
+        "reviewNo",
+        "rating",
+        "comment",
+        "purchase_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Purchase"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Purchase",
+        "Item"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Purchase"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "assists",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer",
+        "Review"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "writes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Purchase",
+        "Review"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "based_on",
+      "weak": true
+    }
+  ]
+}

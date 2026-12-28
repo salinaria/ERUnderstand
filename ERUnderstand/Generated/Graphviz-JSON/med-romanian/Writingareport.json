@@ -1,0 +1,133 @@
+{
+    "entities": {
+        "Raport": {
+            "attributes": [
+                "id_raport",
+                "titlu",
+                "data_creata"
+            ],
+            "primary_keys": [
+                "id_raport"
+            ],
+            "weak": false
+        },
+        "Secțiune": {
+            "attributes": [
+                "id_sectie",
+                "titlu",
+                "numar_cuvinte"
+            ],
+            "primary_keys": [
+                "id_sectie"
+            ],
+            "weak": true
+        },
+        "Autor": {
+            "attributes": [
+                "id_autor",
+                "nume",
+                "email"
+            ],
+            "primary_keys": [
+                "id_autor"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Temă": {
+            "attributes": [
+                "id_tema",
+                "nume_tema",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_tema"
+            ],
+            "weak": false
+        },
+        "Recenzent": {
+            "attributes": [
+                "id_recenzent",
+                "nume",
+                "expertiza"
+            ],
+            "primary_keys": [
+                "id_recenzent"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Raport",
+                "Secțiune"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Raport",
+                "Autor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "scris_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Raport",
+                "Temă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "acoperă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Raport",
+                "Recenzent"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "revizuit_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Raport",
+                "Recenzent",
+                "Autor"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "retroalimentare",
+            "weak": false
+        }
+    ]
+}

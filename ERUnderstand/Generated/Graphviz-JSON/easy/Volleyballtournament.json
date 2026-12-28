@@ -1,0 +1,105 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "seed"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "player_name",
+                "position"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "match_date",
+                "match_time",
+                "location"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "tournament_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Tournament"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Team",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "competes_in",
+            "weak": true,
+            "attributes": [
+                "score"
+            ]
+        }
+    ]
+}

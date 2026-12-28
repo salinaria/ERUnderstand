@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "film": {
+      "attributes": [
+        "Film_ID",
+        "Rank_in_series",
+        "Number_in_season",
+        "Title",
+        "Directed_by",
+        "Original_air_date",
+        "Production_code"
+      ],
+      "primary_keys": [
+        "Film_ID"
+      ],
+      "weak": false
+    },
+    "cinema": {
+      "attributes": [
+        "Cinema_ID",
+        "Name",
+        "Openning_year",
+        "Capacity",
+        "Location"
+      ],
+      "primary_keys": [
+        "Cinema_ID"
+      ],
+      "weak": false
+    },
+    "schedule": {
+      "attributes": [
+        "Cinema_ID",
+        "Film_ID",
+        "Date",
+        "Show_times_per_day",
+        "Price"
+      ],
+      "primary_keys": [
+        "Cinema_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "schedule",
+        "cinema"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Cinema_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "schedule",
+        "film"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Film_ID",
+      "weak": false
+    }
+  ]
+}

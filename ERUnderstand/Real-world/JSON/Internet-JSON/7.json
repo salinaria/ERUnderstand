@@ -1,0 +1,148 @@
+{
+    "entities": {
+        "Faculty": {
+            "attributes": [
+                "ID",
+                "name",
+                "position",
+                "contact",
+                "email",
+                "password",
+                "Gender"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "Roll_no",
+                "SID",
+                "username",
+                "name",
+                "DOB",
+                "email",
+                "age",
+                "contact",
+                "gender",
+                "Sem"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Courses": {
+            "attributes": [
+                "C_code",
+                "C_name",
+                "C_ID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Subjects": {
+            "attributes": [
+                "S_name",
+                "SID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Exams": {
+            "attributes": [
+                "Room_no",
+                "Date",
+                "Time",
+                "Exam code"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Department": {
+            "attributes": [
+                "D_name",
+                "D_ID"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "teaches",
+            "entities": [
+                "Faculty",
+                "Student"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "M"
+            ],
+            "weak": false
+        },
+        {
+            "name": "enrolls",
+            "entities": [
+                "Student",
+                "Courses"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "M",
+                "M"
+            ],
+            "weak": false
+        },
+        {
+            "name": "takes",
+            "entities": [
+                "Faculty",
+                "Subjects"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "M"
+            ],
+            "weak": false
+        },
+        {
+            "name": "belongs",
+            "entities": [
+                "Faculty",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "M",
+                "1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "conducts",
+            "entities": [
+                "Exams",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "M",
+                "1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "handles",
+            "entities": [
+                "Courses",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "M",
+                "1"
+            ],
+            "weak": false
+        }
+    ]
+}

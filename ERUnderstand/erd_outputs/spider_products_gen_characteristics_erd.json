@@ -1,0 +1,186 @@
+{
+  "entities": [
+    {
+      "name": "Ref_Characteristic_Types",
+      "attributes": [
+        {
+          "name": "characteristic_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "characteristic_type_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Colors",
+      "attributes": [
+        {
+          "name": "color_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "color_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Product_Categories",
+      "attributes": [
+        {
+          "name": "product_category_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "product_category_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "unit_of_measure",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Characteristics",
+      "attributes": [
+        {
+          "name": "characteristic_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "characteristic_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "characteristic_data_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "characteristic_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_characteristic_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "color_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_category_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "typical_buying_price",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "typical_selling_price",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_product_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Product_Characteristics",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "characteristic_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_characteristic_value",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Characteristics",
+      "source_key": "characteristic_type_code",
+      "target_entity": "Ref_Characteristic_Types",
+      "target_key": "characteristic_type_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Products",
+      "source_key": "color_code",
+      "target_entity": "Ref_Colors",
+      "target_key": "color_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Products",
+      "source_key": "product_category_code",
+      "target_entity": "Ref_Product_Categories",
+      "target_key": "product_category_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Product_Characteristics",
+      "source_key": "product_id",
+      "target_entity": "Products",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Product_Characteristics",
+      "source_key": "characteristic_id",
+      "target_entity": "Characteristics",
+      "target_key": "characteristic_id",
+      "type": "foreign_key"
+    }
+  ]
+}

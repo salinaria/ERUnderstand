@@ -1,0 +1,245 @@
+{
+    "entities": {
+        "Project": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Exhibition": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Award": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "School": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EngineeringProject": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ScienceProject": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "IndividualProject": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GroupProject": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ElementarySchool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MiddleSchool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HighSchool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RegionalSchool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PublicSchool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PrivateSchool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BiologyCategory": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PhysicsCategory": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ChemistryCategory": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EngineeringCategory": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FirstPlaceAward": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SecondPlaceAward": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ThirdPlaceAward": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HonorableMentionAward": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LocalExhibition": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RegionalExhibition": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "NationalExhibition": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FemaleStudent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MaleStudent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ProfessionalJudge": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "VolunteerJudge": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "EngineeringProject",
+                "ScienceProject"
+            ],
+            "rel_name": "IsA-Project",
+            "superclass": "Project"
+        },
+        {
+            "subclasses": [
+                "IndividualProject",
+                "GroupProject"
+            ],
+            "rel_name": "IsA-Project",
+            "superclass": "Project"
+        },
+        {
+            "subclasses": [
+                "ElementarySchool",
+                "MiddleSchool",
+                "HighSchool"
+            ],
+            "rel_name": "IsA-School",
+            "superclass": "School"
+        },
+        {
+            "subclasses": [
+                "RegionalSchool",
+                "PublicSchool",
+                "PrivateSchool"
+            ],
+            "rel_name": "IsA-School2",
+            "superclass": "School"
+        },
+        {
+            "subclasses": [
+                "BiologyCategory",
+                "PhysicsCategory",
+                "ChemistryCategory",
+                "EngineeringCategory"
+            ],
+            "rel_name": "IsA-Category",
+            "superclass": "Category"
+        },
+        {
+            "subclasses": [
+                "FirstPlaceAward",
+                "SecondPlaceAward",
+                "ThirdPlaceAward",
+                "HonorableMentionAward"
+            ],
+            "rel_name": "IsA-Award",
+            "superclass": "Award"
+        },
+        {
+            "subclasses": [
+                "LocalExhibition",
+                "RegionalExhibition",
+                "NationalExhibition"
+            ],
+            "rel_name": "IsA-Exhibition",
+            "superclass": "Exhibition"
+        },
+        {
+            "subclasses": [
+                "FemaleStudent",
+                "MaleStudent"
+            ],
+            "rel_name": "IsA-Student",
+            "superclass": "Student"
+        },
+        {
+            "subclasses": [
+                "ProfessionalJudge",
+                "VolunteerJudge"
+            ],
+            "rel_name": "IsA-Judge",
+            "superclass": "Judge"
+        }
+    ]
+}

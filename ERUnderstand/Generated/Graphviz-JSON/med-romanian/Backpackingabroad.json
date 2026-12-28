@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Călător": {
+            "attributes": [
+                "ID_călător",
+                "nume",
+                "naționalitate"
+            ],
+            "primary_keys": [
+                "ID_călător"
+            ],
+            "multivalued": [
+                "limbi_vorbite"
+            ],
+            "weak": false
+        },
+        "Călătorie": {
+            "attributes": [
+                "ID_călătorie",
+                "dată_început",
+                "dată_sfârșit",
+                "descriere"
+            ],
+            "primary_keys": [
+                "ID_călătorie"
+            ],
+            "derived": [
+                "cost_total"
+            ],
+            "weak": false
+        },
+        "Cazare": {
+            "attributes": [
+                "ID_cazare",
+                "tip",
+                "preț_pe_noapte",
+                "adresă"
+            ],
+            "primary_keys": [
+                "ID_cazare"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "țară"
+                ]
+            },
+            "weak": false
+        },
+        "Activitate": {
+            "attributes": [
+                "ID_activitate",
+                "nume",
+                "durată",
+                "preț"
+            ],
+            "primary_keys": [
+                "ID_activitate"
+            ],
+            "weak": false
+        },
+        "Recenzie": {
+            "attributes": [
+                "ID_recenzie",
+                "evaluable",
+                "comentariu",
+                "dată",
+                "ID_călătorie"
+            ],
+            "primary_keys": [
+                "ID_recenzie"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Călător",
+                "Călătorie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "planuri",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călătorie",
+                "Cazare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călătorie",
+                "Activitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "caracteristici",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călător",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "scrie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călătorie",
+                "Recenzie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "primește",
+            "weak": false
+        }
+    ]
+}

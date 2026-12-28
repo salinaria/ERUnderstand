@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "room_number"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "EyeExam": {
+            "attributes": [
+                "exam_id",
+                "prescription",
+                "notes"
+            ],
+            "primary_keys": [
+                "exam_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "EyeExam"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Doctor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Attends",
+            "weak": false
+        }
+    ]
+}

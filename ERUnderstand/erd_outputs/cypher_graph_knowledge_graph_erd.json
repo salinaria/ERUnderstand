@@ -1,0 +1,60 @@
+{
+  "entities": [
+    {
+      "name": "Entity",
+      "attributes": [
+        {
+          "name": "entityId",
+          "type": "STRING",
+          "primary_key": true
+        },
+        {
+          "name": "label",
+          "type": "STRING",
+          "primary_key": false
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Document",
+      "attributes": [
+        {
+          "name": "docId",
+          "type": "STRING",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "primary_key": false
+        },
+        {
+          "name": "source",
+          "type": "STRING",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Entity",
+      "source_key": "entityId",
+      "target_entity": "Entity",
+      "target_key": "entityId",
+      "type": "RELATED_TO_RELATIONSHIP"
+    },
+    {
+      "source_entity": "Document",
+      "source_key": "docId",
+      "target_entity": "Entity",
+      "target_key": "entityId",
+      "type": "MENTIONS_RELATIONSHIP"
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "entities": [
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "line_1_number_building",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "town_city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "zip_postcode",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_province_county",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "attributes": [
+        {
+          "name": "service_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "service_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "service_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "service_descriptio",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Forms",
+      "attributes": [
+        {
+          "name": "form_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "form_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "service_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "form_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "form_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "form_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Individuals",
+      "attributes": [
+        {
+          "name": "individual_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "individual_first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "individual_middle_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "inidividual_phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "individual_email",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "individual_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "individual_last_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Organizations",
+      "attributes": [
+        {
+          "name": "organization_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "date_formed",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "organization_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "uk_vat_number",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Parties",
+      "attributes": [
+        {
+          "name": "party_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "payment_method_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "party_phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "party_email",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Organization_Contact_Individuals",
+      "attributes": [
+        {
+          "name": "individual_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "organization_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_contact_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_contact_to",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Party_Addresses",
+      "attributes": [
+        {
+          "name": "party_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_address_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "address_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_address_to",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Party_Forms",
+      "attributes": [
+        {
+          "name": "party_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "form_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_completion_started",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "form_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_fully_completed",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Party_Services",
+      "attributes": [
+        {
+          "name": "booking_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "service_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "service_datetime",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "booking_made_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Forms",
+      "source_key": "service_id",
+      "target_entity": "Services",
+      "target_key": "service_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Organization_Contact_Individuals",
+      "source_key": "individual_id",
+      "target_entity": "Individuals",
+      "target_key": "individual_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Organization_Contact_Individuals",
+      "source_key": "organization_id",
+      "target_entity": "Organizations",
+      "target_key": "organization_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Party_Addresses",
+      "source_key": "party_id",
+      "target_entity": "Parties",
+      "target_key": "party_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Party_Addresses",
+      "source_key": "address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Party_Forms",
+      "source_key": "form_id",
+      "target_entity": "Forms",
+      "target_key": "form_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Party_Forms",
+      "source_key": "party_id",
+      "target_entity": "Parties",
+      "target_key": "party_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Party_Services",
+      "source_key": "customer_id",
+      "target_entity": "Parties",
+      "target_key": "party_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Party_Services",
+      "source_key": "service_id",
+      "target_entity": "Services",
+      "target_key": "service_id",
+      "type": "foreign_key"
+    }
+  ]
+}

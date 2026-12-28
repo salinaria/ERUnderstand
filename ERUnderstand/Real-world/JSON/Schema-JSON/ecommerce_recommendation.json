@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customerId",
+        "name"
+      ],
+      "primary_keys": [
+        "customerId"
+      ],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "productId",
+        "title",
+        "category",
+        "price"
+      ],
+      "primary_keys": [
+        "productId"
+      ],
+      "weak": false
+    },
+    "Order": {
+      "attributes": [
+        "orderId",
+        "placedAt"
+      ],
+      "primary_keys": [
+        "orderId"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Order"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "placed",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "viewed",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "similar_to",
+      "weak": false
+    }
+  ]
+}

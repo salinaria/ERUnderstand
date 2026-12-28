@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "Customers": {
+      "attributes": [
+        "Customer_ID",
+        "Customer_Details"
+      ],
+      "primary_keys": [
+        "Customer_ID"
+      ],
+      "weak": false
+    },
+    "Staff": {
+      "attributes": [
+        "Staff_ID",
+        "Staff_Details"
+      ],
+      "primary_keys": [
+        "Staff_ID"
+      ],
+      "weak": false
+    },
+    "Policies": {
+      "attributes": [
+        "Policy_ID",
+        "Customer_ID",
+        "Policy_Type_Code",
+        "Start_Date",
+        "End_Date"
+      ],
+      "primary_keys": [
+        "Policy_ID"
+      ],
+      "weak": false
+    },
+    "Claim_Headers": {
+      "attributes": [
+        "Claim_Header_ID",
+        "Claim_Status_Code",
+        "Claim_Type_Code",
+        "Policy_ID",
+        "Date_of_Claim",
+        "Date_of_Settlement",
+        "Amount_Claimed",
+        "Amount_Piad"
+      ],
+      "primary_keys": [
+        "Claim_Header_ID"
+      ],
+      "weak": false
+    },
+    "Claims_Documents": {
+      "attributes": [
+        "Claim_ID",
+        "Document_Type_Code",
+        "Created_by_Staff_ID",
+        "Created_Date"
+      ],
+      "primary_keys": [
+        "Claim_ID"
+      ],
+      "weak": false
+    },
+    "Claims_Processing_Stages": {
+      "attributes": [
+        "Claim_Stage_ID",
+        "Next_Claim_Stage_ID",
+        "Claim_Status_Name",
+        "Claim_Status_Description"
+      ],
+      "primary_keys": [
+        "Claim_Stage_ID"
+      ],
+      "weak": false
+    },
+    "Claims_Processing": {
+      "attributes": [
+        "Claim_Processing_ID",
+        "Claim_ID",
+        "Claim_Outcome_Code",
+        "Claim_Stage_ID",
+        "Staff_ID"
+      ],
+      "primary_keys": [
+        "Claim_Processing_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Policies",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Customer_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claim_Headers",
+        "Policies"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Policy_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claims_Documents",
+        "Staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Created_by_Staff_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claims_Documents",
+        "Claim_Headers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Claim_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claims_Processing",
+        "Staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Staff_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claims_Processing",
+        "Claim_Headers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Claim_ID_2",
+      "weak": false
+    }
+  ]
+}

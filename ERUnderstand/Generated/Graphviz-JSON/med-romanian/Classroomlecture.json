@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "id_student",
+                "nume",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_student"
+            ],
+            "derived": [
+                "vârstă"
+            ],
+            "weak": false
+        },
+        "Prelegere": {
+            "attributes": [
+                "id_prelegere",
+                "dată",
+                "oră"
+            ],
+            "primary_keys": [
+                "id_prelegere"
+            ],
+            "weak": false
+        },
+        "Profesor": {
+            "attributes": [
+                "id_profesor",
+                "nume",
+                "departament"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Curs": {
+            "attributes": [
+                "id_curs",
+                "titlu",
+                "credite"
+            ],
+            "primary_keys": [
+                "id_curs"
+            ],
+            "weak": false
+        },
+        "Prezență": {
+            "attributes": [
+                "id_student",
+                "id_prelegere",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_student",
+                "id_prelegere"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Prezență"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "înregistrări",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Curs"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Curs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "predă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Curs",
+                "Prelegere"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prelegere",
+                "Prezență"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "este_înregistrat_în",
+            "weak": true
+        }
+    ]
+}

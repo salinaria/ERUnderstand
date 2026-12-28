@@ -1,0 +1,766 @@
+{
+  "entities": [
+    {
+      "name": "Ref_Payment_Methods",
+      "attributes": [
+        {
+          "name": "payment_method_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "payment_method_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Service_Types",
+      "attributes": [
+        {
+          "name": "Service_Type_Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Parent_Service_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Service_Type_Description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "Address_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Line_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Line_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "City_Town",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "State_County",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "Product_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Product_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Product_Price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Product_Description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Product_Service_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Marketing_Regions",
+      "attributes": [
+        {
+          "name": "Marketing_Region_Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Marketing_Region_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Marketing_Region_Descriptrion",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "attributes": [
+        {
+          "name": "Client_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Address_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Email_Address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Drama_Workshop_Groups",
+      "attributes": [
+        {
+          "name": "Workshop_Group_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Address_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Currency_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Marketing_Region_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Store_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Store_Phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Store_Email_Address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Performers",
+      "attributes": [
+        {
+          "name": "Performer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Address_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Email_Address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "Customer_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Address_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Email_Address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Stores",
+      "attributes": [
+        {
+          "name": "Store_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Address_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Marketing_Region_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Store_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Store_Phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Store_Email_Address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "attributes": [
+        {
+          "name": "Booking_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Customer_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Workshop_Group_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Status_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Store_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Order_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Planned_Delivery_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Actual_Delivery_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Order_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Performers_in_Bookings",
+      "attributes": [
+        {
+          "name": "Order_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Performer_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Orders",
+      "attributes": [
+        {
+          "name": "Order_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Customer_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Store_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Order_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Planned_Delivery_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Actual_Delivery_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Order_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Order_Items",
+      "attributes": [
+        {
+          "name": "Order_Item_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Order_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Product_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Order_Quantity",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Item_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "attributes": [
+        {
+          "name": "Invoice_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Order_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "payment_method_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Product_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Order_Quantity",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Item_Details",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Order_Item_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "attributes": [
+        {
+          "name": "Service_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Service_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Workshop_Group_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Product_Description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Product_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Product_Price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Product_Service_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Bookings_Services",
+      "attributes": [
+        {
+          "name": "Order_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Product_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Invoice_Items",
+      "attributes": [
+        {
+          "name": "Invoice_Item_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Invoice_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Order_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Order_Item_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Product_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Order_Quantity",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Other_Item_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Clients",
+      "source_key": "Address_ID",
+      "target_entity": "Addresses",
+      "target_key": "Address_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Drama_Workshop_Groups",
+      "source_key": "Address_ID",
+      "target_entity": "Addresses",
+      "target_key": "Address_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Performers",
+      "source_key": "Address_ID",
+      "target_entity": "Addresses",
+      "target_key": "Address_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customers",
+      "source_key": "Address_ID",
+      "target_entity": "Addresses",
+      "target_key": "Address_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Stores",
+      "source_key": "Marketing_Region_Code",
+      "target_entity": "Marketing_Regions",
+      "target_key": "Marketing_Region_Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Stores",
+      "source_key": "Address_ID",
+      "target_entity": "Addresses",
+      "target_key": "Address_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Bookings",
+      "source_key": "Workshop_Group_ID",
+      "target_entity": "Drama_Workshop_Groups",
+      "target_key": "Workshop_Group_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Bookings",
+      "source_key": "Customer_ID",
+      "target_entity": "Clients",
+      "target_key": "Client_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Performers_in_Bookings",
+      "source_key": "Order_ID",
+      "target_entity": "Bookings",
+      "target_key": "Booking_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Performers_in_Bookings",
+      "source_key": "Performer_ID",
+      "target_entity": "Performers",
+      "target_key": "Performer_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Orders",
+      "source_key": "Store_ID",
+      "target_entity": "Stores",
+      "target_key": "Store_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Orders",
+      "source_key": "Customer_ID",
+      "target_entity": "Customers",
+      "target_key": "Customer_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Items",
+      "source_key": "Product_ID",
+      "target_entity": "Products",
+      "target_key": "Product_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Items",
+      "source_key": "Order_ID",
+      "target_entity": "Customer_Orders",
+      "target_key": "Order_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoices",
+      "source_key": "payment_method_code",
+      "target_entity": "Ref_Payment_Methods",
+      "target_key": "payment_method_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoices",
+      "source_key": "Order_ID",
+      "target_entity": "Bookings",
+      "target_key": "Booking_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoices",
+      "source_key": "Order_ID",
+      "target_entity": "Customer_Orders",
+      "target_key": "Order_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Services",
+      "source_key": "Service_Type_Code",
+      "target_entity": "Ref_Service_Types",
+      "target_key": "Service_Type_Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Services",
+      "source_key": "Workshop_Group_ID",
+      "target_entity": "Drama_Workshop_Groups",
+      "target_key": "Workshop_Group_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Bookings_Services",
+      "source_key": "Product_ID",
+      "target_entity": "Services",
+      "target_key": "Service_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Bookings_Services",
+      "source_key": "Order_ID",
+      "target_entity": "Bookings",
+      "target_key": "Booking_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoice_Items",
+      "source_key": "Order_ID",
+      "target_entity": "Bookings_Services",
+      "target_key": "Order_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoice_Items",
+      "source_key": "Product_ID",
+      "target_entity": "Bookings_Services",
+      "target_key": "Product_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoice_Items",
+      "source_key": "Invoice_ID",
+      "target_entity": "Invoices",
+      "target_key": "Invoice_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Invoice_Items",
+      "source_key": "Order_Item_ID",
+      "target_entity": "Order_Items",
+      "target_key": "Order_Item_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

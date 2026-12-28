@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Jucător": {
+            "attributes": [
+                "id_jucător",
+                "nume",
+                "data_nașterii",
+                "mână_dominantă"
+            ],
+            "primary_keys": [
+                "id_jucător"
+            ],
+            "multivalued": [
+                "număr_de_contact"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Joc": {
+            "attributes": [
+                "id_joc",
+                "dată",
+                "oră_început",
+                "oră_sfârșit"
+            ],
+            "primary_keys": [
+                "id_joc"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Turneu": {
+            "attributes": [
+                "id_turneu",
+                "nume",
+                "dată_început",
+                "dată_sfârșit",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_turneu"
+            ],
+            "weak": false
+        },
+        "Meci": {
+            "attributes": [
+                "id_meci",
+                "număr_meci",
+                "scor"
+            ],
+            "primary_keys": [
+                "id_meci"
+            ],
+            "weak": true
+        },
+        "Arbitru": {
+            "attributes": [
+                "id_arbitru",
+                "nume",
+                "clasament"
+            ],
+            "primary_keys": [
+                "id_arbitru"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Jucător",
+                "Joc"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "joacă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Turneu",
+                "Joc"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Joc",
+                "Meci"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "constă_din",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Arbitru",
+                "Joc"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "arbitrează",
+            "weak": false
+        }
+    ]
+}

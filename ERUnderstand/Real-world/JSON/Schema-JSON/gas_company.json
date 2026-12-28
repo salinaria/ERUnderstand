@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "company": {
+      "attributes": [
+        "Company_ID",
+        "Rank",
+        "Company",
+        "Headquarters",
+        "Main_Industry",
+        "Sales_billion",
+        "Profits_billion",
+        "Assets_billion",
+        "Market_Value"
+      ],
+      "primary_keys": [
+        "Company_ID"
+      ],
+      "weak": false
+    },
+    "gas_station": {
+      "attributes": [
+        "Station_ID",
+        "Open_Year",
+        "Location",
+        "Manager_Name",
+        "Vice_Manager_Name",
+        "Representative_Name"
+      ],
+      "primary_keys": [
+        "Station_ID"
+      ],
+      "weak": false
+    },
+    "station_company": {
+      "attributes": [
+        "Station_ID",
+        "Company_ID",
+        "Rank_of_the_Year"
+      ],
+      "primary_keys": [
+        "Station_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "station_company",
+        "company"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Company_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "station_company",
+        "gas_station"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Station_ID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "Ref_Document_Types": {
+      "attributes": [
+        "Document_Type_Code",
+        "Document_Type_Name",
+        "Document_Type_Description"
+      ],
+      "primary_keys": [
+        "Document_Type_Code"
+      ],
+      "weak": false
+    },
+    "Ref_Budget_Codes": {
+      "attributes": [
+        "Budget_Type_Code",
+        "Budget_Type_Description"
+      ],
+      "primary_keys": [
+        "Budget_Type_Code"
+      ],
+      "weak": false
+    },
+    "Projects": {
+      "attributes": [
+        "Project_ID",
+        "Project_Details"
+      ],
+      "primary_keys": [
+        "Project_ID"
+      ],
+      "weak": false
+    },
+    "Documents": {
+      "attributes": [
+        "Document_ID",
+        "Document_Type_Code",
+        "Project_ID",
+        "Document_Date",
+        "Document_Name",
+        "Document_Description",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Document_ID"
+      ],
+      "weak": false
+    },
+    "Statements": {
+      "attributes": [
+        "Statement_ID",
+        "Statement_Details"
+      ],
+      "primary_keys": [
+        "Statement_ID"
+      ],
+      "weak": false
+    },
+    "Documents_with_Expenses": {
+      "attributes": [
+        "Document_ID",
+        "Budget_Type_Code",
+        "Document_Details"
+      ],
+      "primary_keys": [
+        "Document_ID"
+      ],
+      "weak": false
+    },
+    "Accounts": {
+      "attributes": [
+        "Account_ID",
+        "Statement_ID",
+        "Account_Details"
+      ],
+      "primary_keys": [
+        "Account_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Documents",
+        "Projects"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Project_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents",
+        "Ref_Document_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Document_Type_Code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Statements",
+        "Documents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Statement_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents_with_Expenses",
+        "Documents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Document_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Documents_with_Expenses",
+        "Ref_Budget_Codes"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Budget_Type_Code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Accounts",
+        "Statements"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Statement_ID_2",
+      "weak": false
+    }
+  ]
+}

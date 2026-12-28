@@ -1,0 +1,83 @@
+{
+  "entities": [
+    {
+      "name": "mission",
+      "attributes": [
+        {
+          "name": "Mission_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Ship_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Launched_Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Speed_knots",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Fate",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ship",
+      "attributes": [
+        {
+          "name": "Ship_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Tonnage",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "mission",
+      "source_key": "Ship_ID",
+      "target_entity": "ship",
+      "target_key": "Ship_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

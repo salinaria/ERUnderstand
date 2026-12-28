@@ -1,0 +1,216 @@
+{
+    "entities": {
+        "user_upload": {
+            "attributes": [
+                "uid",
+                "image"
+            ],
+            "primary_keys": [
+                "uid"
+            ],
+            "weak": false
+        },
+        "Login": {
+            "attributes": [
+                "email",
+                "username",
+                "password",
+                "role",
+                "contact"
+            ],
+            "primary_keys": [
+                "email"
+            ],
+            "weak": false
+        },
+        "category": {
+            "attributes": [
+                "cat_id",
+                "cat_name",
+                "cat_description"
+            ],
+            "primary_keys": [
+                "cat_id"
+            ],
+            "weak": false
+        },
+        "product": {
+            "attributes": [
+                "product_id",
+                "cat_id",
+                "product_name",
+                "product_desc",
+                "image1",
+                "image2",
+                "image3",
+                "brand",
+                "color",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "custom_product": {
+            "attributes": [
+                "title",
+                "image",
+                "cost",
+                "uid",
+                "cid"
+            ],
+            "primary_keys": [
+                "cid"
+            ],
+            "weak": false
+        },
+        "order": {
+            "attributes": [
+                "order_id",
+                "customer_id",
+                "address",
+                "city",
+                "state",
+                "zip_code",
+                "contact_name"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "cart": {
+            "attributes": [
+                "product_id",
+                "quantity",
+                "size",
+                "custom_id",
+                "order_id"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "name": "uploads_image",
+            "entities": [
+                "user_upload",
+                "Login"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "views",
+            "entities": [
+                "Login",
+                "order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "views",
+            "entities": [
+                "Login",
+                "product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "belongs to",
+            "entities": [
+                "product",
+                "category"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "product customization",
+            "entities": [
+                "custom_product",
+                "user_upload"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "product in cart belongs to",
+            "entities": [
+                "cart",
+                "order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "added to",
+            "entities": [
+                "cart",
+                "product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "is added to",
+            "entities": [
+                "custom_product",
+                "cart"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "place",
+            "entities": [
+                "order",
+                "Login"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

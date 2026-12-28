@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Dentist": {
+            "attributes": [
+                "dentist_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "dentist_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "room_number"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "Cleaning": {
+            "attributes": [
+                "cleaning_id",
+                "date_of_cleaning",
+                "notes"
+            ],
+            "primary_keys": [
+                "cleaning_id"
+            ],
+            "weak": true,
+            "identifying_relationship": "ScheduledFor"
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Dentist"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "AssignedTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Cleaning"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ScheduledFor",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Dentist",
+                "Cleaning"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Performs",
+            "weak": false
+        }
+    ]
+}

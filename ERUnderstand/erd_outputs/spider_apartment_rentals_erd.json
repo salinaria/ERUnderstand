@@ -1,0 +1,233 @@
+{
+  "entities": [
+    {
+      "name": "Apartment_Buildings",
+      "attributes": [
+        {
+          "name": "building_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "building_short_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "building_full_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "building_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "building_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "building_manager",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "building_phone",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Apartments",
+      "attributes": [
+        {
+          "name": "apt_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "building_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "apt_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "apt_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "bathroom_count",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "bedroom_count",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "room_count",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Apartment_Facilities",
+      "attributes": [
+        {
+          "name": "apt_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "facility_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Guests",
+      "attributes": [
+        {
+          "name": "guest_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "gender_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "guest_first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "guest_last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_birth",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Apartment_Bookings",
+      "attributes": [
+        {
+          "name": "apt_booking_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "apt_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "guest_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "booking_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "booking_start_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "booking_end_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "View_Unit_Status",
+      "attributes": [
+        {
+          "name": "apt_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "apt_booking_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "status_date",
+          "type": "time",
+          "primary_key": true
+        },
+        {
+          "name": "available_yn",
+          "type": "others",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Apartments",
+      "source_key": "building_id",
+      "target_entity": "Apartment_Buildings",
+      "target_key": "building_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Apartment_Facilities",
+      "source_key": "apt_id",
+      "target_entity": "Apartments",
+      "target_key": "apt_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Apartment_Bookings",
+      "source_key": "guest_id",
+      "target_entity": "Guests",
+      "target_key": "guest_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Apartment_Bookings",
+      "source_key": "apt_id",
+      "target_entity": "Apartments",
+      "target_key": "apt_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "View_Unit_Status",
+      "source_key": "apt_booking_id",
+      "target_entity": "Apartment_Bookings",
+      "target_key": "apt_booking_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "View_Unit_Status",
+      "source_key": "apt_id",
+      "target_entity": "Apartments",
+      "target_key": "apt_id",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+    "entities": {
+        "BusTerminal": {
+            "attributes": [
+                "terminal_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "terminal_id"
+            ],
+            "weak": false
+        },
+        "Bus": {
+            "attributes": [
+                "bus_id",
+                "model",
+                "capacity",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "bus_id"
+            ],
+            "weak": false
+        },
+        "Route": {
+            "attributes": [
+                "route_number",
+                "origin",
+                "destination",
+                "distance"
+            ],
+            "primary_keys": [
+                "route_number"
+            ],
+            "derived": [
+                "estimated_travel_time"
+            ],
+            "weak": false
+        },
+        "Schedule": {
+            "attributes": [
+                "schedule_id",
+                "departure_time",
+                "arrival_time"
+            ],
+            "primary_keys": [
+                "schedule_id"
+            ],
+            "weak": true
+        },
+        "Driver": {
+            "attributes": [
+                "driver_id",
+                "name",
+                "license_number",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "driver_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_number",
+                "price",
+                "purchase_date"
+            ],
+            "primary_keys": [
+                "ticket_number"
+            ],
+            "multivalued": [
+                "seat_number"
+            ],
+            "weak": true
+        },
+        "Maintenance": {
+            "attributes": [
+                "maintenance_id",
+                "description",
+                "date"
+            ],
+            "primary_keys": [
+                "maintenance_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Bus",
+                "Route",
+                "Schedule"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "BusTerminal",
+                "Route"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "serves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Driver",
+                "Bus"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "drives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "purchases",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ticket",
+                "Schedule"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "valid_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Bus",
+                "Maintenance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Bus",
+                "BusTerminal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "parked_at",
+            "weak": false
+        }
+    ]
+}

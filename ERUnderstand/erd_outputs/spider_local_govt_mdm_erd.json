@@ -1,0 +1,180 @@
+{
+  "entities": [
+    {
+      "name": "Customer_Master_Index",
+      "attributes": [
+        {
+          "name": "master_customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "cmi_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "CMI_Cross_References",
+      "attributes": [
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "master_customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "source_system_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Council_Tax",
+      "attributes": [
+        {
+          "name": "council_tax_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Business_Rates",
+      "attributes": [
+        {
+          "name": "business_rates_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Benefits_Overpayments",
+      "attributes": [
+        {
+          "name": "council_tax_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Parking_Fines",
+      "attributes": [
+        {
+          "name": "council_tax_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Rent_Arrears",
+      "attributes": [
+        {
+          "name": "council_tax_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Electoral_Register",
+      "attributes": [
+        {
+          "name": "electoral_register_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "CMI_Cross_References",
+      "source_key": "master_customer_id",
+      "target_entity": "Customer_Master_Index",
+      "target_key": "master_customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Council_Tax",
+      "source_key": "cmi_cross_ref_id",
+      "target_entity": "CMI_Cross_References",
+      "target_key": "cmi_cross_ref_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Business_Rates",
+      "source_key": "cmi_cross_ref_id",
+      "target_entity": "CMI_Cross_References",
+      "target_key": "cmi_cross_ref_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Benefits_Overpayments",
+      "source_key": "cmi_cross_ref_id",
+      "target_entity": "CMI_Cross_References",
+      "target_key": "cmi_cross_ref_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Parking_Fines",
+      "source_key": "cmi_cross_ref_id",
+      "target_entity": "CMI_Cross_References",
+      "target_key": "cmi_cross_ref_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Rent_Arrears",
+      "source_key": "cmi_cross_ref_id",
+      "target_entity": "CMI_Cross_References",
+      "target_key": "cmi_cross_ref_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Electoral_Register",
+      "source_key": "cmi_cross_ref_id",
+      "target_entity": "CMI_Cross_References",
+      "target_key": "cmi_cross_ref_id",
+      "type": "foreign_key"
+    }
+  ]
+}

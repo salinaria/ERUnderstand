@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "user_no",
+        "username"
+      ],
+      "primary_keys": [
+        "user_no"
+      ],
+      "multivalued": [
+        "device_id"
+      ],
+      "weak": false
+    },
+    "ChatMessage": {
+      "attributes": [
+        "messageNo",
+        "content",
+        "timestamp"
+      ],
+      "primary_keys": [
+        "messageNo"
+      ],
+      "composite": {
+        "timestamp": [
+          "date",
+          "time"
+        ]
+      },
+      "weak": true
+    },
+    "Intent": {
+      "attributes": [
+        "intent_no",
+        "name",
+        "confidence_score"
+      ],
+      "primary_keys": [
+        "intent_no"
+      ],
+      "derived": [
+        "success_rate"
+      ],
+      "weak": false
+    },
+    "BotResponse": {
+      "attributes": [
+        "responseNo",
+        "response_text"
+      ],
+      "primary_keys": [
+        "responseNo"
+      ],
+      "weak": false
+    },
+    "KnowledgeBaseArticle": {
+      "attributes": [
+        "articleID",
+        "title",
+        "content",
+        "last_updated"
+      ],
+      "primary_keys": [
+        "articleID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "ChatMessage"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "sends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "ChatMessage",
+        "Intent"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "detects",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Intent",
+        "BotResponse"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "triggers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BotResponse",
+        "ChatMessage"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Intent",
+        "KnowledgeBaseArticle"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "refers_to",
+      "weak": false
+    }
+  ]
+}

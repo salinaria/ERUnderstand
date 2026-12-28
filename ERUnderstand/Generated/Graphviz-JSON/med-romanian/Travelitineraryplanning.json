@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Călător": {
+            "attributes": [
+                "id_călător",
+                "nume",
+                "data_nașterii"
+            ],
+            "primary_keys": [
+                "id_călător"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Destinație": {
+            "attributes": [
+                "id_destinație",
+                "nume",
+                "țară"
+            ],
+            "primary_keys": [
+                "id_destinație"
+            ],
+            "weak": false
+        },
+        "Cazare": {
+            "attributes": [
+                "id_cazare",
+                "nume",
+                "tip",
+                "evaluare",
+                "id_destinație"
+            ],
+            "primary_keys": [
+                "id_cazare"
+            ],
+            "weak": true,
+            "derived": [
+                "preț_pe_noapte"
+            ]
+        },
+        "Activitate": {
+            "attributes": [
+                "id_activitate",
+                "nume",
+                "descriere",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_activitate"
+            ],
+            "weak": false
+        },
+        "Rezervare": {
+            "attributes": [
+                "id_rezervare",
+                "dată_rezervare",
+                "id_călător",
+                "id_cazare"
+            ],
+            "primary_keys": [
+                "id_rezervare"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Călător",
+                "Destinație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "vizitează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călător",
+                "Activitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Destinație",
+                "Activitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "oferă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cazare",
+                "Destinație"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "localizat_în",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Activitate",
+                "Rezervare"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,158 @@
+{
+    "entities": {
+        "Product": {
+            "attributes": [
+                "Product_ID",
+                "Product_Name",
+                "Quantity",
+                "Order_name",
+                "Image",
+                "Product_description",
+                "Unit_price"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Supplier": {
+            "attributes": [
+                "Supplier_Type"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Customer": {
+            "attributes": [
+                "Customer_Type"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Person": {
+            "attributes": [
+                "Username",
+                "Password"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Minit",
+                    "Lname"
+                ],
+                "Address": [
+                    "City",
+                    "Region",
+                    "Street_name"
+                ]
+            },
+            "weak": false,
+            "primary_keys": []
+        },
+        "Order": {
+            "attributes": [
+                "Order_status",
+                "Payment_Method"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Shipment": {
+            "attributes": [
+                "Shipment_ID",
+                "Shipment_via",
+                "Transporter_type",
+                "Shipment_stat"
+            ],
+            "composite": {
+                "Address": [
+                    "Street_name",
+                    "City",
+                    "Region"
+                ],
+                "Location": [
+                    "X-coordinate",
+                    "Y-coordinate"
+                ]
+            },
+            "weak": false,
+            "primary_keys": []
+        },
+        "Delivery_company": {
+            "attributes": [
+                "Delivery_Com_ID",
+                "Addresses",
+                "Email",
+                "Mob",
+                "Delivery_Com_Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Add",
+            "entities": [
+                "Product",
+                "Supplier"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Orders",
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Contains",
+            "entities": [
+                "Order",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Shipment_via",
+            "entities": [
+                "Order",
+                "Shipment"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Deliver",
+            "entities": [
+                "Shipment",
+                "Delivery_company"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

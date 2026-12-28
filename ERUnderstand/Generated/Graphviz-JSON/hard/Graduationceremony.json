@@ -1,0 +1,188 @@
+{
+    "entities": {
+        "Graduation_Ceremony": {
+            "attributes": [
+                "ceremony_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "ceremony_id"
+            ],
+            "weak": false
+        },
+        "Graduate": {
+            "attributes": [
+                "graduate_id",
+                "name",
+                "major",
+                "gpa"
+            ],
+            "primary_keys": [
+                "graduate_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "relationship"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": false
+        },
+        "Speech": {
+            "attributes": [
+                "speech_id",
+                "topic",
+                "duration"
+            ],
+            "primary_keys": [
+                "speech_id"
+            ],
+            "weak": false
+        },
+        "Speaker": {
+            "attributes": [
+                "speaker_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "speaker_id"
+            ],
+            "weak": false
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": true
+        },
+        "Department": {
+            "attributes": [
+                "dept_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "dept_id"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_id",
+                "seat_number",
+                "section"
+            ],
+            "primary_keys": [
+                "ticket_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Graduation_Ceremony",
+                "Graduate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "celebrates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Graduate",
+                "Guest",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "invites",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Graduation_Ceremony",
+                "Speech"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Speaker",
+                "Speech"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "delivers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Graduate",
+                "Award"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Graduate",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Graduation_Ceremony",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        }
+    ]
+}

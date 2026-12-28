@@ -1,0 +1,211 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Pet": {
+            "attributes": [
+                "pet_id",
+                "name",
+                "species",
+                "breed",
+                "birthdate"
+            ],
+            "primary_keys": [
+                "pet_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "price",
+                "stock_quantity"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Purchase": {
+            "attributes": [
+                "purchase_id",
+                "purchase_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "purchase_id"
+            ],
+            "derived": [
+                "total_amount"
+            ],
+            "weak": false
+        },
+        "Visit": {
+            "attributes": [
+                "visit_id",
+                "date",
+                "reason"
+            ],
+            "primary_keys": [
+                "visit_id"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "title",
+                "salary"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Vaccination": {
+            "attributes": [
+                "vaccination_id",
+                "vaccine_name",
+                "date_administered",
+                "next_due_date"
+            ],
+            "primary_keys": [
+                "vaccination_id"
+            ],
+            "weak": true
+        },
+        "Veterinarian": {
+            "attributes": [
+                "veterinarian_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "veterinarian_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Pet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pet",
+                "Visit",
+                "Veterinarian"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pet",
+                "Vaccination",
+                "Veterinarian"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "processes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visit",
+                "Employee"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "conducted_by",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Veterinarian",
+                "Employee"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

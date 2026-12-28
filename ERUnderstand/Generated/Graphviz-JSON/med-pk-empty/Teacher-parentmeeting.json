@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "person#",
+        "first_name",
+        "last_name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Teacher": {
+      "attributes": [
+        "teacher_no",
+        "subject_taught"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Parent": {
+      "attributes": [
+        "parent_no",
+        "email"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Student": {
+      "attributes": [
+        "studentID",
+        "grade_level"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Meeting": {
+      "attributes": [
+        "meetingNo",
+        "date_time",
+        "topic"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Teacher",
+        "Student"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Parent",
+        "Student"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "parent_of",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Teacher",
+        "Parent",
+        "Student"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "attends",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Teacher",
+        "Meeting"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "schedules",
+      "weak": false
+    },
+    {
+      "subclasses": [
+        "Teacher",
+        "Parent",
+        "Student"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Person"
+    }
+  ]
+}

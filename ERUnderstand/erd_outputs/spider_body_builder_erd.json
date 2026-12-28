@@ -1,0 +1,78 @@
+{
+  "entities": [
+    {
+      "name": "body_builder",
+      "attributes": [
+        {
+          "name": "Body_Builder_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Snatch",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Clean_Jerk",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Total",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "attributes": [
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Weight",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Birth_Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Birth_Place",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "body_builder",
+      "source_key": "People_ID",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

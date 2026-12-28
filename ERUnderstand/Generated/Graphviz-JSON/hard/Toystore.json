@@ -1,0 +1,203 @@
+{
+    "entities": {
+        "Toy": {
+            "attributes": [
+                "toy_id",
+                "name",
+                "description",
+                "price",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "toy_id"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name",
+                "description"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number",
+                "registration_date"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "shipping_address",
+                "total_amount",
+                "customer_id"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": true
+        },
+        "Supplier": {
+            "attributes": [
+                "supplier_id",
+                "company_name",
+                "contact_name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "supplier_id"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "address",
+                "salary",
+                "hire_date",
+                "position"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount",
+                "order_id"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "AgeGroup": {
+            "attributes": [
+                "age_group_id",
+                "min_age",
+                "max_age",
+                "description"
+            ],
+            "primary_keys": [
+                "age_group_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Toy",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "BelongsTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Toy",
+                "AgeGroup"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "SuitableFor",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Toy",
+                "Order",
+                "Quantity"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "M"
+            ],
+            "name": "Contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Supplier",
+                "Toy"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Supplies",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Payment",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "AssociatedWith",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Manages",
+            "weak": false
+        }
+    ]
+}

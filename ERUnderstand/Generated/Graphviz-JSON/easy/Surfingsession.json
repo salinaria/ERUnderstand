@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Surfer": {
+            "attributes": [
+                "surfer_id",
+                "name",
+                "skill_level"
+            ],
+            "primary_keys": [
+                "surfer_id"
+            ],
+            "weak": false
+        },
+        "Surfboard": {
+            "attributes": [
+                "board_id",
+                "type",
+                "length"
+            ],
+            "primary_keys": [
+                "board_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "name",
+                "latitude",
+                "longitude"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Wave": {
+            "attributes": [
+                "wave_id",
+                "height",
+                "direction",
+                "time",
+                "location_id"
+            ],
+            "primary_keys": [
+                "wave_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Surfer",
+                "Surfboard"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surfer",
+                "Wave",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "rides",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Wave",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surfer",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        }
+    ]
+}

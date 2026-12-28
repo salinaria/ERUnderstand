@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "name",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Professor": {
+            "attributes": [
+                "prof_id",
+                "name",
+                "department"
+            ],
+            "primary_keys": [
+                "prof_id"
+            ],
+            "weak": false
+        },
+        "Lecture": {
+            "attributes": [
+                "lecture_id",
+                "date",
+                "room_number",
+                "course_id",
+                "prof_id"
+            ],
+            "primary_keys": [
+                "lecture_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "EnrollsIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Professor",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lecture",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "PartOf",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lecture",
+                "Student"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "Attends",
+            "weak": false
+        }
+    ]
+}

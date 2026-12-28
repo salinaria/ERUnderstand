@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Solicitant": {
+            "attributes": [
+                "ID_aplicație",
+                "nume",
+                "dată_de_naștere",
+                "naționalitate"
+            ],
+            "primary_keys": [
+                "ID_aplicație"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "stradă",
+                    "oraș",
+                    "țară",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Pașaport": {
+            "attributes": [
+                "număr_pașaport",
+                "dată_emis",
+                "dată_expirare",
+                "țară_emisă"
+            ],
+            "primary_keys": [
+                "număr_pașaport"
+            ],
+            "weak": true
+        },
+        "AplicațieDeViză": {
+            "attributes": [
+                "ID_aplicație",
+                "dată_depunere",
+                "stare"
+            ],
+            "primary_keys": [
+                "ID_aplicație"
+            ],
+            "derived": [
+                "timp_procesare"
+            ],
+            "weak": false
+        },
+        "DocumentSprijin": {
+            "attributes": [
+                "ID_document",
+                "tip_document",
+                "descriere"
+            ],
+            "primary_keys": [
+                "ID_document"
+            ],
+            "weak": true
+        },
+        "Ambasadă": {
+            "attributes": [
+                "ID_ambasada",
+                "locație",
+                "informații_contact"
+            ],
+            "primary_keys": [
+                "ID_ambasada"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Solicitant",
+                "Pașaport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "posedă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Solicitant",
+                "AplicațieDeViză"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "depune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AplicațieDeViză",
+                "DocumentSprijin"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "AplicațieDeViză",
+                "Ambasadă"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "procesat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Solicitant",
+                "Pașaport",
+                "Ambasadă"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "aplică_prin",
+            "weak": true
+        }
+    ]
+}

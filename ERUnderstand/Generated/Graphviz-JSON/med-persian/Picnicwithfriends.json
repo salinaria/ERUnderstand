@@ -1,0 +1,133 @@
+{
+    "entities": {
+        "شخص": {
+            "attributes": [
+                "شناسه_شخص",
+                "نام",
+                "شماره_تلفن"
+            ],
+            "primary_keys": [
+                "شناسه_شخص"
+            ],
+            "multivalued": [
+                "شماره_تلفن"
+            ],
+            "weak": false
+        },
+        "آیتم_غذایی": {
+            "attributes": [
+                "شناسه_آیتم",
+                "نام",
+                "مقدار"
+            ],
+            "primary_keys": [
+                "شناسه_آیتم"
+            ],
+            "weak": false
+        },
+        "مکان": {
+            "attributes": [
+                "شناسه_مکان",
+                "نام",
+                "آدرس"
+            ],
+            "primary_keys": [
+                "شناسه_مکان"
+            ],
+            "composite": {
+                "آدرس": [
+                    "خیابان",
+                    "شهر",
+                    "کد_پستی"
+                ]
+            },
+            "weak": false
+        },
+        "بازی": {
+            "attributes": [
+                "شناسه_بازی",
+                "نام",
+                "قوانین"
+            ],
+            "primary_keys": [
+                "شناسه_بازی"
+            ],
+            "weak": false
+        },
+        "مشارکت": {
+            "attributes": [
+                "شناسه_مشارکت",
+                "توصیف",
+                "هزینه"
+            ],
+            "primary_keys": [
+                "شناسه_مشارکت"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "شخص",
+                "آیتم_غذایی"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "می‌آورد",
+            "weak": false
+        },
+        {
+            "entities": [
+                "شخص",
+                "مکان"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "شرکت_در",
+            "weak": false
+        },
+        {
+            "entities": [
+                "شخص",
+                "بازی"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "بازی_می‌کند",
+            "weak": false
+        },
+        {
+            "entities": [
+                "شخص",
+                "مشارکت"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "می‌سازد",
+            "weak": true
+        },
+        {
+            "entities": [
+                "شخص",
+                "آیتم_غذایی",
+                "مکان"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "سازماندهی_با",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,549 @@
+{
+  "entities": {
+    "Ref_Payment_Methods": {
+      "attributes": [
+        "payment_method_code",
+        "payment_method_description"
+      ],
+      "primary_keys": [
+        "payment_method_code"
+      ],
+      "weak": false
+    },
+    "Ref_Service_Types": {
+      "attributes": [
+        "Service_Type_Code",
+        "Parent_Service_Type_Code",
+        "Service_Type_Description"
+      ],
+      "primary_keys": [
+        "Service_Type_Code"
+      ],
+      "weak": false
+    },
+    "Addresses": {
+      "attributes": [
+        "Address_ID",
+        "Line_1",
+        "Line_2",
+        "City_Town",
+        "State_County",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Address_ID"
+      ],
+      "weak": false
+    },
+    "Products": {
+      "attributes": [
+        "Product_ID",
+        "Product_Name",
+        "Product_Price",
+        "Product_Description",
+        "Other_Product_Service_Details"
+      ],
+      "primary_keys": [
+        "Product_ID"
+      ],
+      "weak": false
+    },
+    "Marketing_Regions": {
+      "attributes": [
+        "Marketing_Region_Code",
+        "Marketing_Region_Name",
+        "Marketing_Region_Descriptrion",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Marketing_Region_Code"
+      ],
+      "weak": false
+    },
+    "Clients": {
+      "attributes": [
+        "Client_ID",
+        "Address_ID",
+        "Customer_Email_Address",
+        "Customer_Name",
+        "Customer_Phone",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Client_ID"
+      ],
+      "weak": false
+    },
+    "Drama_Workshop_Groups": {
+      "attributes": [
+        "Workshop_Group_ID",
+        "Address_ID",
+        "Currency_Code",
+        "Marketing_Region_Code",
+        "Store_Name",
+        "Store_Phone",
+        "Store_Email_Address",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Workshop_Group_ID"
+      ],
+      "weak": false
+    },
+    "Performers": {
+      "attributes": [
+        "Performer_ID",
+        "Address_ID",
+        "Customer_Name",
+        "Customer_Phone",
+        "Customer_Email_Address",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Performer_ID"
+      ],
+      "weak": false
+    },
+    "Customers": {
+      "attributes": [
+        "Customer_ID",
+        "Address_ID",
+        "Customer_Name",
+        "Customer_Phone",
+        "Customer_Email_Address",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Customer_ID"
+      ],
+      "weak": false
+    },
+    "Stores": {
+      "attributes": [
+        "Store_ID",
+        "Address_ID",
+        "Marketing_Region_Code",
+        "Store_Name",
+        "Store_Phone",
+        "Store_Email_Address",
+        "Other_Details"
+      ],
+      "primary_keys": [
+        "Store_ID"
+      ],
+      "weak": false
+    },
+    "Bookings": {
+      "attributes": [
+        "Booking_ID",
+        "Customer_ID",
+        "Workshop_Group_ID",
+        "Status_Code",
+        "Store_ID",
+        "Order_Date",
+        "Planned_Delivery_Date",
+        "Actual_Delivery_Date",
+        "Other_Order_Details"
+      ],
+      "primary_keys": [
+        "Booking_ID"
+      ],
+      "weak": false
+    },
+    "Performers_in_Bookings": {
+      "attributes": [
+        "Order_ID",
+        "Performer_ID"
+      ],
+      "primary_keys": [
+        "Order_ID"
+      ],
+      "weak": false
+    },
+    "Customer_Orders": {
+      "attributes": [
+        "Order_ID",
+        "Customer_ID",
+        "Store_ID",
+        "Order_Date",
+        "Planned_Delivery_Date",
+        "Actual_Delivery_Date",
+        "Other_Order_Details"
+      ],
+      "primary_keys": [
+        "Order_ID"
+      ],
+      "weak": false
+    },
+    "Order_Items": {
+      "attributes": [
+        "Order_Item_ID",
+        "Order_ID",
+        "Product_ID",
+        "Order_Quantity",
+        "Other_Item_Details"
+      ],
+      "primary_keys": [
+        "Order_Item_ID"
+      ],
+      "weak": false
+    },
+    "Invoices": {
+      "attributes": [
+        "Invoice_ID",
+        "Order_ID",
+        "payment_method_code",
+        "Product_ID",
+        "Order_Quantity",
+        "Other_Item_Details",
+        "Order_Item_ID"
+      ],
+      "primary_keys": [
+        "Invoice_ID"
+      ],
+      "weak": false
+    },
+    "Services": {
+      "attributes": [
+        "Service_ID",
+        "Service_Type_Code",
+        "Workshop_Group_ID",
+        "Product_Description",
+        "Product_Name",
+        "Product_Price",
+        "Other_Product_Service_Details"
+      ],
+      "primary_keys": [
+        "Service_ID"
+      ],
+      "weak": false
+    },
+    "Bookings_Services": {
+      "attributes": [
+        "Order_ID",
+        "Product_ID"
+      ],
+      "primary_keys": [
+        "Order_ID"
+      ],
+      "weak": false
+    },
+    "Invoice_Items": {
+      "attributes": [
+        "Invoice_Item_ID",
+        "Invoice_ID",
+        "Order_ID",
+        "Order_Item_ID",
+        "Product_ID",
+        "Order_Quantity",
+        "Other_Item_Details"
+      ],
+      "primary_keys": [
+        "Invoice_Item_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Clients",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Address_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Drama_Workshop_Groups",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Address_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Performers",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Address_ID_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customers",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Address_ID_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Stores",
+        "Marketing_Regions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Marketing_Region_Code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Stores",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Address_ID_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Bookings",
+        "Drama_Workshop_Groups"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Workshop_Group_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Bookings",
+        "Clients"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Customer_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Performers_in_Bookings",
+        "Bookings"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Order_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Performers_in_Bookings",
+        "Performers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Performer_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Orders",
+        "Stores"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Store_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Orders",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Customer_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Items",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Product_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Items",
+        "Customer_Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Order_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Invoices",
+        "Ref_Payment_Methods"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "payment_method_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Invoices",
+        "Bookings"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Order_ID_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Invoices",
+        "Customer_Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Order_ID_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Services",
+        "Ref_Service_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Service_Type_Code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Services",
+        "Drama_Workshop_Groups"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Workshop_Group_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Bookings_Services",
+        "Services"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Product_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Bookings_Services",
+        "Bookings"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Order_ID_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Invoice_Items",
+        "Bookings_Services"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Order_ID_6",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Invoice_Items",
+        "Bookings_Services"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Product_ID_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Invoice_Items",
+        "Invoices"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Invoice_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Invoice_Items",
+        "Order_Items"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Order_Item_ID",
+      "weak": false
+    }
+  ]
+}

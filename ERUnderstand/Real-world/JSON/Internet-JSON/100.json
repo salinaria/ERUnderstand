@@ -1,0 +1,96 @@
+{
+    "entities": {
+        "Visit": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Category": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Item": {
+            "attributes": [
+                "Name",
+                "Model/ID",
+                "Description",
+                "Photo",
+                "Price"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Model/ID"
+            ]
+        },
+        "Customer": {
+            "attributes": [
+                "Customer ID",
+                "Customer Username",
+                "Customer Password",
+                "Customer Phone No.",
+                "Customer Address",
+                "Customer Email"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Customer ID"
+            ]
+        },
+        "Order Item Details": {
+            "attributes": [
+                "Order ID",
+                "Order Date",
+                "Shipping Info",
+                "Payment Method",
+                "Invoice Amount",
+                "Price"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Order ID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Viewed by",
+            "entities": [
+                "Visit",
+                "Category"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Contains",
+            "entities": [
+                "Category",
+                "Item"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Order",
+            "entities": [
+                "Customer",
+                "Order Item Details"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

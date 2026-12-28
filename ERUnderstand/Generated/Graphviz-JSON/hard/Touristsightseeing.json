@@ -1,0 +1,191 @@
+{
+    "entities": {
+        "Tourist": {
+            "attributes": [
+                "tourist_id",
+                "name",
+                "nationality"
+            ],
+            "primary_keys": [
+                "tourist_id"
+            ],
+            "multivalued": [
+                "language_spoken"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "country",
+                    "zip_code"
+                ]
+            }
+        },
+        "SightseeingTour": {
+            "attributes": [
+                "tour_id",
+                "tour_name",
+                "duration",
+                "price"
+            ],
+            "primary_keys": [
+                "tour_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "location_name",
+                "description"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Guide": {
+            "attributes": [
+                "guide_id",
+                "name",
+                "certification"
+            ],
+            "primary_keys": [
+                "guide_id"
+            ],
+            "composite": {
+                "contact_information": [
+                    "phone_number",
+                    "email"
+                ]
+            },
+            "weak": false
+        },
+        "Booking": {
+            "attributes": [
+                "booking_id",
+                "booking_date",
+                "number_of_people"
+            ],
+            "primary_keys": [
+                "booking_id"
+            ],
+            "derived": [
+                "total_cost"
+            ],
+            "weak": false
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        },
+        "Attraction": {
+            "attributes": [
+                "attraction_id",
+                "name",
+                "type",
+                "opening_hours"
+            ],
+            "primary_keys": [
+                "attraction_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Tourist",
+                "SightseeingTour"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SightseeingTour",
+                "Guide"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_led_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SightseeingTour",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "Tourist"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_made_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "SightseeingTour"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "for_tour",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tourist",
+                "Review",
+                "SightseeingTour"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "gives_review_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Location",
+                "Attraction"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        }
+    ]
+}

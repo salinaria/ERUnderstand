@@ -1,0 +1,157 @@
+{
+    "entities": {
+        "FoodCourt": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Restaurant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FastFoodRestaurant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CasualDiningRestaurant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BeverageVendor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DessertVendor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Manager": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Cashier": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Cook": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Adult": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Child": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "OnlineOrder": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InPersonOrder": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CardPayment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CashPayment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MobilePayment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Restaurant",
+                "BeverageVendor",
+                "DessertVendor"
+            ],
+            "rel_name": "IsA-FoodCourt",
+            "superclass": "FoodCourt"
+        },
+        {
+            "subclasses": [
+                "FastFoodRestaurant",
+                "CasualDiningRestaurant"
+            ],
+            "rel_name": "IsA-Restaurant",
+            "superclass": "Restaurant"
+        },
+        {
+            "subclasses": [
+                "Manager",
+                "Cashier",
+                "Cook"
+            ],
+            "rel_name": "IsA-Employee",
+            "superclass": "Employee"
+        },
+        {
+            "subclasses": [
+                "Adult",
+                "Child"
+            ],
+            "rel_name": "IsA-Customer",
+            "superclass": "Customer"
+        },
+        {
+            "subclasses": [
+                "OnlineOrder",
+                "InPersonOrder"
+            ],
+            "rel_name": "IsA-Order",
+            "superclass": "Order"
+        },
+        {
+            "subclasses": [
+                "CardPayment",
+                "CashPayment",
+                "MobilePayment"
+            ],
+            "rel_name": "IsA-Payment",
+            "superclass": "Payment"
+        }
+    ]
+}

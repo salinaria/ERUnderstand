@@ -1,0 +1,140 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresă",
+                "număr_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Mașină": {
+            "attributes": [
+                "VIN",
+                "marcă",
+                "model",
+                "an",
+                "culoare",
+                "preț"
+            ],
+            "primary_keys": [
+                "VIN"
+            ],
+            "derived": [
+                "vârstă"
+            ],
+            "weak": false
+        },
+        "Vânzător": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "rată_comision"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Concesionar": {
+            "attributes": [
+                "id_concesionar",
+                "nume",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_concesionar"
+            ],
+            "weak": false
+        },
+        "Finanțare": {
+            "attributes": [
+                "id_împrumut",
+                "rată_dobândă",
+                "sumă_împrumut",
+                "durată_termen"
+            ],
+            "primary_keys": [
+                "id_împrumut"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Mașină",
+                "Vânzător"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Vinde",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Client",
+                "Finanțare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Aplica pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Mașină",
+                "Concesionar"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Este localizat la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Concesionar"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Vizitează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Finanțare",
+                "Mașină"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Este pentru",
+            "weak": false
+        }
+    ]
+}

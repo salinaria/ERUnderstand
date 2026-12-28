@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "name": "College",
+      "attributes": [
+        {
+          "name": "cName",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "enr",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Player",
+      "attributes": [
+        {
+          "name": "pID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "pName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "yCard",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "HS",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Tryout",
+      "attributes": [
+        {
+          "name": "pID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "cName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "pPos",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "decision",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Tryout",
+      "source_key": "cName",
+      "target_entity": "College",
+      "target_key": "cName",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Tryout",
+      "source_key": "pID",
+      "target_entity": "Player",
+      "target_key": "pID",
+      "type": "foreign_key"
+    }
+  ]
+}

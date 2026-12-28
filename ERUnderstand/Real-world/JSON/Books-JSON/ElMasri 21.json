@@ -1,0 +1,129 @@
+{
+    "entities": {
+        "Department": {
+            "attributes": [
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "SSN",
+                "Class",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Instructor": {
+            "attributes": [
+                "SSN",
+                "Name",
+                "Rank",
+                "Salary"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Course": {
+            "attributes": [
+                "Name",
+                "Number"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Section": {
+            "attributes": [
+                "Number",
+                "Year",
+                "Qtr"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "S-D",
+            "entities": [
+                "Student",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "D-1",
+            "entities": [
+                "Instructor",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "D-C",
+            "entities": [
+                "Course",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "C-S",
+            "entities": [
+                "Section",
+                "Course"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "S-1",
+            "entities": [
+                "Instructor",
+                "Section"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "S-S",
+            "entities": [
+                "Student",
+                "Section"
+            ],
+            "attributes": [
+                "Grade"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

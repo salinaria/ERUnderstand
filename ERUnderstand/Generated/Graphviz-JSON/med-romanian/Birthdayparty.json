@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Oaspete": {
+            "attributes": [
+                "id_oaspete",
+                "nume",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_oaspete"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Cadou": {
+            "attributes": [
+                "id_cadou",
+                "descriere",
+                "valoare"
+            ],
+            "primary_keys": [
+                "id_cadou"
+            ],
+            "weak": false
+        },
+        "Petrecere": {
+            "attributes": [
+                "id_petrecere",
+                "data",
+                "tema"
+            ],
+            "primary_keys": [
+                "id_petrecere"
+            ],
+            "weak": false,
+            "derived": [
+                "varsta"
+            ]
+        },
+        "Joc": {
+            "attributes": [
+                "id_joc",
+                "nume",
+                "reguli"
+            ],
+            "primary_keys": [
+                "id_joc"
+            ],
+            "weak": false
+        },
+        "Raspuns": {
+            "attributes": [
+                "id_raspuns",
+                "raspuns",
+                "id_oaspete",
+                "id_petrecere"
+            ],
+            "primary_keys": [
+                "id_raspuns"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Oaspete",
+                "Raspuns",
+                "Petrecere"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participa",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Oaspete",
+                "Cadou"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "aduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Petrecere",
+                "Joc"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Oaspete",
+                "Petrecere"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "gazda",
+            "weak": false
+        }
+    ]
+}

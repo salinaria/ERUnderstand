@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "prenume",
+                "nume_de_familie",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Profesor": {
+            "attributes": [
+                "id_profesor",
+                "subiect_predat"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "weak": false
+        },
+        "Părinte": {
+            "attributes": [
+                "id_părinte",
+                "email"
+            ],
+            "primary_keys": [
+                "id_părinte"
+            ],
+            "weak": false
+        },
+        "Elev": {
+            "attributes": [
+                "id_elev",
+                "nivel_clasă"
+            ],
+            "primary_keys": [
+                "id_elev"
+            ],
+            "weak": false
+        },
+        "Întâlnire": {
+            "attributes": [
+                "id_întâlnire",
+                "dată_oră",
+                "subiect"
+            ],
+            "primary_keys": [
+                "id_întâlnire"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Profesor",
+                "Elev"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "predă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Părinte",
+                "Elev"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "părinte_al",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Întâlnire",
+                "Profesor",
+                "Părinte",
+                "Elev"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "participă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Întâlnire"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "programează",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Profesor",
+                "Părinte",
+                "Elev"
+            ],
+            "rel_name": "Este",
+            "superclass": "Persoană"
+        }
+    ]
+}

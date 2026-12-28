@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patientNo",
+        "name",
+        "date_of_birth",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Doctor": {
+      "attributes": [
+        "doctor_no",
+        "name",
+        "specialization",
+        "office_address"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Appointment": {
+      "attributes": [
+        "appointmentID",
+        "date",
+        "time",
+        "type",
+        "notes"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Medication": {
+      "attributes": [
+        "medicationNo",
+        "name",
+        "dosage",
+        "frequency"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Prescription": {
+      "attributes": [
+        "prescriptionNo",
+        "date_prescribed",
+        "refills_remaining"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "schedules",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Doctor",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Prescription"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "requires",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Prescription",
+        "Medication"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Doctor",
+        "Patient",
+        "Medication"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "prescribes",
+      "weak": false
+    }
+  ]
+}

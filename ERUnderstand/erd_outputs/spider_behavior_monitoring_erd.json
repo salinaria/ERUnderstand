@@ -1,0 +1,472 @@
+{
+  "entities": [
+    {
+      "name": "Ref_Address_Types",
+      "attributes": [
+        {
+          "name": "address_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "address_type_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Detention_Type",
+      "attributes": [
+        {
+          "name": "detention_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "detention_type_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Incident_Type",
+      "attributes": [
+        {
+          "name": "incident_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "incident_type_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "line_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "line_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "line_3",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "zip_postcode",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_province_county",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_address_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "middle_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "cell_mobile_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_first_rental",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_left_university",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_student_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Teachers",
+      "attributes": [
+        {
+          "name": "teacher_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "middle_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "cell_mobile_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Assessment_Notes",
+      "attributes": [
+        {
+          "name": "notes_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "teacher_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_notes",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "text_of_notes",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Behavior_Incident",
+      "attributes": [
+        {
+          "name": "incident_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "incident_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_incident_start",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_incident_end",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "incident_summary",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "recommendations",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Detention",
+      "attributes": [
+        {
+          "name": "detention_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "detention_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "teacher_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "datetime_detention_start",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "datetime_detention_end",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "detention_summary",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Student_Addresses",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_address_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_address_to",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "monthly_rental",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Students_in_Detention",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "detention_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "incident_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Students",
+      "source_key": "address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Teachers",
+      "source_key": "address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Assessment_Notes",
+      "source_key": "teacher_id",
+      "target_entity": "Teachers",
+      "target_key": "teacher_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Assessment_Notes",
+      "source_key": "student_id",
+      "target_entity": "Students",
+      "target_key": "student_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Behavior_Incident",
+      "source_key": "student_id",
+      "target_entity": "Students",
+      "target_key": "student_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Behavior_Incident",
+      "source_key": "incident_type_code",
+      "target_entity": "Ref_Incident_Type",
+      "target_key": "incident_type_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Detention",
+      "source_key": "teacher_id",
+      "target_entity": "Teachers",
+      "target_key": "teacher_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Detention",
+      "source_key": "detention_type_code",
+      "target_entity": "Ref_Detention_Type",
+      "target_key": "detention_type_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Addresses",
+      "source_key": "student_id",
+      "target_entity": "Students",
+      "target_key": "student_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Addresses",
+      "source_key": "address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Students_in_Detention",
+      "source_key": "student_id",
+      "target_entity": "Students",
+      "target_key": "student_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Students_in_Detention",
+      "source_key": "detention_id",
+      "target_entity": "Detention",
+      "target_key": "detention_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Students_in_Detention",
+      "source_key": "incident_id",
+      "target_entity": "Behavior_Incident",
+      "target_key": "incident_id",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Fencer": {
+            "attributes": [
+                "fencer_id",
+                "name",
+                "rating"
+            ],
+            "primary_keys": [
+                "fencer_id"
+            ],
+            "multivalued": [
+                "weapon_preference"
+            ],
+            "weak": false
+        },
+        "Weapon": {
+            "attributes": [
+                "weapon_id",
+                "type",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "weapon_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location",
+                "round"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "composite": {
+                "date": [
+                    "day",
+                    "month",
+                    "year"
+                ]
+            },
+            "weak": false
+        },
+        "Bout": {
+            "attributes": [
+                "bout_id",
+                "score_fencer1",
+                "score_fencer2"
+            ],
+            "primary_keys": [
+                "bout_id"
+            ],
+            "weak": true
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "name",
+                "experience"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Fencer",
+                "Weapon"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fencer",
+                "Match",
+                "Bout"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": false,
+            "attributes": [
+                "result"
+            ]
+        },
+        {
+            "entities": [
+                "Match",
+                "Referee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "officiated_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bout",
+                "Match"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": true
+        }
+    ]
+}

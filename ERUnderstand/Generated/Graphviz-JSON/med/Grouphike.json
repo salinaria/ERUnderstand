@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Hiker": {
+            "attributes": [
+                "hiker_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "hiker_id"
+            ],
+            "multivalued": [
+                "emergency_contact"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Hike": {
+            "attributes": [
+                "hike_id",
+                "name",
+                "date",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "hike_id"
+            ],
+            "derived": [
+                "distance"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "latitude",
+                "longitude",
+                "altitude"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Gear": {
+            "attributes": [
+                "gear_id",
+                "item_name",
+                "quantity"
+            ],
+            "primary_keys": [
+                "gear_id"
+            ],
+            "weak": true
+        },
+        "Leader": {
+            "attributes": [
+                "leader_id",
+                "certification"
+            ],
+            "primary_keys": [
+                "leader_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Hiker",
+                "Hike"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hike",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hiker",
+                "Gear",
+                "Hike"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "brings",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Leader",
+                "Hike"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "leads",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Leader"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Hiker"
+        }
+    ]
+}

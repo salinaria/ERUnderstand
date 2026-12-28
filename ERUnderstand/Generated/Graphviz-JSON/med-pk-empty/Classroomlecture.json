@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "studentNo",
+        "name",
+        "major"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "age"
+      ],
+      "weak": false
+    },
+    "Lecture": {
+      "attributes": [
+        "lecture#",
+        "date",
+        "time"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Teacher": {
+      "attributes": [
+        "teacherNo",
+        "name",
+        "department"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Course": {
+      "attributes": [
+        "courseNo",
+        "title",
+        "credits"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Attendance": {
+      "attributes": [
+        "studentID",
+        "lecture#",
+        "status"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Attendance"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "records",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student",
+        "Course"
+      ],
+      "cardinality": [
+        "N",
+        "M"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Teacher",
+        "Course"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Course",
+        "Lecture"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lecture",
+        "Attendance"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "is_recorded_in",
+      "weak": true
+    }
+  ]
+}

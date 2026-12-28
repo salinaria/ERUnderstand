@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Applicant": {
+            "attributes": [
+                "applicant_id",
+                "full_name",
+                "date_of_birth",
+                "nationality"
+            ],
+            "primary_keys": [
+                "applicant_id"
+            ],
+            "multivalued": [
+                "previous_nationalities"
+            ],
+            "weak": false
+        },
+        "Interviewer": {
+            "attributes": [
+                "interviewer_id",
+                "employee_id",
+                "title"
+            ],
+            "primary_keys": [
+                "interviewer_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Interview": {
+            "attributes": [
+                "interview_id",
+                "date",
+                "time",
+                "location",
+                "duration"
+            ],
+            "primary_keys": [
+                "interview_id"
+            ],
+            "derived": [
+                "interview_outcome"
+            ],
+            "weak": true
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "issue_date",
+                "expiration_date"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "sponsor_name",
+                "relationship_to_applicant",
+                "sponsor_income"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Applicant",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interviewer",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interview",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Applicant",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "Document",
+                "Interviewer"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "reviewed_by",
+            "weak": true
+        }
+    ]
+}

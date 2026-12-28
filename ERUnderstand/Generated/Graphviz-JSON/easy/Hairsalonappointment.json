@@ -1,0 +1,113 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Stylist": {
+            "attributes": [
+                "stylist_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "stylist_id"
+            ],
+            "weak": false
+        },
+        "Service": {
+            "attributes": [
+                "service_id",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "service_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "amount",
+                "payment_date",
+                "appointment_id"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "foreign_keys": [
+                "appointment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stylist",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "registers",
+            "weak": false
+        }
+    ]
+}

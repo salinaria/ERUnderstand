@@ -1,0 +1,73 @@
+{
+  "entities": [
+    {
+      "name": "singer",
+      "attributes": [
+        {
+          "name": "Singer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Birth_Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Net_Worth_Millions",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Citizenship",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "song",
+      "attributes": [
+        {
+          "name": "Song_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Singer_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sales",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Highest_Position",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "song",
+      "source_key": "Singer_ID",
+      "target_entity": "singer",
+      "target_key": "Singer_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

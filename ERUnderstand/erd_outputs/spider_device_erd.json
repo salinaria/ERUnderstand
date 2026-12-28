@@ -1,0 +1,105 @@
+{
+  "entities": [
+    {
+      "name": "device",
+      "attributes": [
+        {
+          "name": "Device_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Device",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Carrier",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Package_Version",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Applications",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Software_Platform",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "shop",
+      "attributes": [
+        {
+          "name": "Shop_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Shop_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Open_Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Open_Year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "stock",
+      "attributes": [
+        {
+          "name": "Shop_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Device_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Quantity",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "stock",
+      "source_key": "Device_ID",
+      "target_entity": "device",
+      "target_key": "Device_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "stock",
+      "source_key": "Shop_ID",
+      "target_entity": "shop",
+      "target_key": "Shop_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

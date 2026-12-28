@@ -1,0 +1,120 @@
+{
+    "entities": {
+        "پروژه": {
+            "attributes": [
+                "شناسه_پروژه",
+                "عنوان",
+                "چکیده"
+            ],
+            "primary_keys": [
+                "شناسه_پروژه"
+            ],
+            "weak": false
+        },
+        "دانشجو": {
+            "attributes": [
+                "شناسه_دانشجو",
+                "سطح_درجه"
+            ],
+            "primary_keys": [
+                "شناسه_دانشجو"
+            ],
+            "weak": false
+        },
+        "معلم": {
+            "attributes": [
+                "شناسه_معلم",
+                "موضوع"
+            ],
+            "primary_keys": [
+                "شناسه_معلم"
+            ],
+            "weak": false
+        },
+        "دسته‌بندی": {
+            "attributes": [
+                "شناسه_دسته‌بندی",
+                "نام",
+                "توصیف"
+            ],
+            "primary_keys": [
+                "شناسه_دسته‌بندی"
+            ],
+            "weak": false
+        },
+        "جایزه": {
+            "attributes": [
+                "شناسه_جایزه",
+                "نام",
+                "توصیف",
+                "مقدار"
+            ],
+            "primary_keys": [
+                "شناسه_جایزه"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "دانشجو",
+                "پروژه"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "کار_بر",
+            "weak": false
+        },
+        {
+            "entities": [
+                "معلم",
+                "پروژه"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "راهنمایی",
+            "weak": false
+        },
+        {
+            "entities": [
+                "پروژه",
+                "دسته‌بندی"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "اختصاص_به",
+            "weak": false
+        },
+        {
+            "entities": [
+                "پروژه",
+                "جایزه"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "برنده",
+            "weak": false
+        },
+        {
+            "entities": [
+                "معلم",
+                "دانشجو"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "مربی",
+            "weak": false
+        }
+    ]
+}

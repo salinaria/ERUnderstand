@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personNo",
+        "name",
+        "age"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "date_of_birth"
+      ],
+      "weak": false
+    },
+    "Bedroom": {
+      "attributes": [
+        "room_number",
+        "size",
+        "type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Bed": {
+      "attributes": [
+        "bed#",
+        "size",
+        "material"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "SleepSession": {
+      "attributes": [
+        "session#",
+        "start_time",
+        "end_time"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Dream": {
+      "attributes": [
+        "dreamID",
+        "description",
+        "intensity"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "themes"
+      ],
+      "weak": false
+    },
+    "SleepQuality": {
+      "attributes": [
+        "qualityID",
+        "rating",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "SleepSession",
+        "Bedroom"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "sleeps_in",
+      "weak": true
+    },
+    {
+      "entities": [
+        "SleepSession",
+        "Bed"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "uses",
+      "weak": true
+    },
+    {
+      "entities": [
+        "SleepSession",
+        "Dream"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "dreams_of",
+      "weak": false
+    },
+    {
+      "entities": [
+        "SleepSession",
+        "SleepQuality"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "has",
+      "weak": false
+    }
+  ]
+}

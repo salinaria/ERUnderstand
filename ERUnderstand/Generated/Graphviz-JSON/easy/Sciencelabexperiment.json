@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Experiment": {
+            "attributes": [
+                "experiment_id",
+                "title",
+                "description",
+                "date"
+            ],
+            "primary_keys": [
+                "experiment_id"
+            ],
+            "weak": false
+        },
+        "Scientist": {
+            "attributes": [
+                "scientist_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "scientist_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "name",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "Measurement": {
+            "attributes": [
+                "measurement_id",
+                "value",
+                "unit",
+                "timestamp",
+                "experiment_id"
+            ],
+            "primary_keys": [
+                "measurement_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Experiment",
+                "Scientist"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Experiment",
+                "Equipment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Experiment",
+                "Measurement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Scientist",
+                "Equipment",
+                "Experiment"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        }
+    ]
+}

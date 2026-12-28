@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "position"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "location"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "AtBat": {
+            "attributes": [
+                "at_bat_id",
+                "game_id",
+                "player_id",
+                "inning",
+                "result"
+            ],
+            "primary_keys": [
+                "at_bat_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "AtBat",
+                "Game"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "occurs_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Game",
+                "AtBat"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_at_bat",
+            "weak": false
+        }
+    ]
+}

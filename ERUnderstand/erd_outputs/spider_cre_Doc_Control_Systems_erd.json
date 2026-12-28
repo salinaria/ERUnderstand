@@ -1,0 +1,327 @@
+{
+  "entities": [
+    {
+      "name": "Ref_Document_Types",
+      "attributes": [
+        {
+          "name": "document_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "document_type_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "attributes": [
+        {
+          "name": "role_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "role_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "address_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Document_Status",
+      "attributes": [
+        {
+          "name": "document_status_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "document_status_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Shipping_Agents",
+      "attributes": [
+        {
+          "name": "shipping_agent_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "shipping_agent_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "shipping_agent_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "document_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "document_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "shipping_agent_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "receipt_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "receipt_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "attributes": [
+        {
+          "name": "employee_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "role_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "employee_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Document_Drafts",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "draft_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "draft_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Draft_Copies",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "draft_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "copy_number",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Circulation_History",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "draft_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "copy_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "employee_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Documents_Mailed",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "mailed_to_address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "mailing_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Documents",
+      "source_key": "shipping_agent_code",
+      "target_entity": "Ref_Shipping_Agents",
+      "target_key": "shipping_agent_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents",
+      "source_key": "document_status_code",
+      "target_entity": "Ref_Document_Status",
+      "target_key": "document_status_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents",
+      "source_key": "document_type_code",
+      "target_entity": "Ref_Document_Types",
+      "target_key": "document_type_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Employees",
+      "source_key": "role_code",
+      "target_entity": "Roles",
+      "target_key": "role_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Document_Drafts",
+      "source_key": "document_id",
+      "target_entity": "Documents",
+      "target_key": "document_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Draft_Copies",
+      "source_key": "document_id",
+      "target_entity": "Document_Drafts",
+      "target_key": "document_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Draft_Copies",
+      "source_key": "draft_number",
+      "target_entity": "Document_Drafts",
+      "target_key": "draft_number",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Circulation_History",
+      "source_key": "employee_id",
+      "target_entity": "Employees",
+      "target_key": "employee_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Circulation_History",
+      "source_key": "document_id",
+      "target_entity": "Draft_Copies",
+      "target_key": "document_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Circulation_History",
+      "source_key": "draft_number",
+      "target_entity": "Draft_Copies",
+      "target_key": "draft_number",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Circulation_History",
+      "source_key": "copy_number",
+      "target_entity": "Draft_Copies",
+      "target_key": "copy_number",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents_Mailed",
+      "source_key": "mailed_to_address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents_Mailed",
+      "source_key": "document_id",
+      "target_entity": "Documents",
+      "target_key": "document_id",
+      "type": "foreign_key"
+    }
+  ]
+}

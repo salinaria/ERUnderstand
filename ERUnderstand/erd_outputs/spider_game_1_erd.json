@@ -1,0 +1,142 @@
+{
+  "entities": [
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "LName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Major",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Advisor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Video_Games",
+      "attributes": [
+        {
+          "name": "GameID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "GName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "GType",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Plays_Games",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "GameID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Hours_Played",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "SportsInfo",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "SportName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "HoursPerWeek",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "GamesPlayed",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "OnScholarship",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Plays_Games",
+      "source_key": "StuID",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Plays_Games",
+      "source_key": "GameID",
+      "target_entity": "Video_Games",
+      "target_key": "GameID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "SportsInfo",
+      "source_key": "StuID",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    }
+  ]
+}

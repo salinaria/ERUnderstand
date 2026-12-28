@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "Apartment_Buildings": {
+      "attributes": [
+        "building_id",
+        "building_short_name",
+        "building_full_name",
+        "building_description",
+        "building_address",
+        "building_manager",
+        "building_phone"
+      ],
+      "primary_keys": [
+        "building_id"
+      ],
+      "weak": false
+    },
+    "Apartments": {
+      "attributes": [
+        "apt_id",
+        "building_id",
+        "apt_type_code",
+        "apt_number",
+        "bathroom_count",
+        "bedroom_count",
+        "room_count"
+      ],
+      "primary_keys": [
+        "apt_id"
+      ],
+      "weak": false
+    },
+    "Apartment_Facilities": {
+      "attributes": [
+        "apt_id",
+        "facility_code"
+      ],
+      "primary_keys": [
+        "apt_id"
+      ],
+      "weak": false
+    },
+    "Guests": {
+      "attributes": [
+        "guest_id",
+        "gender_code",
+        "guest_first_name",
+        "guest_last_name",
+        "date_of_birth"
+      ],
+      "primary_keys": [
+        "guest_id"
+      ],
+      "weak": false
+    },
+    "Apartment_Bookings": {
+      "attributes": [
+        "apt_booking_id",
+        "apt_id",
+        "guest_id",
+        "booking_status_code",
+        "booking_start_date",
+        "booking_end_date"
+      ],
+      "primary_keys": [
+        "apt_booking_id"
+      ],
+      "weak": false
+    },
+    "View_Unit_Status": {
+      "attributes": [
+        "apt_id",
+        "apt_booking_id",
+        "status_date",
+        "available_yn"
+      ],
+      "primary_keys": [
+        "status_date"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Apartments",
+        "Apartment_Buildings"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "building_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Apartment_Facilities",
+        "Apartments"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "apt_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Apartment_Bookings",
+        "Guests"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "guest_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Apartment_Bookings",
+        "Apartments"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "apt_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "View_Unit_Status",
+        "Apartment_Bookings"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "apt_booking_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "View_Unit_Status",
+        "Apartments"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "apt_id_3",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+    "entities": {
+        "ContUtilizator": {
+            "attributes": [
+                "id_cont",
+                "nume_utilizator",
+                "hash_parola",
+                "data_creare"
+            ],
+            "primary_keys": [
+                "id_cont"
+            ],
+            "multivalued": [
+                "intrebare_securitate"
+            ],
+            "weak": false
+        },
+        "Sistem": {
+            "attributes": [
+                "id_sistem",
+                "nume_sistem",
+                "adresa_IP",
+                "sistem_de_operare"
+            ],
+            "primary_keys": [
+                "id_sistem"
+            ],
+            "derived": [
+                "timp_functionare"
+            ],
+            "weak": false
+        },
+        "Vulnerabilitate": {
+            "attributes": [
+                "id_vulnerabilitate",
+                "id_CVE",
+                "descriere",
+                "severitate"
+            ],
+            "primary_keys": [
+                "id_vulnerabilitate"
+            ],
+            "composite": {
+                "scor_CVSS": [
+                    "scor_baza",
+                    "scor_impact",
+                    "scor_exploitabilitate"
+                ]
+            },
+            "weak": false
+        },
+        "EvenimentAtac": {
+            "attributes": [
+                "id_eveniment",
+                "marca_timp",
+                "tip_atac",
+                "IP_sursa"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "weak": false
+        },
+        "IntrareJurnal": {
+            "attributes": [
+                "id_jurnal",
+                "marca_timp_jurnal",
+                "nivel_jurnal",
+                "mesaj_jurnal",
+                "id_cont_ref",
+                "id_sistem_ref"
+            ],
+            "primary_keys": [
+                "id_jurnal"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "ContUtilizator",
+                "Sistem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conectat_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sistem",
+                "Vulnerabilitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "afectat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "EvenimentAtac",
+                "Sistem"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "vizat",
+            "weak": false
+        },
+        {
+            "entities": [
+                "IntrareJurnal",
+                "ContUtilizator",
+                "Sistem"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "genereaza",
+            "weak": true
+        },
+        {
+            "entities": [
+                "EvenimentAtac",
+                "ContUtilizator"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "originat_din",
+            "weak": false
+        }
+    ]
+}

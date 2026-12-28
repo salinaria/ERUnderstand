@@ -1,0 +1,124 @@
+{
+    "entities": {
+        "Invitat": {
+            "attributes": [
+                "id_invitat",
+                "nume",
+                "stare_rsvp"
+            ],
+            "primary_keys": [
+                "id_invitat"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "FelDeMancare": {
+            "attributes": [
+                "id_fel_de_mancare",
+                "nume",
+                "bucatarie"
+            ],
+            "primary_keys": [
+                "id_fel_de_mancare"
+            ],
+            "weak": false
+        },
+        "Ingredient": {
+            "attributes": [
+                "id_ingredient",
+                "nume",
+                "este_alergen"
+            ],
+            "primary_keys": [
+                "id_ingredient"
+            ],
+            "weak": false
+        },
+        "Gazda": {
+            "attributes": [
+                "id_gazda",
+                "nume",
+                "email"
+            ],
+            "primary_keys": [
+                "id_gazda"
+            ],
+            "weak": true,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Cina": {
+            "attributes": [
+                "id_cina",
+                "data",
+                "tema",
+                "cost_total"
+            ],
+            "primary_keys": [
+                "id_cina"
+            ],
+            "derived": [
+                "cost_total"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Invitat",
+                "Cina"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cina",
+                "FelDeMancare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "FelDeMancare",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "necesita",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cina",
+                "Gazda"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "organizat_de",
+            "weak": true
+        }
+    ]
+}

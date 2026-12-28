@@ -1,0 +1,83 @@
+{
+    "entities": {
+        "Common_User": {
+            "attributes": [
+                "ID",
+                "User_Name",
+                "Password"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Faculty_Information": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Department",
+                "School",
+                "Telephone_No"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Administrator": {
+            "attributes": [
+                "ID",
+                "User_Name",
+                "Price"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Teacher_User": {
+            "attributes": [
+                "ID",
+                "User_Name",
+                "Password"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Inquiry",
+            "entities": [
+                "Common_User",
+                "Faculty_Information"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Service",
+            "entities": [
+                "Administrator",
+                "Faculty_Information"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Modify",
+            "entities": [
+                "Teacher_User",
+                "Faculty_Information"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

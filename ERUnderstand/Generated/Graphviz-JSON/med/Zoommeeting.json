@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "start_time",
+                "end_time",
+                "topic"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false,
+            "derived": [
+                "duration"
+            ]
+        },
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Host": {
+            "attributes": [
+                "host_id",
+                "username"
+            ],
+            "primary_keys": [
+                "host_id"
+            ],
+            "weak": true
+        },
+        "Recording": {
+            "attributes": [
+                "recording_id",
+                "file_name",
+                "upload_date"
+            ],
+            "primary_keys": [
+                "recording_id"
+            ],
+            "weak": true
+        },
+        "ChatLog": {
+            "attributes": [
+                "log_id",
+                "timestamp",
+                "message",
+                "participant_id"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "composite": {
+                "timestamp": [
+                    "date",
+                    "time"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Meeting",
+                "Participant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Host"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "hosts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Recording"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Host"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Participant"
+        },
+        {
+            "entities": [
+                "Participant",
+                "Meeting",
+                "ChatLog"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "sends",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "swimmer": {
+      "attributes": [
+        "ID",
+        "name",
+        "Nationality",
+        "meter_100",
+        "meter_200",
+        "meter_300",
+        "meter_400",
+        "meter_500",
+        "meter_600",
+        "meter_700",
+        "Time"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "stadium": {
+      "attributes": [
+        "ID",
+        "name",
+        "Capacity",
+        "City",
+        "Country",
+        "Opening_year"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "event": {
+      "attributes": [
+        "ID",
+        "Name",
+        "Stadium_ID",
+        "Year"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "record": {
+      "attributes": [
+        "ID",
+        "Result",
+        "Swimmer_ID",
+        "Event_ID"
+      ],
+      "primary_keys": [
+        "Swimmer_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "event",
+        "stadium"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Stadium_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "record",
+        "swimmer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Swimmer_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "record",
+        "event"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Event_ID",
+      "weak": false
+    }
+  ]
+}

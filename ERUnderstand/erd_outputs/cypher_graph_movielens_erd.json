@@ -1,0 +1,48 @@
+{
+  "entities": [
+    {
+      "name": "User",
+      "attributes": [
+        {
+          "name": "userId",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Movie",
+      "attributes": [
+        {
+          "name": "movieId",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "primary_key": false
+        },
+        {
+          "name": "releaseYear",
+          "type": "INTEGER",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "User",
+      "source_key": "userId",
+      "target_entity": "Movie",
+      "target_key": "movieId",
+      "type": "RATED_RELATIONSHIP"
+    }
+  ]
+}

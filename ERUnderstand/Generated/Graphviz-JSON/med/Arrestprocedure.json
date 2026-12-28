@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Arrest": {
+            "attributes": [
+                "arrest_id",
+                "arrest_date",
+                "location"
+            ],
+            "primary_keys": [
+                "arrest_id"
+            ],
+            "weak": false
+        },
+        "Suspect": {
+            "attributes": [
+                "suspect_id",
+                "name",
+                "address",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "suspect_id"
+            ],
+            "multivalued": [
+                "alias"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zipcode"
+                ]
+            },
+            "weak": false
+        },
+        "Officer": {
+            "attributes": [
+                "officer_id",
+                "badge_number",
+                "rank",
+                "name"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        },
+        "Crime": {
+            "attributes": [
+                "crime_id",
+                "crime_type",
+                "description"
+            ],
+            "primary_keys": [
+                "crime_id"
+            ],
+            "weak": false
+        },
+        "Evidence": {
+            "attributes": [
+                "evidence_id",
+                "description",
+                "date_collected",
+                "type",
+                "arrest_id"
+            ],
+            "primary_keys": [
+                "evidence_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Arrest",
+                "Suspect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Officer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducted_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Crime"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "related_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Crime",
+                "Suspect"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "committed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Evidence"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "collected",
+            "weak": false
+        }
+    ]
+}

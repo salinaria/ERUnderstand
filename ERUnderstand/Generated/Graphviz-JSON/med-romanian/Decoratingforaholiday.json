@@ -1,0 +1,124 @@
+{
+    "entities": {
+        "Sărbătoare": {
+            "attributes": [
+                "id_sărbătoare",
+                "nume_sărbătoare",
+                "dată"
+            ],
+            "primary_keys": [
+                "id_sărbătoare"
+            ],
+            "weak": false
+        },
+        "Decorație": {
+            "attributes": [
+                "id_decorație",
+                "tip_decorație",
+                "culoare",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_decorație"
+            ],
+            "composite": {
+                "mărime": [
+                    "înălțime",
+                    "lățime",
+                    "adâncime"
+                ]
+            },
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locație",
+                "nume_locație",
+                "cameră"
+            ],
+            "primary_keys": [
+                "id_locație"
+            ],
+            "weak": false
+        },
+        "Sarcina_de_Decorare": {
+            "attributes": [
+                "id_sarcină",
+                "descriere",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_sarcină"
+            ],
+            "derived": [
+                "termen_limită"
+            ],
+            "weak": true
+        },
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Decorație",
+                "Sărbătoare"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "asociat_cu",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Decorație",
+                "Locație"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plasat_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Locație",
+                "Sarcina_de_Decorare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "atribuit_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Sărbătoare",
+                "Persoană",
+                "Sarcina_de_Decorare"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "pregătit_de",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Medic": {
+            "attributes": [
+                "id_medic",
+                "nume",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_medic"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Consult": {
+            "attributes": [
+                "id_consult",
+                "data",
+                "ora",
+                "note"
+            ],
+            "primary_keys": [
+                "id_consult"
+            ],
+            "weak": true,
+            "derived": [
+                "varsta_la_consult"
+            ]
+        },
+        "Test": {
+            "attributes": [
+                "id_test",
+                "nume_test",
+                "interval_normal",
+                "unitate"
+            ],
+            "primary_keys": [
+                "id_test"
+            ],
+            "weak": false
+        },
+        "RezultatTest": {
+            "attributes": [
+                "id_consult",
+                "id_test",
+                "valoare_rezultat"
+            ],
+            "primary_keys": [
+                "id_consult",
+                "id_test"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Medic"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "are_programare_cu",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Consult"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "urmeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Medic",
+                "Consult"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Consult",
+                "RezultatTest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Test",
+                "RezultatTest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "genereaza",
+            "weak": false
+        }
+    ]
+}

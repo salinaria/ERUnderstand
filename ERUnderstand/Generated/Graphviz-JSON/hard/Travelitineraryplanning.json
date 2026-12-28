@@ -1,0 +1,217 @@
+{
+    "entities": {
+        "Traveler": {
+            "attributes": [
+                "traveler_id",
+                "name",
+                "phone_number",
+                "email"
+            ],
+            "primary_keys": [
+                "traveler_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Destination": {
+            "attributes": [
+                "destination_id",
+                "city",
+                "country",
+                "description"
+            ],
+            "primary_keys": [
+                "destination_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": true
+        },
+        "Accommodation": {
+            "attributes": [
+                "accommodation_id",
+                "name",
+                "type",
+                "address",
+                "rating"
+            ],
+            "primary_keys": [
+                "accommodation_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Transportation": {
+            "attributes": [
+                "transportation_id",
+                "type",
+                "provider",
+                "departure_location",
+                "arrival_location",
+                "departure_time",
+                "arrival_time"
+            ],
+            "primary_keys": [
+                "transportation_id"
+            ],
+            "weak": false
+        },
+        "Itinerary": {
+            "attributes": [
+                "itinerary_id",
+                "name",
+                "start_date",
+                "end_date",
+                "total_cost"
+            ],
+            "primary_keys": [
+                "itinerary_id"
+            ],
+            "derived": [
+                "total_cost"
+            ],
+            "weak": false
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment",
+                "review_date"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        },
+        "TripBudget": {
+            "attributes": [
+                "budget_id",
+                "budget_amount",
+                "category"
+            ],
+            "primary_keys": [
+                "budget_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Traveler",
+                "Itinerary"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Destination"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Destination",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "offers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Accommodation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Transportation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Accommodation",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "TripBudget"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "defines",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Activity",
+                "TripBudget"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_assgined",
+            "weak": true
+        }
+    ]
+}

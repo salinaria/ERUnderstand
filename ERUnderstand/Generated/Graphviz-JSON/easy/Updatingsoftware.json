@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Software": {
+            "attributes": [
+                "software_id",
+                "name",
+                "version"
+            ],
+            "primary_keys": [
+                "software_id"
+            ],
+            "weak": false
+        },
+        "Update": {
+            "attributes": [
+                "update_id",
+                "description",
+                "release_date"
+            ],
+            "primary_keys": [
+                "update_id"
+            ],
+            "weak": false
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "role"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "Installation": {
+            "attributes": [
+                "installation_id",
+                "date_installed",
+                "status",
+                "software_id"
+            ],
+            "primary_keys": [
+                "installation_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Software",
+                "Update"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "HasUpdates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Software"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Software",
+                "Installation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "InstalledAs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Update",
+                "Installation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Installs",
+            "weak": false
+        }
+    ]
+}

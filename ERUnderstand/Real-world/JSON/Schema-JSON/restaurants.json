@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "GEOGRAPHIC": {
+      "attributes": [
+        "CITY_NAME",
+        "COUNTY",
+        "REGION"
+      ],
+      "primary_keys": [
+        "CITY_NAME"
+      ],
+      "weak": false
+    },
+    "RESTAURANT": {
+      "attributes": [
+        "ID",
+        "NAME",
+        "FOOD_TYPE",
+        "CITY_NAME",
+        "RATING"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "LOCATION": {
+      "attributes": [
+        "RESTAURANT_ID",
+        "HOUSE_NUMBER",
+        "STREET_NAME",
+        "CITY_NAME"
+      ],
+      "primary_keys": [
+        "RESTAURANT_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "RESTAURANT",
+        "GEOGRAPHIC"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CITY_NAME",
+      "weak": false
+    },
+    {
+      "entities": [
+        "LOCATION",
+        "GEOGRAPHIC"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CITY_NAME_2",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "age"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Restaurant": {
+            "attributes": [
+                "restaurant_id",
+                "name",
+                "cuisine",
+                "address"
+            ],
+            "primary_keys": [
+                "restaurant_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Conversation": {
+            "attributes": [
+                "conversation_id",
+                "topic",
+                "duration"
+            ],
+            "primary_keys": [
+                "conversation_id"
+            ],
+            "weak": true,
+            "identifying_relationship": "Has_Conversation"
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Restaurant"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Goes_To",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Engages_In",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Conversation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has_Conversation",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "Activity",
+                "Restaurant"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "First_Date",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Cetățean": {
+            "attributes": [
+                "ID_cetățean",
+                "nume",
+                "adresă",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "ID_cetățean"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Citat": {
+            "attributes": [
+                "ID_citat",
+                "dată_emisă",
+                "dată_raportare",
+                "stare"
+            ],
+            "primary_keys": [
+                "ID_citat"
+            ],
+            "derived": [
+                "zile_până_la_raportare"
+            ],
+            "weak": false
+        },
+        "Sala_de_judecată": {
+            "attributes": [
+                "ID_sala_judecată",
+                "locație",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "ID_sala_judecată"
+            ],
+            "weak": false
+        },
+        "Proces": {
+            "attributes": [
+                "ID_proces",
+                "nume_caz",
+                "dată_început",
+                "dată_sfârșit"
+            ],
+            "primary_keys": [
+                "ID_proces"
+            ],
+            "weak": false
+        },
+        "Exceptare": {
+            "attributes": [
+                "ID_exceptare",
+                "motiv",
+                "dată_solicitată",
+                "dată_aprobată"
+            ],
+            "primary_keys": [
+                "ID_exceptare"
+            ],
+            "weak": true,
+            "composite": {
+                "perioadă_exceptare": [
+                    "dată_început",
+                    "dată_sfârșit"
+                ]
+            }
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Cetățean",
+                "Citat"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "primește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Citat",
+                "Exceptare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "solicită",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Cetățean",
+                "Proces"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "servește_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proces",
+                "Sala_de_judecată"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ținut_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proces",
+                "Cetățean",
+                "Citat"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "implică",
+            "weak": false
+        }
+    ]
+}

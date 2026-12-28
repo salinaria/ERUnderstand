@@ -1,0 +1,92 @@
+{
+    "entities": {
+        "Resident": {
+            "attributes": [
+                "resident_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "resident_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Issue": {
+            "attributes": [
+                "issue_id",
+                "description",
+                "priority",
+                "date_reported"
+            ],
+            "primary_keys": [
+                "issue_id"
+            ],
+            "weak": false
+        },
+        "Attendance": {
+            "attributes": [
+                "meeting_id",
+                "resident_id",
+                "attended"
+            ],
+            "primary_keys": [
+                "meeting_id",
+                "resident_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Resident",
+                "Meeting",
+                "Attendance"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Resident",
+                "Issue"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "reports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Issue"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "discusses",
+            "weak": false
+        }
+    ]
+}

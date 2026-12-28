@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Tutor": {
+            "attributes": [
+                "tutor_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "tutor_id"
+            ],
+            "weak": false
+        },
+        "TutoringSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "TutoringSession"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tutor",
+                "TutoringSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TutoringSession",
+                "Topic"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tutor",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "SpecializesIn",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,85 @@
+{
+  "entities": [
+    {
+      "name": "journal",
+      "attributes": [
+        {
+          "name": "Journal_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Theme",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Sales",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "editor",
+      "attributes": [
+        {
+          "name": "Editor_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "journal_committee",
+      "attributes": [
+        {
+          "name": "Editor_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Journal_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Work_Type",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "journal_committee",
+      "source_key": "Journal_ID",
+      "target_entity": "journal",
+      "target_key": "Journal_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "journal_committee",
+      "source_key": "Editor_ID",
+      "target_entity": "editor",
+      "target_key": "Editor_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

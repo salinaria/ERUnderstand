@@ -1,0 +1,177 @@
+{
+    "entities": {
+        "PublicHearing": {
+            "attributes": [
+                "hearing_id",
+                "date",
+                "time",
+                "location",
+                "agenda"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "weak": false
+        },
+        "Citizen": {
+            "attributes": [
+                "citizen_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "citizen_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "GovernmentOfficial": {
+            "attributes": [
+                "official_id",
+                "title",
+                "department"
+            ],
+            "primary_keys": [
+                "official_id"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "description",
+                "status"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "derived": [
+                "number_of_comments"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        },
+        "Organization": {
+            "attributes": [
+                "organization_id",
+                "name",
+                "headquarters"
+            ],
+            "primary_keys": [
+                "organization_id"
+            ],
+            "weak": false
+        },
+        "Presentation": {
+            "attributes": [
+                "presentation_id",
+                "duration",
+                "summary"
+            ],
+            "primary_keys": [
+                "presentation_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "PublicHearing",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PublicHearing",
+                "GovernmentOfficial"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attended_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Citizen",
+                "Comment",
+                "Topic"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "comments_on",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Organization",
+                "Citizen"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "represents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "GovernmentOfficial",
+                "Topic"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "oversees",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Topic",
+                "Presentation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "PublicHearing",
+                "Presentation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        }
+    ]
+}

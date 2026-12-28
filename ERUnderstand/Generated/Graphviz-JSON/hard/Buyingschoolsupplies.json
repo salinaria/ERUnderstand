@@ -1,0 +1,176 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade_level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "multivalued": [
+                "color"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Store": {
+            "attributes": [
+                "store_id",
+                "store_name",
+                "location"
+            ],
+            "primary_keys": [
+                "store_id"
+            ],
+            "composite": {
+                "location": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Discount": {
+            "attributes": [
+                "discount_code",
+                "discount_percentage",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "discount_code"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Product",
+                "Store"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Discount"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "applies",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Product"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Category"
+        }
+    ]
+}

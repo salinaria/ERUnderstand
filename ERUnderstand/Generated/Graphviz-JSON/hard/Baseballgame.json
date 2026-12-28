@@ -1,0 +1,205 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "city"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "first_name",
+                "last_name",
+                "birthdate",
+                "position",
+                "jersey_number"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "game_date",
+                "location",
+                "attendance"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "Statistic": {
+            "attributes": [
+                "stat_id",
+                "at_bats",
+                "hits",
+                "runs",
+                "rbis",
+                "strikeouts",
+                "errors"
+            ],
+            "primary_keys": [
+                "stat_id"
+            ],
+            "weak": true
+        },
+        "Umpire": {
+            "attributes": [
+                "umpire_id",
+                "umpire_name",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "umpire_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Stadium": {
+            "attributes": [
+                "stadium_id",
+                "stadium_name",
+                "capacity",
+                "address"
+            ],
+            "primary_keys": [
+                "stadium_id"
+            ],
+            "weak": false
+        },
+        "League": {
+            "attributes": [
+                "league_id",
+                "league_name"
+            ],
+            "primary_keys": [
+                "league_id"
+            ],
+            "weak": false
+        },
+        "Season": {
+            "attributes": [
+                "season_year",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "season_year"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Team",
+                "Season"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "plays_for",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Game",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "home_team",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "visiting_team",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Stadium"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Statistic",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "records",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Umpire",
+                "Game"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "officiates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "League",
+                "Season"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": false
+        }
+    ]
+}

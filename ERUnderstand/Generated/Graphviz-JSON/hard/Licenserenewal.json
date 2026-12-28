@@ -1,0 +1,189 @@
+{
+    "entities": {
+        "LicenseHolder": {
+            "attributes": [
+                "license_number",
+                "first_name",
+                "last_name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "license_number"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "License": {
+            "attributes": [
+                "license_id",
+                "issue_date",
+                "expiration_date",
+                "type"
+            ],
+            "primary_keys": [
+                "license_id"
+            ],
+            "derived": [
+                "years_until_expiration"
+            ],
+            "weak": false
+        },
+        "RenewalApplication": {
+            "attributes": [
+                "application_id",
+                "submission_date",
+                "status",
+                "fee_amount"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "weak": true
+        },
+        "ContinuingEducationCourse": {
+            "attributes": [
+                "course_id",
+                "course_name",
+                "provider",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Address": {
+            "attributes": [
+                "address_id",
+                "street",
+                "city",
+                "state",
+                "zip_code"
+            ],
+            "primary_keys": [
+                "address_id"
+            ],
+            "weak": true
+        },
+        "Violation": {
+            "attributes": [
+                "violation_id",
+                "violation_date",
+                "description",
+                "severity"
+            ],
+            "primary_keys": [
+                "violation_id"
+            ],
+            "multivalued": [
+                "violation_evidence"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "LicenseHolder",
+                "License"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Holds",
+            "weak": false
+        },
+        {
+            "entities": [
+                "LicenseHolder",
+                "Address"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "LivesAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "License",
+                "RenewalApplication"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "RenewalApplication",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Associated",
+            "weak": true
+        },
+        {
+            "entities": [
+                "LicenseHolder",
+                "Violation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Commits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RenewalApplication",
+                "LicenseHolder",
+                "ContinuingEducationCourse"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "RequestsRenewalAndTakes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ContinuingEducationCourse",
+                "License"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "MeetsRequirementsFor",
+            "weak": false
+        }
+    ]
+}

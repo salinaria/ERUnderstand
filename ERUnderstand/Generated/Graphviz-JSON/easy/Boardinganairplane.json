@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "boarding_group"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "weak": false
+        },
+        "Flight": {
+            "attributes": [
+                "flight_number",
+                "departure_airport",
+                "arrival_airport",
+                "departure_time"
+            ],
+            "primary_keys": [
+                "flight_number"
+            ],
+            "weak": false
+        },
+        "BoardingPass": {
+            "attributes": [
+                "boarding_pass_number",
+                "seat_number",
+                "boarding_time"
+            ],
+            "primary_keys": [
+                "boarding_pass_number"
+            ],
+            "weak": true
+        },
+        "Airplane": {
+            "attributes": [
+                "airplane_id",
+                "model",
+                "capacity"
+            ],
+            "primary_keys": [
+                "airplane_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Flight",
+                "BoardingPass"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "issued_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Flight",
+                "Airplane"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Flight"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Airplane",
+                "Flight"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "flies",
+            "weak": false
+        }
+    ]
+}

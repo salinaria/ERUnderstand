@@ -1,0 +1,130 @@
+{
+  "entities": [
+    {
+      "name": "School",
+      "attributes": [
+        {
+          "name": "School_id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "School_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Mascot",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Enrollment",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "IHSAA_Class",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "IHSAA_Football_Class",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "County",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "budget",
+      "attributes": [
+        {
+          "name": "School_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Budgeted",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "total_budget_percent_budgeted",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Invested",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "total_budget_percent_invested",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Budget_invested_percent",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "endowment",
+      "attributes": [
+        {
+          "name": "endowment_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "School_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "donator_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "budget",
+      "source_key": "School_id",
+      "target_entity": "School",
+      "target_key": "School_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "endowment",
+      "source_key": "School_id",
+      "target_entity": "School",
+      "target_key": "School_id",
+      "type": "foreign_key"
+    }
+  ]
+}

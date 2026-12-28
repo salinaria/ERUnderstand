@@ -1,0 +1,76 @@
+{
+    "entities": {
+        "DIVISION": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "DEPARTMENT": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "EMPLOYEE": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "PROJECT": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "operates",
+            "entities": [
+                "DIVISION",
+                "DEPARTMENT"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "employs",
+            "entities": [
+                "DEPARTMENT",
+                "EMPLOYEE"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "manages",
+            "entities": [
+                "EMPLOYEE",
+                "DEPARTMENT"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "runs",
+            "entities": [
+                "DIVISION",
+                "EMPLOYEE"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "is assigned to",
+            "entities": [
+                "EMPLOYEE",
+                "PROJECT"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

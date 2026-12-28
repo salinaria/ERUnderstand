@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Mother": {
+            "attributes": [
+                "mother_id",
+                "name",
+                "date_of_birth",
+                "medical_history"
+            ],
+            "primary_keys": [
+                "mother_id"
+            ],
+            "weak": false
+        },
+        "Baby": {
+            "attributes": [
+                "baby_id",
+                "birth_weight",
+                "apgar_score",
+                "gender",
+                "birth_date"
+            ],
+            "primary_keys": [
+                "baby_id"
+            ],
+            "weak": false
+        },
+        "Delivery": {
+            "attributes": [
+                "delivery_id",
+                "delivery_date",
+                "delivery_type",
+                "hospital_id"
+            ],
+            "primary_keys": [
+                "delivery_id"
+            ],
+            "weak": false
+        },
+        "Hospital": {
+            "attributes": [
+                "hospital_id",
+                "hospital_name",
+                "location"
+            ],
+            "primary_keys": [
+                "hospital_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Mother",
+                "Delivery"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Delivery",
+                "Baby"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "results_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Mother",
+                "Baby"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "gives_birth_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Delivery",
+                "Hospital"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        }
+    ]
+}

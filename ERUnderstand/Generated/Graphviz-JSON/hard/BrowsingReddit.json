@@ -1,0 +1,224 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "join_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email_address"
+            ],
+            "weak": false
+        },
+        "Post": {
+            "attributes": [
+                "post_id",
+                "title",
+                "content",
+                "timestamp",
+                "upvotes",
+                "downvotes",
+                "score"
+            ],
+            "primary_keys": [
+                "post_id"
+            ],
+            "derived": [
+                "score"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "timestamp",
+                "upvotes",
+                "downvotes"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        },
+        "Subreddit": {
+            "attributes": [
+                "subreddit_id",
+                "name",
+                "description",
+                "creation_date",
+                "subscriber_count"
+            ],
+            "primary_keys": [
+                "subreddit_id"
+            ],
+            "weak": false
+        },
+        "Moderator": {
+            "attributes": [
+                "moderator_id",
+                "start_date"
+            ],
+            "primary_keys": [
+                "moderator_id"
+            ],
+            "weak": true
+        },
+        "Ban": {
+            "attributes": [
+                "ban_id",
+                "reason",
+                "duration"
+            ],
+            "primary_keys": [
+                "ban_id"
+            ],
+            "weak": true
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "name",
+                "cost",
+                "description",
+                "image_url"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": false
+        },
+        "Rule": {
+            "attributes": [
+                "rule_id",
+                "description",
+                "rule_type"
+            ],
+            "primary_keys": [
+                "rule_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Post"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comment",
+                "Post"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "belongs_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "subscribes_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Post",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "posted_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Moderator",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "moderates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Award",
+                "Post"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "gives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Subreddit",
+                "Rule"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Ban",
+                "Subreddit"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "banned",
+            "weak": true
+        }
+    ]
+}

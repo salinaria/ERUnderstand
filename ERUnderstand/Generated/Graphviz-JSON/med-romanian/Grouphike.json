@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Drumeț": {
+            "attributes": [
+                "id_drumeț",
+                "nume",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_drumeț"
+            ],
+            "multivalued": [
+                "contact_de_urgenta"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Tură": {
+            "attributes": [
+                "id_tură",
+                "nume",
+                "dată",
+                "dificultate"
+            ],
+            "primary_keys": [
+                "id_tură"
+            ],
+            "derived": [
+                "distanță"
+            ],
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locație",
+                "latitudine",
+                "longitudine",
+                "altitudine"
+            ],
+            "primary_keys": [
+                "id_locație"
+            ],
+            "weak": false
+        },
+        "Echipament": {
+            "attributes": [
+                "id_echipament",
+                "nume_articol",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_echipament"
+            ],
+            "weak": true
+        },
+        "Lider": {
+            "attributes": [
+                "id_lider",
+                "certificare"
+            ],
+            "primary_keys": [
+                "id_lider"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Drumeț",
+                "Tură"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "participă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tură",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Drumeț",
+                "Echipament",
+                "Tură"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "aduce",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Lider",
+                "Tură"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conduce",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Lider"
+            ],
+            "rel_name": "Este",
+            "superclass": "Drumeț"
+        }
+    ]
+}

@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "name",
+                "nationality"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "multivalued": [
+                "language_spoken"
+            ],
+            "weak": false
+        },
+        "Program": {
+            "attributes": [
+                "program_id",
+                "name",
+                "description",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "program_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Country": {
+            "attributes": [
+                "country_code",
+                "country_name",
+                "culture_description"
+            ],
+            "primary_keys": [
+                "country_code"
+            ],
+            "weak": false,
+            "composite": {
+                "location": [
+                    "latitude",
+                    "longitude"
+                ]
+            }
+        },
+        "Accommodation": {
+            "attributes": [
+                "accommodation_id",
+                "type",
+                "address",
+                "capacity"
+            ],
+            "primary_keys": [
+                "accommodation_id"
+            ],
+            "weak": true
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "name",
+                "description",
+                "date"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participant",
+                "Program"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Program",
+                "Country"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "hosted_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Accommodation",
+                "Program"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "stays_at",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Program",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Accommodation",
+                "Activity"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Event"
+        }
+    ]
+}

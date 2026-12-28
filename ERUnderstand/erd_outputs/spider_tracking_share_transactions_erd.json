@@ -1,0 +1,190 @@
+{
+  "entities": [
+    {
+      "name": "Investors",
+      "attributes": [
+        {
+          "name": "investor_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Investor_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Lots",
+      "attributes": [
+        {
+          "name": "lot_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "investor_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "lot_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Transaction_Types",
+      "attributes": [
+        {
+          "name": "transaction_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "transaction_type_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "attributes": [
+        {
+          "name": "transaction_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "investor_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "transaction_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_transaction",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "amount_of_transaction",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "share_count",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "attributes": [
+        {
+          "name": "sales_transaction_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "sales_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Purchases",
+      "attributes": [
+        {
+          "name": "purchase_transaction_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "purchase_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Transactions_Lots",
+      "attributes": [
+        {
+          "name": "transaction_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "lot_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Lots",
+      "source_key": "investor_id",
+      "target_entity": "Investors",
+      "target_key": "investor_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Transactions",
+      "source_key": "transaction_type_code",
+      "target_entity": "Ref_Transaction_Types",
+      "target_key": "transaction_type_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Transactions",
+      "source_key": "investor_id",
+      "target_entity": "Investors",
+      "target_key": "investor_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Sales",
+      "source_key": "sales_transaction_id",
+      "target_entity": "Transactions",
+      "target_key": "transaction_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Purchases",
+      "source_key": "purchase_transaction_id",
+      "target_entity": "Transactions",
+      "target_key": "transaction_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Transactions_Lots",
+      "source_key": "transaction_id",
+      "target_entity": "Transactions",
+      "target_key": "transaction_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Transactions_Lots",
+      "source_key": "lot_id",
+      "target_entity": "Lots",
+      "target_key": "lot_id",
+      "type": "foreign_key"
+    }
+  ]
+}

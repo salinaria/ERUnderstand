@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "Customers": {
+      "attributes": [
+        "customer_id",
+        "customer_name",
+        "customer_details"
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "weak": false
+    },
+    "Invoices": {
+      "attributes": [
+        "invoice_number",
+        "invoice_date",
+        "invoice_details"
+      ],
+      "primary_keys": [
+        "invoice_number"
+      ],
+      "weak": false
+    },
+    "Orders": {
+      "attributes": [
+        "order_id",
+        "customer_id",
+        "order_status",
+        "date_order_placed",
+        "order_details"
+      ],
+      "primary_keys": [
+        "order_id"
+      ],
+      "weak": false
+    },
+    "Products": {
+      "attributes": [
+        "product_id",
+        "product_name",
+        "product_details"
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "weak": false
+    },
+    "Order_Items": {
+      "attributes": [
+        "order_item_id",
+        "product_id",
+        "order_id",
+        "order_item_status",
+        "order_item_details"
+      ],
+      "primary_keys": [
+        "order_item_id"
+      ],
+      "weak": false
+    },
+    "Shipments": {
+      "attributes": [
+        "shipment_id",
+        "order_id",
+        "invoice_number",
+        "shipment_tracking_number",
+        "shipment_date",
+        "other_shipment_details"
+      ],
+      "primary_keys": [
+        "shipment_id"
+      ],
+      "weak": false
+    },
+    "Shipment_Items": {
+      "attributes": [
+        "shipment_id",
+        "order_item_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Orders",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Items",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Items",
+        "Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "order_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Shipments",
+        "Invoices"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "invoice_number",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Shipments",
+        "Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "order_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Shipment_Items",
+        "Shipments"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "shipment_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Shipment_Items",
+        "Order_Items"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "order_item_id",
+      "weak": false
+    }
+  ]
+}

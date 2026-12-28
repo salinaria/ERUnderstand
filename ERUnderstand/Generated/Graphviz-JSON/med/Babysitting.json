@@ -1,0 +1,169 @@
+{
+    "entities": {
+        "Parent": {
+            "attributes": [
+                "parent_id",
+                "first_name",
+                "last_name",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "parent_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Child": {
+            "attributes": [
+                "child_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "allergies"
+            ],
+            "primary_keys": [
+                "child_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Babysitter": {
+            "attributes": [
+                "babysitter_id",
+                "first_name",
+                "last_name",
+                "age",
+                "hourly_rate",
+                "availability"
+            ],
+            "primary_keys": [
+                "babysitter_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Booking": {
+            "attributes": [
+                "booking_id",
+                "date",
+                "start_time",
+                "end_time",
+                "location",
+                "payment_amount"
+            ],
+            "primary_keys": [
+                "booking_id"
+            ],
+            "weak": true
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Parent",
+                "Child"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Babysitter",
+                "Booking",
+                "Child"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "Parent"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Arranges",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Babysitter",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Parent",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Gives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Results_in",
+            "weak": true
+        }
+    ]
+}

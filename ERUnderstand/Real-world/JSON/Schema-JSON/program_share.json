@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "program": {
+      "attributes": [
+        "Program_ID",
+        "Name",
+        "Origin",
+        "Launch",
+        "Owner"
+      ],
+      "primary_keys": [
+        "Program_ID"
+      ],
+      "weak": false
+    },
+    "channel": {
+      "attributes": [
+        "Channel_ID",
+        "Name",
+        "Owner",
+        "Share_in_percent",
+        "Rating_in_percent"
+      ],
+      "primary_keys": [
+        "Channel_ID"
+      ],
+      "weak": false
+    },
+    "broadcast": {
+      "attributes": [
+        "Channel_ID",
+        "Program_ID",
+        "Time_of_day"
+      ],
+      "primary_keys": [
+        "Channel_ID"
+      ],
+      "weak": false
+    },
+    "broadcast_share": {
+      "attributes": [
+        "Channel_ID",
+        "Program_ID",
+        "Date",
+        "Share_in_percent"
+      ],
+      "primary_keys": [
+        "Channel_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "broadcast",
+        "program"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Program_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "broadcast",
+        "channel"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Channel_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "broadcast_share",
+        "program"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Program_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "broadcast_share",
+        "channel"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Channel_ID_2",
+      "weak": false
+    }
+  ]
+}

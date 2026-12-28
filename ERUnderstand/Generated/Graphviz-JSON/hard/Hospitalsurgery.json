@@ -1,0 +1,186 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Surgery": {
+            "attributes": [
+                "surgery_id",
+                "surgery_type",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "surgery_id"
+            ],
+            "weak": false
+        },
+        "OperatingRoom": {
+            "attributes": [
+                "room_number",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Nurse": {
+            "attributes": [
+                "nurse_id",
+                "name",
+                "role",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "nurse_id"
+            ],
+            "weak": false
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "name",
+                "dosage",
+                "form"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Recovery": {
+            "attributes": [
+                "patient_id",
+                "surgery_id",
+                "recovery_time"
+            ],
+            "primary_keys": [
+                "patient_id",
+                "surgery_id"
+            ],
+            "derived": [
+                "estimated_cost"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Doctor",
+                "Surgery"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surgery",
+                "OperatingRoom"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "scheduled_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Surgery"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Nurse",
+                "Surgery"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "assists",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surgery",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Surgery",
+                "Recovery"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "has_recovery",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Nurse"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "supervises",
+            "weak": false
+        }
+    ]
+}

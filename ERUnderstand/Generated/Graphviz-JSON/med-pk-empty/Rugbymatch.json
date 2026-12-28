@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Team": {
+      "attributes": [
+        "team#",
+        "team_name",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Player": {
+      "attributes": [
+        "player#",
+        "name",
+        "position",
+        "date_of_birth",
+        "team_id"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Match": {
+      "attributes": [
+        "matchID",
+        "date",
+        "location",
+        "score"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Try": {
+      "attributes": [
+        "try_no",
+        "time",
+        "player_id",
+        "match_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Referee": {
+      "attributes": [
+        "referee#",
+        "name",
+        "experience"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Penalty": {
+      "attributes": [
+        "penaltyID",
+        "time",
+        "player_id",
+        "match_id",
+        "reason"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Team",
+        "Player"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "plays_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team",
+        "Match"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Referee"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Try"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Match",
+        "Penalty"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": true
+    }
+  ]
+}

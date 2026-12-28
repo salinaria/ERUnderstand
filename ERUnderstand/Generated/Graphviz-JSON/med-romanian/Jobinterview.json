@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Candidat": {
+            "attributes": [
+                "id_candidat",
+                "nume",
+                "numar_telefon",
+                "email"
+            ],
+            "primary_keys": [
+                "id_candidat"
+            ],
+            "multivalued": [
+                "numar_telefon",
+                "email"
+            ],
+            "weak": false
+        },
+        "Interviuitor": {
+            "attributes": [
+                "id_interviuitor",
+                "nume",
+                "titlu",
+                "departament"
+            ],
+            "primary_keys": [
+                "id_interviuitor"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Slujbă": {
+            "attributes": [
+                "id_slujbă",
+                "titlu",
+                "descriere",
+                "salariu"
+            ],
+            "primary_keys": [
+                "id_slujbă"
+            ],
+            "weak": false
+        },
+        "Abilitate": {
+            "attributes": [
+                "id_abilitate",
+                "nume_abilitate"
+            ],
+            "primary_keys": [
+                "id_abilitate"
+            ],
+            "weak": false
+        },
+        "Interviu": {
+            "attributes": [
+                "id_interviu",
+                "data",
+                "ora",
+                "durata"
+            ],
+            "primary_keys": [
+                "id_interviu"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Candidat",
+                "Slujbă"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Aplica_pentru",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interviuitor",
+                "Interviu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Candidat",
+                "Interviu"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Slujbă",
+                "Abilitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Necesita",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interviu",
+                "Candidat",
+                "Interviuitor"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Este_despre",
+            "weak": true
+        }
+    ]
+}

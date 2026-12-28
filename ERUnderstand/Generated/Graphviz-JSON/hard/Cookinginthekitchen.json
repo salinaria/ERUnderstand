@@ -1,0 +1,183 @@
+{
+    "entities": {
+        "Recipe": {
+            "attributes": [
+                "recipe_id",
+                "recipe_name",
+                "instructions",
+                "prep_time",
+                "cook_time"
+            ],
+            "primary_keys": [
+                "recipe_id"
+            ],
+            "weak": false,
+            "multivalued": [
+                "category"
+            ]
+        },
+        "Ingredient": {
+            "attributes": [
+                "ingredient_id",
+                "ingredient_name",
+                "unit_of_measure"
+            ],
+            "primary_keys": [
+                "ingredient_id"
+            ],
+            "weak": false
+        },
+        "Quantity": {
+            "attributes": [
+                "quantity_id",
+                "amount"
+            ],
+            "primary_keys": [
+                "quantity_id"
+            ],
+            "weak": true
+        },
+        "Utensil": {
+            "attributes": [
+                "utensil_id",
+                "utensil_name",
+                "material"
+            ],
+            "primary_keys": [
+                "utensil_id"
+            ],
+            "weak": false
+        },
+        "Cook": {
+            "attributes": [
+                "cook_id",
+                "cook_name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "cook_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Appliance": {
+            "attributes": [
+                "appliance_id",
+                "appliance_name",
+                "power_rating"
+            ],
+            "primary_keys": [
+                "appliance_id"
+            ],
+            "weak": false
+        },
+        "Step": {
+            "attributes": [
+                "step_id",
+                "step_number",
+                "description"
+            ],
+            "primary_keys": [
+                "step_id"
+            ],
+            "weak": true,
+            "derived": [
+                "estimated_duration"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Recipe",
+                "Ingredient",
+                "Quantity"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Utensil"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Appliance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cook",
+                "Recipe"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Step"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Step",
+                "Utensil"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "needs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Step",
+                "Appliance"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "needs",
+            "weak": false
+        }
+    ]
+}

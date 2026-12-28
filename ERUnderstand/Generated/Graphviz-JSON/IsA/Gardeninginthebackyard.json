@@ -1,0 +1,148 @@
+{
+    "entities": {
+        "Plant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Vegetable": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Fruit": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Flower": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Tool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HandTool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PowerTool": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Soil": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Fertilizer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PestControl": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GardeningArea": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GardenBed": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Pot": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "WateringSystem": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ManualWatering": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AutomatedWatering": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Herb": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RootVegetable": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LeafyGreen": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ClimbingPlant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Vegetable",
+                "Fruit",
+                "Flower",
+                "Herb"
+            ],
+            "rel_name": "IsA-Plant",
+            "superclass": "Plant"
+        },
+        {
+            "subclasses": [
+                "HandTool",
+                "PowerTool"
+            ],
+            "rel_name": "IsA-Tool",
+            "superclass": "Tool"
+        },
+        {
+            "subclasses": [
+                "GardenBed",
+                "Pot"
+            ],
+            "rel_name": "IsA-GardeningArea",
+            "superclass": "GardeningArea"
+        },
+        {
+            "subclasses": [
+                "ManualWatering",
+                "AutomatedWatering"
+            ],
+            "rel_name": "IsA-WateringSystem",
+            "superclass": "WateringSystem"
+        },
+        {
+            "subclasses": [
+                "RootVegetable",
+                "LeafyGreen"
+            ],
+            "rel_name": "IsA-Vegetable",
+            "superclass": "Vegetable"
+        }
+    ]
+}

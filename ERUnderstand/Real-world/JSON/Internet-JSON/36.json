@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "CustomerID",
+                "Name",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Order": {
+            "attributes": [
+                "OrderID",
+                "Date",
+                "amount()"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Invoice": {
+            "attributes": [
+                "invoiceNo",
+                "deliveryDate"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Item": {
+            "attributes": [
+                "itemCode",
+                "name",
+                "reOrderLevel",
+                "unit",
+                "unitPrice",
+                "qtyOnHand"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Category": {
+            "attributes": [
+                "Name",
+                "categoryCode"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Place",
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Order",
+                "Invoice"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Order",
+                "Item"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Item",
+                "Category"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

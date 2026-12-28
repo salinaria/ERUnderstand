@@ -1,0 +1,90 @@
+{
+    "entities": {
+        "Vacationer": {
+            "attributes": [
+                "vacationer_id",
+                "name",
+                "age"
+            ],
+            "primary_keys": [
+                "vacationer_id"
+            ],
+            "weak": false
+        },
+        "Accommodation": {
+            "attributes": [
+                "accom_id",
+                "type",
+                "address"
+            ],
+            "primary_keys": [
+                "accom_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Booking": {
+            "attributes": [
+                "booking_id",
+                "start_date",
+                "end_date",
+                "vacationer_id",
+                "accom_id"
+            ],
+            "primary_keys": [
+                "booking_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Vacationer",
+                "Accommodation",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vacationer",
+                "Activity"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Accommodation",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "offers",
+            "weak": false
+        }
+    ]
+}

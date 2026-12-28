@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Instructor": {
+            "attributes": [
+                "instructor_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "instructor_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Artwork": {
+            "attributes": [
+                "artwork_id",
+                "title",
+                "medium",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "artwork_id"
+            ],
+            "weak": false
+        },
+        "Class": {
+            "attributes": [
+                "class_id",
+                "name",
+                "room_number",
+                "schedule"
+            ],
+            "primary_keys": [
+                "class_id"
+            ],
+            "weak": false
+        },
+        "Critique": {
+            "attributes": [
+                "critique_id",
+                "date",
+                "feedback"
+            ],
+            "primary_keys": [
+                "critique_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Class"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Instructor",
+                "Class"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Artwork"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Artwork",
+                "Class",
+                "Critique"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Part_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Artwork"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Critiques",
+            "weak": false
+        }
+    ]
+}

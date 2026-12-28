@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "department"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Overtime_Record": {
+            "attributes": [
+                "record_id",
+                "date",
+                "hours_worked"
+            ],
+            "primary_keys": [
+                "record_id"
+            ],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "budget"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "task_description"
+            ],
+            "primary_keys": [
+                "task_id",
+                "record_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Overtime_Record"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Project"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "works_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Overtime_Record",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": true,
+            "identifying": [
+                "Task"
+            ]
+        },
+        {
+            "entities": [
+                "Project",
+                "Overtime_Record"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "funds",
+            "weak": false
+        }
+    ]
+}

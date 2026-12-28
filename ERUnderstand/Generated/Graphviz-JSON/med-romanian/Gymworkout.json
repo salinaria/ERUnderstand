@@ -1,0 +1,154 @@
+{
+    "entities": {
+        "Membru": {
+            "attributes": [
+                "id_membru",
+                "prenume",
+                "nume_de_familie",
+                "data_inscrierii"
+            ],
+            "primary_keys": [
+                "id_membru"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Antrenament": {
+            "attributes": [
+                "id_antrenament",
+                "nume",
+                "durata",
+                "dificultate"
+            ],
+            "primary_keys": [
+                "id_antrenament"
+            ],
+            "weak": false
+        },
+        "Exercitiu": {
+            "attributes": [
+                "id_exercitiu",
+                "nume",
+                "serii",
+                "repetari",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_exercitiu"
+            ],
+            "weak": false
+        },
+        "Echipament": {
+            "attributes": [
+                "id_echipament",
+                "nume",
+                "tip",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_echipament"
+            ],
+            "weak": false
+        },
+        "Obiectiv": {
+            "attributes": [
+                "id_obiectiv",
+                "descriere",
+                "data_inceput",
+                "data_sfarsit",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_obiectiv"
+            ],
+            "derived": [
+                "zile_ramase"
+            ],
+            "weak": false
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "data",
+                "ora_inceput",
+                "ora_sfarsit"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Membru",
+                "Antrenament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Antrenament",
+                "Exercitiu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consta_din",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Exercitiu",
+                "Echipament"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "utilizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Membru",
+                "Obiectiv"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "stabilește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Membru",
+                "Antrenament",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "completeaza",
+            "weak": true
+        }
+    ]
+}

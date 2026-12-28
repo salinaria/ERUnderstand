@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "CodeReview": {
+            "attributes": [
+                "review_id",
+                "creation_date",
+                "status"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": false
+        },
+        "Developer": {
+            "attributes": [
+                "developer_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "developer_id"
+            ],
+            "multivalued": [
+                "skill"
+            ],
+            "weak": false
+        },
+        "CodeFile": {
+            "attributes": [
+                "file_id",
+                "file_name",
+                "file_path",
+                "line_count"
+            ],
+            "primary_keys": [
+                "file_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "comment_text",
+                "creation_time"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        },
+        "Severity": {
+            "attributes": [
+                "severity_id",
+                "level",
+                "description"
+            ],
+            "primary_keys": [
+                "severity_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "CodeReview",
+                "Developer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "created_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CodeReview",
+                "CodeFile"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comment",
+                "CodeReview"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Comment",
+                "Developer"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "authored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comment",
+                "Severity"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "has_severity",
+            "weak": false
+        }
+    ]
+}

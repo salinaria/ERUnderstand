@@ -1,0 +1,154 @@
+{
+  "entities": [
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "LName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Major",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Advisor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Dorm",
+      "attributes": [
+        {
+          "name": "dormid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "dorm_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "student_capacity",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Dorm_amenity",
+      "attributes": [
+        {
+          "name": "amenid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "amenity_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Has_amenity",
+      "attributes": [
+        {
+          "name": "dormid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "amenid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Lives_in",
+      "attributes": [
+        {
+          "name": "stuid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "dormid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "room_number",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Has_amenity",
+      "source_key": "amenid",
+      "target_entity": "Dorm_amenity",
+      "target_key": "amenid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Has_amenity",
+      "source_key": "dormid",
+      "target_entity": "Dorm",
+      "target_key": "dormid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Lives_in",
+      "source_key": "dormid",
+      "target_entity": "Dorm",
+      "target_key": "dormid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Lives_in",
+      "source_key": "stuid",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    }
+  ]
+}

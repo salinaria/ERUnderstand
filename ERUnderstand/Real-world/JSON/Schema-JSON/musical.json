@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "musical": {
+      "attributes": [
+        "Musical_ID",
+        "Name",
+        "Year",
+        "Award",
+        "Category",
+        "Nominee",
+        "Result"
+      ],
+      "primary_keys": [
+        "Musical_ID"
+      ],
+      "weak": false
+    },
+    "actor": {
+      "attributes": [
+        "Actor_ID",
+        "Name",
+        "Musical_ID",
+        "Character",
+        "Duration",
+        "age"
+      ],
+      "primary_keys": [
+        "Actor_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "actor",
+        "actor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Musical_ID",
+      "weak": false
+    }
+  ]
+}

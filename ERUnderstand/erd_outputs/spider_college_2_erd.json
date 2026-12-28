@@ -1,0 +1,431 @@
+{
+  "entities": [
+    {
+      "name": "classroom",
+      "attributes": [
+        {
+          "name": "building",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "room_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "capacity",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "department",
+      "attributes": [
+        {
+          "name": "dept_name",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "building",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "budget",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "course",
+      "attributes": [
+        {
+          "name": "course_id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "dept_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "credits",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "instructor",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "dept_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "salary",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "section",
+      "attributes": [
+        {
+          "name": "course_id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "sec_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "semester",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "building",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "room_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "time_slot_id",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "teaches",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "course_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "sec_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "semester",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "student",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "dept_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "tot_cred",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "takes",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "course_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "sec_id",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "semester",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "grade",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "advisor",
+      "attributes": [
+        {
+          "name": "s_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "i_ID",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "time_slot",
+      "attributes": [
+        {
+          "name": "time_slot_id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "day",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "start_hr",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "start_min",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "end_hr",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "end_min",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "prereq",
+      "attributes": [
+        {
+          "name": "course_id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "prereq_id",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "course",
+      "source_key": "dept_name",
+      "target_entity": "department",
+      "target_key": "dept_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "instructor",
+      "source_key": "dept_name",
+      "target_entity": "department",
+      "target_key": "dept_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "section",
+      "source_key": "building",
+      "target_entity": "classroom",
+      "target_key": "building",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "section",
+      "source_key": "room_number",
+      "target_entity": "classroom",
+      "target_key": "room_number",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "section",
+      "source_key": "course_id",
+      "target_entity": "course",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "teaches",
+      "source_key": "ID",
+      "target_entity": "instructor",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "teaches",
+      "source_key": "course_id",
+      "target_entity": "section",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "teaches",
+      "source_key": "sec_id",
+      "target_entity": "section",
+      "target_key": "sec_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "teaches",
+      "source_key": "semester",
+      "target_entity": "section",
+      "target_key": "semester",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "teaches",
+      "source_key": "year",
+      "target_entity": "section",
+      "target_key": "year",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "student",
+      "source_key": "dept_name",
+      "target_entity": "department",
+      "target_key": "dept_name",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "takes",
+      "source_key": "ID",
+      "target_entity": "student",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "takes",
+      "source_key": "course_id",
+      "target_entity": "section",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "takes",
+      "source_key": "sec_id",
+      "target_entity": "section",
+      "target_key": "sec_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "takes",
+      "source_key": "semester",
+      "target_entity": "section",
+      "target_key": "semester",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "takes",
+      "source_key": "year",
+      "target_entity": "section",
+      "target_key": "year",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "advisor",
+      "source_key": "s_ID",
+      "target_entity": "student",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "advisor",
+      "source_key": "i_ID",
+      "target_entity": "instructor",
+      "target_key": "ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "prereq",
+      "source_key": "prereq_id",
+      "target_entity": "course",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "prereq",
+      "source_key": "course_id",
+      "target_entity": "course",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    }
+  ]
+}

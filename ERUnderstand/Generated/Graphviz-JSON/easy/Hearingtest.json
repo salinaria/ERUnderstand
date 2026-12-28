@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Audiologist": {
+            "attributes": [
+                "audiologist_id",
+                "name",
+                "qualification"
+            ],
+            "primary_keys": [
+                "audiologist_id"
+            ],
+            "weak": false
+        },
+        "HearingTest": {
+            "attributes": [
+                "test_id",
+                "test_date",
+                "test_type",
+                "results",
+                "patient_id",
+                "audiologist_id"
+            ],
+            "primary_keys": [
+                "test_id"
+            ],
+            "weak": false
+        },
+        "HearingAid": {
+            "attributes": [
+                "serial_number",
+                "model",
+                "manufacturer",
+                "patient_id"
+            ],
+            "primary_keys": [
+                "serial_number"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "HearingTest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Audiologist",
+                "HearingTest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "HearingAid"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "HearingTest",
+                "HearingAid",
+                "Audiologist"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Recommends",
+            "weak": true
+        }
+    ]
+}

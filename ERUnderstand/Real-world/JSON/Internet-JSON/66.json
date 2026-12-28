@@ -1,0 +1,78 @@
+{
+    "entities": {
+        "Books": {
+            "attributes": [
+                "Book_id",
+                "Title",
+                "Author",
+                "Price",
+                "Available"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Book_id"
+            ]
+        },
+        "Publisher": {
+            "attributes": [
+                "Pub_ID",
+                "Name",
+                "Address"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Pub_ID"
+            ]
+        },
+        "Member": {
+            "attributes": [
+                "Memb_id",
+                "Name",
+                "Address",
+                "Memb_type",
+                "Memb date"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Memb_id"
+            ]
+        },
+        "Issue": {
+            "attributes": [
+                "Due date",
+                "Return date",
+                "Issue"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Published by",
+            "entities": [
+                "Books",
+                "Publisher"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Brrowe by",
+            "entities": [
+                "Books",
+                "Member"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,540 @@
+{
+    "entities": {
+        "Arrest": {
+            "attributes": [
+                "ArrestID",
+                "ArrestDate",
+                "ArrestLocation"
+            ],
+            "primary_keys": [
+                "ArrestID"
+            ],
+            "weak": false
+        },
+        "Suspect": {
+            "attributes": [
+                "SuspectID",
+                "FirstName",
+                "LastName",
+                "DOB",
+                "Address"
+            ],
+            "primary_keys": [
+                "SuspectID"
+            ],
+            "composite": {
+                "Name": [
+                    "FirstName",
+                    "LastName"
+                ]
+            },
+            "multivalued": [
+                "Alias"
+            ],
+            "weak": false
+        },
+        "Officer": {
+            "attributes": [
+                "OfficerID",
+                "BadgeNumber",
+                "Rank",
+                "Precinct"
+            ],
+            "primary_keys": [
+                "OfficerID"
+            ],
+            "weak": false
+        },
+        "Crime": {
+            "attributes": [
+                "CrimeID",
+                "CrimeType",
+                "Severity",
+                "Description"
+            ],
+            "primary_keys": [
+                "CrimeID"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "LocationID",
+                "Address",
+                "City",
+                "State",
+                "ZipCode"
+            ],
+            "primary_keys": [
+                "LocationID"
+            ],
+            "weak": false
+        },
+        "Evidence": {
+            "attributes": [
+                "EvidenceID",
+                "Description",
+                "CollectionDate",
+                "CollectedBy"
+            ],
+            "primary_keys": [
+                "EvidenceID"
+            ],
+            "weak": false
+        },
+        "Vehicle": {
+            "attributes": [
+                "VehicleID",
+                "Make",
+                "Model",
+                "LicensePlate"
+            ],
+            "primary_keys": [
+                "VehicleID"
+            ],
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [
+                "WitnessID",
+                "FirstName",
+                "LastName",
+                "ContactInfo"
+            ],
+            "primary_keys": [
+                "WitnessID"
+            ],
+            "composite": {
+                "Name": [
+                    "FirstName",
+                    "LastName"
+                ]
+            },
+            "weak": false
+        },
+        "Interrogation": {
+            "attributes": [
+                "InterrogationID",
+                "InterrogationDate",
+                "InterrogationLocation",
+                "InterrogatingOfficerID"
+            ],
+            "primary_keys": [
+                "InterrogationID"
+            ],
+            "weak": false
+        },
+        "Statement": {
+            "attributes": [
+                "StatementID",
+                "StatementText",
+                "StatementDate",
+                "StatementType"
+            ],
+            "primary_keys": [
+                "StatementID"
+            ],
+            "weak": false
+        },
+        "Charge": {
+            "attributes": [
+                "ChargeID",
+                "ChargeDescription",
+                "LegalCode",
+                "BailAmount"
+            ],
+            "primary_keys": [
+                "ChargeID"
+            ],
+            "weak": false
+        },
+        "CourtHearing": {
+            "attributes": [
+                "HearingID",
+                "HearingDate",
+                "HearingLocation",
+                "JudgeName"
+            ],
+            "primary_keys": [
+                "HearingID"
+            ],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "JudgeID",
+                "JudgeName"
+            ],
+            "primary_keys": [
+                "JudgeID"
+            ],
+            "weak": false
+        },
+        "Attorney": {
+            "attributes": [
+                "AttorneyID",
+                "AttorneyName",
+                "BarNumber"
+            ],
+            "primary_keys": [
+                "AttorneyID"
+            ],
+            "weak": false
+        },
+        "Victim": {
+            "attributes": [
+                "VictimID",
+                "FirstName",
+                "LastName",
+                "InjuryDescription"
+            ],
+            "primary_keys": [
+                "VictimID"
+            ],
+            "composite": {
+                "Name": [
+                    "FirstName",
+                    "LastName"
+                ]
+            },
+            "weak": false
+        },
+        "Booking": {
+            "attributes": [
+                "BookingID",
+                "BookingDate",
+                "CellNumber"
+            ],
+            "primary_keys": [
+                "BookingID"
+            ],
+            "weak": false
+        },
+        "IncidentReport": {
+            "attributes": [
+                "ReportID",
+                "ReportDate",
+                "ReportingOfficerID"
+            ],
+            "primary_keys": [
+                "ReportID"
+            ],
+            "weak": false
+        },
+        "Jail": {
+            "attributes": [
+                "JailID",
+                "JailName",
+                "JailLocation",
+                "Capacity"
+            ],
+            "primary_keys": [
+                "JailID"
+            ],
+            "weak": false
+        },
+        "CaseFile": {
+            "attributes": [
+                "CaseID",
+                "CaseCreationDate",
+                "CaseStatus",
+                "AssignedAttorney"
+            ],
+            "primary_keys": [
+                "CaseID"
+            ],
+            "weak": false
+        },
+        "Warrant": {
+            "attributes": [
+                "WarrantID",
+                "IssuanceDate",
+                "ExpirationDate",
+                "IssuingJudge"
+            ],
+            "primary_keys": [
+                "WarrantID"
+            ],
+            "weak": false
+        },
+        "BreathalyzerTest": {
+            "attributes": [
+                "TestID",
+                "TestResult",
+                "AdministeredDate"
+            ],
+            "primary_keys": [
+                "TestID"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Arrest",
+                "Suspect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Officer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "PerformedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Crime"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "RelatedTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Crime",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "OccurredAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Evidence"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Collected",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Crime",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "0..1",
+                "N"
+            ],
+            "name": "UsedIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Crime",
+                "Victim"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Affected",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Suspect",
+                "Witness"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "KnownBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Suspect",
+                "Interrogation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interrogation",
+                "Officer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ConductedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interrogation",
+                "Statement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Produces",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Charge"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ResultsIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Charge",
+                "CourtHearing"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "ScheduledFor",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CourtHearing",
+                "Judge"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "PresidedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Suspect",
+                "Attorney",
+                "CourtHearing"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "RepresentedBy",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "LeadsTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Officer",
+                "IncidentReport"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Files",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Suspect",
+                "Jail"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "IncarceratedAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CaseFile",
+                "Suspect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Concerns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "Warrant"
+            ],
+            "cardinality": [
+                "0..1",
+                "1"
+            ],
+            "name": "BasedOn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Suspect",
+                "BreathalyzerTest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Takes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Arrest",
+                "IncidentReport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Has",
+            "weak": false
+        }
+    ]
+}

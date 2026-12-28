@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "perpetrator": {
+      "attributes": [
+        "Perpetrator_ID",
+        "People_ID",
+        "Date",
+        "Year",
+        "Location",
+        "Country",
+        "Killed",
+        "Injured"
+      ],
+      "primary_keys": [
+        "Perpetrator_ID"
+      ],
+      "weak": false
+    },
+    "people": {
+      "attributes": [
+        "People_ID",
+        "Name",
+        "Height",
+        "Weight",
+        "Home Town"
+      ],
+      "primary_keys": [
+        "People_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "perpetrator",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "People_ID",
+      "weak": false
+    }
+  ]
+}

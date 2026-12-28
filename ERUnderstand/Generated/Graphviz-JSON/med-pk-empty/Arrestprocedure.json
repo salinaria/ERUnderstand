@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Arrest": {
+      "attributes": [
+        "arrest_no",
+        "arrest_date",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Suspect": {
+      "attributes": [
+        "suspect_no",
+        "name",
+        "address",
+        "date_of_birth"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "alias"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zipcode"
+        ]
+      },
+      "weak": false
+    },
+    "Officer": {
+      "attributes": [
+        "officerNo",
+        "badge_number",
+        "rank",
+        "name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Crime": {
+      "attributes": [
+        "crimeID",
+        "crime_type",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Evidence": {
+      "attributes": [
+        "evidenceID",
+        "description",
+        "date_collected",
+        "type",
+        "arrest_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Arrest",
+        "Suspect"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "involves",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Arrest",
+        "Officer"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "conducted_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Arrest",
+        "Crime"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "related_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Crime",
+        "Suspect"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "committed_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Arrest",
+        "Evidence"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "collected",
+      "weak": false
+    }
+  ]
+}

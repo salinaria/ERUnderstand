@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "product": {
+      "attributes": [
+        "product_id",
+        "product",
+        "dimensions",
+        "dpi",
+        "pages_per_minute_color",
+        "max_page_size",
+        "interface"
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "weak": false
+    },
+    "store": {
+      "attributes": [
+        "Store_ID",
+        "Store_Name",
+        "Type",
+        "Area_size",
+        "Number_of_product_category",
+        "Ranking"
+      ],
+      "primary_keys": [
+        "Store_ID"
+      ],
+      "weak": false
+    },
+    "district": {
+      "attributes": [
+        "District_ID",
+        "District_name",
+        "Headquartered_City",
+        "City_Population",
+        "City_Area"
+      ],
+      "primary_keys": [
+        "District_ID"
+      ],
+      "weak": false
+    },
+    "store_product": {
+      "attributes": [
+        "Store_ID",
+        "Product_ID"
+      ],
+      "primary_keys": [
+        "Store_ID"
+      ],
+      "weak": false
+    },
+    "store_district": {
+      "attributes": [
+        "Store_ID",
+        "District_ID"
+      ],
+      "primary_keys": [
+        "Store_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "store_product",
+        "store"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Store_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "store_district",
+        "district"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "District_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "store_district",
+        "store"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Store_ID_2",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "SSN",
+                "Name",
+                "Sex",
+                "Address",
+                "Birth_date"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Employee": {
+            "attributes": [
+                "Salary"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Alumns": {
+            "attributes": [],
+            "composite": {
+                "Degrees": [
+                    "Year",
+                    "Degree",
+                    "Major"
+                ]
+            },
+            "multivalued": [
+                "Degrees"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "Major_dept"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Staff": {
+            "attributes": [
+                "Position"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Faculty": {
+            "attributes": [
+                "Rank"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student_Assistant": {
+            "attributes": [
+                "Percent_time"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Research_Assistant": {
+            "attributes": [
+                "Project"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Teaching_Assistant": {
+            "attributes": [
+                "Course"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Graduate_Student": {
+            "attributes": [
+                "Degree_program"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Undergraduate_Student": {
+            "attributes": [
+                "Class"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "rel_name": "IsA-Student",
+            "subclasses": null,
+            "superclass": "Student"
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Staff",
+            "subclasses": [
+                "Faculty",
+                "Student_Assistant",
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Graduate_Student",
+            "subclasses": [
+                "Undergraduate_Student",
+                "Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Employee",
+            "subclasses": [
+                "Alumns",
+                "Student",
+                "Person"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Staff",
+            "subclasses": [
+                "Faculty",
+                "Student_Assistant",
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Student_Assistant",
+            "subclasses": [
+                "Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Graduate_Student",
+            "subclasses": [
+                "Undergraduate_Student",
+                "Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Research_Assistant",
+            "subclasses": [
+                "Teaching_Assistant",
+                "Student_Assistant"
+            ]
+        }
+    ]
+}

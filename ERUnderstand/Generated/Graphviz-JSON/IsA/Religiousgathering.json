@@ -1,0 +1,173 @@
+{
+    "entities": {
+        "Participant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Clergy": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Attendee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Speaker": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ChoirMember": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Usher": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Donator": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Visitor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RegularAttendee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Priest": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Deacon": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MusicDirector": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Instrumentalist": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Soloist": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EventStaff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Security": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FirstTimeVisitor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ReturningVisitor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "YouthGroupMember": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Clergy",
+                "Volunteer",
+                "Attendee"
+            ],
+            "rel_name": "IsA-Participant",
+            "superclass": "Participant"
+        },
+        {
+            "subclasses": [
+                "Speaker",
+                "ChoirMember",
+                "Usher",
+                "Donator"
+            ],
+            "rel_name": "IsA-Volunteer",
+            "superclass": "Volunteer"
+        },
+        {
+            "subclasses": [
+                "Visitor",
+                "RegularAttendee"
+            ],
+            "rel_name": "IsA-Attendee",
+            "superclass": "Attendee"
+        },
+        {
+            "subclasses": [
+                "Priest",
+                "Deacon"
+            ],
+            "rel_name": "IsA-Clergy",
+            "superclass": "Clergy"
+        },
+        {
+            "subclasses": [
+                "MusicDirector",
+                "Instrumentalist",
+                "Soloist"
+            ],
+            "rel_name": "IsA-ChoirMember",
+            "superclass": "ChoirMember"
+        },
+        {
+            "subclasses": [
+                "EventStaff",
+                "Security"
+            ],
+            "rel_name": "IsA-Usher",
+            "superclass": "Usher"
+        },
+        {
+            "subclasses": [
+                "FirstTimeVisitor",
+                "ReturningVisitor"
+            ],
+            "rel_name": "IsA-Visitor",
+            "superclass": "Visitor"
+        },
+        {
+            "subclasses": [
+                "YouthGroupMember"
+            ],
+            "rel_name": "IsA-RegularAttendee",
+            "superclass": "RegularAttendee"
+        }
+    ]
+}

@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Înculpat": {
+            "attributes": [
+                "IDÎnculpat",
+                "Nume",
+                "Adresă"
+            ],
+            "primary_keys": [
+                "IDÎnculpat"
+            ],
+            "multivalued": [
+                "Pseudonim"
+            ],
+            "weak": false
+        },
+        "Crimă": {
+            "attributes": [
+                "IDCrimă",
+                "TipCrimă",
+                "Severitate"
+            ],
+            "primary_keys": [
+                "IDCrimă"
+            ],
+            "weak": false
+        },
+        "AudereaCauției": {
+            "attributes": [
+                "IDAudere",
+                "DataAudere",
+                "OraAudere",
+                "SumaCauție"
+            ],
+            "primary_keys": [
+                "IDAudere"
+            ],
+            "weak": false
+        },
+        "Judecător": {
+            "attributes": [
+                "IDJudecător",
+                "Nume",
+                "SalaDeJudecată"
+            ],
+            "primary_keys": [
+                "IDJudecător"
+            ],
+            "composite": {
+                "Nume": [
+                    "Prenume",
+                    "NumeDeFamilie"
+                ]
+            },
+            "weak": false
+        },
+        "Cosemnatar": {
+            "attributes": [
+                "IDCosemnatar",
+                "Nume",
+                "Relație",
+                "Angajator"
+            ],
+            "primary_keys": [
+                "IDCosemnatar"
+            ],
+            "derived": [
+                "DurataRelației"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Înculpat",
+                "Crimă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "AcuzatDe",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Înculpat",
+                "AudereaCauției"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "AreAudere",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AudereaCauției",
+                "Judecător"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "PrezidatDe",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Înculpat",
+                "Cosemnatar",
+                "AudereaCauției"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "SemnatPentru",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Cosemnatar",
+                "AudereaCauției"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Garanții",
+            "weak": false
+        }
+    ]
+}

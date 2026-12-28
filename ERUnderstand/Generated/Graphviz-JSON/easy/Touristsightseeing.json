@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Tourist": {
+            "attributes": [
+                "tourist_id",
+                "name",
+                "nationality"
+            ],
+            "primary_keys": [
+                "tourist_id"
+            ],
+            "weak": false
+        },
+        "SightseeingSpot": {
+            "attributes": [
+                "spot_id",
+                "name",
+                "location",
+                "description"
+            ],
+            "primary_keys": [
+                "spot_id"
+            ],
+            "weak": false
+        },
+        "TourGuide": {
+            "attributes": [
+                "guide_id",
+                "name",
+                "language",
+                "experience"
+            ],
+            "primary_keys": [
+                "guide_id"
+            ],
+            "weak": false
+        },
+        "Booking": {
+            "attributes": [
+                "booking_id",
+                "date",
+                "time",
+                "tourist_id"
+            ],
+            "primary_keys": [
+                "booking_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Tourist",
+                "SightseeingSpot"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TourGuide",
+                "SightseeingSpot"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "guides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TourGuide",
+                "Tourist",
+                "SightseeingSpot"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "Tourist"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": true
+        }
+    ]
+}

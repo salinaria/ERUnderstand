@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "puncte_de_loyalitate"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "numar_de_telefon"
+            ],
+            "weak": false
+        },
+        "Reducere": {
+            "attributes": [
+                "id_reducere",
+                "procent",
+                "motiv"
+            ],
+            "primary_keys": [
+                "id_reducere"
+            ],
+            "derived": [
+                "suma_reducere"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume",
+                "pret"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "weak": false
+        },
+        "Cerere_de_Reducere": {
+            "attributes": [
+                "id_cerere",
+                "data",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_cerere"
+            ],
+            "composite": {
+                "data": [
+                    "an",
+                    "luna",
+                    "zi"
+                ]
+            },
+            "weak": true
+        },
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "titlu",
+                "nivel_autorizare"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Cerere_de_Reducere"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "depune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cerere_de_Reducere",
+                "Reducere"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "rezultă_în",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Cerere_de_Reducere"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "aprobă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reducere",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "se_aplică_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Produs",
+                "Client",
+                "Reducere"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "primește",
+            "weak": false
+        }
+    ]
+}

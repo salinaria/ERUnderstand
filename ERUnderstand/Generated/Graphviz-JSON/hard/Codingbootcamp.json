@@ -1,0 +1,214 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "enrollment_date",
+                "previous_education"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "attendance_rate"
+            ],
+            "weak": true
+        },
+        "Instructor": {
+            "attributes": [
+                "instructor_id",
+                "expertise",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "instructor_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": true
+        },
+        "Course": {
+            "attributes": [
+                "course_code",
+                "course_name",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_code"
+            ],
+            "weak": false
+        },
+        "Module": {
+            "attributes": [
+                "module_id",
+                "module_name",
+                "duration"
+            ],
+            "primary_keys": [
+                "module_id"
+            ],
+            "weak": false
+        },
+        "Assignment": {
+            "attributes": [
+                "assignment_id",
+                "title",
+                "due_date",
+                "max_score"
+            ],
+            "primary_keys": [
+                "assignment_id"
+            ],
+            "weak": true
+        },
+        "Submission": {
+            "attributes": [
+                "submission_id",
+                "submission_date",
+                "score",
+                "feedback"
+            ],
+            "primary_keys": [
+                "submission_id"
+            ],
+            "weak": true
+        },
+        "Bootcamp": {
+            "attributes": [
+                "bootcamp_id",
+                "name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "bootcamp_id"
+            ],
+            "weak": false
+        },
+        "Material": {
+            "attributes": [
+                "material_id",
+                "type",
+                "content"
+            ],
+            "primary_keys": [
+                "material_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "Enrolls_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Instructor",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Module"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Module",
+                "Assignment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Assignment",
+                "Submission"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Submits",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Bootcamp",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Offers",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Student",
+                "Instructor"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Module",
+                "Material"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        }
+    ]
+}

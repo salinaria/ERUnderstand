@@ -1,0 +1,93 @@
+{
+  "entities": [
+    {
+      "name": "roller_coaster",
+      "attributes": [
+        {
+          "name": "Roller_Coaster_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Park",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Length",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Speed",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Opened",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Status",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "attributes": [
+        {
+          "name": "Country_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Population",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Area",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Languages",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "roller_coaster",
+      "source_key": "Country_ID",
+      "target_entity": "country",
+      "target_key": "Country_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

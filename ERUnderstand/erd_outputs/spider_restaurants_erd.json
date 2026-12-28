@@ -1,0 +1,95 @@
+{
+  "entities": [
+    {
+      "name": "GEOGRAPHIC",
+      "attributes": [
+        {
+          "name": "CITY_NAME",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "COUNTY",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "REGION",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "RESTAURANT",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "NAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "FOOD_TYPE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CITY_NAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "RATING",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "LOCATION",
+      "attributes": [
+        {
+          "name": "RESTAURANT_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "HOUSE_NUMBER",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "STREET_NAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CITY_NAME",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "RESTAURANT",
+      "source_key": "CITY_NAME",
+      "target_entity": "GEOGRAPHIC",
+      "target_key": "CITY_NAME",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "LOCATION",
+      "source_key": "CITY_NAME",
+      "target_entity": "GEOGRAPHIC",
+      "target_key": "CITY_NAME",
+      "type": "foreign_key"
+    }
+  ]
+}

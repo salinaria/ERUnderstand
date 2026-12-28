@@ -1,0 +1,166 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "SSN",
+                "Name",
+                "D.O.B."
+            ],
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        },
+        "Employee": {
+            "attributes": [
+                "Salary",
+                "Department"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "GPA",
+                "StartDate"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Secretary": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Technician": {
+            "attributes": [
+                "Specialization"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Freshman": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Sophomore": {
+            "attributes": [
+                "Major"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Junior": {
+            "attributes": [
+                "Major"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Senior": {
+            "attributes": [
+                "Major",
+                "Advisor"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "rel_name": "IsA-Person",
+            "subclasses": null,
+            "superclass": "Person"
+        },
+        {
+            "rel_name": "IsA-Student",
+            "subclasses": null,
+            "superclass": "Student"
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Employee",
+            "subclasses": [
+                "Person"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Secretary",
+            "subclasses": [
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Freshman",
+            "subclasses": [
+                "Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Junior",
+            "subclasses": [
+                "Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Employee",
+            "subclasses": [
+                "Person"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Student",
+            "subclasses": [
+                "Person"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Secretary",
+            "subclasses": [
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Technician",
+            "subclasses": [
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Freshman",
+            "subclasses": [
+                "Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Sophomore",
+            "subclasses": [
+                "Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Junior",
+            "subclasses": [
+                "Student"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Senior",
+            "subclasses": [
+                "Student"
+            ]
+        }
+    ]
+}

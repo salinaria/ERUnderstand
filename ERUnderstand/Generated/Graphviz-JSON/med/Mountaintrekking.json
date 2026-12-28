@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Trekker": {
+            "attributes": [
+                "trekker_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "trekker_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Trek": {
+            "attributes": [
+                "trek_id",
+                "name",
+                "location",
+                "duration"
+            ],
+            "primary_keys": [
+                "trek_id"
+            ],
+            "weak": false
+        },
+        "Guide": {
+            "attributes": [
+                "guide_id",
+                "name",
+                "experience"
+            ],
+            "primary_keys": [
+                "guide_id"
+            ],
+            "weak": false,
+            "derived": [
+                "hourly_rate"
+            ]
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "name",
+                "type",
+                "condition"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": true
+        },
+        "Region": {
+            "attributes": [
+                "region_id",
+                "name",
+                "altitude"
+            ],
+            "primary_keys": [
+                "region_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Trekker",
+                "Trek"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guide",
+                "Trek"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Leads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trekker",
+                "Equipment",
+                "Trek"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Uses_during",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Trek",
+                "Region"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Located_in",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Guide"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Trekker"
+        }
+    ]
+}

@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "works_on": {
+      "attributes": [
+        "Essn",
+        "Pno",
+        "Hours"
+      ],
+      "primary_keys": [
+        "Essn"
+      ],
+      "weak": false
+    },
+    "employee": {
+      "attributes": [
+        "Fname",
+        "Minit",
+        "Lname",
+        "Ssn",
+        "Bdate",
+        "Address",
+        "Sex",
+        "Salary",
+        "Super_ssn",
+        "Dno"
+      ],
+      "primary_keys": [
+        "Ssn"
+      ],
+      "weak": false
+    },
+    "department": {
+      "attributes": [
+        "Dname",
+        "Dnumber",
+        "Mgr_ssn",
+        "Mgr_start_date"
+      ],
+      "primary_keys": [
+        "Dnumber"
+      ],
+      "weak": false
+    },
+    "project": {
+      "attributes": [
+        "Pname",
+        "Pnumber",
+        "Plocation",
+        "Dnum"
+      ],
+      "primary_keys": [
+        "Pnumber"
+      ],
+      "weak": false
+    },
+    "dependent": {
+      "attributes": [
+        "Essn",
+        "Dependent_name",
+        "Sex",
+        "Bdate",
+        "Relationship"
+      ],
+      "primary_keys": [
+        "Essn"
+      ],
+      "weak": false
+    },
+    "dept_locations": {
+      "attributes": [
+        "Dnumber",
+        "Dlocation"
+      ],
+      "primary_keys": [
+        "Dnumber"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": []
+}

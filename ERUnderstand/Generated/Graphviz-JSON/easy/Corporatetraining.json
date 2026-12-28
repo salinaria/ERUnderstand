@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "job_title"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "TrainingProgram": {
+            "attributes": [
+                "program_id",
+                "program_name",
+                "description"
+            ],
+            "primary_keys": [
+                "program_id"
+            ],
+            "weak": false
+        },
+        "TrainingModule": {
+            "attributes": [
+                "module_id",
+                "module_name",
+                "duration",
+                "program_id"
+            ],
+            "primary_keys": [
+                "module_id"
+            ],
+            "weak": true,
+            "foreign_keys": [
+                "program_id"
+            ]
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "TrainingProgram"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TrainingProgram",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TrainingModule",
+                "TrainingProgram"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "TrainingModule"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "completes",
+            "weak": false
+        }
+    ]
+}

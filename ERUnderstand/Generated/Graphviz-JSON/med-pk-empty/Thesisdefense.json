@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "studentNo",
+        "name",
+        "email"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Thesis": {
+      "attributes": [
+        "thesisID",
+        "title",
+        "submission_date"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "approval_status"
+      ],
+      "weak": false
+    },
+    "Professor": {
+      "attributes": [
+        "professor_no",
+        "name",
+        "department"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Defense": {
+      "attributes": [
+        "defense_no",
+        "date",
+        "time",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Evaluation": {
+      "attributes": [
+        "evaluationNo",
+        "grade",
+        "comments"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Thesis"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "writes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Professor",
+        "Thesis"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "supervises",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Thesis",
+        "Defense"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "is_presented_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Professor",
+        "Defense"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Defense",
+        "Evaluation"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "results_in",
+      "weak": true
+    }
+  ]
+}

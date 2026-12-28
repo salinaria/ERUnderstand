@@ -1,0 +1,160 @@
+{
+  "entities": [
+    {
+      "name": "TV_Channel",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "series_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Language",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Content",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Pixel_aspect_ratio_PAR",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Hight_definition_TV",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Pay_per_view_PPV",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Package_Option",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "TV_series",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Episode",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Air_Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Rating",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Share",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "18_49_Rating_Share",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Viewers_m",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Weekly_Rank",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Channel",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Cartoon",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Directed_by",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Written_by",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Original_air_date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Production_code",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Channel",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "TV_series",
+      "source_key": "Channel",
+      "target_entity": "TV_Channel",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Cartoon",
+      "source_key": "Channel",
+      "target_entity": "TV_Channel",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

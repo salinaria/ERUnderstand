@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Incident": {
+            "attributes": [
+                "incident_id",
+                "date",
+                "type",
+                "location",
+                "description"
+            ],
+            "primary_keys": [
+                "incident_id"
+            ],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Vehicle": {
+            "attributes": [
+                "license_plate",
+                "make",
+                "model",
+                "year"
+            ],
+            "primary_keys": [
+                "license_plate"
+            ],
+            "weak": false
+        },
+        "Officer": {
+            "attributes": [
+                "officer_id",
+                "badge_number",
+                "rank"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Incident",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involved_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Officer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "investigated_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Vehicle"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        }
+    ]
+}

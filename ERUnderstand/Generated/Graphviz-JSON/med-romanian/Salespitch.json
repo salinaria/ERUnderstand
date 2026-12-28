@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Vânzător": {
+            "attributes": [
+                "id_vânzător",
+                "nume",
+                "regiune"
+            ],
+            "primary_keys": [
+                "id_vânzător"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume",
+                "descriere",
+                "preț"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "multivalued": [
+                "caracteristică"
+            ],
+            "weak": false
+        },
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume_companie",
+                "nume_contact"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "derived": [
+                "nivel_client"
+            ],
+            "weak": false
+        },
+        "PrezentareVânzări": {
+            "attributes": [
+                "id_prezentare",
+                "dată",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_prezentare"
+            ],
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "id_feedback",
+                "comentariu",
+                "evaluare"
+            ],
+            "primary_keys": [
+                "id_feedback"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Vânzător",
+                "PrezentareVânzări"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PrezentareVânzări",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prezintă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PrezentareVânzări",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "vizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PrezentareVânzări",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "primește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Feedback",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "oferit_de",
+            "weak": true
+        }
+    ]
+}

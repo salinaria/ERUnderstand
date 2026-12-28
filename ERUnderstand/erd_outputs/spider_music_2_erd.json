@@ -1,0 +1,207 @@
+{
+  "entities": [
+    {
+      "name": "Songs",
+      "attributes": [
+        {
+          "name": "SongId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Albums",
+      "attributes": [
+        {
+          "name": "AId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Label",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Band",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Firstname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Lastname",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Instruments",
+      "attributes": [
+        {
+          "name": "SongId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "BandmateId",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Instrument",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Performance",
+      "attributes": [
+        {
+          "name": "SongId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Bandmate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "StagePosition",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Tracklists",
+      "attributes": [
+        {
+          "name": "AlbumId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Position",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "SongId",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Vocals",
+      "attributes": [
+        {
+          "name": "SongId",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Bandmate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Instruments",
+      "source_key": "BandmateId",
+      "target_entity": "Band",
+      "target_key": "Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Instruments",
+      "source_key": "SongId",
+      "target_entity": "Songs",
+      "target_key": "SongId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Performance",
+      "source_key": "Bandmate",
+      "target_entity": "Band",
+      "target_key": "Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Performance",
+      "source_key": "SongId",
+      "target_entity": "Songs",
+      "target_key": "SongId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Tracklists",
+      "source_key": "AlbumId",
+      "target_entity": "Albums",
+      "target_key": "AId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Tracklists",
+      "source_key": "SongId",
+      "target_entity": "Songs",
+      "target_key": "SongId",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Vocals",
+      "source_key": "Bandmate",
+      "target_entity": "Band",
+      "target_key": "Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Vocals",
+      "source_key": "SongId",
+      "target_entity": "Songs",
+      "target_key": "SongId",
+      "type": "foreign_key"
+    }
+  ]
+}

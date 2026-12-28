@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "email"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "Page": {
+            "attributes": [
+                "page_id",
+                "title",
+                "content",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "page_id"
+            ],
+            "weak": false
+        },
+        "Template": {
+            "attributes": [
+                "template_id",
+                "template_name",
+                "template_code"
+            ],
+            "primary_keys": [
+                "template_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "comment_text",
+                "comment_date",
+                "user_id_ref",
+                "page_id_ref"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Page"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Page",
+                "Template"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Comment",
+                "Page"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Posts",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Page",
+                "Page"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "References",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "medical_history"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Surgeon": {
+            "attributes": [
+                "surgeon_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "surgeon_id"
+            ],
+            "weak": false
+        },
+        "Surgery": {
+            "attributes": [
+                "surgery_id",
+                "date",
+                "type",
+                "room_number"
+            ],
+            "primary_keys": [
+                "surgery_id"
+            ],
+            "weak": false
+        },
+        "OperatingRoom": {
+            "attributes": [
+                "room_number",
+                "equipment",
+                "availability"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Surgery"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surgeon",
+                "Surgery"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surgery",
+                "OperatingRoom"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Surgeon",
+                "Surgery"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Assigns",
+            "weak": false
+        }
+    ]
+}

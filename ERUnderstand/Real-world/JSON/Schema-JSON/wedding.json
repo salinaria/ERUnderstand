@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "people": {
+      "attributes": [
+        "People_ID",
+        "Name",
+        "Country",
+        "Is_Male",
+        "Age"
+      ],
+      "primary_keys": [
+        "People_ID"
+      ],
+      "weak": false
+    },
+    "church": {
+      "attributes": [
+        "Church_ID",
+        "Name",
+        "Organized_by",
+        "Open_Date",
+        "Continuation_of"
+      ],
+      "primary_keys": [
+        "Church_ID"
+      ],
+      "weak": false
+    },
+    "wedding": {
+      "attributes": [
+        "Church_ID",
+        "Male_ID",
+        "Female_ID",
+        "Year"
+      ],
+      "primary_keys": [
+        "Church_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "wedding",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Female_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "wedding",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Male_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "wedding",
+        "church"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Church_ID",
+      "weak": false
+    }
+  ]
+}

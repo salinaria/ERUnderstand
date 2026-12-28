@@ -1,0 +1,212 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "RentalAgreement": {
+            "attributes": [
+                "agreement_id",
+                "start_date",
+                "end_date",
+                "total_cost",
+                "mileage_out",
+                "mileage_in"
+            ],
+            "primary_keys": [
+                "agreement_id"
+            ],
+            "derived": [
+                "rental_duration"
+            ],
+            "weak": true
+        },
+        "Car": {
+            "attributes": [
+                "vin",
+                "make",
+                "model",
+                "year",
+                "license_plate"
+            ],
+            "primary_keys": [
+                "vin"
+            ],
+            "weak": false
+        },
+        "CarCategory": {
+            "attributes": [
+                "category_id",
+                "category_name",
+                "daily_rate"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "address",
+                "city",
+                "state",
+                "zip_code"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "title",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "DamageReport": {
+            "attributes": [
+                "report_id",
+                "damage_description",
+                "estimated_cost",
+                "date_reported"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "RentalAgreement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RentalAgreement",
+                "Car"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Car",
+                "CarCategory"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Car",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_located_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RentalAgreement",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "RentalAgreement",
+                "DamageReport"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "works_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "RentalAgreement"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        }
+    ]
+}

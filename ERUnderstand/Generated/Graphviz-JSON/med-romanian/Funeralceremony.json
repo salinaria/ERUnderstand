@@ -1,0 +1,122 @@
+{
+    "entities": {
+        "Decedat": {
+            "attributes": [
+                "id_decedat",
+                "nume_complet",
+                "data_nastere",
+                "data_deces"
+            ],
+            "primary_keys": [
+                "id_decedat"
+            ],
+            "multivalued": [],
+            "weak": false
+        },
+        "Participant": {
+            "attributes": [
+                "id_participant",
+                "nume",
+                "relatie_cu_decedatul"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "derived": [],
+            "weak": false
+        },
+        "Serviciu": {
+            "attributes": [
+                "id_serviciu",
+                "tip",
+                "data_ora",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_serviciu"
+            ],
+            "composite": {
+                "locatie": [
+                    "adresa",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Organizație": {
+            "attributes": [
+                "id_organizatie",
+                "nume",
+                "persoana_contact"
+            ],
+            "primary_keys": [
+                "id_organizatie"
+            ],
+            "weak": false
+        },
+        "Necrolog": {
+            "attributes": [
+                "id_necrolog",
+                "data_publicare",
+                "continut",
+                "id_decedat"
+            ],
+            "primary_keys": [
+                "id_necrolog"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participant",
+                "Serviciu"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Decedat",
+                "Serviciu"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "tinut_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Decedat",
+                "Organizație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "gestionat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Decedat",
+                "Necrolog"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "prezentat_in",
+            "weak": true
+        }
+    ]
+}

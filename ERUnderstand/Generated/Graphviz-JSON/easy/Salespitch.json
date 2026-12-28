@@ -1,0 +1,92 @@
+{
+    "entities": {
+        "Salesperson": {
+            "attributes": [
+                "salesperson_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "salesperson_id"
+            ],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "company_name",
+                "contact_name"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "product_name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "SalesPitch": {
+            "attributes": [
+                "pitch_id",
+                "pitch_date",
+                "outcome",
+                "salesperson_id",
+                "customer_id"
+            ],
+            "primary_keys": [
+                "pitch_id"
+            ],
+            "weak": true,
+            "identifying_relationship": "Presents"
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Salesperson",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Salesperson",
+                "SalesPitch",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Presents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SalesPitch",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Features",
+            "weak": false
+        }
+    ]
+}

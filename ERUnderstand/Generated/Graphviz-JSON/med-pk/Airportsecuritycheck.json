@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Passenger": {
+      "attributes": [
+        "passengerNo",
+        "name",
+        "nationality"
+      ],
+      "primary_keys": [
+        "passengerNo"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Baggage": {
+      "attributes": [
+        "baggage_no",
+        "weight",
+        "content_description"
+      ],
+      "primary_keys": [
+        "baggage_no"
+      ],
+      "derived": [
+        "declared_value"
+      ],
+      "weak": false
+    },
+    "Security_Personnel": {
+      "attributes": [
+        "employeeNo",
+        "name",
+        "rank"
+      ],
+      "primary_keys": [
+        "employeeNo"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Checkpoint": {
+      "attributes": [
+        "checkpoint_no",
+        "location",
+        "equipment_status"
+      ],
+      "primary_keys": [
+        "checkpoint_no"
+      ],
+      "weak": false
+    },
+    "Flight": {
+      "attributes": [
+        "flight_number",
+        "departure_time",
+        "arrival_time",
+        "destination"
+      ],
+      "primary_keys": [
+        "flight_number"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Passenger",
+        "Baggage"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "carries",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Passenger",
+        "Checkpoint"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "passes_through",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Security_Personnel",
+        "Checkpoint"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "monitors",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Security_Personnel",
+        "Passenger",
+        "Baggage"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "N"
+      ],
+      "name": "inspects",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Passenger",
+        "Flight"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "boards",
+      "weak": false
+    }
+  ]
+}

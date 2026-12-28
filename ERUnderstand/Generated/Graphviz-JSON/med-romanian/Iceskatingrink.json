@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Patinator": {
+            "attributes": [
+                "id_patinator",
+                "nume",
+                "data_nasterii",
+                "nivel"
+            ],
+            "primary_keys": [
+                "id_patinator"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Antrenor": {
+            "attributes": [
+                "id_antrenor",
+                "nume",
+                "specialitate",
+                "tarif_orar"
+            ],
+            "primary_keys": [
+                "id_antrenor"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Lecție": {
+            "attributes": [
+                "id_lecție",
+                "dată",
+                "timp",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_lecție"
+            ],
+            "derived": [
+                "preț"
+            ],
+            "weak": true
+        },
+        "Patinoar": {
+            "attributes": [
+                "id_patinoar",
+                "nume",
+                "adresă",
+                "dimensiune"
+            ],
+            "primary_keys": [
+                "id_patinoar"
+            ],
+            "weak": false
+        },
+        "Competiție": {
+            "attributes": [
+                "id_competiție",
+                "nume",
+                "locație",
+                "dată"
+            ],
+            "primary_keys": [
+                "id_competiție"
+            ],
+            "weak": false
+        },
+        "Sponsorizare": {
+            "attributes": [
+                "id_sponsorizare",
+                "nume_sponsor",
+                "sumă"
+            ],
+            "primary_keys": [
+                "id_sponsorizare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patinator",
+                "Antrenor",
+                "Lecție"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "IaLecție",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patinator",
+                "Patinoar"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "PracticăLa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patinator",
+                "Competiție"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ParticipăLa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Competiție",
+                "Sponsorizare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Primește",
+            "weak": false
+        }
+    ]
+}

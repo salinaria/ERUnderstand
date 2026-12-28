@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "poker_player": {
+      "attributes": [
+        "Poker_Player_ID",
+        "People_ID",
+        "Final_Table_Made",
+        "Best_Finish",
+        "Money_Rank",
+        "Earnings"
+      ],
+      "primary_keys": [
+        "Poker_Player_ID"
+      ],
+      "weak": false
+    },
+    "people": {
+      "attributes": [
+        "People_ID",
+        "Nationality",
+        "Name",
+        "Birth_Date",
+        "Height"
+      ],
+      "primary_keys": [
+        "People_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "poker_player",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "People_ID",
+      "weak": false
+    }
+  ]
+}

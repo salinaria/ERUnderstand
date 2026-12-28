@@ -1,0 +1,230 @@
+{
+    "entities": {
+        "Gardener": {
+            "attributes": [
+                "gardener_id",
+                "name",
+                "experience_years"
+            ],
+            "primary_keys": [
+                "gardener_id"
+            ],
+            "multivalued": [
+                "preferred_plant_types"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Plant": {
+            "attributes": [
+                "plant_id",
+                "common_name",
+                "scientific_name",
+                "sunlight_needs",
+                "watering_frequency"
+            ],
+            "primary_keys": [
+                "plant_id"
+            ],
+            "weak": false
+        },
+        "GardenBed": {
+            "attributes": [
+                "bed_id",
+                "location",
+                "soil_type",
+                "area_sqft"
+            ],
+            "primary_keys": [
+                "bed_id"
+            ],
+            "weak": false
+        },
+        "Tool": {
+            "attributes": [
+                "tool_id",
+                "tool_name",
+                "tool_type",
+                "condition"
+            ],
+            "primary_keys": [
+                "tool_id"
+            ],
+            "weak": false
+        },
+        "Fertilizer": {
+            "attributes": [
+                "fertilizer_id",
+                "fertilizer_name",
+                "npk_ratio",
+                "application_frequency"
+            ],
+            "primary_keys": [
+                "fertilizer_id"
+            ],
+            "weak": false
+        },
+        "Pest": {
+            "attributes": [
+                "pest_id",
+                "pest_name",
+                "description",
+                "damage_level"
+            ],
+            "primary_keys": [
+                "pest_id"
+            ],
+            "weak": false
+        },
+        "Infestation": {
+            "attributes": [
+                "infestation_id",
+                "date_detected",
+                "severity"
+            ],
+            "primary_keys": [
+                "infestation_id"
+            ],
+            "weak": true,
+            "derived": [
+                "duration"
+            ]
+        },
+        "Treatment": {
+            "attributes": [
+                "treatment_id",
+                "treatment_type",
+                "date_applied"
+            ],
+            "primary_keys": [
+                "treatment_id"
+            ],
+            "weak": true
+        },
+        "Vegetable": {
+            "attributes": [
+                "veg_id",
+                "harvest_time"
+            ],
+            "primary_keys": [
+                "veg_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Gardener",
+                "GardenBed"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plant",
+                "GardenBed"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Grows_In",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Gardener",
+                "Tool"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plant",
+                "Fertilizer"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plant",
+                "Pest",
+                "Infestation"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Suffers",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Infestation",
+                "Treatment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Gardener",
+                "Plant",
+                "GardenBed"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Plants",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Vegetable"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Plant"
+        },
+        {
+            "entities": [
+                "Vegetable",
+                "Gardener"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Harvests",
+            "weak": false
+        }
+    ]
+}

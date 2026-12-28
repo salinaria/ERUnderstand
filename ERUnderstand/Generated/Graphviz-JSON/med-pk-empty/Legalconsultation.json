@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Client": {
+      "attributes": [
+        "clientNo",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Lawyer": {
+      "attributes": [
+        "lawyer#",
+        "name",
+        "bar_number",
+        "specialization"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Case": {
+      "attributes": [
+        "case_no",
+        "case_number",
+        "case_type",
+        "filing_date",
+        "status"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Consultation": {
+      "attributes": [
+        "consultation#",
+        "date",
+        "time",
+        "notes",
+        "fee"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Payment": {
+      "attributes": [
+        "paymentNo",
+        "amount",
+        "payment_date",
+        "payment_method"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Client",
+        "Case"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "files",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lawyer",
+        "Case"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "handles",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Client",
+        "Lawyer",
+        "Consultation"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "scheduled_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Consultation",
+        "Case"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "related_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Client",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": true
+    }
+  ]
+}

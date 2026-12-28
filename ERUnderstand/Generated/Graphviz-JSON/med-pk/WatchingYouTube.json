@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "userID",
+        "username",
+        "join_date"
+      ],
+      "primary_keys": [
+        "userID"
+      ],
+      "multivalued": [
+        "subscribed_channels"
+      ],
+      "weak": false
+    },
+    "Video": {
+      "attributes": [
+        "video#",
+        "title",
+        "upload_date",
+        "duration"
+      ],
+      "primary_keys": [
+        "video#"
+      ],
+      "derived": [
+        "views"
+      ],
+      "weak": false
+    },
+    "Channel": {
+      "attributes": [
+        "channelID",
+        "channel_name",
+        "creation_date"
+      ],
+      "primary_keys": [
+        "channelID"
+      ],
+      "weak": false
+    },
+    "Playlist": {
+      "attributes": [
+        "playlist#",
+        "playlist_name",
+        "creation_date",
+        "user_id"
+      ],
+      "primary_keys": [
+        "playlist#"
+      ],
+      "weak": true
+    },
+    "Comment": {
+      "attributes": [
+        "comment_no",
+        "text",
+        "timestamp",
+        "user_id",
+        "video_id"
+      ],
+      "primary_keys": [
+        "comment_no"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Video"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "likes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Channel"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "subscribes_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Channel",
+        "Video"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uploads",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Playlist"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Playlist",
+        "Video"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    }
+  ]
+}

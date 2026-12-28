@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "country": {
+      "attributes": [
+        "Country_id",
+        "Country_name",
+        "Capital",
+        "Official_native_language"
+      ],
+      "primary_keys": [
+        "Country_id"
+      ],
+      "weak": false
+    },
+    "team": {
+      "attributes": [
+        "Team_id",
+        "Name"
+      ],
+      "primary_keys": [
+        "Team_id"
+      ],
+      "weak": false
+    },
+    "match_season": {
+      "attributes": [
+        "Season",
+        "Player",
+        "Position",
+        "Country",
+        "Team",
+        "Draft_Pick_Number",
+        "Draft_Class",
+        "College"
+      ],
+      "primary_keys": [
+        "Season"
+      ],
+      "weak": false
+    },
+    "player": {
+      "attributes": [
+        "Player_ID",
+        "Player",
+        "Years_Played",
+        "Total_WL",
+        "Singles_WL",
+        "Doubles_WL",
+        "Team"
+      ],
+      "primary_keys": [
+        "Player_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "match_season",
+        "team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Team",
+      "weak": false
+    },
+    {
+      "entities": [
+        "match_season",
+        "country"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Country",
+      "weak": false
+    },
+    {
+      "entities": [
+        "player",
+        "team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Team_2",
+      "weak": false
+    }
+  ]
+}

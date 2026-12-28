@@ -1,0 +1,97 @@
+{
+  "entities": [
+    {
+      "name": "follows",
+      "attributes": [
+        {
+          "name": "f1",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "f2",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "tweets",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "uid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "createdate",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "user_profiles",
+      "attributes": [
+        {
+          "name": "uid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "partitionid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "followers",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "follows",
+      "source_key": "f2",
+      "target_entity": "user_profiles",
+      "target_key": "uid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "follows",
+      "source_key": "f1",
+      "target_entity": "user_profiles",
+      "target_key": "uid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "tweets",
+      "source_key": "uid",
+      "target_entity": "user_profiles",
+      "target_key": "uid",
+      "type": "foreign_key"
+    }
+  ]
+}

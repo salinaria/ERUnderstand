@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Trekker": {
+      "attributes": [
+        "trekkerID",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "trekkerID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Trek": {
+      "attributes": [
+        "trek_no",
+        "name",
+        "location",
+        "duration"
+      ],
+      "primary_keys": [
+        "trek_no"
+      ],
+      "weak": false
+    },
+    "Guide": {
+      "attributes": [
+        "guideNo",
+        "name",
+        "experience"
+      ],
+      "primary_keys": [
+        "guideNo"
+      ],
+      "weak": false,
+      "derived": [
+        "hourly_rate"
+      ]
+    },
+    "Equipment": {
+      "attributes": [
+        "equipment_no",
+        "name",
+        "type",
+        "condition"
+      ],
+      "primary_keys": [
+        "equipment_no"
+      ],
+      "weak": true
+    },
+    "Region": {
+      "attributes": [
+        "regionNo",
+        "name",
+        "altitude"
+      ],
+      "primary_keys": [
+        "regionNo"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Trekker",
+        "Trek"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Guide",
+        "Trek"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Leads",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Trekker",
+        "Equipment",
+        "Trek"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "Uses_during",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Trek",
+        "Region"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Located_in",
+      "weak": false
+    },
+    {
+      "subclasses": [
+        "Guide"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Trekker"
+    }
+  ]
+}

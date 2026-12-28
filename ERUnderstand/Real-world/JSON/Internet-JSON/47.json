@@ -1,0 +1,218 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "mobile",
+                "register_date",
+                "email",
+                "name",
+                "password"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "customer_id"
+            ]
+        },
+        "Address": {
+            "attributes": [
+                "address_id",
+                "Country",
+                "address",
+                "city",
+                "State"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "address_id"
+            ]
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "address",
+                "cost",
+                "date",
+                "Order Status"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "order_id"
+            ]
+        },
+        "Shopping_Cart": {
+            "attributes": [
+                "shopping_cart_id",
+                "last_modified"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "shopping_cart_id"
+            ]
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "SKU",
+                "description",
+                "price",
+                "quantity"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "product_id"
+            ]
+        },
+        "Product Category": {
+            "attributes": [
+                "category_id",
+                "category_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "category_id"
+            ]
+        },
+        "Image": {
+            "attributes": [
+                "Image_id",
+                "Image_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Image_id"
+            ]
+        },
+        "Admin": {
+            "attributes": [
+                "admin_id",
+                "email",
+                "name",
+                "password"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "admin_id"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Has",
+            "entities": [
+                "Customer",
+                "Address"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Gives",
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Order",
+                "Address"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Customer",
+                "Shopping_Cart"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Shopping_Cart",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Product",
+                "Product Category"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Product",
+                "Image"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Adds",
+            "entities": [
+                "Admin",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Manages",
+            "entities": [
+                "Admin",
+                "Product Category"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Rooms": {
+      "attributes": [
+        "RoomId",
+        "roomName",
+        "beds",
+        "bedType",
+        "maxOccupancy",
+        "basePrice",
+        "decor"
+      ],
+      "primary_keys": [
+        "RoomId"
+      ],
+      "weak": false
+    },
+    "Reservations": {
+      "attributes": [
+        "Code",
+        "Room",
+        "CheckIn",
+        "CheckOut",
+        "Rate",
+        "LastName",
+        "FirstName",
+        "Adults",
+        "Kids"
+      ],
+      "primary_keys": [
+        "Code"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Reservations",
+        "Rooms"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Room",
+      "weak": false
+    }
+  ]
+}

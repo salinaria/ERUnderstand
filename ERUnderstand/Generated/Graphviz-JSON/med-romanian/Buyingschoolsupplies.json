@@ -1,0 +1,129 @@
+{
+    "entities": {
+        "Elev": {
+            "attributes": [
+                "id_elev",
+                "nume",
+                "nivel_grad"
+            ],
+            "primary_keys": [
+                "id_elev"
+            ],
+            "weak": false
+        },
+        "Aprovizionare": {
+            "attributes": [
+                "id_aprovizionare",
+                "nume",
+                "descriere",
+                "pret"
+            ],
+            "primary_keys": [
+                "id_aprovizionare"
+            ],
+            "weak": false
+        },
+        "Categorie": {
+            "attributes": [
+                "id_categorie",
+                "nume"
+            ],
+            "primary_keys": [
+                "id_categorie"
+            ],
+            "weak": false
+        },
+        "Achiziție": {
+            "attributes": [
+                "id_achizitie",
+                "data",
+                "suma_totala"
+            ],
+            "primary_keys": [
+                "id_achizitie"
+            ],
+            "composite": {
+                "address": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "CoșDeCumpărături": {
+            "attributes": [
+                "id_cos"
+            ],
+            "primary_keys": [
+                "id_cos"
+            ],
+            "derived": [
+                "total_articole"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "Achiziție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Aprovizionare",
+                "Categorie"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "apartine_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Achiziție",
+                "Aprovizionare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Elev",
+                "CoșDeCumpărături"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "detine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CoșDeCumpărături",
+                "Aprovizionare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contine",
+            "weak": false
+        }
+    ]
+}

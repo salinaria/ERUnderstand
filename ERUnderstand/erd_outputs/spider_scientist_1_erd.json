@@ -1,0 +1,70 @@
+{
+  "entities": [
+    {
+      "name": "Scientists",
+      "attributes": [
+        {
+          "name": "SSN",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "attributes": [
+        {
+          "name": "Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Hours",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "AssignedTo",
+      "attributes": [
+        {
+          "name": "Scientist",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Project",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "AssignedTo",
+      "source_key": "Project",
+      "target_entity": "Projects",
+      "target_key": "Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "AssignedTo",
+      "source_key": "Scientist",
+      "target_entity": "Scientists",
+      "target_key": "SSN",
+      "type": "foreign_key"
+    }
+  ]
+}

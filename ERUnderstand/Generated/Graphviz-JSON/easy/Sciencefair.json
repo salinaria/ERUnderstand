@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade_level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "title",
+                "description"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "judge_id",
+                "name",
+                "affiliation"
+            ],
+            "primary_keys": [
+                "judge_id"
+            ],
+            "weak": false
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Judge",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "judges",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Award"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Judge",
+                "Project",
+                "Award"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "awards",
+            "weak": true
+        }
+    ]
+}

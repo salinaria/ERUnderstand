@@ -1,0 +1,196 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "registration_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "derived": [
+                "account_age"
+            ],
+            "weak": false
+        },
+        "AI_Tutor": {
+            "attributes": [
+                "tutor_id",
+                "specialization",
+                "model_version"
+            ],
+            "primary_keys": [
+                "tutor_id"
+            ],
+            "weak": false
+        },
+        "Learning_Module": {
+            "attributes": [
+                "module_id",
+                "title",
+                "description",
+                "estimated_time"
+            ],
+            "primary_keys": [
+                "module_id"
+            ],
+            "weak": false
+        },
+        "Concept": {
+            "attributes": [
+                "concept_id",
+                "concept_name",
+                "explanation"
+            ],
+            "primary_keys": [
+                "concept_id"
+            ],
+            "weak": false
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "question_text",
+                "difficulty_level",
+                "topic"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "multivalued": [
+                "keywords"
+            ],
+            "weak": true
+        },
+        "User_Session": {
+            "attributes": [
+                "session_id",
+                "start_time",
+                "end_time",
+                "duration"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "composite": {
+                "time_range": [
+                    "start_time",
+                    "end_time"
+                ]
+            },
+            "weak": true
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "feedback_text",
+                "rating"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        },
+        "Progress": {
+            "attributes": [
+                "progress_id",
+                "progress_percentage",
+                "date_recorded"
+            ],
+            "primary_keys": [
+                "progress_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "AI_Tutor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "interacts_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AI_Tutor",
+                "Learning_Module"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "recommends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Learning_Module",
+                "Concept"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Concept",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "User_Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "starts",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User_Session",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "provides",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Learning_Module",
+                "Progress"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "tracks",
+            "weak": true
+        }
+    ]
+}

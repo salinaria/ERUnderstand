@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Match": {
+      "attributes": [
+        "match#",
+        "date",
+        "location",
+        "attendance"
+      ],
+      "primary_keys": [
+        "match#"
+      ],
+      "weak": false
+    },
+    "Team": {
+      "attributes": [
+        "teamID",
+        "name",
+        "city"
+      ],
+      "primary_keys": [
+        "teamID"
+      ],
+      "multivalued": [
+        "aliases"
+      ],
+      "weak": false
+    },
+    "Player": {
+      "attributes": [
+        "player_no",
+        "name",
+        "position",
+        "jersey_number"
+      ],
+      "primary_keys": [
+        "player_no"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Goal": {
+      "attributes": [
+        "goalNo",
+        "minute",
+        "type"
+      ],
+      "primary_keys": [
+        "goalNo"
+      ],
+      "derived": [
+        "time_of_goal"
+      ],
+      "weak": true
+    },
+    "Referee": {
+      "attributes": [
+        "referee#",
+        "name",
+        "years_of_experience"
+      ],
+      "primary_keys": [
+        "referee#"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Match",
+        "Team"
+      ],
+      "cardinality": [
+        "1",
+        "2"
+      ],
+      "name": "plays_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Player",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "plays_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Referee"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "officiated_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Goal",
+        "Match",
+        "Player"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "scored_in",
+      "weak": true
+    }
+  ]
+}

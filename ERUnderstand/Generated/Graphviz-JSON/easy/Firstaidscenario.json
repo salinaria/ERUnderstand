@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "age"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "First_Aider": {
+            "attributes": [
+                "first_aider_id",
+                "name",
+                "certification"
+            ],
+            "primary_keys": [
+                "first_aider_id"
+            ],
+            "weak": false
+        },
+        "Injury": {
+            "attributes": [
+                "injury_id",
+                "type",
+                "severity"
+            ],
+            "primary_keys": [
+                "injury_id"
+            ],
+            "weak": false
+        },
+        "Treatment": {
+            "attributes": [
+                "treatment_id",
+                "description",
+                "timestamp",
+                "patient_id"
+            ],
+            "primary_keys": [
+                "treatment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "First_Aider",
+                "Patient",
+                "Injury"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "TREATS",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Injury"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "SUFFERED",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Treatment",
+                "Injury"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "addresses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Treatment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,86 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "role"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "date",
+                "duration"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Coach": {
+            "attributes": [
+                "coach_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "coach_id"
+            ],
+            "weak": false
+        },
+        "Drill": {
+            "attributes": [
+                "drill_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "drill_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Coach",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "oversees",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Drill"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        }
+    ]
+}

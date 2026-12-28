@@ -1,0 +1,187 @@
+{
+    "entities": {
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "description",
+                "deadline"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "start_time",
+                "end_time",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "email",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "description",
+                "status",
+                "priority"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "derived": [
+                "completion_date"
+            ],
+            "weak": true
+        },
+        "Resource": {
+            "attributes": [
+                "resource_id",
+                "resource_name",
+                "resource_type",
+                "url"
+            ],
+            "primary_keys": [
+                "resource_id"
+            ],
+            "weak": false
+        },
+        "DiscussionTopic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "content",
+                "time_discussed"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": true
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "file_name",
+                "upload_date",
+                "author"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false,
+            "composite": {
+                "file_name": [
+                    "name",
+                    "extension"
+                ]
+            }
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Project",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "isAssigned",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "worksOn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Resource"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "DiscussionTopic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        }
+    ]
+}

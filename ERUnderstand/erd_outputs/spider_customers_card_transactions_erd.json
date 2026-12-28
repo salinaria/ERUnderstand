@@ -1,0 +1,175 @@
+{
+  "entities": [
+    {
+      "name": "Accounts",
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "account_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_account_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_email",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_customer_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers_Cards",
+      "attributes": [
+        {
+          "name": "card_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "card_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "card_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_valid_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_valid_to",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_card_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Financial_Transactions",
+      "attributes": [
+        {
+          "name": "transaction_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "previous_transaction_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "account_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "card_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "transaction_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "transaction_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "transaction_amount",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "transaction_comment",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_transaction_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Financial_Transactions",
+      "source_key": "account_id",
+      "target_entity": "Accounts",
+      "target_key": "account_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Financial_Transactions",
+      "source_key": "card_id",
+      "target_entity": "Customers_Cards",
+      "target_key": "card_id",
+      "type": "foreign_key"
+    }
+  ]
+}

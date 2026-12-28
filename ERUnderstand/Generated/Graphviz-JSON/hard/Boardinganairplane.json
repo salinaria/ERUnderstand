@@ -1,0 +1,187 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "first_name",
+                "last_name",
+                "birthdate",
+                "nationality"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "frequent_flyer_number"
+            ],
+            "weak": false
+        },
+        "Flight": {
+            "attributes": [
+                "flight_number",
+                "departure_airport",
+                "arrival_airport",
+                "departure_time",
+                "arrival_time"
+            ],
+            "primary_keys": [
+                "flight_number"
+            ],
+            "derived": [
+                "flight_duration"
+            ],
+            "weak": false
+        },
+        "BoardingPass": {
+            "attributes": [
+                "boarding_pass_id",
+                "seat_number",
+                "boarding_group",
+                "priority"
+            ],
+            "primary_keys": [
+                "boarding_pass_id"
+            ],
+            "weak": true
+        },
+        "Gate": {
+            "attributes": [
+                "gate_number",
+                "terminal"
+            ],
+            "primary_keys": [
+                "gate_number"
+            ],
+            "weak": false
+        },
+        "Airplane": {
+            "attributes": [
+                "airplane_id",
+                "model",
+                "capacity"
+            ],
+            "primary_keys": [
+                "airplane_id"
+            ],
+            "weak": false
+        },
+        "Baggage": {
+            "attributes": [
+                "baggage_id",
+                "weight",
+                "dimensions",
+                "checked_in"
+            ],
+            "primary_keys": [
+                "baggage_id"
+            ],
+            "weak": false
+        },
+        "SecurityCheck": {
+            "attributes": [
+                "security_id",
+                "security_officer",
+                "check_time"
+            ],
+            "primary_keys": [
+                "security_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Flight"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Flight",
+                "Gate"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "departs_from",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Flight",
+                "Airplane"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "BoardingPass"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Baggage"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "carries",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Flight",
+                "SecurityCheck"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "passes_through",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Passenger",
+                "SecurityCheck"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "undergoes",
+            "weak": false
+        }
+    ]
+}

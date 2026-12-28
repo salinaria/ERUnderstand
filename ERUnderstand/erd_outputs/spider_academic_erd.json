@@ -1,0 +1,417 @@
+{
+  "entities": [
+    {
+      "name": "author",
+      "attributes": [
+        {
+          "name": "aid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "homepage",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "oid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "conference",
+      "attributes": [
+        {
+          "name": "cid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "homepage",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "domain",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "domain_author",
+      "attributes": [
+        {
+          "name": "aid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "did",
+          "type": "number",
+          "primary_key": true
+        }
+      ]
+    },
+    {
+      "name": "domain_conference",
+      "attributes": [
+        {
+          "name": "cid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "did",
+          "type": "number",
+          "primary_key": true
+        }
+      ]
+    },
+    {
+      "name": "journal",
+      "attributes": [
+        {
+          "name": "homepage",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "jid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "domain_journal",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "jid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "keyword",
+      "attributes": [
+        {
+          "name": "keyword",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "kid",
+          "type": "number",
+          "primary_key": true
+        }
+      ]
+    },
+    {
+      "name": "domain_keyword",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "kid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "publication",
+      "attributes": [
+        {
+          "name": "abstract",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "cid",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "citation_num",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "jid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "pid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "reference_num",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "domain_publication",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "pid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "organization",
+      "attributes": [
+        {
+          "name": "continent",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "homepage",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "oid",
+          "type": "number",
+          "primary_key": true
+        }
+      ]
+    },
+    {
+      "name": "publication_keyword",
+      "attributes": [
+        {
+          "name": "pid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "kid",
+          "type": "number",
+          "primary_key": true
+        }
+      ]
+    },
+    {
+      "name": "writes",
+      "attributes": [
+        {
+          "name": "aid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "pid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "cite",
+      "attributes": [
+        {
+          "name": "cited",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "citing",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "domain_author",
+      "source_key": "did",
+      "target_entity": "domain",
+      "target_key": "did",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "domain_author",
+      "source_key": "aid",
+      "target_entity": "author",
+      "target_key": "aid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "domain_conference",
+      "source_key": "did",
+      "target_entity": "domain",
+      "target_key": "did",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "domain_conference",
+      "source_key": "cid",
+      "target_entity": "conference",
+      "target_key": "cid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "domain_journal",
+      "source_key": "did",
+      "target_entity": "domain",
+      "target_key": "did",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "domain_journal",
+      "source_key": "jid",
+      "target_entity": "journal",
+      "target_key": "jid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "domain_keyword",
+      "source_key": "did",
+      "target_entity": "domain",
+      "target_key": "did",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "domain_keyword",
+      "source_key": "kid",
+      "target_entity": "keyword",
+      "target_key": "kid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "publication",
+      "source_key": "cid",
+      "target_entity": "conference",
+      "target_key": "cid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "publication",
+      "source_key": "jid",
+      "target_entity": "journal",
+      "target_key": "jid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "domain_publication",
+      "source_key": "did",
+      "target_entity": "domain",
+      "target_key": "did",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "domain_publication",
+      "source_key": "pid",
+      "target_entity": "publication",
+      "target_key": "pid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "publication_keyword",
+      "source_key": "kid",
+      "target_entity": "keyword",
+      "target_key": "kid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "publication_keyword",
+      "source_key": "pid",
+      "target_entity": "publication",
+      "target_key": "pid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "writes",
+      "source_key": "aid",
+      "target_entity": "author",
+      "target_key": "aid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "writes",
+      "source_key": "pid",
+      "target_entity": "publication",
+      "target_key": "pid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "cite",
+      "source_key": "citing",
+      "target_entity": "publication",
+      "target_key": "pid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "cite",
+      "source_key": "cited",
+      "target_entity": "publication",
+      "target_key": "pid",
+      "type": "foreign_key"
+    }
+  ]
+}

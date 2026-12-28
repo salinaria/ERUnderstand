@@ -1,0 +1,322 @@
+{
+  "entities": [
+    {
+      "name": "Discount_Coupons",
+      "attributes": [
+        {
+          "name": "coupon_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "date_issued",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "coupon_amount",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "coupon_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "good_or_bad_customer",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "gender_mf",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_became_customer",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_last_hire",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "attributes": [
+        {
+          "name": "booking_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "booking_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "returned_damaged_yn",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "booking_start_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "booking_end_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "count_hired",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "amount_payable",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "amount_of_discount",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "amount_outstanding",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "amount_of_refund",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products_for_Hire",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "product_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "daily_hire_cost",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "booking_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "payment_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "amount_paid_in_full_yn",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "payment_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "amount_due",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "amount_paid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products_Booked",
+      "attributes": [
+        {
+          "name": "booking_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "returned_yn",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "returned_late_yn",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "booked_count",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "booked_amount",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "View_Product_Availability",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "booking_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "status_date",
+          "type": "time",
+          "primary_key": true
+        },
+        {
+          "name": "available_yn",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Customers",
+      "source_key": "coupon_id",
+      "target_entity": "Discount_Coupons",
+      "target_key": "coupon_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Bookings",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Payments",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Payments",
+      "source_key": "booking_id",
+      "target_entity": "Bookings",
+      "target_key": "booking_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Products_Booked",
+      "source_key": "product_id",
+      "target_entity": "Products_for_Hire",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Products_Booked",
+      "source_key": "booking_id",
+      "target_entity": "Bookings",
+      "target_key": "booking_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "View_Product_Availability",
+      "source_key": "product_id",
+      "target_entity": "Products_for_Hire",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "View_Product_Availability",
+      "source_key": "booking_id",
+      "target_entity": "Bookings",
+      "target_key": "booking_id",
+      "type": "foreign_key"
+    }
+  ]
+}

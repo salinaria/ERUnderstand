@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employeeID",
+        "name",
+        "department"
+      ],
+      "primary_keys": [
+        "employeeID"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip"
+        ]
+      },
+      "weak": false
+    },
+    "Drill": {
+      "attributes": [
+        "drillNo",
+        "date",
+        "type"
+      ],
+      "primary_keys": [
+        "drillNo"
+      ],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "AssemblyPoint": {
+      "attributes": [
+        "pointNo",
+        "location",
+        "capacity"
+      ],
+      "primary_keys": [
+        "pointNo"
+      ],
+      "weak": false
+    },
+    "Role": {
+      "attributes": [
+        "role#",
+        "role_name"
+      ],
+      "primary_keys": [
+        "role#"
+      ],
+      "weak": false
+    },
+    "Participation": {
+      "attributes": [
+        "employeeNo",
+        "drillID",
+        "role#",
+        "time_taken"
+      ],
+      "primary_keys": [
+        "employeeNo",
+        "drillID",
+        "role#"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "Drill",
+        "Role",
+        "Participation"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": true,
+      "ternary": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "AssemblyPoint"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "reports_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Drill",
+        "AssemblyPoint"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Role"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has_role",
+      "weak": false
+    }
+  ]
+}

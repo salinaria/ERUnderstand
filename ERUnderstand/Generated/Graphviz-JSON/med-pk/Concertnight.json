@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Artist": {
+      "attributes": [
+        "artistNo",
+        "name",
+        "genre"
+      ],
+      "primary_keys": [
+        "artistNo"
+      ],
+      "multivalued": [
+        "website"
+      ],
+      "weak": false
+    },
+    "Venue": {
+      "attributes": [
+        "venueNo",
+        "name",
+        "city",
+        "capacity"
+      ],
+      "primary_keys": [
+        "venueNo"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Concert": {
+      "attributes": [
+        "concertID",
+        "date",
+        "start_time"
+      ],
+      "primary_keys": [
+        "concertID"
+      ],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Ticket": {
+      "attributes": [
+        "ticketNo",
+        "price",
+        "seat_number",
+        "concert_id"
+      ],
+      "primary_keys": [
+        "ticketNo"
+      ],
+      "weak": true
+    },
+    "Sponsor": {
+      "attributes": [
+        "sponsor_no",
+        "name",
+        "contribution_amount"
+      ],
+      "primary_keys": [
+        "sponsor_no"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Artist",
+        "Concert"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Concert",
+        "Venue"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "held_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Ticket",
+        "Concert"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "sold_for",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Concert",
+        "Sponsor"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "sponsored_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Artist",
+        "Concert",
+        "Sponsor"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "N"
+      ],
+      "name": "participates",
+      "weak": true
+    }
+  ]
+}

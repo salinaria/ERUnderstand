@@ -1,0 +1,144 @@
+{
+    "entities": {
+        "Solicitant": {
+            "attributes": [
+                "id_aplicatie",
+                "prenume",
+                "nume_de_familie",
+                "data_nasterii",
+                "nationalitate"
+            ],
+            "primary_keys": [
+                "id_aplicatie"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_mijlociu",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Pașaport": {
+            "attributes": [
+                "numar_pasaport",
+                "data_emiterii",
+                "data_expirarii",
+                "tara_emiterii"
+            ],
+            "primary_keys": [
+                "numar_pasaport"
+            ],
+            "derived": [
+                "valabil_pentru_ani"
+            ],
+            "weak": false
+        },
+        "FormularDeAplicație": {
+            "attributes": [
+                "numar_formular",
+                "data_depunerii",
+                "tip_formular",
+                "suma_taxa"
+            ],
+            "primary_keys": [
+                "numar_formular"
+            ],
+            "weak": true
+        },
+        "DocumentDeSusținere": {
+            "attributes": [
+                "id_document",
+                "tip_document",
+                "data_emiterii",
+                "autoritate_emitoare"
+            ],
+            "primary_keys": [
+                "id_document"
+            ],
+            "weak": true
+        },
+        "Adresă": {
+            "attributes": [
+                "id_adresa",
+                "adresa_strada",
+                "oras",
+                "judet",
+                "cod_postal",
+                "tara"
+            ],
+            "primary_keys": [
+                "id_adresa"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Solicitant",
+                "FormularDeAplicație"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "depune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "FormularDeAplicație",
+                "DocumentDeSusținere"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Solicitant",
+                "Pașaport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "detine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Solicitant",
+                "Adresă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "locuieste_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Solicitant",
+                "DocumentDeSusținere",
+                "Adresă"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "furnizeaza",
+            "weak": true
+        }
+    ]
+}

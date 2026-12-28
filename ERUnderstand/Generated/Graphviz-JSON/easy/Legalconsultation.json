@@ -1,0 +1,105 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "clientID",
+                "name",
+                "address",
+                "phone"
+            ],
+            "primary_keys": [
+                "clientID"
+            ],
+            "weak": false
+        },
+        "Lawyer": {
+            "attributes": [
+                "lawyerID",
+                "name",
+                "specialization",
+                "barNumber"
+            ],
+            "primary_keys": [
+                "lawyerID"
+            ],
+            "weak": false
+        },
+        "Case": {
+            "attributes": [
+                "caseID",
+                "caseType",
+                "dateOpened",
+                "status"
+            ],
+            "primary_keys": [
+                "caseID"
+            ],
+            "weak": false
+        },
+        "Consultation": {
+            "attributes": [
+                "consultationID",
+                "date",
+                "time",
+                "notes",
+                "fee"
+            ],
+            "primary_keys": [
+                "consultationID"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lawyer",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Case",
+                "Consultation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involves",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Client",
+                "Lawyer",
+                "Consultation"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Schedules",
+            "weak": false
+        }
+    ]
+}

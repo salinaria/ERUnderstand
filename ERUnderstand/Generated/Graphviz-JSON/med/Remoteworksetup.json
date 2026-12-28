@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "RemoteWorkAgreement": {
+            "attributes": [
+                "agreement_id",
+                "start_date",
+                "end_date",
+                "employee_id"
+            ],
+            "primary_keys": [
+                "agreement_id"
+            ],
+            "weak": true
+        },
+        "Technology": {
+            "attributes": [
+                "technology_id",
+                "name",
+                "version"
+            ],
+            "primary_keys": [
+                "technology_id"
+            ],
+            "multivalued": [
+                "compatible_os"
+            ],
+            "weak": false
+        },
+        "Workspace": {
+            "attributes": [
+                "workspace_id",
+                "location",
+                "setup_type"
+            ],
+            "primary_keys": [
+                "workspace_id"
+            ],
+            "weak": false
+        },
+        "PerformanceReview": {
+            "attributes": [
+                "review_id",
+                "review_date",
+                "rating",
+                "employee_id"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "derived": [
+                "time_since_last_review"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "RemoteWorkAgreement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Technology"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Workspace"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PerformanceReview",
+                "Employee"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "conducts",
+            "weak": true
+        }
+    ]
+}

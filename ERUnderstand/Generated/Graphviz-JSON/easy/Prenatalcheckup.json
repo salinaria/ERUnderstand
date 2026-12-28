@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "contact_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "reason"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "Test": {
+            "attributes": [
+                "test_id",
+                "test_name",
+                "result",
+                "date_performed"
+            ],
+            "primary_keys": [
+                "test_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Doctor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Test"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Test"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Undergoes",
+            "weak": false
+        }
+    ]
+}

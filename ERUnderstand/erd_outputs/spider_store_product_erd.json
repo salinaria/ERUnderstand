@@ -1,0 +1,162 @@
+{
+  "entities": [
+    {
+      "name": "product",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "product",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "dimensions",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "dpi",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "pages_per_minute_color",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "max_page_size",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "interface",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "attributes": [
+        {
+          "name": "Store_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Store_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Area_size",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Number_of_product_category",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Ranking",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "district",
+      "attributes": [
+        {
+          "name": "District_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "District_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Headquartered_City",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "City_Population",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "City_Area",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "store_product",
+      "attributes": [
+        {
+          "name": "Store_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Product_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "store_district",
+      "attributes": [
+        {
+          "name": "Store_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "District_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "store_product",
+      "source_key": "Store_ID",
+      "target_entity": "store",
+      "target_key": "Store_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "store_district",
+      "source_key": "District_ID",
+      "target_entity": "district",
+      "target_key": "District_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "store_district",
+      "source_key": "Store_ID",
+      "target_entity": "store",
+      "target_key": "Store_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

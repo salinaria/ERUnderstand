@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "Report": {
+      "attributes": [
+        "reportNo",
+        "title",
+        "date_created"
+      ],
+      "primary_keys": [
+        "reportNo"
+      ],
+      "weak": false
+    },
+    "Section": {
+      "attributes": [
+        "sectionNo",
+        "title",
+        "word_count"
+      ],
+      "primary_keys": [
+        "sectionNo"
+      ],
+      "weak": true
+    },
+    "Author": {
+      "attributes": [
+        "authorID",
+        "name",
+        "email"
+      ],
+      "primary_keys": [
+        "authorID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Topic": {
+      "attributes": [
+        "topic#",
+        "topic_name",
+        "description"
+      ],
+      "primary_keys": [
+        "topic#"
+      ],
+      "weak": false
+    },
+    "Reviewer": {
+      "attributes": [
+        "reviewerNo",
+        "name",
+        "expertise"
+      ],
+      "primary_keys": [
+        "reviewerNo"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Report",
+        "Section"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Report",
+        "Author"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "written_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Report",
+        "Topic"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "covers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Report",
+        "Reviewer"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "reviewed_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Report",
+        "Reviewer",
+        "Author"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "feedback",
+      "weak": false
+    }
+  ]
+}

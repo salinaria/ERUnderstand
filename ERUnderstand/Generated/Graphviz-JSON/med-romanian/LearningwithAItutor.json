@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Elev": {
+            "attributes": [
+                "id_student",
+                "nume",
+                "email",
+                "nivel_clasa"
+            ],
+            "primary_keys": [
+                "id_student"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "TutorAI": {
+            "attributes": [
+                "id_tutor",
+                "specializare",
+                "rating"
+            ],
+            "primary_keys": [
+                "id_tutor"
+            ],
+            "derived": [
+                "rating"
+            ],
+            "weak": false
+        },
+        "Modul_de_Invatare": {
+            "attributes": [
+                "id_modul",
+                "titlu",
+                "continut",
+                "dificultate"
+            ],
+            "primary_keys": [
+                "id_modul"
+            ],
+            "composite": {
+                "continut": [
+                    "text",
+                    "video",
+                    "exercitii"
+                ]
+            },
+            "weak": false
+        },
+        "Intrebare": {
+            "attributes": [
+                "id_intrebare",
+                "text",
+                "subiect"
+            ],
+            "primary_keys": [
+                "id_intrebare"
+            ],
+            "weak": true
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "data",
+                "durata"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "TutorAI"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "atribuit_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TutorAI",
+                "Modul_de_Invatare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "invata",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Modul_de_Invatare",
+                "Intrebare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Elev",
+                "Sesiune",
+                "TutorAI"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participa_in",
+            "weak": false,
+            "attributes": [
+                "feedback"
+            ]
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Modul_de_Invatare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "acopera",
+            "weak": false
+        }
+    ]
+}

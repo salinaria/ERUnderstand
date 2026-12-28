@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Traveler": {
+            "attributes": [
+                "traveler_id",
+                "name",
+                "nationality"
+            ],
+            "primary_keys": [
+                "traveler_id"
+            ],
+            "weak": false
+        },
+        "Country": {
+            "attributes": [
+                "country_code",
+                "name",
+                "visa_requirements"
+            ],
+            "primary_keys": [
+                "country_code"
+            ],
+            "weak": false
+        },
+        "Accommodation": {
+            "attributes": [
+                "accommodation_id",
+                "type",
+                "name",
+                "city"
+            ],
+            "primary_keys": [
+                "accommodation_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "description",
+                "cost"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Traveler",
+                "Country"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Accommodation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "stays_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Activity",
+                "Country"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Accommodation",
+                "Country"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "located_in",
+            "weak": false
+        }
+    ]
+}

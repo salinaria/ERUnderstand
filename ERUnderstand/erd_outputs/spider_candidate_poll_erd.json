@@ -1,0 +1,93 @@
+{
+  "entities": [
+    {
+      "name": "candidate",
+      "attributes": [
+        {
+          "name": "Candidate_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Poll_Source",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Support_rate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Consider_rate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Oppose_rate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Unsure_rate",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "attributes": [
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date_of_Birth",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Weight",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "candidate",
+      "source_key": "People_ID",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

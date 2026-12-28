@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Climber": {
+      "attributes": [
+        "climber#",
+        "name",
+        "experience_level"
+      ],
+      "primary_keys": [
+        "climber#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Route": {
+      "attributes": [
+        "route_no",
+        "name",
+        "difficulty",
+        "type"
+      ],
+      "primary_keys": [
+        "route_no"
+      ],
+      "weak": false
+    },
+    "Climbing_Gym": {
+      "attributes": [
+        "gym#",
+        "name",
+        "location",
+        "opening_hours"
+      ],
+      "primary_keys": [
+        "gym#"
+      ],
+      "weak": false
+    },
+    "Gear": {
+      "attributes": [
+        "gear_no",
+        "name",
+        "type",
+        "condition"
+      ],
+      "primary_keys": [
+        "gear_no"
+      ],
+      "weak": false
+    },
+    "Session": {
+      "attributes": [
+        "sessionNo",
+        "date",
+        "duration"
+      ],
+      "primary_keys": [
+        "sessionNo"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Climber",
+        "Route"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Attempts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Climber",
+        "Climbing_Gym",
+        "Session"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "Attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Climber",
+        "Gear"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Climber",
+        "Session"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Participates_In",
+      "weak": true
+    }
+  ]
+}

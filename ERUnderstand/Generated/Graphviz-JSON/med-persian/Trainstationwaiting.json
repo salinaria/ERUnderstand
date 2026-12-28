@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "مسافر": {
+            "attributes": [
+                "شناسه_مسافر",
+                "نام",
+                "تاریخ_تولد"
+            ],
+            "primary_keys": [
+                "شناسه_مسافر"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zipcode"
+                ]
+            },
+            "weak": false
+        },
+        "قطار": {
+            "attributes": [
+                "شناسه_قطار",
+                "نام",
+                "زمان_خروج",
+                "زمان_ورود"
+            ],
+            "primary_keys": [
+                "شناسه_قطار"
+            ],
+            "derived": [
+                "تاخیر_ورود"
+            ],
+            "weak": false
+        },
+        "سکو": {
+            "attributes": [
+                "شماره_سکو"
+            ],
+            "primary_keys": [
+                "شماره_سکو"
+            ],
+            "weak": false
+        },
+        "صندلی": {
+            "attributes": [
+                "شماره_صندلی",
+                "کلاس"
+            ],
+            "primary_keys": [
+                "شماره_صندلی",
+                "قطار_شناسه_قطار"
+            ],
+            "weak": true,
+            "multivalued": [
+                "امکانات"
+            ]
+        },
+        "بلیط": {
+            "attributes": [
+                "شناسه_بلیط",
+                "قیمت",
+                "تاریخ_خرید"
+            ],
+            "primary_keys": [
+                "شناسه_بلیط"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "مسافر",
+                "بلیط"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "خریدها",
+            "weak": false
+        },
+        {
+            "entities": [
+                "بلیط",
+                "قطار",
+                "صندلی"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "رزروها",
+            "weak": false
+        },
+        {
+            "entities": [
+                "قطار",
+                "سکو"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "می‌رسد_به",
+            "weak": false
+        },
+        {
+            "entities": [
+                "قطار",
+                "سکو"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "خارج_می‌شود_از",
+            "weak": false
+        },
+        {
+            "entities": [
+                "صندلی",
+                "قطار"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "بخشی_از_است",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "conductor": {
+      "attributes": [
+        "Conductor_ID",
+        "Name",
+        "Age",
+        "Nationality",
+        "Year_of_Work"
+      ],
+      "primary_keys": [
+        "Conductor_ID"
+      ],
+      "weak": false
+    },
+    "orchestra": {
+      "attributes": [
+        "Orchestra_ID",
+        "Orchestra",
+        "Conductor_ID",
+        "Record_Company",
+        "Year_of_Founded",
+        "Major_Record_Format"
+      ],
+      "primary_keys": [
+        "Orchestra_ID"
+      ],
+      "weak": false
+    },
+    "performance": {
+      "attributes": [
+        "Performance_ID",
+        "Orchestra_ID",
+        "Type",
+        "Date",
+        "Official_ratings_(millions)",
+        "Weekly_rank",
+        "Share"
+      ],
+      "primary_keys": [
+        "Performance_ID"
+      ],
+      "weak": false
+    },
+    "show": {
+      "attributes": [
+        "Show_ID",
+        "Performance_ID",
+        "If_first_show",
+        "Result",
+        "Attendance"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "orchestra",
+        "conductor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Conductor_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "performance",
+        "orchestra"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Orchestra_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "show",
+        "performance"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Performance_ID",
+      "weak": false
+    }
+  ]
+}

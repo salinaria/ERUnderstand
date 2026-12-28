@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "department"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Drill": {
+            "attributes": [
+                "drill_id",
+                "date",
+                "type"
+            ],
+            "primary_keys": [
+                "drill_id"
+            ],
+            "weak": false
+        },
+        "AssemblyPoint": {
+            "attributes": [
+                "point_id",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "point_id"
+            ],
+            "weak": false
+        },
+        "Role": {
+            "attributes": [
+                "role_id",
+                "role_name",
+                "responsibilities"
+            ],
+            "primary_keys": [
+                "role_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Drill"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Drill",
+                "AssemblyPoint"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Role",
+                "Drill"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Role"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "holds",
+            "weak": false
+        }
+    ]
+}

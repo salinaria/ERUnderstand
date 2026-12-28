@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Document": {
+            "attributes": [
+                "id_document",
+                "titlu",
+                "data_creata",
+                "dimensiune_fisier"
+            ],
+            "primary_keys": [
+                "id_document"
+            ],
+            "weak": false
+        },
+        "FișierCabinet": {
+            "attributes": [
+                "id_cabinet",
+                "locatie",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_cabinet"
+            ],
+            "weak": false
+        },
+        "Dosar": {
+            "attributes": [
+                "id_dosar",
+                "eticheta"
+            ],
+            "primary_keys": [
+                "id_dosar"
+            ],
+            "derived": [
+                "data_ultimei_accessari"
+            ],
+            "weak": true
+        },
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "parola",
+                "rol"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "CuvântCheie": {
+            "attributes": [
+                "id_cuvântcheie",
+                "cuvânt"
+            ],
+            "primary_keys": [
+                "id_cuvântcheie"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Document",
+                "Dosar"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conținut_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dosar",
+                "FișierCabinet"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "stocat_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "CuvântCheie"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "asociat_cu",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "FișierCabinet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "gestionează",
+            "weak": false
+        }
+    ]
+}

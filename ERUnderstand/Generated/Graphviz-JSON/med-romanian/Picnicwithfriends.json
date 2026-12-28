@@ -1,0 +1,133 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "ArticolAlimentar": {
+            "attributes": [
+                "id_articol",
+                "nume",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_articol"
+            ],
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locație",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_locație"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Joc": {
+            "attributes": [
+                "id_joc",
+                "nume",
+                "reguli"
+            ],
+            "primary_keys": [
+                "id_joc"
+            ],
+            "weak": false
+        },
+        "Contribuție": {
+            "attributes": [
+                "id_contribuție",
+                "descriere",
+                "cheltuială"
+            ],
+            "primary_keys": [
+                "id_contribuție"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "ArticolAlimentar"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "aduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Locație"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participă_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Joc"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "joacă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Contribuție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "face",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Persoană",
+                "ArticolAlimentar",
+                "Locație"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "organizează_cu",
+            "weak": false
+        }
+    ]
+}

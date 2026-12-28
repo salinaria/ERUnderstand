@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employeeNo",
+        "name",
+        "job_title"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "CoffeeBreak": {
+      "attributes": [
+        "break#",
+        "start_time",
+        "end_time",
+        "date"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "CoffeeType": {
+      "attributes": [
+        "coffeeNo",
+        "name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "FoodItem": {
+      "attributes": [
+        "item#",
+        "name",
+        "calories"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "BreakActivity": {
+      "attributes": [
+        "activityID",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "CoffeeBreak"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CoffeeBreak",
+        "CoffeeType"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "serves",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CoffeeBreak",
+        "FoodItem"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "CoffeeBreak",
+        "BreakActivity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "features",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "CoffeeBreak",
+        "BreakActivity"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    }
+  ]
+}

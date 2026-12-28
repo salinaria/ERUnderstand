@@ -1,0 +1,353 @@
+{
+  "entities": [
+    {
+      "name": "Document_Types",
+      "attributes": [
+        {
+          "name": "document_type_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "document_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "document_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "grant_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "sent_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "response_received_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Grants",
+      "attributes": [
+        {
+          "name": "grant_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "organisation_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "grant_amount",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "grant_start_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "grant_end_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Organisation_Types",
+      "attributes": [
+        {
+          "name": "organisation_type",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "organisation_type_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Organisations",
+      "attributes": [
+        {
+          "name": "organisation_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "organisation_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "organisation_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Project_Outcomes",
+      "attributes": [
+        {
+          "name": "project_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "outcome_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "outcome_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Project_Staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "project_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "role_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_to",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "attributes": [
+        {
+          "name": "project_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "organisation_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "project_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Research_Outcomes",
+      "attributes": [
+        {
+          "name": "outcome_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "outcome_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Research_Staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "employer_organisation_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "staff_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Staff_Roles",
+      "attributes": [
+        {
+          "name": "role_code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "role_description",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "attributes": [
+        {
+          "name": "task_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "project_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "task_details",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "eg Agree Objectives",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Documents",
+      "source_key": "grant_id",
+      "target_entity": "Grants",
+      "target_key": "grant_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Documents",
+      "source_key": "document_type_code",
+      "target_entity": "Document_Types",
+      "target_key": "document_type_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Grants",
+      "source_key": "organisation_id",
+      "target_entity": "Organisations",
+      "target_key": "organisation_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Organisations",
+      "source_key": "organisation_type",
+      "target_entity": "Organisation_Types",
+      "target_key": "organisation_type",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Project_Outcomes",
+      "source_key": "outcome_code",
+      "target_entity": "Research_Outcomes",
+      "target_key": "outcome_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Project_Outcomes",
+      "source_key": "project_id",
+      "target_entity": "Projects",
+      "target_key": "project_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Project_Staff",
+      "source_key": "role_code",
+      "target_entity": "Staff_Roles",
+      "target_key": "role_code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Project_Staff",
+      "source_key": "project_id",
+      "target_entity": "Projects",
+      "target_key": "project_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Projects",
+      "source_key": "organisation_id",
+      "target_entity": "Organisations",
+      "target_key": "organisation_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Research_Staff",
+      "source_key": "employer_organisation_id",
+      "target_entity": "Organisations",
+      "target_key": "organisation_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Tasks",
+      "source_key": "project_id",
+      "target_entity": "Projects",
+      "target_key": "project_id",
+      "type": "foreign_key"
+    }
+  ]
+}

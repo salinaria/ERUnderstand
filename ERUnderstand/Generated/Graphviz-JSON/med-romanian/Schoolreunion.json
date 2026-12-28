@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Participant": {
+            "attributes": [
+                "id_participant",
+                "prenume",
+                "nume_de_familie",
+                "numar_de_telefon"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "multivalued": [
+                "numar_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "nume_eveniment",
+                "data_eveniment",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "weak": false,
+            "derived": [
+                "zile_pana_la_eveniment"
+            ]
+        },
+        "Lot": {
+            "attributes": [
+                "an_lot",
+                "departament"
+            ],
+            "primary_keys": [
+                "an_lot",
+                "departament"
+            ],
+            "weak": false
+        },
+        "Donație": {
+            "attributes": [
+                "id_donatie",
+                "suma_donatie",
+                "data_donatie"
+            ],
+            "primary_keys": [
+                "id_donatie"
+            ],
+            "weak": true
+        },
+        "Activitate": {
+            "attributes": [
+                "id_activitate",
+                "nume_activitate",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_activitate"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participant",
+                "Lot"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "apartine_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Donație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Eveniment",
+                "Activitate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Eveniment",
+                "Activitate"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participa_in",
+            "weak": false
+        }
+    ]
+}

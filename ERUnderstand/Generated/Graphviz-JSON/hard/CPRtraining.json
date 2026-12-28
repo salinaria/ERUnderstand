@@ -1,0 +1,176 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_numbers"
+            ],
+            "weak": false
+        },
+        "CPR_Instructor": {
+            "attributes": [
+                "instructor_id",
+                "certification_level"
+            ],
+            "primary_keys": [
+                "instructor_id"
+            ],
+            "weak": false
+        },
+        "CPR_Course": {
+            "attributes": [
+                "course_id",
+                "course_name",
+                "duration"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Training_Session": {
+            "attributes": [
+                "session_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Certification": {
+            "attributes": [
+                "certification_id",
+                "issue_date",
+                "expiration_date"
+            ],
+            "primary_keys": [
+                "certification_id"
+            ],
+            "weak": true
+        },
+        "AED_Device": {
+            "attributes": [
+                "device_id",
+                "model",
+                "manufacturer",
+                "maintenance_date"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "derived": [
+                "years_since_last_maintenance"
+            ],
+            "weak": false
+        },
+        "Emergency_Contact": {
+            "attributes": [
+                "contact_id",
+                "contact_name",
+                "relationship"
+            ],
+            "primary_keys": [
+                "contact_id"
+            ],
+            "composite": {
+                "contact_name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "CPR_Instructor",
+                "CPR_Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Training_Session",
+                "CPR_Course"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Emergency_Contact"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "Training_Session"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Training_Session",
+                "AED_Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Certification",
+                "CPR_Course"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Earns",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "CPR_Instructor"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

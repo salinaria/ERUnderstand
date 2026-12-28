@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "Printer": {
+      "attributes": [
+        "printerNo",
+        "model",
+        "material_capacity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Filament": {
+      "attributes": [
+        "filamentID",
+        "material_type",
+        "color",
+        "weight_kg"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PrintJob": {
+      "attributes": [
+        "jobNo",
+        "start_time",
+        "end_time",
+        "status"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": true
+    },
+    "User": {
+      "attributes": [
+        "user#",
+        "username",
+        "department"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Design": {
+      "attributes": [
+        "designNo",
+        "file_name",
+        "date_created",
+        "scale"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Printer",
+        "Filament"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PrintJob",
+        "Printer"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "executed_on",
+      "weak": true
+    },
+    {
+      "entities": [
+        "PrintJob",
+        "Design",
+        "User"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "associated_with",
+      "weak": true
+    },
+    {
+      "entities": [
+        "PrintJob",
+        "Filament"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "consumes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "User",
+        "Design"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "name": "artist",
+      "attributes": [
+        {
+          "name": "Artist_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Artist",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Famous_Title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Famous_Release_date",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "volume",
+      "attributes": [
+        {
+          "name": "Volume_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Volume_Issue",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Issue_Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Weeks_on_Top",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Song",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Artist_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "music_festival",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Music_Festival",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date_of_ceremony",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Category",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Volume",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "volume",
+      "source_key": "Artist_ID",
+      "target_entity": "artist",
+      "target_key": "Artist_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "music_festival",
+      "source_key": "Volume",
+      "target_entity": "volume",
+      "target_key": "Volume_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

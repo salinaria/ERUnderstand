@@ -1,0 +1,97 @@
+{
+    "entities": {
+        "Fencer": {
+            "attributes": [
+                "fencer_id",
+                "name",
+                "club"
+            ],
+            "primary_keys": [
+                "fencer_id"
+            ],
+            "weak": false
+        },
+        "Weapon": {
+            "attributes": [
+                "weapon_id",
+                "type"
+            ],
+            "primary_keys": [
+                "weapon_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Bout": {
+            "attributes": [
+                "bout_id",
+                "round_number",
+                "score"
+            ],
+            "primary_keys": [
+                "bout_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Fencer",
+                "Weapon"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Fencer"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Bout"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fencer",
+                "Bout"
+            ],
+            "cardinality": [
+                "1",
+                "2"
+            ],
+            "name": "participates",
+            "weak": true
+        }
+    ]
+}

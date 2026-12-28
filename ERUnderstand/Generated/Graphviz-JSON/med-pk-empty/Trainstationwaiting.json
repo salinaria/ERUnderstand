@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Passenger": {
+      "attributes": [
+        "passenger_no",
+        "name",
+        "birthdate"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zipcode"
+        ]
+      },
+      "weak": false
+    },
+    "Train": {
+      "attributes": [
+        "trainNo",
+        "name",
+        "departure_time",
+        "arrival_time"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "arrival_delay"
+      ],
+      "weak": false
+    },
+    "Platform": {
+      "attributes": [
+        "platform_number"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Seat": {
+      "attributes": [
+        "seat_number",
+        "class"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "multivalued": [
+        "amenities"
+      ]
+    },
+    "Ticket": {
+      "attributes": [
+        "ticketNo",
+        "price",
+        "purchase_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Passenger",
+        "Ticket"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "purchases",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Ticket",
+        "Train",
+        "Seat"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "reserves",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Train",
+        "Platform"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "arrives_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Train",
+        "Platform"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "departs_from",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Seat",
+        "Train"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "is_part_of",
+      "weak": true
+    }
+  ]
+}

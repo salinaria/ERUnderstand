@@ -1,0 +1,209 @@
+{
+    "entities": {
+        "Publisher": {
+            "attributes": [
+                "Publisher_code",
+                "Publisher_name",
+                "Publisher_country"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Publisher_code"
+            ]
+        },
+        "Vendor": {
+            "attributes": [
+                "Vendor_code",
+                "Contact_no"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Vendor_code"
+            ]
+        },
+        "Author": {
+            "attributes": [
+                "Code",
+                "Name",
+                "Subject"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Books": {
+            "attributes": [
+                "Book_ID",
+                "Book_price",
+                "Book_status"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Book_ID"
+            ]
+        },
+        "Library": {
+            "attributes": [
+                "Library_name",
+                "Contact_no",
+                "Library_address"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Library_name"
+            ]
+        },
+        "Member": {
+            "attributes": [
+                "Mem_id",
+                "Mem_type",
+                "Contact_no"
+            ],
+            "composite": {
+                "Name": [
+                    "F_name",
+                    "L_name"
+                ],
+                "Address": [
+                    "State",
+                    "State",
+                    "Pin_code"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "Mem_id"
+            ]
+        },
+        "Employee": {
+            "attributes": [
+                "Emp_id",
+                "Emp_name",
+                "Designation"
+            ],
+            "multivalued": [
+                "Mobile_no"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Emp_id"
+            ]
+        },
+        "Admin": {
+            "attributes": [
+                "Admin_id",
+                "Admin_name",
+                "Contact_no"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Admin_id"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Publish",
+            "entities": [
+                "Publisher",
+                "Books"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Sales",
+            "entities": [
+                "Vendor",
+                "Books"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Written by",
+            "entities": [
+                "Author",
+                "Books"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Library",
+                "Books"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Issue/Receive",
+            "entities": [
+                "Books",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Manage",
+            "entities": [
+                "Library",
+                "Admin"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Send request",
+            "entities": [
+                "Member",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Add",
+            "entities": [
+                "Admin",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

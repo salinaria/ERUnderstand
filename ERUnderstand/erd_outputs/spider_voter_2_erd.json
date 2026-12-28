@@ -1,0 +1,150 @@
+{
+  "entities": [
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "LName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Major",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Advisor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Voting_record",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Registration_Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Election_Cycle",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "President_Vote",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Vice_President_Vote",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Secretary_Vote",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Treasurer_Vote",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Class_President_Vote",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Class_Senator_Vote",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Voting_record",
+      "source_key": "Class_Senator_Vote",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Voting_record",
+      "source_key": "Class_President_Vote",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Voting_record",
+      "source_key": "Treasurer_Vote",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Voting_record",
+      "source_key": "Secretary_Vote",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Voting_record",
+      "source_key": "Vice_President_Vote",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Voting_record",
+      "source_key": "President_Vote",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Voting_record",
+      "source_key": "StuID",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+    "entities": {
+        "Device": {
+            "attributes": [
+                "device_id",
+                "model",
+                "os_version"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "weak": false
+        },
+        "App": {
+            "attributes": [
+                "app_id",
+                "app_name",
+                "version",
+                "size"
+            ],
+            "primary_keys": [
+                "app_id"
+            ],
+            "multivalued": [
+                "supported_languages"
+            ],
+            "weak": false
+        },
+        "UserAccount": {
+            "attributes": [
+                "account_id",
+                "username",
+                "password"
+            ],
+            "primary_keys": [
+                "account_id"
+            ],
+            "weak": false
+        },
+        "OperatingSystem": {
+            "attributes": [
+                "os_name",
+                "version_number"
+            ],
+            "primary_keys": [
+                "os_name",
+                "version_number"
+            ],
+            "weak": false
+        },
+        "InstallationLog": {
+            "attributes": [
+                "log_id",
+                "timestamp",
+                "status",
+                "log_details"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "derived": [
+                "installation_time"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "transaction_id",
+                "payment_date",
+                "amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "transaction_id"
+            ],
+            "weak": false
+        },
+        "Subscription": {
+            "attributes": [
+                "subscription_id",
+                "start_date",
+                "end_date",
+                "renewal_frequency"
+            ],
+            "primary_keys": [
+                "subscription_id"
+            ],
+            "weak": false
+        },
+        "FreeApp": {
+            "attributes": [
+                "free_app_id",
+                "advertisement_supported"
+            ],
+            "primary_keys": [
+                "free_app_id"
+            ],
+            "weak": true
+        },
+        "PaidApp": {
+            "attributes": [
+                "paid_app_id",
+                "price"
+            ],
+            "primary_keys": [
+                "paid_app_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Device",
+                "OperatingSystem"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "runs_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "UserAccount",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "App",
+                "OperatingSystem"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "compatible_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "UserAccount",
+                "App",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "installs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "App",
+                "InstallationLog"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "UserAccount",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Payment",
+                "Subscription"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "pays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Subscription",
+                "App"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_for",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "FreeApp",
+                "PaidApp"
+            ],
+            "rel_name": "IsA",
+            "superclass": "App"
+        },
+        {
+            "entities": [
+                "PaidApp",
+                "Subscription"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "offers",
+            "weak": false
+        }
+    ]
+}

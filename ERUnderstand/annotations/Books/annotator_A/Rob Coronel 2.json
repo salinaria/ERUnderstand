@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "STUDENT": {
+      "attributes": [
+        "STU_NUM",
+        "STU_NAME"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "STU_NUM"
+      ]
+    },
+    "CLASS": {
+      "attributes": [
+        "CLASS_CODE",
+        "CLASS_TIME",
+        "CLASS_SECTION",
+        "ROOM_CODE",
+        "PROF_NUM",
+        "CRS_CODE"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "CLASS_CODE"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "ENROLL",
+      "entities": [
+        "STUDENT",
+        "CLASS"
+      ],
+      "attributes": [
+        "STU_NUM",
+        "CLASS_CODE",
+        "ENROLL_GRADE"
+      ],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Plaintiff": {
+            "attributes": [
+                "PlaintiffID",
+                "Name",
+                "Address",
+                "ContactInfo"
+            ],
+            "primary_keys": [
+                "PlaintiffID"
+            ],
+            "weak": false
+        },
+        "Defendant": {
+            "attributes": [
+                "DefendantID",
+                "Name",
+                "Address",
+                "ContactInfo"
+            ],
+            "primary_keys": [
+                "DefendantID"
+            ],
+            "weak": false
+        },
+        "Lawsuit": {
+            "attributes": [
+                "LawsuitID",
+                "FilingDate",
+                "CaseDescription"
+            ],
+            "primary_keys": [
+                "LawsuitID"
+            ],
+            "weak": false
+        },
+        "Evidence": {
+            "attributes": [
+                "EvidenceID",
+                "Description",
+                "DocumentType",
+                "LawsuitID"
+            ],
+            "primary_keys": [
+                "EvidenceID"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Plaintiff",
+                "Lawsuit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Files",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Lawsuit"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "IsAgainst",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lawsuit",
+                "Evidence"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Plaintiff",
+                "Defendant",
+                "Lawsuit"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Involves",
+            "weak": false
+        }
+    ]
+}

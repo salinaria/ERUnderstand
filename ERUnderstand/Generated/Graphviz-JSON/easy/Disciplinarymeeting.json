@@ -1,0 +1,98 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Disciplinary_Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "reason"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Violation": {
+            "attributes": [
+                "violation_id",
+                "description",
+                "severity"
+            ],
+            "primary_keys": [
+                "violation_id"
+            ],
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [
+                "witness_id",
+                "name",
+                "role"
+            ],
+            "primary_keys": [
+                "witness_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Disciplinary_Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Disciplinary_Meeting",
+                "Violation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Disciplinary_Meeting",
+                "Witness"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Violation"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Commits",
+            "weak": false
+        }
+    ]
+}

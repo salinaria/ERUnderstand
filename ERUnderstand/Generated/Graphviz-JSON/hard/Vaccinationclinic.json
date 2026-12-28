@@ -1,0 +1,202 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "medical_history"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "position",
+                "salary"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Vaccine": {
+            "attributes": [
+                "vaccine_id",
+                "name",
+                "manufacturer",
+                "dosage"
+            ],
+            "primary_keys": [
+                "vaccine_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "status"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": true
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "address",
+                "city",
+                "state",
+                "zip_code",
+                "type"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Insurance": {
+            "attributes": [
+                "insurance_id",
+                "provider_name",
+                "policy_number"
+            ],
+            "primary_keys": [
+                "insurance_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state"
+                ]
+            }
+        },
+        "Nurse": {
+            "attributes": [
+                "nurse_id",
+                "specialization"
+            ],
+            "primary_keys": [
+                "nurse_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Vaccine"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Administers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Insurance"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "WorksAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Vaccine",
+                "Appointment"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Nurse",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "LocatedAt",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Patient",
+                "Employee"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

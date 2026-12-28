@@ -1,0 +1,95 @@
+{
+  "entities": [
+    {
+      "name": "storm",
+      "attributes": [
+        {
+          "name": "Storm_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Dates_active",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Max_speed",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Damage_millions_USD",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Number_Deaths",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "attributes": [
+        {
+          "name": "Region_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Region_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Region_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "affected_region",
+      "attributes": [
+        {
+          "name": "Region_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Storm_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Number_city_affected",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "affected_region",
+      "source_key": "Storm_ID",
+      "target_entity": "storm",
+      "target_key": "Storm_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "affected_region",
+      "source_key": "Region_id",
+      "target_entity": "region",
+      "target_key": "Region_id",
+      "type": "foreign_key"
+    }
+  ]
+}

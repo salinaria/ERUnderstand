@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employee_no",
+        "name",
+        "job_title"
+      ],
+      "primary_keys": [
+        "employee_no"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip"
+        ]
+      },
+      "weak": false
+    },
+    "Review": {
+      "attributes": [
+        "reviewNo",
+        "review_date",
+        "performance_score"
+      ],
+      "primary_keys": [
+        "reviewNo"
+      ],
+      "derived": [
+        "overall_comment"
+      ],
+      "weak": false
+    },
+    "Manager": {
+      "attributes": [
+        "manager_no",
+        "department"
+      ],
+      "primary_keys": [
+        "manager_no"
+      ],
+      "weak": false
+    },
+    "Goal": {
+      "attributes": [
+        "goal_no",
+        "description",
+        "target_date",
+        "status"
+      ],
+      "primary_keys": [
+        "goal_no"
+      ],
+      "weak": true
+    },
+    "Skill": {
+      "attributes": [
+        "skill_no",
+        "skill_name",
+        "proficiency_level"
+      ],
+      "primary_keys": [
+        "skill_no"
+      ],
+      "multivalued": [
+        "certification"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "Review"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Receives",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Manager",
+        "Employee"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Supervises",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Goal"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Sets",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "Skill",
+        "Review"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "Demonstrates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Manager"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "ReportsTo",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer#",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "customer#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "FoodVendor": {
+      "attributes": [
+        "vendorNo",
+        "vendor_name",
+        "cuisine_type"
+      ],
+      "primary_keys": [
+        "vendorNo"
+      ],
+      "weak": false
+    },
+    "MenuItem": {
+      "attributes": [
+        "item#",
+        "item_name",
+        "price",
+        "description"
+      ],
+      "primary_keys": [
+        "item#"
+      ],
+      "weak": false
+    },
+    "Order": {
+      "attributes": [
+        "orderID",
+        "order_date",
+        "total_amount"
+      ],
+      "primary_keys": [
+        "orderID"
+      ],
+      "derived": [
+        "total_amount"
+      ],
+      "weak": true
+    },
+    "Payment": {
+      "attributes": [
+        "payment#",
+        "payment_date",
+        "payment_method",
+        "amount"
+      ],
+      "primary_keys": [
+        "payment#"
+      ],
+      "weak": true,
+      "composite": {
+        "payment_method": [
+          "card_type",
+          "card_number",
+          "expiry_date"
+        ]
+      }
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Order"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "places",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "MenuItem",
+        "FoodVendor"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "FoodVendor",
+        "MenuItem"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "offers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "completes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Customer",
+        "FoodVendor"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "frequents",
+      "weak": false
+    }
+  ]
+}

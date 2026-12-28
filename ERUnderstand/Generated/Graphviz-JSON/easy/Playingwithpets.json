@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Pet": {
+            "attributes": [
+                "pet_id",
+                "name",
+                "species",
+                "breed"
+            ],
+            "primary_keys": [
+                "pet_id"
+            ],
+            "weak": false
+        },
+        "Toy": {
+            "attributes": [
+                "toy_id",
+                "name",
+                "type",
+                "material"
+            ],
+            "primary_keys": [
+                "toy_id"
+            ],
+            "weak": false
+        },
+        "Trick": {
+            "attributes": [
+                "trick_id",
+                "name",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "trick_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Pet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pet",
+                "Toy"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "plays_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pet",
+                "Trick"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "knows",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "Pet",
+                "Trick"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "teaches",
+            "weak": false
+        }
+    ]
+}

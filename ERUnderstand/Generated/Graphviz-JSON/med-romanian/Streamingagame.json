@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Difuzator": {
+            "attributes": [
+                "id_difuzator",
+                "nume_utilizator",
+                "calitatea_stream"
+            ],
+            "primary_keys": [
+                "id_difuzator"
+            ],
+            "composite": {
+                "address": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Joc": {
+            "attributes": [
+                "id_joc",
+                "nume_joc",
+                "gen"
+            ],
+            "primary_keys": [
+                "id_joc"
+            ],
+            "weak": false
+        },
+        "Spectator": {
+            "attributes": [
+                "id_spectator",
+                "nume_spectator",
+                "timp_alaturare"
+            ],
+            "primary_keys": [
+                "id_spectator"
+            ],
+            "multivalued": [
+                "jocuri_preferate"
+            ],
+            "weak": false
+        },
+        "Platforma": {
+            "attributes": [
+                "id_platforma",
+                "nume_platforma",
+                "rezolutie_maxima"
+            ],
+            "primary_keys": [
+                "id_platforma"
+            ],
+            "weak": false
+        },
+        "Transmisie": {
+            "attributes": [
+                "id_transmisie",
+                "timp_incepere",
+                "timp_sfarsit",
+                "numar_vizitatori"
+            ],
+            "primary_keys": [
+                "id_transmisie"
+            ],
+            "derived": [
+                "durata_transmisie"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Difuzator",
+                "Joc"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Joaca",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Difuzator",
+                "Platforma"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Transmite_pe",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transmisie",
+                "Difuzator"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Gazduit_de",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Spectator",
+                "Transmisie"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Urmareste",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transmisie",
+                "Joc"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Include",
+            "weak": true
+        }
+    ]
+}

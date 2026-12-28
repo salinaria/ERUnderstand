@@ -1,0 +1,125 @@
+{
+  "entities": [
+    {
+      "name": "company",
+      "attributes": [
+        {
+          "name": "Company_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Rank",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Company",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Headquarters",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Main_Industry",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Sales_billion",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Profits_billion",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Assets_billion",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Market_Value",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "gas_station",
+      "attributes": [
+        {
+          "name": "Station_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Open_Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Manager_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Vice_Manager_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Representative_Name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "station_company",
+      "attributes": [
+        {
+          "name": "Station_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Company_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Rank_of_the_Year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "station_company",
+      "source_key": "Company_ID",
+      "target_entity": "company",
+      "target_key": "Company_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "station_company",
+      "source_key": "Station_ID",
+      "target_entity": "gas_station",
+      "target_key": "Station_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

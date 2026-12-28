@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Pharmacist": {
+            "attributes": [
+                "pharmacist_id",
+                "name",
+                "license_number"
+            ],
+            "primary_keys": [
+                "pharmacist_id"
+            ],
+            "weak": false
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "name",
+                "dosage",
+                "form"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Prescription": {
+            "attributes": [
+                "prescription_id",
+                "date_filled",
+                "refills_remaining",
+                "dosage"
+            ],
+            "primary_keys": [
+                "prescription_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Pharmacist"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Medication",
+                "Pharmacist"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prescription",
+                "Patient"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "issued_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Prescription",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "prescribes",
+            "weak": true
+        }
+    ]
+}

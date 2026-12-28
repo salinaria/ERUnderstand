@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "railway": {
+      "attributes": [
+        "Railway_ID",
+        "Railway",
+        "Builder",
+        "Built",
+        "Wheels",
+        "Location",
+        "ObjectNumber"
+      ],
+      "primary_keys": [
+        "Railway_ID"
+      ],
+      "weak": false
+    },
+    "train": {
+      "attributes": [
+        "Train_ID",
+        "Train_Num",
+        "Name",
+        "From",
+        "Arrival",
+        "Railway_ID"
+      ],
+      "primary_keys": [
+        "Train_ID"
+      ],
+      "weak": false
+    },
+    "manager": {
+      "attributes": [
+        "Manager_ID",
+        "Name",
+        "Country",
+        "Working_year_starts",
+        "Age",
+        "Level"
+      ],
+      "primary_keys": [
+        "Manager_ID"
+      ],
+      "weak": false
+    },
+    "railway_manage": {
+      "attributes": [
+        "Railway_ID",
+        "Manager_ID",
+        "From_Year"
+      ],
+      "primary_keys": [
+        "Railway_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "train",
+        "railway"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Railway_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "railway_manage",
+        "railway"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Railway_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "railway_manage",
+        "manager"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Manager_ID",
+      "weak": false
+    }
+  ]
+}

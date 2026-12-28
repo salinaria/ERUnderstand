@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "Movie": {
+      "attributes": [
+        "mID",
+        "title",
+        "year",
+        "director"
+      ],
+      "primary_keys": [
+        "mID"
+      ],
+      "weak": false
+    },
+    "Reviewer": {
+      "attributes": [
+        "rID",
+        "name"
+      ],
+      "primary_keys": [
+        "rID"
+      ],
+      "weak": false
+    },
+    "Rating": {
+      "attributes": [
+        "rID",
+        "mID",
+        "stars",
+        "ratingDate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Rating",
+        "Reviewer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "rID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Rating",
+        "Movie"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "mID",
+      "weak": false
+    }
+  ]
+}

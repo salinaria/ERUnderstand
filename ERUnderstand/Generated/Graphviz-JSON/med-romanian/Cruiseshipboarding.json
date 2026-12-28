@@ -1,0 +1,124 @@
+{
+    "entities": {
+        "Pasager": {
+            "attributes": [
+                "id_pasager",
+                "nume",
+                "cetățenie"
+            ],
+            "primary_keys": [
+                "id_pasager"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_mijloc",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Rezervare": {
+            "attributes": [
+                "id_rezervare",
+                "data_rezervare",
+                "preț_total"
+            ],
+            "primary_keys": [
+                "id_rezervare"
+            ],
+            "derived": [
+                "preț_total"
+            ],
+            "weak": false
+        },
+        "Cabină": {
+            "attributes": [
+                "număr_cabină",
+                "capacitate",
+                "tip_cabină"
+            ],
+            "primary_keys": [
+                "număr_cabină"
+            ],
+            "weak": false
+        },
+        "NavaDeCroazieră": {
+            "attributes": [
+                "id_navă",
+                "nume_navă",
+                "capacitate_maximă"
+            ],
+            "primary_keys": [
+                "id_navă"
+            ],
+            "weak": false
+        },
+        "Port": {
+            "attributes": [
+                "cod_port",
+                "nume_port",
+                "țară"
+            ],
+            "primary_keys": [
+                "cod_port"
+            ],
+            "multivalued": [
+                "facilități"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pasager",
+                "Rezervare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Cabină"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "atribuie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "NavaDeCroazieră",
+                "Cabină"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": false
+        },
+        {
+            "entities": [
+                "NavaDeCroazieră",
+                "Port",
+                "Rezervare"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "vizitează",
+            "weak": false
+        }
+    ]
+}

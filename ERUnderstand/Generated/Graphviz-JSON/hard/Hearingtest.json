@@ -1,0 +1,202 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "gender",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Audiologist": {
+            "attributes": [
+                "audiologist_id",
+                "name",
+                "clinic_name",
+                "license_number"
+            ],
+            "primary_keys": [
+                "audiologist_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "HearingTest": {
+            "attributes": [
+                "test_id",
+                "test_date",
+                "test_type",
+                "results",
+                "notes"
+            ],
+            "primary_keys": [
+                "test_id"
+            ],
+            "weak": false,
+            "derived": [
+                "age_at_test"
+            ]
+        },
+        "PureToneAudiometry": {
+            "attributes": [
+                "pta_id",
+                "frequency",
+                "left_ear_threshold",
+                "right_ear_threshold"
+            ],
+            "primary_keys": [
+                "pta_id"
+            ],
+            "weak": true
+        },
+        "Tympanometry": {
+            "attributes": [
+                "tympanometry_id",
+                "ear",
+                "tympanogram_type",
+                "ear_canal_volume"
+            ],
+            "primary_keys": [
+                "tympanometry_id"
+            ],
+            "weak": true
+        },
+        "Referral": {
+            "attributes": [
+                "referral_id",
+                "referral_date",
+                "referral_reason",
+                "referral_doctor"
+            ],
+            "primary_keys": [
+                "referral_id"
+            ],
+            "weak": false
+        },
+        "Diagnosis": {
+            "attributes": [
+                "diagnosis_id",
+                "diagnosis_code",
+                "diagnosis_description",
+                "severity"
+            ],
+            "primary_keys": [
+                "diagnosis_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "HearingTest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Audiologist",
+                "HearingTest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "HearingTest",
+                "PureToneAudiometry"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "HearingTest",
+                "Tympanometry"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "HearingTest",
+                "Referral"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "LeadsTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Diagnosis"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "HearingTest",
+                "Diagnosis"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ResultsIn",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "PureToneAudiometry",
+                "Tympanometry"
+            ],
+            "rel_name": "IsA",
+            "superclass": "HearingTest"
+        }
+    ]
+}

@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Solicitant": {
+            "attributes": [
+                "id_solicitant",
+                "nume_complet",
+                "data_nasterii",
+                "nationalitate"
+            ],
+            "primary_keys": [
+                "id_solicitant"
+            ],
+            "multivalued": [
+                "nationalitati_precedente"
+            ],
+            "weak": false
+        },
+        "Interviuitor": {
+            "attributes": [
+                "id_interviuitor",
+                "id_angajat",
+                "titlu"
+            ],
+            "primary_keys": [
+                "id_interviuitor"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Interviu": {
+            "attributes": [
+                "id_interviu",
+                "data",
+                "ora",
+                "locatie",
+                "durata"
+            ],
+            "primary_keys": [
+                "id_interviu"
+            ],
+            "derived": [
+                "rezultat_interviu"
+            ],
+            "weak": true
+        },
+        "Document": {
+            "attributes": [
+                "id_document",
+                "tip_document",
+                "data_emiterii",
+                "data_expirarii"
+            ],
+            "primary_keys": [
+                "id_document"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "id_sponsor",
+                "nume_sponsor",
+                "relatie_cu_solicitantul",
+                "venit_sponsor"
+            ],
+            "primary_keys": [
+                "id_sponsor"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Solicitant",
+                "Interviu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interviuitor",
+                "Interviu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interviu",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "necesita",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Solicitant",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "este_sponsorizat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Solicitant",
+                "Document",
+                "Interviuitor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "revizuit_de",
+            "weak": true
+        }
+    ]
+}

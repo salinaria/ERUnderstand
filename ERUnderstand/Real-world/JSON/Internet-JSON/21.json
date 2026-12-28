@@ -1,0 +1,196 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "P_ID",
+                "DOB",
+                "Mob-No",
+                "Age",
+                "Name",
+                "Gender"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "P_ID"
+            ]
+        },
+        "Employee": {
+            "attributes": [
+                "E_ID",
+                "Name",
+                "Salary",
+                "Mob_No",
+                "Sex"
+            ],
+            "composite": {
+                "Address": [
+                    "Pin-no",
+                    "City",
+                    "State"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "E_ID"
+            ]
+        },
+        "Doctor": {
+            "attributes": [
+                "Dept",
+                "Qualification"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "E_ID"
+            ]
+        },
+        "Nurse": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": [
+                "E_ID"
+            ]
+        },
+        "Receptionist": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": [
+                "E_ID"
+            ]
+        },
+        "Bills": {
+            "attributes": [
+                "B_ID",
+                "P_ID",
+                "Amount"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "B_ID",
+                "P_ID"
+            ]
+        },
+        "Test report": {
+            "attributes": [
+                "B_ID",
+                "P_ID",
+                "Result",
+                "Test-Type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "B_ID",
+                "P_ID"
+            ]
+        },
+        "Rooms": {
+            "attributes": [
+                "R_ID",
+                "Type",
+                "Capacity",
+                "Availability"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "R_ID"
+            ]
+        },
+        "Records": {
+            "attributes": [
+                "Record-no",
+                "App-no"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Consults",
+            "entities": [
+                "Patient",
+                "Doctor"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Pays",
+            "entities": [
+                "Patient",
+                "Bills"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Patient",
+                "Test report"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Assigned",
+            "entities": [
+                "Patient",
+                "Rooms"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Governs",
+            "entities": [
+                "Nurse",
+                "Rooms"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Maintains",
+            "entities": [
+                "Receptionist",
+                "Records"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Employee",
+            "subclasses": [
+                "Receptionist",
+                "Doctor",
+                "Nurse"
+            ]
+        }
+    ]
+}

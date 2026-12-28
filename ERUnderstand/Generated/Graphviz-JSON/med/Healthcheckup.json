@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Checkup": {
+            "attributes": [
+                "checkup_id",
+                "date",
+                "time",
+                "notes"
+            ],
+            "primary_keys": [
+                "checkup_id"
+            ],
+            "weak": true,
+            "derived": [
+                "age_at_checkup"
+            ]
+        },
+        "Test": {
+            "attributes": [
+                "test_id",
+                "test_name",
+                "normal_range",
+                "unit"
+            ],
+            "primary_keys": [
+                "test_id"
+            ],
+            "weak": false
+        },
+        "TestResult": {
+            "attributes": [
+                "checkup_id",
+                "test_id",
+                "result_value"
+            ],
+            "primary_keys": [
+                "checkup_id",
+                "test_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Doctor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "has_appointment_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Checkup"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Checkup"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Checkup",
+                "TestResult"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Test",
+                "TestResult"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": false
+        }
+    ]
+}

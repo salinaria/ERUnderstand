@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Presentation": {
+      "attributes": [
+        "presentationNo",
+        "title",
+        "date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Presenter": {
+      "attributes": [
+        "presenterNo",
+        "name",
+        "affiliation"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "AudienceMember": {
+      "attributes": [
+        "memberNo",
+        "name",
+        "occupation"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Topic": {
+      "attributes": [
+        "topic#",
+        "topic_name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Feedback": {
+      "attributes": [
+        "feedbackNo",
+        "member_id",
+        "presentation_id",
+        "comment",
+        "rating"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Presentation",
+        "Presenter"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Presents",
+      "weak": false
+    },
+    {
+      "entities": [
+        "AudienceMember",
+        "Presentation"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Presentation",
+        "Topic"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Covers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "AudienceMember",
+        "Presentation",
+        "Feedback"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "Provides",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Feedback",
+        "Presentation"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BelongsTo",
+      "weak": true
+    }
+  ]
+}

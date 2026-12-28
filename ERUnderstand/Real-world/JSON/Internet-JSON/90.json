@@ -1,0 +1,107 @@
+{
+    "entities": {
+        "Questions": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Answers": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Problems": {
+            "attributes": [
+                "#Problem_key",
+                "#Definition"
+            ],
+            "primary_keys": [
+                "#Problem_key",
+                "#Definition"
+            ],
+            "weak": false
+        },
+        "Symptom": {
+            "attributes": [
+                "#Symptom",
+                "#Question"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Cause": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "name": "Ques_Prob",
+            "entities": [
+                "Questions",
+                "Problems"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Ques to Answer",
+            "entities": [
+                "Questions",
+                "Answers"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Prob_Cause",
+            "entities": [
+                "Problems",
+                "Cause"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Prob_Sym",
+            "entities": [
+                "Problems",
+                "Symptom"
+            ],
+            "attributes": [
+                "weight"
+            ],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Related Problem",
+            "entities": [
+                "Problems",
+                "Problems"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

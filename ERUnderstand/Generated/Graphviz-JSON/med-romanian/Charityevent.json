@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Donator": {
+            "attributes": [
+                "id_donator",
+                "nume",
+                "numar_telefon",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_donator"
+            ],
+            "multivalued": [
+                "adresa_email"
+            ],
+            "weak": false
+        },
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "nume",
+                "data",
+                "locatie",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "derived": [
+                "numar_de_prezente"
+            ],
+            "weak": false
+        },
+        "Donație": {
+            "attributes": [
+                "id_donatie",
+                "suma",
+                "data",
+                "metoda"
+            ],
+            "primary_keys": [
+                "id_donatie"
+            ],
+            "weak": true
+        },
+        "Voluntar": {
+            "attributes": [
+                "id_voluntar",
+                "nume",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_voluntar"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Sponsor": {
+            "attributes": [
+                "id_sponsor",
+                "nume",
+                "persoana_de_contact",
+                "adresa_email"
+            ],
+            "primary_keys": [
+                "id_sponsor"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Donator",
+                "Donație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "realizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Eveniment",
+                "Donație"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sustine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Voluntar",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participa_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsorizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donator",
+                "Voluntar",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "contribuie_la",
+            "weak": true
+        }
+    ]
+}

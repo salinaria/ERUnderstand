@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Meeting": {
+      "attributes": [
+        "meetingNo",
+        "start_time",
+        "end_time",
+        "topic"
+      ],
+      "primary_keys": [
+        "meetingNo"
+      ],
+      "weak": false,
+      "derived": [
+        "duration"
+      ]
+    },
+    "Participant": {
+      "attributes": [
+        "participant#",
+        "name",
+        "email"
+      ],
+      "primary_keys": [
+        "participant#"
+      ],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Host": {
+      "attributes": [
+        "hostNo",
+        "username"
+      ],
+      "primary_keys": [
+        "hostNo"
+      ],
+      "weak": true
+    },
+    "Recording": {
+      "attributes": [
+        "recordingNo",
+        "file_name",
+        "upload_date"
+      ],
+      "primary_keys": [
+        "recordingNo"
+      ],
+      "weak": true
+    },
+    "ChatLog": {
+      "attributes": [
+        "logNo",
+        "timestamp",
+        "message",
+        "participant_id"
+      ],
+      "primary_keys": [
+        "logNo"
+      ],
+      "composite": {
+        "timestamp": [
+          "date",
+          "time"
+        ]
+      },
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Meeting",
+        "Participant"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Host"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "hosts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Recording"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "subclasses": [
+        "Host"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Participant"
+    },
+    {
+      "entities": [
+        "Participant",
+        "Meeting",
+        "ChatLog"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "sends",
+      "weak": true
+    }
+  ]
+}

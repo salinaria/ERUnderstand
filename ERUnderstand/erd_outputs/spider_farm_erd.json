@@ -1,0 +1,167 @@
+{
+  "entities": [
+    {
+      "name": "city",
+      "attributes": [
+        {
+          "name": "City_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Official_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Status",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Area_km_2",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Population",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Census_Ranking",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "farm",
+      "attributes": [
+        {
+          "name": "Farm_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Total_Horses",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Working_Horses",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Total_Cattle",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Oxen",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Bulls",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Cows",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Pigs",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sheep_and_Goats",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "farm_competition",
+      "attributes": [
+        {
+          "name": "Competition_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Theme",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Host_city_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Hosts",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "competition_record",
+      "attributes": [
+        {
+          "name": "Competition_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Farm_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Rank",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "farm_competition",
+      "source_key": "Host_city_ID",
+      "target_entity": "city",
+      "target_key": "City_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "competition_record",
+      "source_key": "Farm_ID",
+      "target_entity": "farm",
+      "target_key": "Farm_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "competition_record",
+      "source_key": "Competition_ID",
+      "target_entity": "farm_competition",
+      "target_key": "Competition_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "entities": {
+    "Third_Party_Companies": {
+      "attributes": [
+        "company_id",
+        "company_type",
+        "company_name",
+        "company_address",
+        "other_company_details"
+      ],
+      "primary_keys": [
+        "company_id"
+      ],
+      "weak": false
+    },
+    "Maintenance_Contracts": {
+      "attributes": [
+        "maintenance_contract_id",
+        "maintenance_contract_company_id",
+        "contract_start_date",
+        "contract_end_date",
+        "other_contract_details"
+      ],
+      "primary_keys": [
+        "maintenance_contract_id"
+      ],
+      "weak": false
+    },
+    "Parts": {
+      "attributes": [
+        "part_id",
+        "part_name",
+        "chargeable_yn",
+        "chargeable_amount",
+        "other_part_details"
+      ],
+      "primary_keys": [
+        "part_id"
+      ],
+      "weak": false
+    },
+    "Skills": {
+      "attributes": [
+        "skill_id",
+        "skill_code",
+        "skill_description"
+      ],
+      "primary_keys": [
+        "skill_id"
+      ],
+      "weak": false
+    },
+    "Staff": {
+      "attributes": [
+        "staff_id",
+        "staff_name",
+        "gender",
+        "other_staff_details"
+      ],
+      "primary_keys": [
+        "staff_id"
+      ],
+      "weak": false
+    },
+    "Assets": {
+      "attributes": [
+        "asset_id",
+        "maintenance_contract_id",
+        "supplier_company_id",
+        "asset_details",
+        "asset_make",
+        "asset_model",
+        "asset_acquired_date",
+        "asset_disposed_date",
+        "other_asset_details"
+      ],
+      "primary_keys": [
+        "asset_id"
+      ],
+      "weak": false
+    },
+    "Asset_Parts": {
+      "attributes": [
+        "asset_id",
+        "part_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Maintenance_Engineers": {
+      "attributes": [
+        "engineer_id",
+        "company_id",
+        "first_name",
+        "last_name",
+        "other_details"
+      ],
+      "primary_keys": [
+        "engineer_id"
+      ],
+      "weak": false
+    },
+    "Engineer_Skills": {
+      "attributes": [
+        "engineer_id",
+        "skill_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Fault_Log": {
+      "attributes": [
+        "fault_log_entry_id",
+        "asset_id",
+        "recorded_by_staff_id",
+        "fault_log_entry_datetime",
+        "fault_description",
+        "other_fault_details"
+      ],
+      "primary_keys": [
+        "fault_log_entry_id"
+      ],
+      "weak": false
+    },
+    "Engineer_Visits": {
+      "attributes": [
+        "engineer_visit_id",
+        "contact_staff_id",
+        "engineer_id",
+        "fault_log_entry_id",
+        "fault_status",
+        "visit_start_datetime",
+        "visit_end_datetime",
+        "other_visit_details"
+      ],
+      "primary_keys": [
+        "engineer_visit_id"
+      ],
+      "weak": false
+    },
+    "Part_Faults": {
+      "attributes": [
+        "part_fault_id",
+        "part_id",
+        "fault_short_name",
+        "fault_description",
+        "other_fault_details"
+      ],
+      "primary_keys": [
+        "part_fault_id"
+      ],
+      "weak": false
+    },
+    "Fault_Log_Parts": {
+      "attributes": [
+        "fault_log_entry_id",
+        "part_fault_id",
+        "fault_status"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Skills_Required_To_Fix": {
+      "attributes": [
+        "part_fault_id",
+        "skill_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Maintenance_Contracts",
+        "Third_Party_Companies"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "maintenance_contract_company_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Assets",
+        "Third_Party_Companies"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "supplier_company_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Assets",
+        "Maintenance_Contracts"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "maintenance_contract_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Asset_Parts",
+        "Assets"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "asset_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Asset_Parts",
+        "Parts"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "part_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Maintenance_Engineers",
+        "Third_Party_Companies"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "company_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Engineer_Skills",
+        "Skills"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "skill_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Engineer_Skills",
+        "Maintenance_Engineers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "engineer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Fault_Log",
+        "Staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "recorded_by_staff_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Fault_Log",
+        "Assets"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "asset_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Engineer_Visits",
+        "Staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "contact_staff_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Engineer_Visits",
+        "Maintenance_Engineers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "engineer_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Engineer_Visits",
+        "Fault_Log"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "fault_log_entry_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Part_Faults",
+        "Parts"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "part_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Fault_Log_Parts",
+        "Fault_Log"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "fault_log_entry_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Fault_Log_Parts",
+        "Part_Faults"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "part_fault_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Skills_Required_To_Fix",
+        "Skills"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "skill_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Skills_Required_To_Fix",
+        "Part_Faults"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "part_fault_id_2",
+      "weak": false
+    }
+  ]
+}

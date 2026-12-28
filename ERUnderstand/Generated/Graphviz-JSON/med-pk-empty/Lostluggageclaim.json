@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Passenger": {
+      "attributes": [
+        "passengerNo",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Luggage": {
+      "attributes": [
+        "luggageNo",
+        "description",
+        "weight",
+        "color",
+        "claim_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Claim": {
+      "attributes": [
+        "claim#",
+        "claim_date",
+        "status",
+        "estimated_value",
+        "settlement_amount"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "settlement_amount"
+      ],
+      "weak": false
+    },
+    "Airline": {
+      "attributes": [
+        "airline#",
+        "name",
+        "contact_email"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Flight": {
+      "attributes": [
+        "flight_number",
+        "departure_airport",
+        "arrival_airport",
+        "departure_time",
+        "arrival_time",
+        "airline_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Passenger",
+        "Luggage"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Luggage",
+        "Claim"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Files",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claim",
+        "Airline"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "ProcessedBy",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Luggage",
+        "Flight",
+        "Airline"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "TransportedBy",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Flight",
+        "Airline"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "OperatedBy",
+      "weak": false
+    }
+  ]
+}

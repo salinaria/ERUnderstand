@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Elev": {
+            "attributes": [
+                "id_elev",
+                "nume",
+                "clasă"
+            ],
+            "primary_keys": [
+                "id_elev"
+            ],
+            "weak": false
+        },
+        "Călătorie": {
+            "attributes": [
+                "id_călătorie",
+                "destinație",
+                "dată",
+                "preț"
+            ],
+            "primary_keys": [
+                "id_călătorie"
+            ],
+            "derived": [
+                "locuri_disponibile"
+            ],
+            "weak": false
+        },
+        "Profesor": {
+            "attributes": [
+                "id_profesor",
+                "nume",
+                "materie"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "weak": false
+        },
+        "Autobuz": {
+            "attributes": [
+                "id_autobuz",
+                "capacitate",
+                "marcă",
+                "model"
+            ],
+            "primary_keys": [
+                "id_autobuz"
+            ],
+            "weak": false
+        },
+        "ContactDeUrgență": {
+            "attributes": [
+                "id_contact",
+                "nume",
+                "număr_de_telefon",
+                "relație"
+            ],
+            "primary_keys": [
+                "id_contact"
+            ],
+            "weak": true,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "Călătorie"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Călătorie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Supervizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călătorie",
+                "Autobuz"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Elev",
+                "ContactDeUrgență"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Are",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Elev",
+                "Călătorie",
+                "Profesor"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Permisiune",
+            "weak": true
+        }
+    ]
+}

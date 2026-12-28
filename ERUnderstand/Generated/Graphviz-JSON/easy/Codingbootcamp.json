@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "email",
+                "enrollment_date"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "title",
+                "credits",
+                "description"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Instructor": {
+            "attributes": [
+                "instructor_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "instructor_id"
+            ],
+            "weak": false
+        },
+        "Assignment": {
+            "attributes": [
+                "assignment_id",
+                "title",
+                "due_date",
+                "course_id"
+            ],
+            "primary_keys": [
+                "assignment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "enrolls_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Instructor",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "teaches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Assignment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Assignment"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "submits",
+            "weak": false
+        }
+    ]
+}

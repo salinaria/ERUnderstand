@@ -1,0 +1,219 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Souvenir": {
+            "attributes": [
+                "souvenir_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "souvenir_id"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name",
+                "description"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "Shop": {
+            "attributes": [
+                "shop_id",
+                "shop_name",
+                "location",
+                "opening_hours"
+            ],
+            "primary_keys": [
+                "shop_id"
+            ],
+            "weak": false
+        },
+        "Purchase": {
+            "attributes": [
+                "purchase_id",
+                "purchase_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "purchase_id"
+            ],
+            "derived": [
+                "total_amount"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_method",
+                "payment_date",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "OnlineOrder": {
+            "attributes": [
+                "order_id",
+                "shipping_address",
+                "order_date",
+                "delivery_date"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "composite": {
+                "shipping_address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": true
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Purchase"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Souvenir"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Souvenir",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Souvenir",
+                "Shop"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Purchase",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "processed_by",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "Review",
+                "Souvenir"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "writes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Purchase",
+                "OnlineOrder"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "placed_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Shop"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,186 @@
+{
+  "entities": [
+    {
+      "name": "Campuses",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Campus",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "County",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "csu_fees",
+      "attributes": [
+        {
+          "name": "Campus",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "CampusFee",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "degrees",
+      "attributes": [
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Campus",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Degrees",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "discipline_enrollments",
+      "attributes": [
+        {
+          "name": "Campus",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Discipline",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Undergraduate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Graduate",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "enrollments",
+      "attributes": [
+        {
+          "name": "Campus",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "TotalEnrollment_AY",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "FTE_AY",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "faculty",
+      "attributes": [
+        {
+          "name": "Campus",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Faculty",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "csu_fees",
+      "source_key": "Campus",
+      "target_entity": "Campuses",
+      "target_key": "Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "degrees",
+      "source_key": "Campus",
+      "target_entity": "Campuses",
+      "target_key": "Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "discipline_enrollments",
+      "source_key": "Campus",
+      "target_entity": "Campuses",
+      "target_key": "Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "enrollments",
+      "source_key": "Campus",
+      "target_entity": "Campuses",
+      "target_key": "Id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "faculty",
+      "source_key": "Campus",
+      "target_entity": "Campuses",
+      "target_key": "Id",
+      "type": "foreign_key"
+    }
+  ]
+}

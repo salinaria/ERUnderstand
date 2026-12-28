@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Trekker": {
+            "attributes": [
+                "trekker_id",
+                "name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "trekker_id"
+            ],
+            "weak": false
+        },
+        "Trail": {
+            "attributes": [
+                "trail_id",
+                "name",
+                "difficulty",
+                "location"
+            ],
+            "primary_keys": [
+                "trail_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "type",
+                "description"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "EmergencyContact": {
+            "attributes": [
+                "contact_id",
+                "trekker_id",
+                "contact_name",
+                "phone_number",
+                "relationship"
+            ],
+            "primary_keys": [
+                "contact_id",
+                "trekker_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Trekker",
+                "Trail"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Hikes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trekker",
+                "Equipment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Carries",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trekker",
+                "Trail",
+                "Equipment"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "EmergencyContact",
+                "Trekker"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ContactFor",
+            "weak": true
+        }
+    ]
+}

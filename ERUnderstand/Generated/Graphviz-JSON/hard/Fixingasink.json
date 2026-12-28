@@ -1,0 +1,210 @@
+{
+    "entities": {
+        "Homeowner": {
+            "attributes": [
+                "homeowner_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "homeowner_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Plumber": {
+            "attributes": [
+                "plumber_id",
+                "license_number"
+            ],
+            "primary_keys": [
+                "plumber_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "ServiceRequest": {
+            "attributes": [
+                "request_id",
+                "date_requested",
+                "description",
+                "estimated_cost"
+            ],
+            "primary_keys": [
+                "request_id"
+            ],
+            "derived": [
+                "resolution_date"
+            ],
+            "weak": false
+        },
+        "Sink": {
+            "attributes": [
+                "sink_id",
+                "model_number",
+                "manufacturer"
+            ],
+            "primary_keys": [
+                "sink_id"
+            ],
+            "weak": false
+        },
+        "Part": {
+            "attributes": [
+                "part_number",
+                "description",
+                "cost",
+                "quantity_on_hand"
+            ],
+            "primary_keys": [
+                "part_number"
+            ],
+            "weak": false
+        },
+        "Invoice": {
+            "attributes": [
+                "invoice_number",
+                "date_issued",
+                "amount_due"
+            ],
+            "primary_keys": [
+                "invoice_number"
+            ],
+            "weak": true,
+            "identifying_relationship": "Generates"
+        },
+        "Tool": {
+            "attributes": [
+                "tool_id",
+                "tool_name"
+            ],
+            "primary_keys": [
+                "tool_id"
+            ],
+            "weak": false
+        },
+        "Assistant": {
+            "attributes": [
+                "assistant_id",
+                "wage"
+            ],
+            "primary_keys": [
+                "assistant_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Homeowner",
+                "ServiceRequest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plumber",
+                "ServiceRequest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Handles",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ServiceRequest",
+                "Sink"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Concerns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ServiceRequest",
+                "Part"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ServiceRequest",
+                "Invoice"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Plumber",
+                "Invoice"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Issues",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plumber",
+                "Tool"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plumber",
+                "Assistant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "WorksWith",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Plumber",
+                "Assistant"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

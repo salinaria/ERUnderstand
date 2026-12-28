@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "election": {
+      "attributes": [
+        "Election_ID",
+        "Representative_ID",
+        "Date",
+        "Votes",
+        "Vote_Percent",
+        "Seats",
+        "Place"
+      ],
+      "primary_keys": [
+        "Election_ID"
+      ],
+      "weak": false
+    },
+    "representative": {
+      "attributes": [
+        "Representative_ID",
+        "Name",
+        "State",
+        "Party",
+        "Lifespan"
+      ],
+      "primary_keys": [
+        "Representative_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "election",
+        "representative"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Representative_ID",
+      "weak": false
+    }
+  ]
+}

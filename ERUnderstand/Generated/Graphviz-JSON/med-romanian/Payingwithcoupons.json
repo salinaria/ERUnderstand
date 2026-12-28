@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Cupon": {
+            "attributes": [
+                "cod_cupon",
+                "valoare_reducere",
+                "data_expirare"
+            ],
+            "primary_keys": [
+                "cod_cupon"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume_produs",
+                "pret"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "weak": false
+        },
+        "Tranzacție": {
+            "attributes": [
+                "id_tranzactie",
+                "data",
+                "suma_totala"
+            ],
+            "primary_keys": [
+                "id_tranzactie"
+            ],
+            "derived": [
+                "suma_totala"
+            ],
+            "weak": false
+        },
+        "Magazin": {
+            "attributes": [
+                "id_magazin",
+                "locatie",
+                "nume_magazin"
+            ],
+            "primary_keys": [
+                "id_magazin"
+            ],
+            "composite": {
+                "locatie": [
+                    "adresa",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Tranzacție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tranzacție",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tranzacție",
+                "Cupon"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "aplică",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Produs",
+                "Magazin"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "disponibil_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tranzacție",
+                "Client",
+                "Magazin"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "procesat_la",
+            "weak": false
+        }
+    ]
+}

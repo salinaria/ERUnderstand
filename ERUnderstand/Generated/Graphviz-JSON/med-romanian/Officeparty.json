@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "titlu_job",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Invitat": {
+            "attributes": [
+                "id_invitat",
+                "nume_invitat",
+                "afiliere",
+                "email"
+            ],
+            "primary_keys": [
+                "id_invitat"
+            ],
+            "weak": false
+        },
+        "Petrecere": {
+            "attributes": [
+                "id_petrecere",
+                "data",
+                "locatie",
+                "tema"
+            ],
+            "primary_keys": [
+                "id_petrecere"
+            ],
+            "weak": false
+        },
+        "Mâncare": {
+            "attributes": [
+                "id_mâncare",
+                "nume_mâncare",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_mâncare"
+            ],
+            "weak": false
+        },
+        "Confirmare": {
+            "attributes": [
+                "id_confirmare",
+                "raspuns",
+                "nota"
+            ],
+            "primary_keys": [
+                "id_confirmare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "Petrecere"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Invitat",
+                "Petrecere",
+                "Confirmare"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Invitat",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Petrecere",
+                "Mâncare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "servește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Invitat",
+                "Petrecere"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Petrecere"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "gazda_pentru",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,500 @@
+{
+    "entities": {
+        "Traveler": {
+            "attributes": [
+                "traveler_id",
+                "first_name",
+                "last_name",
+                "birthdate"
+            ],
+            "primary_keys": [
+                "traveler_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Itinerary": {
+            "attributes": [
+                "itinerary_id",
+                "title",
+                "start_date",
+                "end_date",
+                "description"
+            ],
+            "primary_keys": [
+                "itinerary_id"
+            ],
+            "derived": [
+                "total_cost"
+            ],
+            "weak": false
+        },
+        "Destination": {
+            "attributes": [
+                "destination_id",
+                "name",
+                "country",
+                "city"
+            ],
+            "primary_keys": [
+                "destination_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Accommodation": {
+            "attributes": [
+                "accommodation_id",
+                "name",
+                "type",
+                "address",
+                "rating"
+            ],
+            "primary_keys": [
+                "accommodation_id"
+            ],
+            "weak": false
+        },
+        "Transportation": {
+            "attributes": [
+                "transportation_id",
+                "type",
+                "departure_location",
+                "arrival_location",
+                "departure_time",
+                "arrival_time"
+            ],
+            "primary_keys": [
+                "transportation_id"
+            ],
+            "weak": false
+        },
+        "Flight": {
+            "attributes": [
+                "flight_number",
+                "airline",
+                "seat_number"
+            ],
+            "primary_keys": [
+                "flight_number"
+            ],
+            "weak": true
+        },
+        "Train": {
+            "attributes": [
+                "train_number",
+                "railway_company",
+                "seat_number"
+            ],
+            "primary_keys": [
+                "train_number"
+            ],
+            "weak": true
+        },
+        "CarRental": {
+            "attributes": [
+                "rental_id",
+                "company",
+                "pickup_location",
+                "dropoff_location"
+            ],
+            "primary_keys": [
+                "rental_id"
+            ],
+            "weak": true
+        },
+        "Restaurant": {
+            "attributes": [
+                "restaurant_id",
+                "name",
+                "cuisine_type",
+                "address"
+            ],
+            "primary_keys": [
+                "restaurant_id"
+            ],
+            "weak": false
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment",
+                "date"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": false
+        },
+        "Budget": {
+            "attributes": [
+                "budget_id",
+                "amount",
+                "currency"
+            ],
+            "primary_keys": [
+                "budget_id"
+            ],
+            "weak": false
+        },
+        "Expense": {
+            "attributes": [
+                "expense_id",
+                "amount",
+                "category",
+                "date",
+                "description"
+            ],
+            "primary_keys": [
+                "expense_id"
+            ],
+            "weak": true
+        },
+        "TravelInsurance": {
+            "attributes": [
+                "policy_number",
+                "provider",
+                "coverage_amount",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "policy_number"
+            ],
+            "weak": false
+        },
+        "EmergencyContact": {
+            "attributes": [
+                "contact_id",
+                "name",
+                "relationship",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "contact_id"
+            ],
+            "weak": false
+        },
+        "TravelDocument": {
+            "attributes": [
+                "document_id",
+                "type",
+                "document_number",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Guide": {
+            "attributes": [
+                "guide_id",
+                "name",
+                "language",
+                "contact_number"
+            ],
+            "primary_keys": [
+                "guide_id"
+            ],
+            "weak": false
+        },
+        "Landmark": {
+            "attributes": [
+                "landmark_id",
+                "name",
+                "description",
+                "location"
+            ],
+            "primary_keys": [
+                "landmark_id"
+            ],
+            "weak": false
+        },
+        "TravelGroup": {
+            "attributes": [
+                "group_id",
+                "name",
+                "size",
+                "description"
+            ],
+            "primary_keys": [
+                "group_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Traveler",
+                "Itinerary"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Destination"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Accommodation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Transportation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Destination",
+                "Restaurant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "offers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Review",
+                "Restaurant"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "writes_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Budget"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Budget",
+                "Expense"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "tracks",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Traveler",
+                "TravelInsurance"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "purchases",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "EmergencyContact"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "TravelDocument"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "carries",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Flight"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Transportation"
+        },
+        {
+            "subclasses": [
+                "Train"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Transportation"
+        },
+        {
+            "subclasses": [
+                "CarRental"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Transportation"
+        },
+        {
+            "entities": [
+                "Destination",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "hosts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Guide"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "hires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Destination",
+                "Landmark"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "TravelGroup"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TravelGroup",
+                "Itinerary"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plans_group",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Activity",
+                "Guide"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "leads",
+            "weak": false
+        }
+    ]
+}

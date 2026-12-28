@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Audiere": {
+            "attributes": [
+                "id_audiere",
+                "dată",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_audiere"
+            ],
+            "weak": false
+        },
+        "Participant": {
+            "attributes": [
+                "id_participant",
+                "nume",
+                "afiliere"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "multivalued": [
+                "contact_info"
+            ],
+            "weak": false
+        },
+        "Subiect": {
+            "attributes": [
+                "id_subiect",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_subiect"
+            ],
+            "weak": false
+        },
+        "Organizație": {
+            "attributes": [
+                "id_organizatie",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_organizatie"
+            ],
+            "weak": false
+        },
+        "Comentariu": {
+            "attributes": [
+                "id_comentariu",
+                "conținut",
+                "marcă_temporală",
+                "id_participant",
+                "id_audiere"
+            ],
+            "primary_keys": [
+                "id_comentariu"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Audiere",
+                "Subiect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Abordări",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Comentariu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Furnizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Organizație"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Reprezintă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comentariu",
+                "Audiere",
+                "Participant"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Trimis_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Audiere",
+                "Organizație"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Gazda",
+            "weak": false
+        }
+    ]
+}

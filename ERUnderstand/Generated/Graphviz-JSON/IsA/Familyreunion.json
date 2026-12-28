@@ -1,0 +1,251 @@
+{
+    "entities": {
+        "FamilyMember": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Relative": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DirectRelative": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Spouse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Child": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Grandchild": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Sibling": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Parent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Grandparent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "AuntUncle": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Cousin": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FirstCousin": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SecondCousin": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ThirdCousin": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InLaw": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MotherInLaw": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FatherInLaw": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SisterInLaw": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BrotherInLaw": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Host": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Guest": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Organiser": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Cook": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Photographer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Musician": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Elder": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Youngest": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RecentGraduate": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BusinessOwner": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Retiree": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Relative",
+                "Spouse"
+            ],
+            "rel_name": "IsA-FamilyMember",
+            "superclass": "FamilyMember"
+        },
+        {
+            "subclasses": [
+                "DirectRelative",
+                "InLaw"
+            ],
+            "rel_name": "IsA-Relative",
+            "superclass": "Relative"
+        },
+        {
+            "subclasses": [
+                "Child",
+                "Parent",
+                "Sibling"
+            ],
+            "rel_name": "IsA-DirectRelative",
+            "superclass": "DirectRelative"
+        },
+        {
+            "subclasses": [
+                "Grandchild"
+            ],
+            "rel_name": "IsA-Child",
+            "superclass": "Child"
+        },
+        {
+            "subclasses": [
+                "Grandparent"
+            ],
+            "rel_name": "IsA-Parent",
+            "superclass": "Parent"
+        },
+        {
+            "subclasses": [
+                "AuntUncle",
+                "Cousin"
+            ],
+            "rel_name": "IsA-Relative",
+            "superclass": "Relative"
+        },
+        {
+            "subclasses": [
+                "FirstCousin",
+                "SecondCousin",
+                "ThirdCousin"
+            ],
+            "rel_name": "IsA-Cousin",
+            "superclass": "Cousin"
+        },
+        {
+            "subclasses": [
+                "MotherInLaw",
+                "FatherInLaw",
+                "SisterInLaw",
+                "BrotherInLaw"
+            ],
+            "rel_name": "IsA-InLaw",
+            "superclass": "InLaw"
+        },
+        {
+            "subclasses": [
+                "Host",
+                "Guest"
+            ],
+            "rel_name": "IsA-FamilyMember",
+            "superclass": "FamilyMember"
+        },
+        {
+            "subclasses": [
+                "Organiser",
+                "Cook",
+                "Photographer",
+                "Musician"
+            ],
+            "rel_name": "IsA-Host",
+            "superclass": "Host"
+        },
+        {
+            "subclasses": [
+                "Elder",
+                "Youngest",
+                "RecentGraduate",
+                "BusinessOwner",
+                "Retiree"
+            ],
+            "rel_name": "IsA-FamilyMember",
+            "superclass": "FamilyMember"
+        }
+    ]
+}

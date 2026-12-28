@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "محاکمه": {
+            "attributes": [
+                "شناسه_محاکمه",
+                "تاریخ",
+                "نوع",
+                "شماره_پرونده"
+            ],
+            "primary_keys": [
+                "شناسه_محاکمه"
+            ],
+            "weak": false
+        },
+        "شخص": {
+            "attributes": [
+                "شناسه_شخص",
+                "نام",
+                "آدرس",
+                "تاریخ_تولد"
+            ],
+            "primary_keys": [
+                "شناسه_شخص"
+            ],
+            "multivalued": [
+                "شماره_تلفن"
+            ],
+            "weak": false
+        },
+        "شاهد": {
+            "attributes": [
+                "شناسه_شاهد",
+                "شهادت"
+            ],
+            "primary_keys": [
+                "شناسه_شاهد"
+            ],
+            "derived": [
+                "امتیاز_اعتبار"
+            ],
+            "weak": true
+        },
+        "مدرک": {
+            "attributes": [
+                "شناسه_مدرک",
+                "توصیف",
+                "نوع"
+            ],
+            "primary_keys": [
+                "شناسه_مدرک"
+            ],
+            "weak": false
+        },
+        "اتهام": {
+            "attributes": [
+                "شناسه_اتهام",
+                "توصیف",
+                "شدت"
+            ],
+            "primary_keys": [
+                "شناسه_اتهام"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "محاکمه",
+                "شخص"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل_می‌شود",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "شاهد"
+            ],
+            "rel_name": "است",
+            "superclass": "شخص"
+        },
+        {
+            "entities": [
+                "محاکمه",
+                "مدرک"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ارائه_شده_در",
+            "weak": false
+        },
+        {
+            "entities": [
+                "محاکمه",
+                "اتهام"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "شخص",
+                "شاهد",
+                "محاکمه"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "شهادت_می‌دهد_در",
+            "weak": true
+        }
+    ]
+}

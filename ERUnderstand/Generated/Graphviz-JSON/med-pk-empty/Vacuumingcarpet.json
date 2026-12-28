@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Carpet": {
+      "attributes": [
+        "carpetNo",
+        "material",
+        "size"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Room": {
+      "attributes": [
+        "room#",
+        "room_name",
+        "floor_type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "VacuumCleaner": {
+      "attributes": [
+        "vacuumNo",
+        "model",
+        "power",
+        "bag_capacity"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "composite": {
+        "power": [
+          "voltage",
+          "wattage"
+        ]
+      }
+    },
+    "VacuumingSession": {
+      "attributes": [
+        "sessionID",
+        "date",
+        "duration",
+        "dirt_collected"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "dirt_collection_rate"
+      ]
+    },
+    "MaintenanceLog": {
+      "attributes": [
+        "logID",
+        "date",
+        "description",
+        "cost"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Room",
+        "Carpet"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "VacuumCleaner",
+        "VacuumingSession"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "used_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "VacuumingSession",
+        "Carpet"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "cleans",
+      "weak": false
+    },
+    {
+      "entities": [
+        "VacuumCleaner",
+        "MaintenanceLog"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "undergoes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "VacuumingSession",
+        "MaintenanceLog",
+        "VacuumCleaner"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "triggers",
+      "weak": true
+    }
+  ]
+}

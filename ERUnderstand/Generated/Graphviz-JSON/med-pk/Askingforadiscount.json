@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customerNo",
+        "name",
+        "loyalty_points"
+      ],
+      "primary_keys": [
+        "customerNo"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Discount": {
+      "attributes": [
+        "discount#",
+        "percentage",
+        "reason"
+      ],
+      "primary_keys": [
+        "discount#"
+      ],
+      "derived": [
+        "discount_amount"
+      ],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "product#",
+        "name",
+        "price"
+      ],
+      "primary_keys": [
+        "product#"
+      ],
+      "weak": false
+    },
+    "Discount_Request": {
+      "attributes": [
+        "request_no",
+        "date",
+        "status"
+      ],
+      "primary_keys": [
+        "request_no"
+      ],
+      "composite": {
+        "date": [
+          "year",
+          "month",
+          "day"
+        ]
+      },
+      "weak": true
+    },
+    "Employee": {
+      "attributes": [
+        "employee#",
+        "title",
+        "authorization_level"
+      ],
+      "primary_keys": [
+        "employee#"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Discount_Request"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "submits",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Discount_Request",
+        "Discount"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "results_in",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "Discount_Request"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "approves",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Discount",
+        "Product"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "applies_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product",
+        "Customer",
+        "Discount"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "receives",
+      "weak": false
+    }
+  ]
+}

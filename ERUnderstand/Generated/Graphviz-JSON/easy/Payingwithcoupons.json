@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Coupon": {
+            "attributes": [
+                "coupon_code",
+                "discount_amount",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "coupon_code"
+            ],
+            "weak": false
+        },
+        "Transaction": {
+            "attributes": [
+                "transaction_id",
+                "transaction_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "transaction_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Transaction"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transaction",
+                "Coupon"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "applies",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transaction",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Payment",
+                "Coupon",
+                "Customer"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        }
+    ]
+}

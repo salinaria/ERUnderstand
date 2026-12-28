@@ -1,0 +1,243 @@
+{
+    "entities": {
+        "Airport": {
+            "attributes": [
+                "Airport_code",
+                "City",
+                "State",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Airport_code"
+            ]
+        },
+        "Airplane_Type": {
+            "attributes": [
+                "Type_name",
+                "Max_seats",
+                "Company"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Type_name"
+            ]
+        },
+        "Airplane": {
+            "attributes": [
+                "Airplane_id",
+                "Total_no_of_seats"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Airplane_id"
+            ]
+        },
+        "Flight_Leg": {
+            "attributes": [
+                "Leg_no"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Leg_no"
+            ]
+        },
+        "Flight": {
+            "attributes": [
+                "Number",
+                "Weekdays",
+                "AirLine"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Number"
+            ]
+        },
+        "Fare": {
+            "attributes": [
+                "Code",
+                "Amount",
+                "Restriction"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Code"
+            ]
+        },
+        "Seat": {
+            "attributes": [
+                "Seat_no"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Seat_no"
+            ]
+        },
+        "Leg_Instance": {
+            "attributes": [
+                "Date",
+                "No_of_avail_seats"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Date"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Can_Land",
+            "entities": [
+                "Airport",
+                "Airplane_Type"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Type",
+            "entities": [
+                "Airplane",
+                "Airplane_Type"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Departure_Airport",
+            "entities": [
+                "Airport",
+                "Flight_Leg"
+            ],
+            "attributes": [
+                "Scheduled_dep_time"
+            ],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Arrival_Airport",
+            "entities": [
+                "Airport",
+                "Flight_Leg"
+            ],
+            "attributes": [
+                "Scheduled_arr_time"
+            ],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Instance_of",
+            "entities": [
+                "Flight_Leg",
+                "Leg_Instance"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        },
+        {
+            "name": "Legs",
+            "entities": [
+                "Flight",
+                "Flight_Leg"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        },
+        {
+            "name": "Fares",
+            "entities": [
+                "Flight",
+                "Fare"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Assigned",
+            "entities": [
+                "Airplane",
+                "Leg_Instance"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Departs",
+            "entities": [
+                "Leg_Instance",
+                "Airport"
+            ],
+            "attributes": [
+                "Dep_time"
+            ],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Arrives",
+            "entities": [
+                "Leg_Instance",
+                "Airport"
+            ],
+            "attributes": [
+                "Arr_time"
+            ],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Reservation",
+            "entities": [
+                "Seat",
+                "Leg_Instance"
+            ],
+            "attributes": [
+                "Cphone",
+                "Customer_name"
+            ],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "gender",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Treatment": {
+            "attributes": [
+                "treatment_id",
+                "description",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "treatment_id"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "weak": false
+        },
+        "Diagnosis": {
+            "attributes": [
+                "diagnosis_id",
+                "description",
+                "severity",
+                "treatment_id"
+            ],
+            "primary_keys": [
+                "diagnosis_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Treatment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Treatment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Treatment",
+                "Diagnosis"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Results_In",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "Doctor",
+                "Treatment"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "Undergoes",
+            "weak": false
+        }
+    ]
+}

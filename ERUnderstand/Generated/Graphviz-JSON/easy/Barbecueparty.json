@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "rsvp"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": false
+        },
+        "FoodItem": {
+            "attributes": [
+                "food_id",
+                "name",
+                "type"
+            ],
+            "primary_keys": [
+                "food_id"
+            ],
+            "weak": false
+        },
+        "Drink": {
+            "attributes": [
+                "drink_id",
+                "name",
+                "alcoholic"
+            ],
+            "primary_keys": [
+                "drink_id"
+            ],
+            "weak": false
+        },
+        "BBQ": {
+            "attributes": [
+                "bbq_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "bbq_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "BBQ"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BBQ",
+                "FoodItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ServesFood",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BBQ",
+                "Drink"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ServesDrink",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "FoodItem",
+                "BBQ"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Brings",
+            "weak": false
+        }
+    ]
+}

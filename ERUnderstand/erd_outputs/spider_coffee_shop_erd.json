@@ -1,0 +1,135 @@
+{
+  "entities": [
+    {
+      "name": "shop",
+      "attributes": [
+        {
+          "name": "Shop_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_staff",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Score",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Open_Year",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "member",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Membership_card",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Time_of_purchase",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Level_of_membership",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Address",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "happy_hour",
+      "attributes": [
+        {
+          "name": "HH_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Shop_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Month",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_shaff_in_charge",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "happy_hour_member",
+      "attributes": [
+        {
+          "name": "HH_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Member_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Total_amount",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "happy_hour",
+      "source_key": "Shop_ID",
+      "target_entity": "shop",
+      "target_key": "Shop_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "happy_hour_member",
+      "source_key": "Member_ID",
+      "target_entity": "member",
+      "target_key": "Member_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

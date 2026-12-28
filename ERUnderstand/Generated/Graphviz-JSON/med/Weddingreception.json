@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "rsvp_status"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "multivalued": [
+                "dietary_restriction"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Table": {
+            "attributes": [
+                "table_number",
+                "capacity"
+            ],
+            "primary_keys": [
+                "table_number"
+            ],
+            "weak": false
+        },
+        "Meal": {
+            "attributes": [
+                "meal_id",
+                "description",
+                "allergy_info"
+            ],
+            "primary_keys": [
+                "meal_id"
+            ],
+            "weak": false
+        },
+        "Vendor": {
+            "attributes": [
+                "vendor_id",
+                "name",
+                "service_type"
+            ],
+            "primary_keys": [
+                "vendor_id"
+            ],
+            "weak": false
+        },
+        "Service": {
+            "attributes": [
+                "vendor_id",
+                "date",
+                "start_time",
+                "duration",
+                "cost"
+            ],
+            "primary_keys": [
+                "vendor_id",
+                "date",
+                "start_time"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Table"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "sits_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Meal"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ordered",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vendor",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "provides",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Vendor",
+                "Guest",
+                "Table"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Attends_To",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vendor",
+                "Meal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "offers",
+            "weak": false
+        }
+    ]
+}

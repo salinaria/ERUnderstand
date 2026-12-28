@@ -1,0 +1,169 @@
+{
+  "entities": [
+    {
+      "name": "Activity",
+      "attributes": [
+        {
+          "name": "actid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "activity_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Participates_in",
+      "attributes": [
+        {
+          "name": "stuid",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "actid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Faculty_Participates_in",
+      "attributes": [
+        {
+          "name": "FacID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "actid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "LName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Major",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Advisor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Faculty",
+      "attributes": [
+        {
+          "name": "FacID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Lname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Rank",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Phone",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Room",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Building",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Participates_in",
+      "source_key": "actid",
+      "target_entity": "Activity",
+      "target_key": "actid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Participates_in",
+      "source_key": "stuid",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Faculty_Participates_in",
+      "source_key": "actid",
+      "target_entity": "Activity",
+      "target_key": "actid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Faculty_Participates_in",
+      "source_key": "FacID",
+      "target_entity": "Faculty",
+      "target_key": "FacID",
+      "type": "foreign_key"
+    }
+  ]
+}

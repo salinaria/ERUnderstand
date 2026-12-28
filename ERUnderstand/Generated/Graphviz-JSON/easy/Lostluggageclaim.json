@@ -1,0 +1,106 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "contact_number",
+                "email"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "weak": false
+        },
+        "Luggage": {
+            "attributes": [
+                "luggage_id",
+                "description",
+                "weight",
+                "color"
+            ],
+            "primary_keys": [
+                "luggage_id"
+            ],
+            "weak": false
+        },
+        "Flight": {
+            "attributes": [
+                "flight_number",
+                "airline",
+                "departure_airport",
+                "arrival_airport",
+                "departure_date"
+            ],
+            "primary_keys": [
+                "flight_number",
+                "departure_date"
+            ],
+            "weak": false
+        },
+        "Claim": {
+            "attributes": [
+                "claim_id",
+                "claim_date",
+                "status",
+                "compensation_amount"
+            ],
+            "primary_keys": [
+                "claim_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Luggage"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Luggage",
+                "Flight"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "travels_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Luggage",
+                "Claim"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "files",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Claim",
+                "Passenger"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "concerns",
+            "weak": true
+        }
+    ]
+}

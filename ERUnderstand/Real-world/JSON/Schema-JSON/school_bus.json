@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "driver": {
+      "attributes": [
+        "Driver_ID",
+        "Name",
+        "Party",
+        "Home_city",
+        "Age"
+      ],
+      "primary_keys": [
+        "Driver_ID"
+      ],
+      "weak": false
+    },
+    "school": {
+      "attributes": [
+        "School_ID",
+        "Grade",
+        "School",
+        "Location",
+        "Type"
+      ],
+      "primary_keys": [
+        "School_ID"
+      ],
+      "weak": false
+    },
+    "school_bus": {
+      "attributes": [
+        "School_ID",
+        "Driver_ID",
+        "Years_Working",
+        "If_full_time"
+      ],
+      "primary_keys": [
+        "School_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "school_bus",
+        "driver"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Driver_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "school_bus",
+        "school"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "School_ID",
+      "weak": false
+    }
+  ]
+}

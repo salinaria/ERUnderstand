@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "Claim": {
+      "attributes": [
+        "claim#",
+        "date_filed",
+        "amount_claimed",
+        "description"
+      ],
+      "primary_keys": [
+        "claim#"
+      ],
+      "weak": false
+    },
+    "Plaintiff": {
+      "attributes": [
+        "plaintiff_no",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "plaintiff_no"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Defendant": {
+      "attributes": [
+        "defendantNo",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "defendantNo"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Hearing": {
+      "attributes": [
+        "hearingID",
+        "date",
+        "time",
+        "location"
+      ],
+      "primary_keys": [
+        "hearingID"
+      ],
+      "weak": true
+    },
+    "Evidence": {
+      "attributes": [
+        "evidence#",
+        "description",
+        "type",
+        "date_submitted"
+      ],
+      "primary_keys": [
+        "evidence#"
+      ],
+      "weak": false,
+      "multivalued": [
+        "file_location"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Claim",
+        "Plaintiff"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "filed_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claim",
+        "Defendant"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "filed_against",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claim",
+        "Hearing"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "scheduled_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Claim",
+        "Evidence"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Hearing",
+        "Claim"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "pertains_to",
+      "weak": false
+    }
+  ]
+}

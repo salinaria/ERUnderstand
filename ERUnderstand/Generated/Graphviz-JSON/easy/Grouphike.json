@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Hiker": {
+            "attributes": [
+                "hiker_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "hiker_id"
+            ],
+            "weak": false
+        },
+        "Hike": {
+            "attributes": [
+                "hike_id",
+                "date",
+                "location",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "hike_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "name",
+                "type"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": false
+        },
+        "EmergencyContact": {
+            "attributes": [
+                "contact_id",
+                "name",
+                "phone_number",
+                "relation"
+            ],
+            "primary_keys": [
+                "contact_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Hiker",
+                "Hike"
+            ],
+            "cardinality": [
+                "M",
+                "N"
+            ],
+            "name": "ParticipatesIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hiker",
+                "EmergencyContact"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Hiker",
+                "Equipment",
+                "Hike"
+            ],
+            "cardinality": [
+                "M",
+                "N",
+                "1"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hike",
+                "Equipment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requires",
+            "weak": false
+        }
+    ]
+}

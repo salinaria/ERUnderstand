@@ -1,0 +1,127 @@
+{
+  "entities": [
+    {
+      "name": "flight",
+      "attributes": [
+        {
+          "name": "flno",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "origin",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "destination",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "departure_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "arrival_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "aid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "aircraft",
+      "attributes": [
+        {
+          "name": "aid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "employee",
+      "attributes": [
+        {
+          "name": "eid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "salary",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "certificate",
+      "attributes": [
+        {
+          "name": "eid",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "aid",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "flight",
+      "source_key": "aid",
+      "target_entity": "aircraft",
+      "target_key": "aid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "certificate",
+      "source_key": "aid",
+      "target_entity": "aircraft",
+      "target_key": "aid",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "certificate",
+      "source_key": "eid",
+      "target_entity": "employee",
+      "target_key": "eid",
+      "type": "foreign_key"
+    }
+  ]
+}

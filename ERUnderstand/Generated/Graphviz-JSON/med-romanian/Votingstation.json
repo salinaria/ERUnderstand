@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Votant": {
+            "attributes": [
+                "id_votant",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_votant"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "StațieDeVotare": {
+            "attributes": [
+                "id_stație",
+                "locație",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_stație"
+            ],
+            "weak": false
+        },
+        "Candidat": {
+            "attributes": [
+                "id_candidat",
+                "nume_candidat",
+                "partid"
+            ],
+            "primary_keys": [
+                "id_candidat"
+            ],
+            "weak": false
+        },
+        "Alegeri": {
+            "attributes": [
+                "id_alegeri",
+                "dată_alegeri",
+                "tip_alegeri"
+            ],
+            "primary_keys": [
+                "id_alegeri"
+            ],
+            "derived": [
+                "participare_votanti"
+            ],
+            "weak": false
+        },
+        "BuletinDeVot": {
+            "attributes": [
+                "id_buletin",
+                "timp_submisie",
+                "id_stație",
+                "id_votant"
+            ],
+            "primary_keys": [
+                "id_buletin"
+            ],
+            "composite": {
+                "timp_submisie": [
+                    "dată",
+                    "timp"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Votant",
+                "BuletinDeVot"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "depune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BuletinDeVot",
+                "Candidat"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "votează_pentru",
+            "weak": true
+        },
+        {
+            "entities": [
+                "StațieDeVotare",
+                "BuletinDeVot"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "primește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Alegeri",
+                "Candidat"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Alegeri",
+                "StațieDeVotare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        }
+    ]
+}

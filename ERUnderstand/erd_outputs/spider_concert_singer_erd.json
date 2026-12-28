@@ -1,0 +1,152 @@
+{
+  "entities": [
+    {
+      "name": "stadium",
+      "attributes": [
+        {
+          "name": "Stadium_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Capacity",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Highest",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Lowest",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Average",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "singer",
+      "attributes": [
+        {
+          "name": "Singer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Song_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Song_release_year",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Is_male",
+          "type": "others",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "attributes": [
+        {
+          "name": "concert_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "concert_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Theme",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Stadium_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "singer_in_concert",
+      "attributes": [
+        {
+          "name": "concert_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Singer_ID",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "concert",
+      "source_key": "Stadium_ID",
+      "target_entity": "stadium",
+      "target_key": "Stadium_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "singer_in_concert",
+      "source_key": "Singer_ID",
+      "target_entity": "singer",
+      "target_key": "Singer_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "singer_in_concert",
+      "source_key": "concert_ID",
+      "target_entity": "concert",
+      "target_key": "concert_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "username",
+                "skill_level"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "multivalued": [
+                "friend_list"
+            ],
+            "weak": false
+        },
+        "VRGame": {
+            "attributes": [
+                "game_id",
+                "title",
+                "genre",
+                "max_players",
+                "price"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "GameSession": {
+            "attributes": [
+                "session_id",
+                "start_time",
+                "end_time",
+                "score"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "VRHeadset": {
+            "attributes": [
+                "headset_id",
+                "model",
+                "brand",
+                "owner_id"
+            ],
+            "primary_keys": [
+                "headset_id"
+            ],
+            "weak": true
+        },
+        "Achievement": {
+            "attributes": [
+                "achievement_id",
+                "name",
+                "description",
+                "game_id"
+            ],
+            "primary_keys": [
+                "achievement_id"
+            ],
+            "weak": true
+        },
+        "Clan": {
+            "attributes": [
+                "clan_id",
+                "clan_name",
+                "clan_leader"
+            ],
+            "primary_keys": [
+                "clan_id"
+            ],
+            "weak": false
+        },
+        "Moderator": {
+            "attributes": [
+                "moderator_id",
+                "start_date"
+            ],
+            "primary_keys": [
+                "moderator_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "GameSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plays",
+            "weak": false
+        },
+        {
+            "entities": [
+                "GameSession",
+                "VRGame"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "VRHeadset"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Achievement",
+                "VRGame"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "earns",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Player",
+                "Clan"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_member_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Moderator",
+                "VRGame"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "moderates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Player"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "communicates_with",
+            "weak": false
+        }
+    ]
+}

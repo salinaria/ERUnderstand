@@ -1,0 +1,187 @@
+{
+    "entities": {
+        "Swimmer": {
+            "attributes": [
+                "swimmer_id",
+                "name",
+                "date_of_birth",
+                "nationality"
+            ],
+            "primary_keys": [
+                "swimmer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Coach": {
+            "attributes": [
+                "coach_id",
+                "name",
+                "experience_years"
+            ],
+            "primary_keys": [
+                "coach_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_type",
+                "distance",
+                "stroke"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Competition": {
+            "attributes": [
+                "competition_id",
+                "name",
+                "location",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "competition_id"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "headquarters"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Performance": {
+            "attributes": [
+                "performance_id",
+                "swim_time",
+                "ranking"
+            ],
+            "primary_keys": [
+                "performance_id"
+            ],
+            "derived": [
+                "points_earned"
+            ],
+            "weak": true
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "sponsor_name",
+                "contribution_amount"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Swimmer",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Member_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Swimmer",
+                "Coach"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Coached_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Swimmer",
+                "Event",
+                "Competition"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Participates_in",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Competition",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Swimmer",
+                "Performance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "achieves",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Performance",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "pertains_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Competition",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Hosts",
+            "weak": false
+        }
+    ]
+}

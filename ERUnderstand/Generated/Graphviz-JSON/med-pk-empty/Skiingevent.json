@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "Skier": {
+      "attributes": [
+        "skier_no",
+        "name",
+        "birthdate"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Event": {
+      "attributes": [
+        "event_no",
+        "name",
+        "date",
+        "location"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Course": {
+      "attributes": [
+        "courseNo",
+        "name",
+        "difficulty"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Sponsor": {
+      "attributes": [
+        "sponsor_no",
+        "name",
+        "contact_person"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Registration": {
+      "attributes": [
+        "skierID",
+        "event#",
+        "registration_date",
+        "ranking"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Team": {
+      "attributes": [
+        "teamNo",
+        "team_name",
+        "coach"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Skier",
+        "Event",
+        "Course"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Skier",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "member_of",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Event",
+        "Sponsor"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "sponsors",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Skier",
+        "Event"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "registers",
+      "weak": true,
+      "identifying_entity": "Registration"
+    }
+  ]
+}

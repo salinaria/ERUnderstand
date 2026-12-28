@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "employees": {
+      "attributes": [
+        "emp_no",
+        "birth_date",
+        "first_name",
+        "last_name",
+        "gender",
+        "hire_date"
+      ],
+      "primary_keys": [
+        "emp_no"
+      ],
+      "weak": false
+    },
+    "departments": {
+      "attributes": [
+        "dept_no",
+        "dept_name"
+      ],
+      "primary_keys": [
+        "dept_no"
+      ],
+      "weak": false
+    },
+    "dept_manager": {
+      "attributes": [
+        "emp_no",
+        "dept_no",
+        "from_date",
+        "to_date"
+      ],
+      "primary_keys": [
+        "emp_no",
+        "dept_no"
+      ],
+      "weak": false
+    },
+    "dept_emp": {
+      "attributes": [
+        "emp_no",
+        "dept_no",
+        "from_date",
+        "to_date"
+      ],
+      "primary_keys": [
+        "emp_no",
+        "dept_no"
+      ],
+      "weak": false
+    },
+    "titles": {
+      "attributes": [
+        "emp_no",
+        "title",
+        "from_date",
+        "to_date"
+      ],
+      "primary_keys": [
+        "emp_no",
+        "title",
+        "from_date"
+      ],
+      "weak": false
+    },
+    "salaries": {
+      "attributes": [
+        "emp_no",
+        "salary",
+        "from_date",
+        "to_date"
+      ],
+      "primary_keys": [
+        "emp_no",
+        "from_date"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "dept_manager",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "emp_no",
+      "weak": false
+    },
+    {
+      "entities": [
+        "dept_manager",
+        "departments"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dept_no",
+      "weak": false
+    },
+    {
+      "entities": [
+        "dept_emp",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "emp_no_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "dept_emp",
+        "departments"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dept_no_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "titles",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "emp_no_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "salaries",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "emp_no_4",
+      "weak": false
+    }
+  ]
+}

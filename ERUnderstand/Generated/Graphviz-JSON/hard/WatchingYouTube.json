@@ -1,0 +1,194 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "join_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "subscribed_channels"
+            ],
+            "weak": false
+        },
+        "Video": {
+            "attributes": [
+                "video_id",
+                "title",
+                "upload_date",
+                "duration"
+            ],
+            "primary_keys": [
+                "video_id"
+            ],
+            "derived": [
+                "view_count"
+            ],
+            "weak": false
+        },
+        "Channel": {
+            "attributes": [
+                "channel_id",
+                "channel_name",
+                "creation_date",
+                "subscriber_count"
+            ],
+            "primary_keys": [
+                "channel_id"
+            ],
+            "weak": false
+        },
+        "Playlist": {
+            "attributes": [
+                "playlist_id",
+                "playlist_name",
+                "creation_date",
+                "last_updated"
+            ],
+            "primary_keys": [
+                "playlist_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "comment_text",
+                "comment_date",
+                "upvotes",
+                "downvotes"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        },
+        "RecommendationAlgorithm": {
+            "attributes": [
+                "algorithm_id",
+                "algorithm_name",
+                "version"
+            ],
+            "primary_keys": [
+                "algorithm_id"
+            ],
+            "weak": false
+        },
+        "Ad": {
+            "attributes": [
+                "ad_id",
+                "ad_name",
+                "duration"
+            ],
+            "primary_keys": [
+                "ad_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Video"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "watches",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Channel"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "subscribes_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Playlist"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Playlist",
+                "Video"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Video",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "posts",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Channel",
+                "Video"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uploads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RecommendationAlgorithm",
+                "Video",
+                "User"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "recommends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Video",
+                "Ad"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        }
+    ]
+}

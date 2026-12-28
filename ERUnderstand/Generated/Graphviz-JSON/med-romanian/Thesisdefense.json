@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "id_student",
+                "nume",
+                "email"
+            ],
+            "primary_keys": [
+                "id_student"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Teză": {
+            "attributes": [
+                "id_teză",
+                "titlu",
+                "data_predării"
+            ],
+            "primary_keys": [
+                "id_teză"
+            ],
+            "derived": [
+                "stare_aprobare"
+            ],
+            "weak": false
+        },
+        "Profesor": {
+            "attributes": [
+                "id_profesor",
+                "nume",
+                "departament"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Apărare": {
+            "attributes": [
+                "id_apărare",
+                "data",
+                "oră",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_apărare"
+            ],
+            "weak": false
+        },
+        "Evaluare": {
+            "attributes": [
+                "id_evaluare",
+                "notă",
+                "comentarii"
+            ],
+            "primary_keys": [
+                "id_evaluare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Teză"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "scrie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Teză"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "supervizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teză",
+                "Apărare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "este_prezentat_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Apărare"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Apărare",
+                "Evaluare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "rezultă_în",
+            "weak": true
+        }
+    ]
+}

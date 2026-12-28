@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Echipă": {
+            "attributes": [
+                "id_echipă",
+                "nume",
+                "data_creării"
+            ],
+            "primary_keys": [
+                "id_echipă"
+            ],
+            "weak": false
+        },
+        "SesiuneBrainstorming": {
+            "attributes": [
+                "id_sesiune",
+                "data",
+                "durată",
+                "obiectiv"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "composite": {
+                "data": [
+                    "an",
+                    "lună",
+                    "zi"
+                ]
+            },
+            "weak": false
+        },
+        "Participant": {
+            "attributes": [
+                "id_participant",
+                "nume",
+                "rol"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "multivalued": [
+                "abilitate"
+            ],
+            "weak": false
+        },
+        "Idee": {
+            "attributes": [
+                "id_idee",
+                "descriere",
+                "timp_creare"
+            ],
+            "primary_keys": [
+                "id_idee"
+            ],
+            "derived": [
+                "popularitate"
+            ],
+            "weak": true
+        },
+        "RundaDeVot": {
+            "attributes": [
+                "id_rundă",
+                "timp_incepere",
+                "timp_sfarsit"
+            ],
+            "primary_keys": [
+                "id_rundă"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Echipă",
+                "SesiuneBrainstorming"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "SesiuneBrainstorming"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Idee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sugerează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SesiuneBrainstorming",
+                "Idee",
+                "RundaDeVot"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "RundaDeVot",
+                "Idee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "votat_pentru",
+            "weak": false
+        }
+    ]
+}

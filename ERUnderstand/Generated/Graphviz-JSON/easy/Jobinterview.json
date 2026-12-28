@@ -1,0 +1,119 @@
+{
+    "entities": {
+        "Candidate": {
+            "attributes": [
+                "candidate_id",
+                "name",
+                "email",
+                "phone"
+            ],
+            "primary_keys": [
+                "candidate_id"
+            ],
+            "weak": false
+        },
+        "Interviewer": {
+            "attributes": [
+                "interviewer_id",
+                "name",
+                "department",
+                "title"
+            ],
+            "primary_keys": [
+                "interviewer_id"
+            ],
+            "weak": false
+        },
+        "Job": {
+            "attributes": [
+                "job_id",
+                "title",
+                "description",
+                "location"
+            ],
+            "primary_keys": [
+                "job_id"
+            ],
+            "weak": false
+        },
+        "Interview": {
+            "attributes": [
+                "interview_id",
+                "date",
+                "time",
+                "format"
+            ],
+            "primary_keys": [
+                "interview_id"
+            ],
+            "weak": true,
+            "dependent_entity": "Candidate"
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "comment",
+                "rating"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Candidate",
+                "Job"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "applies_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interviewer",
+                "Interview",
+                "Candidate"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "conducts",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Interview",
+                "Candidate"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "schedules",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Interviewer",
+                "Feedback",
+                "Candidate"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "writes",
+            "weak": false
+        }
+    ]
+}

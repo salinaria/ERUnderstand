@@ -1,0 +1,57 @@
+{
+    "entities": {
+        "Employees": {
+            "attributes": [
+                "SSN",
+                "Name",
+                "Lot"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        },
+        "Dependents": {
+            "attributes": [
+                "Pname",
+                "Age"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Pname"
+            ]
+        },
+        "Policies": {
+            "attributes": [
+                "PolicyID",
+                "Cost"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "PolicyID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Purchaser",
+            "entities": [
+                "Employees",
+                "Policies"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Beneficiary",
+            "entities": [
+                "Policies",
+                "Dependents"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": true
+        }
+    ]
+}

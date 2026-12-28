@@ -1,0 +1,192 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name",
+                "birthdate"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Member": {
+            "attributes": [
+                "member_id",
+                "join_date"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "derived": [
+                "membership_duration"
+            ],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [
+                "volunteer_id",
+                "task"
+            ],
+            "primary_keys": [
+                "volunteer_id"
+            ],
+            "weak": true
+        },
+        "Clergy": {
+            "attributes": [
+                "clergy_id",
+                "title",
+                "ordination_date"
+            ],
+            "primary_keys": [
+                "clergy_id"
+            ],
+            "weak": true
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "event_date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Donation": {
+            "attributes": [
+                "donation_id",
+                "amount",
+                "date",
+                "description"
+            ],
+            "primary_keys": [
+                "donation_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": true
+        },
+        "Offering": {
+            "attributes": [
+                "offering_id",
+                "date",
+                "amount"
+            ],
+            "primary_keys": [
+                "offering_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Member",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Clergy",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "officiates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Donation",
+                "Offering"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Volunteer",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Member",
+                "Offering"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contributes",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Member",
+                "Clergy"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Volunteer",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        }
+    ]
+}

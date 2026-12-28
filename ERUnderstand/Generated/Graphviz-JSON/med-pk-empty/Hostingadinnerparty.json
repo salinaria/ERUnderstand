@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "Guest": {
+      "attributes": [
+        "guestNo",
+        "name",
+        "rsvp_status"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Dish": {
+      "attributes": [
+        "dish#",
+        "name",
+        "cuisine"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Ingredient": {
+      "attributes": [
+        "ingredient#",
+        "name",
+        "is_allergen"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Host": {
+      "attributes": [
+        "hostNo",
+        "name",
+        "email"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip"
+        ]
+      }
+    },
+    "DinnerParty": {
+      "attributes": [
+        "party#",
+        "date",
+        "theme",
+        "total_cost"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "total_cost"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Guest",
+        "DinnerParty"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "DinnerParty",
+        "Dish"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "features",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Dish",
+        "Ingredient"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "requires",
+      "weak": false
+    },
+    {
+      "entities": [
+        "DinnerParty",
+        "Host"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "organized_by",
+      "weak": true
+    }
+  ]
+}

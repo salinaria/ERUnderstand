@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "AcordLucruLaDistanta": {
+            "attributes": [
+                "id_acord",
+                "data_inceput",
+                "data_sfarsit",
+                "id_angajat"
+            ],
+            "primary_keys": [
+                "id_acord"
+            ],
+            "weak": true
+        },
+        "Tehnologie": {
+            "attributes": [
+                "id_tehnologie",
+                "nume",
+                "versiune"
+            ],
+            "primary_keys": [
+                "id_tehnologie"
+            ],
+            "multivalued": [
+                "sisteme_operationale_compatibile"
+            ],
+            "weak": false
+        },
+        "SpatiuDeLucru": {
+            "attributes": [
+                "id_spatiu_de_lucru",
+                "locatie",
+                "tip_configurare"
+            ],
+            "primary_keys": [
+                "id_spatiu_de_lucru"
+            ],
+            "weak": false
+        },
+        "EvaluarePerformanta": {
+            "attributes": [
+                "id_evaluare",
+                "data_evaluare",
+                "rating",
+                "id_angajat"
+            ],
+            "primary_keys": [
+                "id_evaluare"
+            ],
+            "derived": [
+                "timp_de_la_ultima_evaluare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "AcordLucruLaDistanta"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Tehnologie"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "utilizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "SpatiuDeLucru"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "utilizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "EvaluarePerformanta",
+                "Angajat"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "efectueaza",
+            "weak": true
+        }
+    ]
+}

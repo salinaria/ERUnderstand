@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "museum": {
+      "attributes": [
+        "Museum_ID",
+        "Name",
+        "Num_of_Staff",
+        "Open_Year"
+      ],
+      "primary_keys": [
+        "Museum_ID"
+      ],
+      "weak": false
+    },
+    "visitor": {
+      "attributes": [
+        "ID",
+        "Name",
+        "Level_of_membership",
+        "Age"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "visit": {
+      "attributes": [
+        "Museum_ID",
+        "visitor_ID",
+        "Num_of_Ticket",
+        "Total_spent"
+      ],
+      "primary_keys": [
+        "Museum_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "visit",
+        "visitor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "visitor_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "visit",
+        "museum"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Museum_ID",
+      "weak": false
+    }
+  ]
+}

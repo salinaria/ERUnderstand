@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Model": {
+            "attributes": [
+                "model_id",
+                "name",
+                "file_format",
+                "description"
+            ],
+            "primary_keys": [
+                "model_id"
+            ],
+            "weak": false
+        },
+        "3DPrinter": {
+            "attributes": [
+                "printer_id",
+                "manufacturer",
+                "model_name",
+                "material"
+            ],
+            "primary_keys": [
+                "printer_id"
+            ],
+            "weak": false
+        },
+        "PrintJob": {
+            "attributes": [
+                "job_id",
+                "date_started",
+                "date_finished",
+                "status",
+                "filament_used"
+            ],
+            "primary_keys": [
+                "job_id"
+            ],
+            "weak": true
+        },
+        "Material": {
+            "attributes": [
+                "material_id",
+                "type",
+                "color",
+                "cost_per_kg"
+            ],
+            "primary_keys": [
+                "material_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Model",
+                "3DPrinter"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "can_be_printed_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "3DPrinter",
+                "PrintJob"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prints",
+            "weak": true
+        },
+        {
+            "entities": [
+                "PrintJob",
+                "Model"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Material",
+                "3DPrinter"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "compatible_with",
+            "weak": false
+        }
+    ]
+}

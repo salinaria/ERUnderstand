@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "VânzătorMâncare": {
+            "attributes": [
+                "id_vânzător",
+                "nume_vânzător",
+                "tip_bucătărie"
+            ],
+            "primary_keys": [
+                "id_vânzător"
+            ],
+            "weak": false
+        },
+        "ArticolMeniu": {
+            "attributes": [
+                "id_articol",
+                "nume_articol",
+                "preț",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_articol"
+            ],
+            "weak": false
+        },
+        "Comandă": {
+            "attributes": [
+                "id_comandă",
+                "dată_comandă",
+                "sumă_totală"
+            ],
+            "primary_keys": [
+                "id_comandă"
+            ],
+            "derived": [
+                "sumă_totală"
+            ],
+            "weak": true
+        },
+        "Plată": {
+            "attributes": [
+                "id_plată",
+                "dată_plată",
+                "metodă_de_plată",
+                "sumă"
+            ],
+            "primary_keys": [
+                "id_plată"
+            ],
+            "weak": true,
+            "composite": {
+                "metodă_de_plată": [
+                    "tip_card",
+                    "număr_card",
+                    "dată_expirare"
+                ]
+            }
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Comandă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plasează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "ArticolMeniu",
+                "VânzătorMâncare"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "VânzătorMâncare",
+                "ArticolMeniu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "oferă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Plată"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "completează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Client",
+                "VânzătorMâncare"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "frecventează",
+            "weak": false
+        }
+    ]
+}

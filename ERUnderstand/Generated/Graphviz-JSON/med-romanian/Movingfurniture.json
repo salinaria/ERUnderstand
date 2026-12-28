@@ -1,0 +1,158 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "numar_telefon",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Mobilier": {
+            "attributes": [
+                "id_mobilier",
+                "descriere",
+                "greutate",
+                "dimensiuni",
+                "valoare"
+            ],
+            "primary_keys": [
+                "id_mobilier"
+            ],
+            "weak": false,
+            "composite": {
+                "dimensiuni": [
+                    "lungime",
+                    "latime",
+                    "inaltime"
+                ]
+            }
+        },
+        "Mutare": {
+            "attributes": [
+                "id_mutare",
+                "data_mutare",
+                "distanta",
+                "cost_estimat",
+                "cost_real"
+            ],
+            "primary_keys": [
+                "id_mutare"
+            ],
+            "derived": [
+                "cost_real"
+            ],
+            "weak": false
+        },
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "titlu",
+                "rata_orara"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "weak": false,
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Camion": {
+            "attributes": [
+                "id_camion",
+                "marca",
+                "model",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_camion"
+            ],
+            "weak": false
+        },
+        "ItemMutare": {
+            "attributes": [
+                "id_mutare",
+                "id_mobilier",
+                "cantitate",
+                "note"
+            ],
+            "primary_keys": [
+                "id_mutare",
+                "id_mobilier"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Mutare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Cereri",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Mutare",
+                "Angajat"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Atribuit",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Mutare",
+                "Camion"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Utilizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Mutare",
+                "Mobilier",
+                "ItemMutare"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Include",
+            "weak": true
+        }
+    ]
+}

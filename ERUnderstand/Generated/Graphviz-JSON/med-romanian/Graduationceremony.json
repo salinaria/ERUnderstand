@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Absolvent": {
+            "attributes": [
+                "id_absolvent",
+                "nume",
+                "adresa_email",
+                "an_absolvire"
+            ],
+            "primary_keys": [
+                "id_absolvent"
+            ],
+            "multivalued": [
+                "adresa_email"
+            ],
+            "weak": false
+        },
+        "Ceremonie": {
+            "attributes": [
+                "id_ceremonie",
+                "data",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_ceremonie"
+            ],
+            "weak": false
+        },
+        "Invitat": {
+            "attributes": [
+                "id_invitat",
+                "nume",
+                "relatie"
+            ],
+            "primary_keys": [
+                "id_invitat"
+            ],
+            "weak": true
+        },
+        "Premiu": {
+            "attributes": [
+                "id_premiu",
+                "nume",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_premiu"
+            ],
+            "weak": false
+        },
+        "Orator": {
+            "attributes": [
+                "id_orator",
+                "nume",
+                "afiliere",
+                "titlu_discurs"
+            ],
+            "primary_keys": [
+                "id_orator"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Absolvent",
+                "Ceremonie"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participa_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Absolvent",
+                "Invitat",
+                "Ceremonie"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "atendeaza_cu",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Absolvent",
+                "Premiu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "primeste",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Orator",
+                "Ceremonie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "vorbește_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Invitat",
+                "Ceremonie"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "atendeaza",
+            "weak": false
+        }
+    ]
+}

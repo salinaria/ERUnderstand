@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personID",
+        "first_name",
+        "last_name",
+        "date_of_birth"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Family": {
+      "attributes": [
+        "family_no",
+        "family_name",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Event": {
+      "attributes": [
+        "event_no",
+        "event_name",
+        "date",
+        "location",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Gift": {
+      "attributes": [
+        "giftID",
+        "description",
+        "value",
+        "wrapped"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "value"
+      ]
+    },
+    "Attendance": {
+      "attributes": [
+        "event_no",
+        "personNo",
+        "rsvp_status"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "Family"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Attendance",
+        "Event"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "attends",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Person",
+        "Gift",
+        "Event"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "brings",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Gift",
+        "Event"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "given_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Person"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "married_to",
+      "weak": false,
+      "ternary": false
+    }
+  ]
+}

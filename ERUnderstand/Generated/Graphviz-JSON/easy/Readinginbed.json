@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [
+                "book_id",
+                "title",
+                "author"
+            ],
+            "primary_keys": [
+                "book_id"
+            ],
+            "weak": false
+        },
+        "Bed": {
+            "attributes": [
+                "bed_id",
+                "size",
+                "room_number"
+            ],
+            "primary_keys": [
+                "bed_id"
+            ],
+            "weak": false
+        },
+        "Time": {
+            "attributes": [
+                "time_id",
+                "date",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "time_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Reads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Bed"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Is_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reads",
+                "Time"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Occurs_at",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Book",
+                "Bed",
+                "Time"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Available",
+            "weak": true
+        }
+    ]
+}

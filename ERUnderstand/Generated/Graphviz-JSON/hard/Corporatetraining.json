@@ -1,0 +1,221 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "hire_date",
+                "job_title"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "title",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "TrainingSession": {
+            "attributes": [
+                "session_id",
+                "start_date",
+                "end_date",
+                "location"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Trainer": {
+            "attributes": [
+                "trainer_id",
+                "expertise"
+            ],
+            "primary_keys": [
+                "trainer_id"
+            ],
+            "weak": true
+        },
+        "TrainingMaterial": {
+            "attributes": [
+                "material_id",
+                "title",
+                "format",
+                "upload_date"
+            ],
+            "primary_keys": [
+                "material_id"
+            ],
+            "weak": false,
+            "derived": [
+                "file_size"
+            ]
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "rating",
+                "comments",
+                "feedback_date"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        },
+        "Certification": {
+            "attributes": [
+                "certification_id",
+                "name",
+                "issuing_organization",
+                "expiration_date"
+            ],
+            "primary_keys": [
+                "certification_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "TrainingSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "TrainingSession"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trainer",
+                "TrainingSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "leads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TrainingSession",
+                "TrainingMaterial"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "TrainingSession",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "provides",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Certification"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "obtains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trainer",
+                "Employee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_a",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trainer",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "is_qualified",
+            "weak": false
+        }
+    ]
+}

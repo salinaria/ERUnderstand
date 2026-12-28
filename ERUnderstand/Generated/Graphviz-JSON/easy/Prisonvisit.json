@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Prisoner": {
+            "attributes": [
+                "prisoner_id",
+                "name",
+                "date_of_birth",
+                "crime"
+            ],
+            "primary_keys": [
+                "prisoner_id"
+            ],
+            "weak": false
+        },
+        "Visitor": {
+            "attributes": [
+                "visitor_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "visitor_id"
+            ],
+            "weak": false
+        },
+        "Visit": {
+            "attributes": [
+                "visit_id",
+                "date",
+                "time",
+                "duration",
+                "prisoner_id"
+            ],
+            "primary_keys": [
+                "visit_id"
+            ],
+            "weak": false
+        },
+        "Guard": {
+            "attributes": [
+                "guard_id",
+                "name",
+                "rank"
+            ],
+            "primary_keys": [
+                "guard_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Visitor",
+                "Visit",
+                "Prisoner"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Scheduled_For",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visit",
+                "Guard"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Supervised_By",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Visit",
+                "Prisoner"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "related",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Prisoner",
+                "Guard"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Overseen_By",
+            "weak": false
+        }
+    ]
+}

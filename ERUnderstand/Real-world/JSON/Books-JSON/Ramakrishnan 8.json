@@ -1,0 +1,46 @@
+{
+    "entities": {
+        "Books": {
+            "attributes": [
+                "ISBN",
+                "Title",
+                "Author",
+                "qty_in_stock",
+                "Price",
+                "Year_published"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ISBN"
+            ]
+        },
+        "Customers": {
+            "attributes": [
+                "cid",
+                "cname",
+                "address"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "cid"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Orders",
+            "entities": [
+                "Books",
+                "Customers"
+            ],
+            "attributes": [
+                "cardnum",
+                "ship_date",
+                "order_date",
+                "qty"
+            ],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,73 @@
+{
+    "entities": {
+        "Vehicle": {
+            "attributes": [
+                "Vehicle_ID",
+                "Price",
+                "Licence_plate_no"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Vehicle_ID",
+                "Licence_plate_no"
+            ]
+        },
+        "Car": {
+            "attributes": [
+                "Max_speed",
+                "No_of_passengers"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Truck": {
+            "attributes": [
+                "No_of_axles",
+                "Tonnage"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "rel_name": "IsA",
+            "superclass": "Car",
+            "subclasses": [
+                "Truck",
+                "Vehicle"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Cab",
+            "subclasses": [
+                "1st available"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "trip",
+            "subclasses": [
+                "Intercity Trip",
+                "Standard/Local Trip"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Trip charge",
+            "subclasses": [
+                "1st available",
+                "Intercity trip",
+                "Standard/Local trip"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Trip Charge",
+            "subclasses": [
+                "Payment Type"
+            ]
+        }
+    ]
+}

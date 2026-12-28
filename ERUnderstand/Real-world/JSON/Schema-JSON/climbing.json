@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "mountain": {
+      "attributes": [
+        "Mountain_ID",
+        "Name",
+        "Height",
+        "Prominence",
+        "Range",
+        "Country"
+      ],
+      "primary_keys": [
+        "Mountain_ID"
+      ],
+      "weak": false
+    },
+    "climber": {
+      "attributes": [
+        "Climber_ID",
+        "Name",
+        "Country",
+        "Time",
+        "Points",
+        "Mountain_ID"
+      ],
+      "primary_keys": [
+        "Climber_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "climber",
+        "mountain"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Mountain_ID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "Number",
+                "Name",
+                "Address",
+                "Phone"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Number"
+            ]
+        },
+        "Salesperson": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Phone",
+                "Email"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Scheme": {
+            "attributes": [
+                "Number",
+                "Name",
+                "Years"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Number"
+            ]
+        },
+        "Car": {
+            "attributes": [
+                "Code",
+                "Make",
+                "Model",
+                "Year"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Code"
+            ]
+        },
+        "Sale": {
+            "attributes": [
+                "ID",
+                "Commission",
+                "Price"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Buyer",
+            "entities": [
+                "Customer",
+                "Sale"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Seller",
+            "entities": [
+                "Salesperson",
+                "Sale"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Sells",
+            "entities": [
+                "Car",
+                "Sale"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Repayment",
+            "entities": [
+                "Sale",
+                "Scheme"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "zero or one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

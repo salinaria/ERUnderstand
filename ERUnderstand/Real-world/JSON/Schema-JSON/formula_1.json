@@ -1,0 +1,408 @@
+{
+  "entities": {
+    "circuits": {
+      "attributes": [
+        "circuitId",
+        "circuitRef",
+        "name",
+        "location",
+        "country",
+        "lat",
+        "lng",
+        "alt",
+        "url"
+      ],
+      "primary_keys": [
+        "circuitId"
+      ],
+      "weak": false
+    },
+    "races": {
+      "attributes": [
+        "raceId",
+        "year",
+        "round",
+        "circuitId",
+        "name",
+        "date",
+        "time",
+        "url"
+      ],
+      "primary_keys": [
+        "raceId"
+      ],
+      "weak": false
+    },
+    "drivers": {
+      "attributes": [
+        "driverId",
+        "driverRef",
+        "number",
+        "code",
+        "forename",
+        "surname",
+        "dob",
+        "nationality",
+        "url"
+      ],
+      "primary_keys": [
+        "driverId"
+      ],
+      "weak": false
+    },
+    "status": {
+      "attributes": [
+        "statusId",
+        "status"
+      ],
+      "primary_keys": [
+        "statusId"
+      ],
+      "weak": false
+    },
+    "seasons": {
+      "attributes": [
+        "year",
+        "url"
+      ],
+      "primary_keys": [
+        "year"
+      ],
+      "weak": false
+    },
+    "constructors": {
+      "attributes": [
+        "constructorId",
+        "constructorRef",
+        "name",
+        "nationality",
+        "url"
+      ],
+      "primary_keys": [
+        "constructorId"
+      ],
+      "weak": false
+    },
+    "constructorStandings": {
+      "attributes": [
+        "constructorStandingsId",
+        "raceId",
+        "constructorId",
+        "points",
+        "position",
+        "positionText",
+        "wins"
+      ],
+      "primary_keys": [
+        "constructorStandingsId"
+      ],
+      "weak": false
+    },
+    "results": {
+      "attributes": [
+        "resultId",
+        "raceId",
+        "driverId",
+        "constructorId",
+        "number",
+        "grid",
+        "position",
+        "positionText",
+        "positionOrder",
+        "points",
+        "laps",
+        "time",
+        "milliseconds",
+        "fastestLap",
+        "rank",
+        "fastestLapTime",
+        "fastestLapSpeed",
+        "statusId"
+      ],
+      "primary_keys": [
+        "resultId"
+      ],
+      "weak": false
+    },
+    "driverStandings": {
+      "attributes": [
+        "driverStandingsId",
+        "raceId",
+        "driverId",
+        "points",
+        "position",
+        "positionText",
+        "wins"
+      ],
+      "primary_keys": [
+        "driverStandingsId"
+      ],
+      "weak": false
+    },
+    "constructorResults": {
+      "attributes": [
+        "constructorResultsId",
+        "raceId",
+        "constructorId",
+        "points",
+        "status"
+      ],
+      "primary_keys": [
+        "constructorResultsId"
+      ],
+      "weak": false
+    },
+    "qualifying": {
+      "attributes": [
+        "qualifyId",
+        "raceId",
+        "driverId",
+        "constructorId",
+        "number",
+        "position",
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "primary_keys": [
+        "qualifyId"
+      ],
+      "weak": false
+    },
+    "pitStops": {
+      "attributes": [
+        "raceId",
+        "driverId",
+        "stop",
+        "lap",
+        "time",
+        "duration",
+        "milliseconds"
+      ],
+      "primary_keys": [
+        "raceId"
+      ],
+      "weak": false
+    },
+    "lapTimes": {
+      "attributes": [
+        "raceId",
+        "driverId",
+        "lap",
+        "position",
+        "time",
+        "milliseconds"
+      ],
+      "primary_keys": [
+        "raceId"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "races",
+        "circuits"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "circuitId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "constructorStandings",
+        "races"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "raceId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "constructorStandings",
+        "constructors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "constructorId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "results",
+        "drivers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "driverId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "results",
+        "races"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "raceId_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "results",
+        "constructors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "constructorId_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "driverStandings",
+        "drivers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "driverId_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "driverStandings",
+        "races"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "raceId_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "constructorResults",
+        "races"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "raceId_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "constructorResults",
+        "constructors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "constructorId_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "qualifying",
+        "drivers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "driverId_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "qualifying",
+        "races"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "raceId_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "qualifying",
+        "constructors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "constructorId_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "pitStops",
+        "drivers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "driverId_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "pitStops",
+        "races"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "raceId_6",
+      "weak": false
+    },
+    {
+      "entities": [
+        "lapTimes",
+        "drivers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "driverId_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "lapTimes",
+        "races"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "raceId_7",
+      "weak": false
+    }
+  ]
+}

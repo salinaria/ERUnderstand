@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer_no",
+        "name",
+        "address"
+      ],
+      "primary_keys": [
+        "customer_no"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Souvenir": {
+      "attributes": [
+        "souvenirNo",
+        "name",
+        "description",
+        "price"
+      ],
+      "primary_keys": [
+        "souvenirNo"
+      ],
+      "derived": [
+        "discounted_price"
+      ],
+      "weak": false
+    },
+    "Category": {
+      "attributes": [
+        "category_no",
+        "category_name"
+      ],
+      "primary_keys": [
+        "category_no"
+      ],
+      "weak": false
+    },
+    "Purchase": {
+      "attributes": [
+        "purchase#",
+        "purchase_date",
+        "total_amount"
+      ],
+      "primary_keys": [
+        "purchase#"
+      ],
+      "weak": false
+    },
+    "PurchaseLine": {
+      "attributes": [
+        "purchase_lineNo",
+        "quantity",
+        "line_total"
+      ],
+      "primary_keys": [
+        "purchase_lineNo"
+      ],
+      "weak": true,
+      "composite": {
+        "discount": [
+          "percentage",
+          "amount"
+        ]
+      }
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Purchase"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Purchase",
+        "PurchaseLine"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "PurchaseLine",
+        "Souvenir"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "represents",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Souvenir",
+        "Category"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Purchase",
+        "Customer",
+        "Souvenir"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "involves",
+      "weak": false
+    }
+  ]
+}

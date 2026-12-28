@@ -1,0 +1,130 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [],
+            "weak": false
+        },
+        "BlogPost": {
+            "attributes": [
+                "post_id",
+                "title",
+                "content",
+                "date_posted"
+            ],
+            "primary_keys": [
+                "post_id"
+            ],
+            "derived": [
+                "likes"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "comment_date",
+                "user_id",
+                "post_id"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "composite": {},
+            "weak": true
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "WebsiteSetting": {
+            "attributes": [
+                "setting_id",
+                "site_name",
+                "theme",
+                "language"
+            ],
+            "primary_keys": [
+                "setting_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "BlogPost"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "posts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comment",
+                "BlogPost"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "refersTo",
+            "weak": true
+        },
+        {
+            "entities": [
+                "BlogPost",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "categorizedIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BlogPost",
+                "WebsiteSetting"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongsTo",
+            "weak": false
+        }
+    ]
+}

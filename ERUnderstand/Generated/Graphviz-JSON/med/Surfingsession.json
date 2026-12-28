@@ -1,0 +1,157 @@
+{
+    "entities": {
+        "Surfer": {
+            "attributes": [
+                "surfer_id",
+                "name",
+                "skill_level"
+            ],
+            "primary_keys": [
+                "surfer_id"
+            ],
+            "multivalued": [
+                "sponsors"
+            ],
+            "weak": false
+        },
+        "Surfboard": {
+            "attributes": [
+                "board_id",
+                "type",
+                "length"
+            ],
+            "primary_keys": [
+                "board_id"
+            ],
+            "weak": false
+        },
+        "Surf_Spot": {
+            "attributes": [
+                "spot_id",
+                "name",
+                "location",
+                "wave_height"
+            ],
+            "primary_keys": [
+                "spot_id"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "date",
+                "start_time",
+                "end_time",
+                "spot_id"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Weather": {
+            "attributes": [
+                "weather_id",
+                "temperature",
+                "wind_speed"
+            ],
+            "primary_keys": [
+                "weather_id"
+            ],
+            "weak": false
+        },
+        "Trick": {
+            "attributes": [
+                "trick_id",
+                "name",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "trick_id"
+            ],
+            "weak": false
+        },
+        "Session_Trick": {
+            "attributes": [
+                "session_id",
+                "trick_id",
+                "attempt_number",
+                "success"
+            ],
+            "primary_keys": [
+                "session_id",
+                "trick_id",
+                "attempt_number"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Surfer",
+                "Surfboard"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Surfer",
+                "Session"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Surf_Spot"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Weather"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has_weather",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Trick",
+                "Session_Trick"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "attempts_trick",
+            "weak": true
+        }
+    ]
+}

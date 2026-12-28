@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "description"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "BrainstormingSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "time",
+                "topic"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "name",
+                "role"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "weak": false
+        },
+        "Idea": {
+            "attributes": [
+                "idea_id",
+                "description",
+                "priority"
+            ],
+            "primary_keys": [
+                "idea_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Team",
+                "BrainstormingSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BrainstormingSession",
+                "Participant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Idea",
+                "BrainstormingSession"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "proposes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Idea",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        }
+    ]
+}

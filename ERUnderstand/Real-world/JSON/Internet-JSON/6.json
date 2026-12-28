@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Faculty": {
+            "attributes": [
+                "facultyID",
+                "Faculty Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "facultyID"
+            ]
+        },
+        "EST": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Lecturer": {
+            "attributes": [
+                "lecturerID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "lecturerID"
+            ]
+        },
+        "Degree Program": {
+            "attributes": [
+                "degreeID",
+                "DegreeName",
+                "ProgramFee"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "degreeID"
+            ]
+        },
+        "Student": {
+            "attributes": [
+                "studentID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "studentID"
+            ]
+        },
+        "Course Unit": {
+            "attributes": [
+                "courseID",
+                "NumberOfHours"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "courseID"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Has",
+            "entities": [
+                "Faculty",
+                "EST"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "m",
+                "1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "EST",
+                "Lecturer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "n"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "CourseUnit",
+                "Degree Program"
+            ],
+            "attributes": [
+                "type"
+            ],
+            "cardinality": [
+                "n",
+                "m"
+            ],
+            "weak": false
+        },
+        {
+            "name": "AssignedTo",
+            "entities": [
+                "Lecturer",
+                "Course Unit"
+            ],
+            "attributes": [
+                "Assigned Hours"
+            ],
+            "cardinality": [
+                "m",
+                "n"
+            ],
+            "weak": false
+        },
+        {
+            "name": "offer",
+            "entities": [
+                "Faculty",
+                "Degree Program"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "n"
+            ],
+            "weak": false
+        },
+        {
+            "name": "RegisterWith",
+            "entities": [
+                "Degree Program",
+                "Student"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "n"
+            ],
+            "weak": false
+        }
+    ]
+}

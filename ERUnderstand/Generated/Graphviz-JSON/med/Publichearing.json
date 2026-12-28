@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Hearing": {
+            "attributes": [
+                "hearing_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "weak": false
+        },
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "name",
+                "affiliation"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "multivalued": [
+                "contact_info"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "Organization": {
+            "attributes": [
+                "org_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "org_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "content",
+                "timestamp",
+                "participant_id",
+                "hearing_id"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Hearing",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Addresses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participant",
+                "Organization"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Represents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comment",
+                "Hearing",
+                "Participant"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Submitted_at",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Hearing",
+                "Organization"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Hosts",
+            "weak": false
+        }
+    ]
+}

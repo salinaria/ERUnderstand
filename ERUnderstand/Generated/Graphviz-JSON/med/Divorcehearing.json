@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Hearing": {
+            "attributes": [
+                "hearing_id",
+                "date",
+                "location",
+                "judge_name"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "weak": false
+        },
+        "Child": {
+            "attributes": [
+                "child_id",
+                "name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "child_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": true
+        },
+        "Asset": {
+            "attributes": [
+                "asset_id",
+                "description",
+                "estimated_value"
+            ],
+            "primary_keys": [
+                "asset_id"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "file_path"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "multivalued": [
+                "keywords"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Hearing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Child",
+                "Person"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "ParentOf",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Hearing",
+                "Asset",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Addresses",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Person",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Child",
+                "Hearing"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "RelatesTo",
+            "weak": false
+        }
+    ]
+}

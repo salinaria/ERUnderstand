@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "School": {
+      "attributes": [
+        "School_id",
+        "School_name",
+        "Location",
+        "Mascot",
+        "Enrollment",
+        "IHSAA_Class",
+        "IHSAA_Football_Class",
+        "County"
+      ],
+      "primary_keys": [
+        "School_id"
+      ],
+      "weak": false
+    },
+    "budget": {
+      "attributes": [
+        "School_id",
+        "Year",
+        "Budgeted",
+        "total_budget_percent_budgeted",
+        "Invested",
+        "total_budget_percent_invested",
+        "Budget_invested_percent"
+      ],
+      "primary_keys": [
+        "School_id"
+      ],
+      "weak": false
+    },
+    "endowment": {
+      "attributes": [
+        "endowment_id",
+        "School_id",
+        "donator_name",
+        "amount"
+      ],
+      "primary_keys": [
+        "endowment_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "budget",
+        "School"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "School_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "endowment",
+        "School"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "School_id_2",
+      "weak": false
+    }
+  ]
+}

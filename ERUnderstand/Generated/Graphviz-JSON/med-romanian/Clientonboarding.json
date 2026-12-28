@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresa",
+                "persoană_de_contact"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Document": {
+            "attributes": [
+                "id_document",
+                "tip_document",
+                "dată_încărcare"
+            ],
+            "primary_keys": [
+                "id_document"
+            ],
+            "weak": false
+        },
+        "Sarcină": {
+            "attributes": [
+                "id_sarcină",
+                "descriere",
+                "dată_scadență",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_sarcină"
+            ],
+            "weak": false
+        },
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_de_utilizator",
+                "parolă",
+                "rol"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "weak": false
+        },
+        "Verificare": {
+            "attributes": [
+                "id_verificare",
+                "rezultat",
+                "note",
+                "marcă_temporală"
+            ],
+            "primary_keys": [
+                "id_verificare"
+            ],
+            "weak": true,
+            "derived": [
+                "scor_de_risc"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "necesită",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sarcină",
+                "Client",
+                "Utilizator"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "atribuie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "Verificare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "suferă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Sarcină",
+                "Verificare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "declanșează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Utilizator"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "gestionat_de",
+            "weak": false
+        }
+    ]
+}

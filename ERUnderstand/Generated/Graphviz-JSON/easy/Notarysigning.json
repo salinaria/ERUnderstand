@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Document": {
+            "attributes": [
+                "document_id",
+                "title",
+                "type",
+                "date_created"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Notary": {
+            "attributes": [
+                "notary_id",
+                "name",
+                "license_number"
+            ],
+            "primary_keys": [
+                "notary_id"
+            ],
+            "weak": false
+        },
+        "Client": {
+            "attributes": [
+                "client_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "weak": false
+        },
+        "SigningEvent": {
+            "attributes": [
+                "event_id",
+                "date_time",
+                "location",
+                "fee"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Notary",
+                "SigningEvent"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "SigningEvent"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SigningEvent",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "relates_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Notary",
+                "Client",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "witnesses",
+            "weak": false
+        }
+    ]
+}

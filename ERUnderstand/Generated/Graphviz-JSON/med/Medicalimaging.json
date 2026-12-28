@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "birthdate",
+                "sex"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            }
+        },
+        "Image": {
+            "attributes": [
+                "image_id",
+                "acquisition_date",
+                "modality",
+                "report_id"
+            ],
+            "primary_keys": [
+                "image_id"
+            ],
+            "weak": false,
+            "derived": [
+                "image_size"
+            ]
+        },
+        "Radiologist": {
+            "attributes": [
+                "radiologist_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "radiologist_id"
+            ],
+            "weak": false
+        },
+        "Study": {
+            "attributes": [
+                "study_id",
+                "study_date",
+                "description"
+            ],
+            "primary_keys": [
+                "study_id"
+            ],
+            "weak": false
+        },
+        "Report": {
+            "attributes": [
+                "report_id",
+                "report_date",
+                "findings",
+                "radiologist_id",
+                "patient_id",
+                "study_id"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Study"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Radiologist",
+                "Report"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Study",
+                "Image"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Report",
+                "Patient",
+                "Study"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "concerns",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Image",
+                "Report"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "corresponds",
+            "weak": true
+        }
+    ]
+}

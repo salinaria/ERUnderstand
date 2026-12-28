@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "Problem_Category_Codes": {
+      "attributes": [
+        "problem_category_code",
+        "problem_category_description"
+      ],
+      "primary_keys": [
+        "problem_category_code"
+      ],
+      "weak": false
+    },
+    "Problem_Log": {
+      "attributes": [
+        "problem_log_id",
+        "assigned_to_staff_id",
+        "problem_id",
+        "problem_category_code",
+        "problem_status_code",
+        "log_entry_date",
+        "log_entry_description",
+        "log_entry_fix",
+        "other_log_details"
+      ],
+      "primary_keys": [
+        "problem_log_id"
+      ],
+      "weak": false
+    },
+    "Problem_Status_Codes": {
+      "attributes": [
+        "problem_status_code",
+        "problem_status_description"
+      ],
+      "primary_keys": [
+        "problem_status_code"
+      ],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "product_id",
+        "product_name",
+        "product_details"
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "weak": false
+    },
+    "Staff": {
+      "attributes": [
+        "staff_id",
+        "staff_first_name",
+        "staff_last_name",
+        "other_staff_details"
+      ],
+      "primary_keys": [
+        "staff_id"
+      ],
+      "weak": false
+    },
+    "Problems": {
+      "attributes": [
+        "problem_id",
+        "product_id",
+        "closure_authorised_by_staff_id",
+        "reported_by_staff_id",
+        "date_problem_reported",
+        "date_problem_closed",
+        "problem_description",
+        "other_problem_details"
+      ],
+      "primary_keys": [
+        "problem_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Problem_Log",
+        "Problem_Status_Codes"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "problem_status_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Problem_Log",
+        "Problems"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "problem_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Problem_Log",
+        "Staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "assigned_to_staff_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Problem_Log",
+        "Problem_Category_Codes"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "problem_category_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Problems",
+        "Staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "reported_by_staff_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Problems",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Problems",
+        "Staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "closure_authorised_by_staff_id",
+      "weak": false
+    }
+  ]
+}

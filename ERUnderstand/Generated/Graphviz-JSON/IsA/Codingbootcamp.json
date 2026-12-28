@@ -1,0 +1,153 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BootcampStaff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GuestSpeaker": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Module": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Assignment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Lecture": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Lab": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Cohort": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Curriculum": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FullTimeStudent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PartTimeStudent": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LeadInstructor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TeachingAssistant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "OnlineCourse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "InPersonCourse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "IndividualProject": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GroupProject": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Student",
+                "Teacher",
+                "BootcampStaff",
+                "GuestSpeaker"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "FullTimeStudent",
+                "PartTimeStudent"
+            ],
+            "rel_name": "IsA-Student",
+            "superclass": "Student"
+        },
+        {
+            "subclasses": [
+                "LeadInstructor",
+                "TeachingAssistant"
+            ],
+            "rel_name": "IsA-Teacher",
+            "superclass": "Teacher"
+        },
+        {
+            "subclasses": [
+                "OnlineCourse",
+                "InPersonCourse"
+            ],
+            "rel_name": "IsA-Course",
+            "superclass": "Course"
+        },
+        {
+            "subclasses": [
+                "IndividualProject",
+                "GroupProject"
+            ],
+            "rel_name": "IsA-Project",
+            "superclass": "Project"
+        }
+    ]
+}

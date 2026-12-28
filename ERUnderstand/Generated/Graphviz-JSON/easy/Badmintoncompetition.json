@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "date_of_birth",
+                "ranking"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "match_date",
+                "round"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "name",
+                "start_date",
+                "end_date",
+                "location"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "PlaysFor",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Tournament"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "HeldIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Team",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "PlayedBetween",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Match"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ParticipatesIn",
+            "weak": false
+        }
+    ]
+}

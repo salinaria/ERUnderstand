@@ -1,0 +1,182 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Date": {
+            "attributes": [
+                "date_id",
+                "date_time",
+                "location"
+            ],
+            "primary_keys": [
+                "date_id"
+            ],
+            "composite": {
+                "location": [
+                    "address",
+                    "city",
+                    "state"
+                ]
+            },
+            "weak": false
+        },
+        "Conversation": {
+            "attributes": [
+                "conversation_id",
+                "topic",
+                "rating"
+            ],
+            "primary_keys": [
+                "conversation_id"
+            ],
+            "derived": [
+                "rating"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "description",
+                "cost"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Restaurant": {
+            "attributes": [
+                "restaurant_id",
+                "name",
+                "cuisine"
+            ],
+            "primary_keys": [
+                "restaurant_id"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "name",
+                "category"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": true
+        },
+        "Impression": {
+            "attributes": [
+                "impression_id",
+                "aspect",
+                "score"
+            ],
+            "primary_keys": [
+                "impression_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Date"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Date",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Date",
+                "Restaurant"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occursAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Impression",
+                "Date"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "gives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Date",
+                "Conversation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consistsOf",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conversation",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Topic",
+                "Conversation"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "isAbout",
+            "weak": true
+        }
+    ]
+}

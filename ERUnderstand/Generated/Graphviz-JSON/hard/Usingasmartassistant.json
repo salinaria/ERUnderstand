@@ -1,0 +1,184 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "registration_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false,
+            "multivalued": [
+                "phone_number"
+            ]
+        },
+        "Device": {
+            "attributes": [
+                "device_id",
+                "device_name",
+                "operating_system"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "weak": false
+        },
+        "Request": {
+            "attributes": [
+                "request_id",
+                "request_time",
+                "request_text"
+            ],
+            "primary_keys": [
+                "request_id"
+            ],
+            "weak": false
+        },
+        "Response": {
+            "attributes": [
+                "response_id",
+                "response_time",
+                "response_text",
+                "response_confidence"
+            ],
+            "primary_keys": [
+                "response_id"
+            ],
+            "weak": false
+        },
+        "AssistantFeature": {
+            "attributes": [
+                "feature_id",
+                "feature_name",
+                "description"
+            ],
+            "primary_keys": [
+                "feature_id"
+            ],
+            "weak": false
+        },
+        "Log": {
+            "attributes": [
+                "log_id",
+                "log_timestamp",
+                "event_type"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true,
+            "derived": [
+                "session_duration"
+            ]
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "latitude",
+                "longitude"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "composite": {
+                "address": [
+                    "street_address",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Device",
+                "Request"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "initiates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Request",
+                "Response"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AssistantFeature",
+                "Request"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "handles",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Request",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "makes_request_from",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Request",
+                "Log"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Log",
+                "Response"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "relates_to",
+            "weak": true
+        }
+    ]
+}

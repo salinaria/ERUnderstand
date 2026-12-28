@@ -1,0 +1,113 @@
+{
+    "entities": {
+        "Ingrediente": {
+            "attributes": [
+                "id_ingrediente",
+                "nume",
+                "calorii_pe_gram"
+            ],
+            "primary_keys": [
+                "id_ingrediente"
+            ],
+            "multivalued": [],
+            "weak": false
+        },
+        "Rețetă": {
+            "attributes": [
+                "id_rețetă",
+                "nume",
+                "instrucții",
+                "timp_preparare",
+                "timp_gătire"
+            ],
+            "primary_keys": [
+                "id_rețetă"
+            ],
+            "derived": [
+                "timp_total"
+            ],
+            "weak": false
+        },
+        "Ustensilă": {
+            "attributes": [
+                "id_ustensilă",
+                "nume",
+                "material"
+            ],
+            "primary_keys": [
+                "id_ustensilă"
+            ],
+            "weak": false
+        },
+        "Măsură": {
+            "attributes": [
+                "id_rețetă",
+                "id_ingrediente",
+                "cantitate",
+                "unitate"
+            ],
+            "primary_keys": [
+                "id_rețetă",
+                "id_ingrediente"
+            ],
+            "weak": true
+        },
+        "Bucătar": {
+            "attributes": [
+                "id_bucătar",
+                "nume",
+                "expertiză"
+            ],
+            "primary_keys": [
+                "id_bucătar"
+            ],
+            "composite": {
+                "contact": [
+                    "număr_telefon",
+                    "email"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Rețetă",
+                "Ingrediente",
+                "Măsură"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "necesită",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Rețetă",
+                "Ustensilă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bucătar",
+                "Rețetă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creează",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "AI_Tutor": {
+            "attributes": [
+                "tutor_id",
+                "specialization",
+                "model_type"
+            ],
+            "primary_keys": [
+                "tutor_id"
+            ],
+            "weak": false
+        },
+        "Learning_Module": {
+            "attributes": [
+                "module_id",
+                "topic",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "module_id"
+            ],
+            "weak": false
+        },
+        "Interaction": {
+            "attributes": [
+                "interaction_id",
+                "date_time",
+                "duration",
+                "student_id",
+                "tutor_id",
+                "module_id"
+            ],
+            "primary_keys": [
+                "interaction_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "AI_Tutor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AI_Tutor",
+                "Learning_Module"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Interaction"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Participates_In",
+            "weak": true
+        },
+        {
+            "entities": [
+                "AI_Tutor",
+                "Student",
+                "Learning_Module"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Guides",
+            "weak": false,
+            "ternary": true
+        }
+    ]
+}

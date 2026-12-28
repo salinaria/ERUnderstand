@@ -1,0 +1,120 @@
+{
+    "entities": {
+        "Proiect": {
+            "attributes": [
+                "id_proiect",
+                "titlu",
+                "rezumat"
+            ],
+            "primary_keys": [
+                "id_proiect"
+            ],
+            "weak": false
+        },
+        "Elev": {
+            "attributes": [
+                "id_elev",
+                "nivel_clasa"
+            ],
+            "primary_keys": [
+                "id_elev"
+            ],
+            "weak": false
+        },
+        "Profesor": {
+            "attributes": [
+                "id_profesor",
+                "materie"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "weak": false
+        },
+        "Categorie": {
+            "attributes": [
+                "id_categorie",
+                "nume",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_categorie"
+            ],
+            "weak": false
+        },
+        "Premiu": {
+            "attributes": [
+                "id_premiu",
+                "nume",
+                "descriere",
+                "suma"
+            ],
+            "primary_keys": [
+                "id_premiu"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "Proiect"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "lucreaza_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Proiect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "indruma",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proiect",
+                "Categorie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "atribuit_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proiect",
+                "Premiu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "castiga",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Elev"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "mentoreaza",
+            "weak": false
+        }
+    ]
+}

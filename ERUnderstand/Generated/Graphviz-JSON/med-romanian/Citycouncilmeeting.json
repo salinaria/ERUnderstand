@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Consilier": {
+            "attributes": [
+                "id_consilier",
+                "nume",
+                "poziție"
+            ],
+            "primary_keys": [
+                "id_consilier"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Cetățean": {
+            "attributes": [
+                "id_cetățean",
+                "adresa",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_cetățean"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "ElementAgendă": {
+            "attributes": [
+                "id_element_agendă",
+                "titlu",
+                "descriere",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_element_agendă"
+            ],
+            "weak": false
+        },
+        "Ședință": {
+            "attributes": [
+                "id_ședință",
+                "dată",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_ședință"
+            ],
+            "derived": [
+                "număr_de_prezențe"
+            ],
+            "weak": false
+        },
+        "ComentariuPublic": {
+            "attributes": [
+                "id_comentariu",
+                "conținut",
+                "timp"
+            ],
+            "primary_keys": [
+                "id_comentariu"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Consilier",
+                "Ședință"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ședință",
+                "ElementAgendă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ședință",
+                "Cetățean",
+                "ComentariuPublic"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Prezintă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Cetățean",
+                "ElementAgendă"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "InteresatÎn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Consilier",
+                "Cetățean",
+                "ElementAgendă"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "VoteazăPentru",
+            "weak": false
+        }
+    ]
+}

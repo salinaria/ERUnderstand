@@ -1,0 +1,48 @@
+{
+    "entities": {
+        "Employees": {
+            "attributes": [
+                "ssn",
+                "name",
+                "lot"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ssn"
+            ]
+        },
+        "Dependents": {
+            "attributes": [
+                "pname",
+                "age"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "pname"
+            ]
+        },
+        "Policies": {
+            "attributes": [
+                "policyid",
+                "cost"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "policyid"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Covers",
+            "entities": [
+                "Employees",
+                "Dependents",
+                "Policies"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

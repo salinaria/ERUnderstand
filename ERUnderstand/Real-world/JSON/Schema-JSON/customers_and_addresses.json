@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "Addresses": {
+      "attributes": [
+        "address_id",
+        "address_content",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country",
+        "other_address_details"
+      ],
+      "primary_keys": [
+        "address_id"
+      ],
+      "weak": false
+    },
+    "Products": {
+      "attributes": [
+        "product_id",
+        "product_details"
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "weak": false
+    },
+    "Customers": {
+      "attributes": [
+        "customer_id",
+        "payment_method",
+        "customer_name",
+        "date_became_customer",
+        "other_customer_details"
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "weak": false
+    },
+    "Customer_Addresses": {
+      "attributes": [
+        "customer_id",
+        "address_id",
+        "date_address_from",
+        "address_type",
+        "date_address_to"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Customer_Contact_Channels": {
+      "attributes": [
+        "customer_id",
+        "channel_code",
+        "active_from_date",
+        "active_to_date",
+        "contact_number"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Customer_Orders": {
+      "attributes": [
+        "order_id",
+        "customer_id",
+        "order_status",
+        "order_date",
+        "order_details"
+      ],
+      "primary_keys": [
+        "order_id"
+      ],
+      "weak": false
+    },
+    "Order_Items": {
+      "attributes": [
+        "order_id",
+        "product_id",
+        "order_quantity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer_Addresses",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Addresses",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Contact_Channels",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Orders",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Items",
+        "Customer_Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "order_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Items",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+    "entities": {
+        "Developer": {
+            "attributes": [
+                "developer_id",
+                "experience_years",
+                "programming_language"
+            ],
+            "primary_keys": [
+                "developer_id"
+            ],
+            "multivalued": [
+                "skill"
+            ],
+            "weak": false
+        },
+        "CodeRepository": {
+            "attributes": [
+                "repo_id",
+                "repo_name",
+                "creation_date",
+                "url"
+            ],
+            "primary_keys": [
+                "repo_id"
+            ],
+            "weak": false
+        },
+        "Commit": {
+            "attributes": [
+                "commit_hash",
+                "commit_message",
+                "commit_date"
+            ],
+            "primary_keys": [
+                "commit_hash"
+            ],
+            "derived": [
+                "lines_added",
+                "lines_deleted"
+            ],
+            "weak": true
+        },
+        "Issue": {
+            "attributes": [
+                "issue_id",
+                "issue_title",
+                "issue_description",
+                "status"
+            ],
+            "primary_keys": [
+                "issue_id"
+            ],
+            "weak": false
+        },
+        "Test": {
+            "attributes": [
+                "test_id",
+                "test_name",
+                "test_description",
+                "test_result"
+            ],
+            "primary_keys": [
+                "test_id"
+            ],
+            "weak": false
+        },
+        "TestCase": {
+            "attributes": [
+                "case_id",
+                "input_data",
+                "expected_output"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "weak": true
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "composite": {
+                "description": [
+                    "problem_statement",
+                    "solution_overview"
+                ]
+            },
+            "weak": false
+        },
+        "Bug": {
+            "attributes": [
+                "bug_id",
+                "bug_description",
+                "severity"
+            ],
+            "primary_keys": [
+                "bug_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Developer",
+                "CodeRepository"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "contributes_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Commit",
+                "CodeRepository"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Issue",
+                "CodeRepository"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "reported_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Developer",
+                "Issue"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Test",
+                "CodeRepository"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "applies_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TestCase",
+                "Test"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "CodeRepository",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Issue",
+                "Bug"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "relates_to",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,304 @@
+{
+  "entities": [
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "LName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Major",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Advisor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Faculty",
+      "attributes": [
+        {
+          "name": "FacID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Lname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Rank",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Sex",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Phone",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Room",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Building",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Department",
+      "attributes": [
+        {
+          "name": "DNO",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Division",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "DName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Room",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Building",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "DPhone",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Member_of",
+      "attributes": [
+        {
+          "name": "FacID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "DNO",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Appt_Type",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Course",
+      "attributes": [
+        {
+          "name": "CID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "CName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Credits",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Instructor",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Days",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Hours",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "DNO",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Minor_in",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "DNO",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Enrolled_in",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "CID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Grade",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Gradeconversion",
+      "attributes": [
+        {
+          "name": "lettergrade",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "gradepoint",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Member_of",
+      "source_key": "DNO",
+      "target_entity": "Department",
+      "target_key": "DNO",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Member_of",
+      "source_key": "FacID",
+      "target_entity": "Faculty",
+      "target_key": "FacID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Course",
+      "source_key": "DNO",
+      "target_entity": "Department",
+      "target_key": "DNO",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Course",
+      "source_key": "Instructor",
+      "target_entity": "Faculty",
+      "target_key": "FacID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Minor_in",
+      "source_key": "DNO",
+      "target_entity": "Department",
+      "target_key": "DNO",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Minor_in",
+      "source_key": "StuID",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Enrolled_in",
+      "source_key": "Grade",
+      "target_entity": "Gradeconversion",
+      "target_key": "lettergrade",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Enrolled_in",
+      "source_key": "CID",
+      "target_entity": "Course",
+      "target_key": "CID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Enrolled_in",
+      "source_key": "StuID",
+      "target_entity": "Student",
+      "target_key": "StuID",
+      "type": "foreign_key"
+    }
+  ]
+}

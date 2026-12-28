@@ -1,0 +1,35 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "Student id",
+                "First Name",
+                "Last Name",
+                "Date of Birth",
+                "Major"
+            ],
+            "multivalued": [
+                "Email"
+            ],
+            "derived": [
+                "Age"
+            ],
+            "composite": {
+                "Address": [
+                    "Country",
+                    "State",
+                    "City",
+                    "Zip Code",
+                    "Street Name",
+                    "Street Number",
+                    "Apartment Number"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "Student id"
+            ]
+        }
+    },
+    "relationships": []
+}

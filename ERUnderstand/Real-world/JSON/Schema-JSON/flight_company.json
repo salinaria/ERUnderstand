@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "airport": {
+      "attributes": [
+        "id",
+        "City",
+        "Country",
+        "IATA",
+        "ICAO",
+        "name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "operate_company": {
+      "attributes": [
+        "id",
+        "name",
+        "Type",
+        "Principal_activities",
+        "Incorporated_in",
+        "Group_Equity_Shareholding"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "flight": {
+      "attributes": [
+        "id",
+        "Vehicle_Flight_number",
+        "Date",
+        "Pilot",
+        "Velocity",
+        "Altitude",
+        "airport_id",
+        "company_id"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "flight",
+        "operate_company"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "company_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "flight",
+        "airport"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "airport_id",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "entities": [
+    {
+      "name": "Services",
+      "attributes": [
+        {
+          "name": "Service_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Service_Type_Code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Participants",
+      "attributes": [
+        {
+          "name": "Participant_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Participant_Type_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Participant_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "attributes": [
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Service_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Event_Details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Participants_in_Events",
+      "attributes": [
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Participant_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Events",
+      "source_key": "Service_ID",
+      "target_entity": "Services",
+      "target_key": "Service_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Participants_in_Events",
+      "source_key": "Event_ID",
+      "target_entity": "Events",
+      "target_key": "Event_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Participants_in_Events",
+      "source_key": "Participant_ID",
+      "target_entity": "Participants",
+      "target_key": "Participant_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

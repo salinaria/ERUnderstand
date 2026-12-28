@@ -1,0 +1,196 @@
+{
+    "entities": {
+        "Reviewer": {
+            "attributes": [
+                "reviewer_id",
+                "name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "reviewer_id"
+            ],
+            "weak": false
+        },
+        "CodeSnippet": {
+            "attributes": [
+                "snippet_id",
+                "code",
+                "language"
+            ],
+            "primary_keys": [
+                "snippet_id"
+            ],
+            "weak": false
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "date",
+                "overall_comment",
+                "rating"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        },
+        "Developer": {
+            "attributes": [
+                "developer_id",
+                "name",
+                "team"
+            ],
+            "primary_keys": [
+                "developer_id"
+            ],
+            "weak": false
+        },
+        "File": {
+            "attributes": [
+                "file_id",
+                "file_name",
+                "file_path"
+            ],
+            "primary_keys": [
+                "file_id"
+            ],
+            "weak": false
+        },
+        "Comment": {
+            "attributes": [
+                "comment_id",
+                "text",
+                "line_number",
+                "date_created"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": true
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "name",
+                "description",
+                "start_date"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "composite": {
+                "contact_info": [
+                    "email",
+                    "phone_number"
+                ]
+            },
+            "multivalued": [
+                "technologies_used"
+            ],
+            "weak": false
+        },
+        "Issue": {
+            "attributes": [
+                "issue_id",
+                "title",
+                "description",
+                "severity"
+            ],
+            "primary_keys": [
+                "issue_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Reviewer",
+                "CodeSnippet",
+                "Review"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "performs",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Developer",
+                "File"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "File",
+                "CodeSnippet"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Review",
+                "Comment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Developer",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "works_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CodeSnippet",
+                "Issue"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "relates_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "File"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        }
+    ]
+}

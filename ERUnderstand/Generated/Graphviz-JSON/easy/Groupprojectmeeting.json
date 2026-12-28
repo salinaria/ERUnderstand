@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Project": {
+            "attributes": [
+                "project_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": true,
+            "Identifying relationship": "Schedules"
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "description",
+                "due_date",
+                "status"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Project",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Assigned",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Meeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Student"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Task",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "WorksOn",
+            "weak": false,
+            "type": "ternary"
+        }
+    ]
+}

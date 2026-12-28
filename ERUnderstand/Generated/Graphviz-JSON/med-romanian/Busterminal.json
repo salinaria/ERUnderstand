@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Autobuz": {
+            "attributes": [
+                "id_autobuz",
+                "model",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_autobuz"
+            ],
+            "weak": false
+        },
+        "Rută": {
+            "attributes": [
+                "id_rută",
+                "locație_start",
+                "locație_sfârșit",
+                "distanță"
+            ],
+            "primary_keys": [
+                "id_rută"
+            ],
+            "weak": false
+        },
+        "Călătorie": {
+            "attributes": [
+                "id_călătorie",
+                "oră_plecare",
+                "oră_sosire",
+                "preț"
+            ],
+            "primary_keys": [
+                "id_călătorie"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "poziție",
+                "salariu"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "JurnalDeÎntreținere": {
+            "attributes": [
+                "id_jurnal",
+                "dată",
+                "descriere",
+                "cost",
+                "id_autobuz"
+            ],
+            "primary_keys": [
+                "id_jurnal"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Autobuz",
+                "Rută"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "atribuit_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călătorie",
+                "Autobuz"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "operează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călătorie",
+                "Rută"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "urmează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Autobuz"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "întreține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "JurnalDeÎntreținere",
+                "Autobuz"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "înregistrat_pentru",
+            "weak": false
+        }
+    ]
+}

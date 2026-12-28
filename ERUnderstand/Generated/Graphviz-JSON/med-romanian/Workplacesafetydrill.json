@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "departament"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "address": [
+                    "stradă",
+                    "oraș",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Exercițiu": {
+            "attributes": [
+                "id_exercițiu",
+                "dată",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_exercițiu"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "PunctDeAdunare": {
+            "attributes": [
+                "id_punct",
+                "locație",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_punct"
+            ],
+            "weak": false
+        },
+        "Rol": {
+            "attributes": [
+                "id_rol",
+                "nume_rol"
+            ],
+            "primary_keys": [
+                "id_rol"
+            ],
+            "weak": false
+        },
+        "Participare": {
+            "attributes": [
+                "id_angajat",
+                "id_exercițiu",
+                "id_rol",
+                "timp_efectuat"
+            ],
+            "primary_keys": [
+                "id_angajat",
+                "id_exercițiu",
+                "id_rol"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "Exercițiu",
+                "Rol",
+                "Participare"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "participă_în",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Angajat",
+                "PunctDeAdunare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "raportează_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Exercițiu",
+                "PunctDeAdunare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Rol"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are_rol",
+            "weak": false
+        }
+    ]
+}

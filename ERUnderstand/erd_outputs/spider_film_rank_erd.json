@@ -1,0 +1,110 @@
+{
+  "entities": [
+    {
+      "name": "film",
+      "attributes": [
+        {
+          "name": "Film_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Studio",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Director",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Gross_in_dollar",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "attributes": [
+        {
+          "name": "Market_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Number_cities",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "film_market_estimation",
+      "attributes": [
+        {
+          "name": "Estimation_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Low_Estimate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "High_Estimate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Film_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Market_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "film_market_estimation",
+      "source_key": "Market_ID",
+      "target_entity": "market",
+      "target_key": "Market_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "film_market_estimation",
+      "source_key": "Film_ID",
+      "target_entity": "film",
+      "target_key": "Film_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

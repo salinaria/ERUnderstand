@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "height"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Garment": {
+            "attributes": [
+                "garment_id",
+                "description",
+                "size",
+                "price"
+            ],
+            "primary_keys": [
+                "garment_id"
+            ],
+            "derived": [
+                "clearance_price"
+            ],
+            "weak": false
+        },
+        "FittingRoom": {
+            "attributes": [
+                "room_number",
+                "location"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "position",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "rating",
+                "comment",
+                "date"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Garment",
+                "FittingRoom"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "TriesOn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "FittingRoom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Monitors",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Feedback",
+                "Garment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Gives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Garment",
+                "FittingRoom"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "AvailableIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Garment",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Receives",
+            "weak": true
+        }
+    ]
+}

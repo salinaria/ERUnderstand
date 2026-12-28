@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "follows": {
+      "attributes": [
+        "f1",
+        "f2"
+      ],
+      "primary_keys": [
+        "f1"
+      ],
+      "weak": false
+    },
+    "tweets": {
+      "attributes": [
+        "id",
+        "uid",
+        "text",
+        "createdate"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "user_profiles": {
+      "attributes": [
+        "uid",
+        "name",
+        "email",
+        "partitionid",
+        "followers"
+      ],
+      "primary_keys": [
+        "uid"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "follows",
+        "user_profiles"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "f2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "follows",
+        "user_profiles"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "f1",
+      "weak": false
+    },
+    {
+      "entities": [
+        "tweets",
+        "user_profiles"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "uid",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Skater": {
+            "attributes": [
+                "skater_id",
+                "name",
+                "date_of_birth",
+                "level"
+            ],
+            "primary_keys": [
+                "skater_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Coach": {
+            "attributes": [
+                "coach_id",
+                "name",
+                "specialty",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "coach_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Lesson": {
+            "attributes": [
+                "lesson_id",
+                "date",
+                "time",
+                "duration"
+            ],
+            "primary_keys": [
+                "lesson_id"
+            ],
+            "derived": [
+                "cost"
+            ],
+            "weak": true
+        },
+        "IceRink": {
+            "attributes": [
+                "rink_id",
+                "name",
+                "address",
+                "size"
+            ],
+            "primary_keys": [
+                "rink_id"
+            ],
+            "weak": false
+        },
+        "Competition": {
+            "attributes": [
+                "competition_id",
+                "name",
+                "location",
+                "date"
+            ],
+            "primary_keys": [
+                "competition_id"
+            ],
+            "weak": false
+        },
+        "Sponsorship": {
+            "attributes": [
+                "sponsorship_id",
+                "sponsor_name",
+                "amount"
+            ],
+            "primary_keys": [
+                "sponsorship_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Skater",
+                "Coach",
+                "Lesson"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "TakesLesson",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Skater",
+                "IceRink"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "PracticesAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Skater",
+                "Competition"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ParticipatesIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Competition",
+                "Sponsorship"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Receives",
+            "weak": false
+        }
+    ]
+}

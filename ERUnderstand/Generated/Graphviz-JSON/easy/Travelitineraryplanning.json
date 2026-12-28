@@ -1,0 +1,112 @@
+{
+    "entities": {
+        "Traveler": {
+            "attributes": [
+                "traveler_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "traveler_id"
+            ],
+            "weak": false
+        },
+        "Destination": {
+            "attributes": [
+                "destination_id",
+                "city",
+                "country"
+            ],
+            "primary_keys": [
+                "destination_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "description",
+                "cost"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": true,
+            "identifying_relationship": "Itinerary_Includes"
+        },
+        "Itinerary": {
+            "attributes": [
+                "itinerary_id",
+                "start_date",
+                "end_date",
+                "traveler_id"
+            ],
+            "primary_keys": [
+                "itinerary_id"
+            ],
+            "weak": false
+        },
+        "Accommodation": {
+            "attributes": [
+                "accommodation_id",
+                "name",
+                "address",
+                "type"
+            ],
+            "primary_keys": [
+                "accommodation_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Traveler",
+                "Itinerary"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Plans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Destination"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Itinerary_Includes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Itinerary",
+                "Accommodation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "StaysAt",
+            "weak": false
+        }
+    ]
+}

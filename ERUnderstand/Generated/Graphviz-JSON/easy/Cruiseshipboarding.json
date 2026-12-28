@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "passport_number"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "weak": false
+        },
+        "CruiseShip": {
+            "attributes": [
+                "ship_id",
+                "name",
+                "capacity"
+            ],
+            "primary_keys": [
+                "ship_id"
+            ],
+            "weak": false
+        },
+        "Cabin": {
+            "attributes": [
+                "cabin_number",
+                "ship_id",
+                "capacity",
+                "price"
+            ],
+            "primary_keys": [
+                "cabin_number",
+                "ship_id"
+            ],
+            "weak": true
+        },
+        "Port": {
+            "attributes": [
+                "port_id",
+                "name",
+                "country"
+            ],
+            "primary_keys": [
+                "port_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Cabin"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occupies",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "CruiseShip"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "boards",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CruiseShip",
+                "Port"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cabin",
+                "CruiseShip"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "located_on",
+            "weak": true
+        }
+    ]
+}

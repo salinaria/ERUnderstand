@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Swimmer": {
+            "attributes": [
+                "swimmer_id",
+                "name",
+                "birthdate",
+                "nationality"
+            ],
+            "primary_keys": [
+                "swimmer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Coach": {
+            "attributes": [
+                "coach_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "coach_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_type",
+                "distance",
+                "stroke"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Competition": {
+            "attributes": [
+                "competition_id",
+                "name",
+                "location",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "competition_id"
+            ],
+            "weak": false
+        },
+        "Performance": {
+            "attributes": [
+                "swimmer_id",
+                "event_id",
+                "competition_id",
+                "time",
+                "ranking"
+            ],
+            "primary_keys": [
+                "swimmer_id",
+                "event_id",
+                "competition_id"
+            ],
+            "derived": [
+                "speed"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Swimmer",
+                "Coach"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "trained_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Swimmer",
+                "Performance",
+                "Event",
+                "Competition"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Swimmer",
+                "Competition"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Performance",
+                "Swimmer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "achieves",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,73 @@
+{
+  "entities": [
+    {
+      "name": "entrepreneur",
+      "attributes": [
+        {
+          "name": "Entrepreneur_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Company",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Money_Requested",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Investor",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "attributes": [
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Weight",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date_of_Birth",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "entrepreneur",
+      "source_key": "People_ID",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

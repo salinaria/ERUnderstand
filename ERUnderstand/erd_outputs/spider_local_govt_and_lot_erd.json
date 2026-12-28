@@ -1,0 +1,406 @@
+{
+  "entities": [
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "attributes": [
+        {
+          "name": "property_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "property_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "property_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Residents",
+      "attributes": [
+        {
+          "name": "resident_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "property_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_moved_in",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_moved_out",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Organizations",
+      "attributes": [
+        {
+          "name": "organization_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "parent_organization_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "organization_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "attributes": [
+        {
+          "name": "service_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "organization_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "service_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "service_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Residents_Services",
+      "attributes": [
+        {
+          "name": "resident_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "service_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_moved_in",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "property_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_requested",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_provided",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Things",
+      "attributes": [
+        {
+          "name": "thing_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "organization_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Type_of_Thing_Code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "service_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "service_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Events",
+      "attributes": [
+        {
+          "name": "Customer_Event_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_moved_in",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "property_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "resident_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "thing_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Event_Notes",
+      "attributes": [
+        {
+          "name": "Customer_Event_Note_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Customer_Event_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "service_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "resident_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "property_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_moved_in",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Timed_Status_of_Things",
+      "attributes": [
+        {
+          "name": "thing_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date_and_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Status_of_Thing_Code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Timed_Locations_of_Things",
+      "attributes": [
+        {
+          "name": "thing_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date_and_Time",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Location_Code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Residents",
+      "source_key": "property_id",
+      "target_entity": "Properties",
+      "target_key": "property_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Services",
+      "source_key": "organization_id",
+      "target_entity": "Organizations",
+      "target_key": "organization_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Residents_Services",
+      "source_key": "resident_id",
+      "target_entity": "Residents",
+      "target_key": "resident_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Residents_Services",
+      "source_key": "property_id",
+      "target_entity": "Residents",
+      "target_key": "property_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Residents_Services",
+      "source_key": "date_moved_in",
+      "target_entity": "Residents",
+      "target_key": "date_moved_in",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Residents_Services",
+      "source_key": "service_id",
+      "target_entity": "Services",
+      "target_key": "service_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Things",
+      "source_key": "organization_id",
+      "target_entity": "Organizations",
+      "target_key": "organization_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Events",
+      "source_key": "resident_id",
+      "target_entity": "Residents",
+      "target_key": "resident_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Events",
+      "source_key": "property_id",
+      "target_entity": "Residents",
+      "target_key": "property_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Events",
+      "source_key": "date_moved_in",
+      "target_entity": "Residents",
+      "target_key": "date_moved_in",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Events",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Events",
+      "source_key": "thing_id",
+      "target_entity": "Things",
+      "target_key": "thing_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Event_Notes",
+      "source_key": "Customer_Event_ID",
+      "target_entity": "Customer_Events",
+      "target_key": "Customer_Event_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Timed_Status_of_Things",
+      "source_key": "thing_id",
+      "target_entity": "Things",
+      "target_key": "thing_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Timed_Locations_of_Things",
+      "source_key": "thing_id",
+      "target_entity": "Things",
+      "target_key": "thing_id",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "Player_Attributes": {
+      "attributes": [
+        "id",
+        "player_fifa_api_id",
+        "player_api_id",
+        "date",
+        "overall_rating",
+        "potential",
+        "preferred_foot",
+        "attacking_work_rate",
+        "defensive_work_rate",
+        "crossing",
+        "finishing",
+        "heading_accuracy",
+        "short_passing",
+        "volleys",
+        "dribbling",
+        "curve",
+        "free_kick_accuracy",
+        "long_passing",
+        "ball_control",
+        "acceleration",
+        "sprint_speed",
+        "agility",
+        "reactions",
+        "balance",
+        "shot_power",
+        "jumping",
+        "stamina",
+        "strength",
+        "long_shots",
+        "aggression",
+        "interceptions",
+        "positioning",
+        "vision",
+        "penalties",
+        "marking",
+        "standing_tackle",
+        "sliding_tackle",
+        "gk_diving",
+        "gk_handling",
+        "gk_kicking",
+        "gk_positioning",
+        "gk_reflexes"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "sqlite_sequence": {
+      "attributes": [
+        "name",
+        "seq"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Player": {
+      "attributes": [
+        "id",
+        "player_api_id",
+        "player_name",
+        "player_fifa_api_id",
+        "birthday",
+        "height",
+        "weight"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "League": {
+      "attributes": [
+        "id",
+        "country_id",
+        "name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "Country": {
+      "attributes": [
+        "id",
+        "name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "Team": {
+      "attributes": [
+        "id",
+        "team_api_id",
+        "team_fifa_api_id",
+        "team_long_name",
+        "team_short_name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "Team_Attributes": {
+      "attributes": [
+        "id",
+        "team_fifa_api_id",
+        "team_api_id",
+        "date",
+        "buildUpPlaySpeed",
+        "buildUpPlaySpeedClass",
+        "buildUpPlayDribbling",
+        "buildUpPlayDribblingClass",
+        "buildUpPlayPassing",
+        "buildUpPlayPassingClass",
+        "buildUpPlayPositioningClass",
+        "chanceCreationPassing",
+        "chanceCreationPassingClass",
+        "chanceCreationCrossing",
+        "chanceCreationCrossingClass",
+        "chanceCreationShooting",
+        "chanceCreationShootingClass",
+        "chanceCreationPositioningClass",
+        "defencePressure",
+        "defencePressureClass",
+        "defenceAggression",
+        "defenceAggressionClass",
+        "defenceTeamWidth",
+        "defenceTeamWidthClass",
+        "defenceDefenderLineClass"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player_Attributes",
+        "Player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_api_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Player_Attributes",
+        "Player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_fifa_api_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "League",
+        "Country"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "country_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team_Attributes",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "team_api_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team_Attributes",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "team_fifa_api_id",
+      "weak": false
+    }
+  ]
+}

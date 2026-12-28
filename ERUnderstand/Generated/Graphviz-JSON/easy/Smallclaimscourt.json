@@ -1,0 +1,105 @@
+{
+    "entities": {
+        "Claim": {
+            "attributes": [
+                "claim_id",
+                "date_filed",
+                "amount_claimed",
+                "description"
+            ],
+            "primary_keys": [
+                "claim_id"
+            ],
+            "weak": false
+        },
+        "Plaintiff": {
+            "attributes": [
+                "plaintiff_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "plaintiff_id"
+            ],
+            "weak": false
+        },
+        "Defendant": {
+            "attributes": [
+                "defendant_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "defendant_id"
+            ],
+            "weak": false
+        },
+        "Hearing": {
+            "attributes": [
+                "hearing_id",
+                "date",
+                "time",
+                "location",
+                "claim_id"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Claim",
+                "Plaintiff"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "filed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Claim",
+                "Defendant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "against",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Claim",
+                "Hearing"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "scheduled_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Plaintiff",
+                "Claim",
+                "Defendant"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "Disputes",
+            "weak": false
+        }
+    ]
+}

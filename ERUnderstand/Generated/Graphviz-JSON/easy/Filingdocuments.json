@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Document": {
+            "attributes": [
+                "document_id",
+                "title",
+                "date_created",
+                "file_path"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Category": {
+            "attributes": [
+                "category_id",
+                "category_name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "email"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "AccessLog": {
+            "attributes": [
+                "log_id",
+                "access_date",
+                "access_time",
+                "user_id"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Document",
+                "Category"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "BelongsTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "User"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "UploadedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Document",
+                "AccessLog"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Accesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "AccessLog"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "HasAccessLogs",
+            "weak": false
+        }
+    ]
+}

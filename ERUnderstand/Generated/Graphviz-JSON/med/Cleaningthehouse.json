@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "House": {
+            "attributes": [
+                "house_id",
+                "address",
+                "num_rooms"
+            ],
+            "primary_keys": [
+                "house_id"
+            ],
+            "weak": false
+        },
+        "Room": {
+            "attributes": [
+                "room_id",
+                "room_type",
+                "size",
+                "house_id"
+            ],
+            "primary_keys": [
+                "room_id"
+            ],
+            "weak": true,
+            "derived": [
+                "cleanliness_level"
+            ]
+        },
+        "CleaningTask": {
+            "attributes": [
+                "task_id",
+                "description",
+                "frequency",
+                "priority"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "multivalued": [
+                "supplies_needed"
+            ],
+            "weak": false
+        },
+        "Cleaner": {
+            "attributes": [
+                "cleaner_id",
+                "name",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "cleaner_id"
+            ],
+            "composite": {
+                "contact_info": [
+                    "phone_number",
+                    "email"
+                ]
+            },
+            "weak": false
+        },
+        "CleaningSchedule": {
+            "attributes": [
+                "schedule_id",
+                "date",
+                "time",
+                "room_id",
+                "task_id"
+            ],
+            "primary_keys": [
+                "schedule_id"
+            ],
+            "weak": true
+        },
+        "CleaningSupply": {
+            "attributes": [
+                "supply_id",
+                "name",
+                "quantity"
+            ],
+            "primary_keys": [
+                "supply_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Room",
+                "CleaningTask",
+                "Cleaner"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "House",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CleaningTask",
+                "CleaningSupply"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Room",
+                "CleaningSchedule"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "scheduled_for",
+            "weak": true
+        }
+    ]
+}

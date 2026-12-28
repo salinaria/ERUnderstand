@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employee_no",
+        "name",
+        "department"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip"
+        ]
+      },
+      "weak": false
+    },
+    "Drill": {
+      "attributes": [
+        "drillID",
+        "date",
+        "type"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "AssemblyPoint": {
+      "attributes": [
+        "point_no",
+        "location",
+        "capacity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Role": {
+      "attributes": [
+        "role#",
+        "role_name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Participation": {
+      "attributes": [
+        "employee#",
+        "drill#",
+        "role_no",
+        "time_taken"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "Drill",
+        "Role",
+        "Participation"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": true,
+      "ternary": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "AssemblyPoint"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "reports_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Drill",
+        "AssemblyPoint"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Role"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has_role",
+      "weak": false
+    }
+  ]
+}

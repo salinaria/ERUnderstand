@@ -1,0 +1,60 @@
+{
+    "entities": {
+        "Exam Attendees": {
+            "attributes": [
+                "Student No.",
+                "Name",
+                "Phone",
+                "Email"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Exam": {
+            "attributes": [
+                "Exam No.",
+                "Subject"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Record Card": {
+            "attributes": [
+                "Record No.",
+                "Subject",
+                "Name",
+                "Score"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "sit",
+            "entities": [
+                "Exam Attendees",
+                "Exam"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "0..1",
+                "0..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "record",
+            "entities": [
+                "Exam",
+                "Record Card"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "0..1",
+                "0..*"
+            ],
+            "weak": false
+        }
+    ]
+}

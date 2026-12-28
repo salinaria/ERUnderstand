@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "Client": {
+      "attributes": [
+        "WorkPhone#"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Account": {
+      "attributes": [
+        "Account#",
+        "DateOpened",
+        "Status"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Account#"
+      ]
+    },
+    "Office": {
+      "attributes": [
+        "Phone#"
+      ],
+      "multivalued": [
+        "Address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Phone#"
+      ]
+    },
+    "Broker": {
+      "attributes": [],
+      "multivalued": [
+        "PhoneExtention"
+      ],
+      "weak": false,
+      "primary_keys": []
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owns",
+      "entities": [
+        "Client",
+        "Account"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "IsHandledBy",
+      "entities": [
+        "Account",
+        "Broker",
+        "Office"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "many",
+        "many",
+        "1..*"
+      ],
+      "weak": false
+    },
+    {
+      "name": "WorksIn",
+      "entities": [
+        "Broker",
+        "Office"
+      ],
+      "attributes": [
+        "Since"
+      ],
+      "cardinality": [
+        "1..*",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "ManagedBy",
+      "entities": [
+        "Office",
+        "Broker"
+      ],
+      "attributes": [
+        "Since"
+      ],
+      "cardinality": [
+        "one",
+        "one"
+      ],
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+    "entities": {
+        "Document": {
+            "attributes": [
+                "id_document",
+                "titlu",
+                "tip",
+                "data_crearii"
+            ],
+            "primary_keys": [
+                "id_document"
+            ],
+            "weak": false
+        },
+        "Notar": {
+            "attributes": [
+                "id_notar",
+                "numar_licenta",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_notar"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Semnatar": {
+            "attributes": [
+                "id_semnatar",
+                "nume",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_semnatar"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "EvenimentSemnare": {
+            "attributes": [
+                "id_eveniment",
+                "data_eveniment",
+                "ora_eveniment",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "weak": true
+        },
+        "Plată": {
+            "attributes": [
+                "id_plata",
+                "data_plata",
+                "suma",
+                "tip_plata"
+            ],
+            "primary_keys": [
+                "id_plata"
+            ],
+            "derived": [
+                "suma_totala_de_plata"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Document",
+                "Semnatar"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "autentificat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Notar",
+                "EvenimentSemnare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Semnatar",
+                "EvenimentSemnare",
+                "Document"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participa_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "EvenimentSemnare",
+                "Plată"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "necesita",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Notar",
+                "Plată"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "primeste",
+            "weak": false
+        }
+    ]
+}

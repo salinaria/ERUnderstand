@@ -1,0 +1,144 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "numar_telefon",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            }
+        },
+        "Mașină": {
+            "attributes": [
+                "VIN",
+                "marca",
+                "model",
+                "an",
+                "numar_de_inmatriculare"
+            ],
+            "primary_keys": [
+                "VIN"
+            ],
+            "weak": false
+        },
+        "ContractDeÎnchiriere": {
+            "attributes": [
+                "id_contract",
+                "data_ridicare",
+                "data_returnare",
+                "cost_total",
+                "mile_parcurse"
+            ],
+            "primary_keys": [
+                "id_contract"
+            ],
+            "derived": [
+                "cost_total"
+            ],
+            "weak": false
+        },
+        "LocațieDeRidicare": {
+            "attributes": [
+                "id_locatie",
+                "adresa",
+                "oras",
+                "stat",
+                "cod_postal"
+            ],
+            "primary_keys": [
+                "id_locatie"
+            ],
+            "weak": false
+        },
+        "StareMașină": {
+            "attributes": [
+                "id_stare",
+                "descriere",
+                "data_inspectiei"
+            ],
+            "primary_keys": [
+                "id_stare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "ContractDeÎnchiriere"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "inchiriaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ContractDeÎnchiriere",
+                "Mașină"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ContractDeÎnchiriere",
+                "LocațieDeRidicare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are_loc_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Mașină",
+                "StareMașină",
+                "ContractDeÎnchiriere"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "legat_de",
+            "weak": true
+        },
+        {
+            "entities": [
+                "StareMașină",
+                "Mașină"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "descrie",
+            "weak": true
+        }
+    ]
+}

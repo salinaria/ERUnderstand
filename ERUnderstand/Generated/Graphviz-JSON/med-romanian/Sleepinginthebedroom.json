@@ -1,0 +1,128 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "vârstă"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "derived": [
+                "data_nașterii"
+            ],
+            "weak": false
+        },
+        "Dormitor": {
+            "attributes": [
+                "număr_cameră",
+                "dimensiune",
+                "tip"
+            ],
+            "primary_keys": [
+                "număr_cameră"
+            ],
+            "weak": false
+        },
+        "Pat": {
+            "attributes": [
+                "id_pat",
+                "dimensiune",
+                "material"
+            ],
+            "primary_keys": [
+                "id_pat"
+            ],
+            "weak": false
+        },
+        "SesiuneDeSomn": {
+            "attributes": [
+                "id_sesiune",
+                "timp_început",
+                "timp_sfârșit"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "weak": true
+        },
+        "Vis": {
+            "attributes": [
+                "id_vis",
+                "descriere",
+                "intensitate"
+            ],
+            "primary_keys": [
+                "id_vis"
+            ],
+            "multivalued": [
+                "teme"
+            ],
+            "weak": false
+        },
+        "CalitateSomn": {
+            "attributes": [
+                "id_calitate",
+                "evaluare",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_calitate"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "SesiuneDeSomn",
+                "Dormitor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "dormește_în",
+            "weak": true
+        },
+        {
+            "entities": [
+                "SesiuneDeSomn",
+                "Pat"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "utilizează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "SesiuneDeSomn",
+                "Vis"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visează_despre",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SesiuneDeSomn",
+                "CalitateSomn"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "are",
+            "weak": false
+        }
+    ]
+}

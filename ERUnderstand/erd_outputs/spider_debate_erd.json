@@ -1,0 +1,107 @@
+{
+  "entities": [
+    {
+      "name": "people",
+      "attributes": [
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "District",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Party",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "debate",
+      "attributes": [
+        {
+          "name": "Debate_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Venue",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_Audience",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "debate_people",
+      "attributes": [
+        {
+          "name": "Debate_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Affirmative",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Negative",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "If_Affirmative_Win",
+          "type": "others",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "debate_people",
+      "source_key": "Negative",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "debate_people",
+      "source_key": "Affirmative",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "debate_people",
+      "source_key": "Debate_ID",
+      "target_entity": "debate",
+      "target_key": "Debate_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

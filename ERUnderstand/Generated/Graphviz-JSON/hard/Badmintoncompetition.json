@@ -1,0 +1,189 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "date_of_birth",
+                "gender"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "formation_date"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "match_date",
+                "start_time",
+                "location"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "tournament_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        },
+        "Court": {
+            "attributes": [
+                "court_id",
+                "court_number",
+                "surface_type"
+            ],
+            "primary_keys": [
+                "court_id"
+            ],
+            "weak": false
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "referee_name",
+                "certification_level"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Score": {
+            "attributes": [
+                "match_id",
+                "team_id",
+                "set_number",
+                "points"
+            ],
+            "primary_keys": [
+                "match_id",
+                "team_id",
+                "set_number"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Court"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Referee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "officiated_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Score"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "results_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Team",
+                "Match",
+                "Score"
+            ],
+            "cardinality": [
+                "2",
+                "2",
+                "2"
+            ],
+            "name": "achieves",
+            "weak": false,
+            "ternary": true
+        }
+    ]
+}

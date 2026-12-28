@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Turist": {
+            "attributes": [
+                "id_turist",
+                "nume",
+                "naționalitate"
+            ],
+            "primary_keys": [
+                "id_turist"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Safári": {
+            "attributes": [
+                "id_safári",
+                "dată",
+                "timp",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_safári"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Vehicul": {
+            "attributes": [
+                "id_vehicul",
+                "tip",
+                "capacitate",
+                "plăcuță_de_înmatriculare"
+            ],
+            "primary_keys": [
+                "id_vehicul"
+            ],
+            "weak": false
+        },
+        "Ghid": {
+            "attributes": [
+                "id_ghid",
+                "nume",
+                "limbă_vorbită",
+                "experiență"
+            ],
+            "primary_keys": [
+                "id_ghid"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "țară"
+                ]
+            },
+            "weak": false
+        },
+        "Rezervare": {
+            "attributes": [
+                "id_rezervare",
+                "id_safári",
+                "id_turist",
+                "dată_rezervare",
+                "număr_de_persoane"
+            ],
+            "primary_keys": [
+                "id_rezervare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Turist",
+                "Safári"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "rezervă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Safári",
+                "Vehicul"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Safári",
+                "Ghid"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "alocat_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Safári"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "creat_pentru",
+            "weak": true
+        }
+    ]
+}

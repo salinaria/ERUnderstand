@@ -1,0 +1,191 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Coupon": {
+            "attributes": [
+                "coupon_code",
+                "discount_amount",
+                "expiration_date",
+                "description"
+            ],
+            "primary_keys": [
+                "coupon_code"
+            ],
+            "weak": false
+        },
+        "Store": {
+            "attributes": [
+                "store_id",
+                "store_name",
+                "location"
+            ],
+            "primary_keys": [
+                "store_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "product_name",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "derived": [
+                "available_quantity"
+            ],
+            "weak": false
+        },
+        "Transaction": {
+            "attributes": [
+                "transaction_id",
+                "transaction_date",
+                "total_amount"
+            ],
+            "primary_keys": [
+                "transaction_id"
+            ],
+            "weak": false
+        },
+        "LineItem": {
+            "attributes": [
+                "line_item_id",
+                "quantity",
+                "unit_price"
+            ],
+            "primary_keys": [
+                "line_item_id"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "composite": {
+                "payment_method": [
+                    "payment_type",
+                    "account_number"
+                ]
+            },
+            "weak": false
+        },
+        "CouponCategory": {
+            "attributes": [
+                "category_id",
+                "category_name"
+            ],
+            "primary_keys": [
+                "category_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Transaction"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transaction",
+                "LineItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "LineItem",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "refers_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transaction",
+                "Coupon"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "applies",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Transaction",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "Store"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Coupon",
+                "CouponCategory"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        }
+    ]
+}

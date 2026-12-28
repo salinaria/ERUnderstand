@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Holiday": {
+            "attributes": [
+                "holiday_id",
+                "name",
+                "date"
+            ],
+            "primary_keys": [
+                "holiday_id"
+            ],
+            "weak": false
+        },
+        "Decoration": {
+            "attributes": [
+                "decoration_id",
+                "type",
+                "description"
+            ],
+            "primary_keys": [
+                "decoration_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Ornament": {
+            "attributes": [
+                "ornament_id",
+                "name",
+                "color",
+                "material",
+                "decoration_id"
+            ],
+            "primary_keys": [
+                "ornament_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Decoration",
+                "Holiday"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "celebrates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Decoration",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "placed_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ornament",
+                "Decoration"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Location",
+                "Decoration",
+                "Holiday"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "hosted_at",
+            "weak": false
+        }
+    ]
+}

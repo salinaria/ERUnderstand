@@ -1,0 +1,187 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "social_media_accounts"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Relationship": {
+            "attributes": [
+                "relationship_id",
+                "start_date",
+                "relationship_type"
+            ],
+            "primary_keys": [
+                "relationship_id"
+            ],
+            "weak": false
+        },
+        "BreakupEvent": {
+            "attributes": [
+                "breakup_id",
+                "date",
+                "location",
+                "reason"
+            ],
+            "primary_keys": [
+                "breakup_id"
+            ],
+            "weak": true,
+            "derived": [
+                "emotional_impact"
+            ]
+        },
+        "Conversation": {
+            "attributes": [
+                "conversation_id",
+                "time",
+                "medium",
+                "topic"
+            ],
+            "primary_keys": [
+                "conversation_id"
+            ],
+            "weak": true
+        },
+        "Emotion": {
+            "attributes": [
+                "emotion_id",
+                "type",
+                "intensity"
+            ],
+            "primary_keys": [
+                "emotion_id"
+            ],
+            "weak": false
+        },
+        "Argument": {
+            "attributes": [
+                "argument_id",
+                "content",
+                "aggressiveness_level"
+            ],
+            "primary_keys": [
+                "argument_id"
+            ],
+            "weak": true
+        },
+        "Possession": {
+            "attributes": [
+                "possession_id",
+                "description",
+                "monetary_value"
+            ],
+            "primary_keys": [
+                "possession_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Relationship"
+            ],
+            "cardinality": [
+                "2",
+                "1"
+            ],
+            "name": "involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Relationship",
+                "BreakupEvent"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ends_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BreakupEvent",
+                "Conversation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conversation",
+                "Emotion"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "evokes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conversation",
+                "Argument"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Possession",
+                "Relationship"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "argues_over",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BreakupEvent",
+                "Relationship",
+                "Person"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "triggers",
+            "weak": false
+        }
+    ]
+}

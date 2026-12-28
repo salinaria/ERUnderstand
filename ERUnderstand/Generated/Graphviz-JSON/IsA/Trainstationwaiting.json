@@ -1,0 +1,167 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Traveler": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Passenger": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TrainStaff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SecurityGuard": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "TicketInspector": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "StationManager": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CustomerServiceRepresentative": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LocalTraveler": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LongDistanceTraveler": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BusinessTraveler": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LeisureTraveler": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FirstClassPassenger": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EconomyClassPassenger": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RegularPassenger": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SeniorPassenger": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "StudentPassenger": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DisabledPassenger": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ChildPassenger": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Traveler",
+                "Employee"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "Passenger",
+                "TrainStaff"
+            ],
+            "rel_name": "IsA-Traveler",
+            "superclass": "Traveler"
+        },
+        {
+            "subclasses": [
+                "SecurityGuard",
+                "TicketInspector",
+                "StationManager",
+                "CustomerServiceRepresentative"
+            ],
+            "rel_name": "IsA-TrainStaff",
+            "superclass": "TrainStaff"
+        },
+        {
+            "subclasses": [
+                "LocalTraveler",
+                "LongDistanceTraveler"
+            ],
+            "rel_name": "IsA-Traveler2",
+            "superclass": "Traveler"
+        },
+        {
+            "subclasses": [
+                "BusinessTraveler",
+                "LeisureTraveler"
+            ],
+            "rel_name": "IsA-Traveler3",
+            "superclass": "Traveler"
+        },
+        {
+            "subclasses": [
+                "FirstClassPassenger",
+                "EconomyClassPassenger"
+            ],
+            "rel_name": "IsA-PassengerClass",
+            "superclass": "Passenger"
+        },
+        {
+            "subclasses": [
+                "RegularPassenger",
+                "SeniorPassenger",
+                "StudentPassenger",
+                "DisabledPassenger",
+                "ChildPassenger"
+            ],
+            "rel_name": "IsA-Passenger",
+            "superclass": "Passenger"
+        }
+    ]
+}

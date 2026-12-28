@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "Ref_Characteristic_Types": {
+      "attributes": [
+        "characteristic_type_code",
+        "characteristic_type_description"
+      ],
+      "primary_keys": [
+        "characteristic_type_code"
+      ],
+      "weak": false
+    },
+    "Ref_Colors": {
+      "attributes": [
+        "color_code",
+        "color_description"
+      ],
+      "primary_keys": [
+        "color_code"
+      ],
+      "weak": false
+    },
+    "Ref_Product_Categories": {
+      "attributes": [
+        "product_category_code",
+        "product_category_description",
+        "unit_of_measure"
+      ],
+      "primary_keys": [
+        "product_category_code"
+      ],
+      "weak": false
+    },
+    "Characteristics": {
+      "attributes": [
+        "characteristic_id",
+        "characteristic_type_code",
+        "characteristic_data_type",
+        "characteristic_name",
+        "other_characteristic_details"
+      ],
+      "primary_keys": [
+        "characteristic_id"
+      ],
+      "weak": false
+    },
+    "Products": {
+      "attributes": [
+        "product_id",
+        "color_code",
+        "product_category_code",
+        "product_name",
+        "typical_buying_price",
+        "typical_selling_price",
+        "product_description",
+        "other_product_details"
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "weak": false
+    },
+    "Product_Characteristics": {
+      "attributes": [
+        "product_id",
+        "characteristic_id",
+        "product_characteristic_value"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Characteristics",
+        "Ref_Characteristic_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "characteristic_type_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Products",
+        "Ref_Colors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "color_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Products",
+        "Ref_Product_Categories"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_category_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product_Characteristics",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product_Characteristics",
+        "Characteristics"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "characteristic_id",
+      "weak": false
+    }
+  ]
+}

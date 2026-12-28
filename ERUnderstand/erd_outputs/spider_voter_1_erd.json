@@ -1,0 +1,80 @@
+{
+  "entities": [
+    {
+      "name": "AREA_CODE_STATE",
+      "attributes": [
+        {
+          "name": "area_code",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "CONTESTANTS",
+      "attributes": [
+        {
+          "name": "contestant_number",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "contestant_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "VOTES",
+      "attributes": [
+        {
+          "name": "vote_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "phone_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "contestant_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "created",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "VOTES",
+      "source_key": "contestant_number",
+      "target_entity": "CONTESTANTS",
+      "target_key": "contestant_number",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "VOTES",
+      "source_key": "state",
+      "target_entity": "AREA_CODE_STATE",
+      "target_key": "state",
+      "type": "foreign_key"
+    }
+  ]
+}

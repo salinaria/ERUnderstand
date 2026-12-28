@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "Device": {
+      "attributes": [
+        "device_no",
+        "device_type",
+        "mac_address"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Network": {
+      "attributes": [
+        "network#",
+        "network_name",
+        "ip_address_range"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "User": {
+      "attributes": [
+        "userNo",
+        "username"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Firewall": {
+      "attributes": [
+        "firewall_no",
+        "vendor",
+        "model"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Log": {
+      "attributes": [
+        "logID",
+        "timestamp",
+        "event_type",
+        "source_ip",
+        "destination_ip",
+        "user_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Device",
+        "Network"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "connects_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Device"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Network",
+        "Firewall"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "protected_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Device",
+        "Log"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "generates",
+      "weak": true
+    }
+  ]
+}

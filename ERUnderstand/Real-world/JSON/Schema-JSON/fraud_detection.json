@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Account": {
+      "attributes": [
+        "accountId",
+        "openedAt",
+        "riskScore"
+      ],
+      "primary_keys": [
+        "accountId"
+      ],
+      "weak": false
+    },
+    "Transaction": {
+      "attributes": [
+        "transactionId",
+        "amount",
+        "timestamp"
+      ],
+      "primary_keys": [
+        "transactionId"
+      ],
+      "weak": false
+    },
+    "Device": {
+      "attributes": [
+        "deviceId",
+        "fingerprint"
+      ],
+      "primary_keys": [
+        "deviceId"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Account",
+        "Transaction"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "sent",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transaction",
+        "Account"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "received_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Account",
+        "Device"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "used_device",
+      "weak": false
+    }
+  ]
+}

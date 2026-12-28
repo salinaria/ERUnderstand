@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Membru": {
+            "attributes": [
+                "id_membru",
+                "data_alaturare",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_membru"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Carte": {
+            "attributes": [
+                "ISBN",
+                "titlu",
+                "autor",
+                "an_publicare"
+            ],
+            "primary_keys": [
+                "ISBN"
+            ],
+            "derived": [
+                "varsta"
+            ],
+            "weak": false
+        },
+        "Întâlnire": {
+            "attributes": [
+                "id_intalnire",
+                "data",
+                "ora",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_intalnire"
+            ],
+            "weak": false
+        },
+        "Discuție": {
+            "attributes": [
+                "id_discutie",
+                "subiect",
+                "sumar"
+            ],
+            "primary_keys": [
+                "id_discutie"
+            ],
+            "weak": true
+        },
+        "Recenzie": {
+            "attributes": [
+                "id_recenzie",
+                "evaluare",
+                "comentariu"
+            ],
+            "primary_keys": [
+                "id_recenzie"
+            ],
+            "composite": {
+                "evaluare": [
+                    "stele",
+                    "deget_in_sus"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Membru",
+                "Carte"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Citeste",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Întâlnire",
+                "Carte"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Prezinta",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Întâlnire",
+                "Discuție",
+                "Carte"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Implica",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Membru",
+                "Recenzie",
+                "Carte"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Scrie",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Întâlnire",
+                "Membru"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Participa",
+            "weak": false
+        }
+    ]
+}

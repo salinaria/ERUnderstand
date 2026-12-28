@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "Course_Authors_and_Tutors": {
+      "attributes": [
+        "author_id",
+        "author_tutor_ATB",
+        "login_name",
+        "password",
+        "personal_name",
+        "middle_name",
+        "family_name",
+        "gender_mf",
+        "address_line_1"
+      ],
+      "primary_keys": [
+        "author_id"
+      ],
+      "weak": false
+    },
+    "Students": {
+      "attributes": [
+        "student_id",
+        "date_of_registration",
+        "date_of_latest_logon",
+        "login_name",
+        "password",
+        "personal_name",
+        "middle_name",
+        "family_name"
+      ],
+      "primary_keys": [
+        "student_id"
+      ],
+      "weak": false
+    },
+    "Subjects": {
+      "attributes": [
+        "subject_id",
+        "subject_name"
+      ],
+      "primary_keys": [
+        "subject_id"
+      ],
+      "weak": false
+    },
+    "Courses": {
+      "attributes": [
+        "course_id",
+        "author_id",
+        "subject_id",
+        "course_name",
+        "course_description"
+      ],
+      "primary_keys": [
+        "course_id"
+      ],
+      "weak": false
+    },
+    "Student_Course_Enrolment": {
+      "attributes": [
+        "registration_id",
+        "student_id",
+        "course_id",
+        "date_of_enrolment",
+        "date_of_completion"
+      ],
+      "primary_keys": [
+        "registration_id"
+      ],
+      "weak": false
+    },
+    "Student_Tests_Taken": {
+      "attributes": [
+        "registration_id",
+        "date_test_taken",
+        "test_result"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Courses",
+        "Subjects"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "subject_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Courses",
+        "Course_Authors_and_Tutors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "author_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student_Course_Enrolment",
+        "Students"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student_Course_Enrolment",
+        "Courses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "course_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student_Tests_Taken",
+        "Student_Course_Enrolment"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "registration_id",
+      "weak": false
+    }
+  ]
+}

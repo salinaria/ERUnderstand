@@ -1,0 +1,216 @@
+{
+    "entities": {
+        "UserAccount": {
+            "attributes": [
+                "account_id",
+                "username",
+                "password_hash",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "account_id"
+            ],
+            "multivalued": [
+                "recovery_email"
+            ],
+            "weak": false
+        },
+        "System": {
+            "attributes": [
+                "system_id",
+                "hostname",
+                "operating_system",
+                "ip_address"
+            ],
+            "primary_keys": [
+                "system_id"
+            ],
+            "weak": false
+        },
+        "Network": {
+            "attributes": [
+                "network_id",
+                "network_address",
+                "subnet_mask"
+            ],
+            "primary_keys": [
+                "network_id"
+            ],
+            "weak": false
+        },
+        "Attack": {
+            "attributes": [
+                "attack_id",
+                "attack_type",
+                "attack_date",
+                "attack_description"
+            ],
+            "primary_keys": [
+                "attack_id"
+            ],
+            "weak": false
+        },
+        "Malware": {
+            "attributes": [
+                "malware_id",
+                "malware_name",
+                "malware_type",
+                "signature"
+            ],
+            "primary_keys": [
+                "malware_id"
+            ],
+            "weak": false
+        },
+        "Vulnerability": {
+            "attributes": [
+                "vulnerability_id",
+                "cve_id",
+                "description",
+                "severity_score"
+            ],
+            "primary_keys": [
+                "vulnerability_id"
+            ],
+            "weak": false
+        },
+        "LogEvent": {
+            "attributes": [
+                "event_id",
+                "timestamp",
+                "event_type",
+                "description",
+                "account_id"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": true,
+            "composite": {
+                "location": [
+                    "source_ip",
+                    "destination_ip"
+                ]
+            }
+        },
+        "PhishingAttack": {
+            "attributes": [
+                "attack_id",
+                "email_title",
+                "email_content",
+                "sender_email"
+            ],
+            "primary_keys": [
+                "attack_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "UserAccount",
+                "System"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "System",
+                "Network"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "BelongsTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attack",
+                "System"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Targets",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attack",
+                "Malware"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Deploys",
+            "weak": false
+        },
+        {
+            "entities": [
+                "System",
+                "Vulnerability"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Exposes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "LogEvent",
+                "UserAccount"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "GeneratedBy",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Attack",
+                "System",
+                "LogEvent"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Triggers",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "PhishingAttack"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Attack"
+        },
+        {
+            "entities": [
+                "UserAccount",
+                "PhishingAttack"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Receives",
+            "weak": false
+        }
+    ]
+}

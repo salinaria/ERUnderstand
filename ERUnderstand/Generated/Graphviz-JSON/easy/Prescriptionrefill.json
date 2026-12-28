@@ -1,0 +1,91 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "address"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "name",
+                "dosage",
+                "form"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Prescription": {
+            "attributes": [
+                "prescription_id",
+                "date_written",
+                "refills_allowed",
+                "doctor_id",
+                "patient_id"
+            ],
+            "primary_keys": [
+                "prescription_id"
+            ],
+            "weak": false
+        },
+        "Refill": {
+            "attributes": [
+                "refill_id",
+                "date_filled",
+                "quantity",
+                "prescription_id"
+            ],
+            "primary_keys": [
+                "refill_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Prescription"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prescription",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prescribes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Prescription",
+                "Refill"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": true
+        }
+    ]
+}

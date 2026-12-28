@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "relație_cu_gazdă"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "alergie"
+            ],
+            "weak": false
+        },
+        "Fel": {
+            "attributes": [
+                "id_fel",
+                "nume",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_fel"
+            ],
+            "weak": false
+        },
+        "Ingredient": {
+            "attributes": [
+                "id_ingredient",
+                "nume",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_ingredient"
+            ],
+            "weak": false
+        },
+        "Locație": {
+            "attributes": [
+                "id_locație",
+                "tip",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_locație"
+            ],
+            "weak": false
+        },
+        "Cadou": {
+            "attributes": [
+                "id_cadou",
+                "valoare",
+                "descriere",
+                "dată_primită"
+            ],
+            "primary_keys": [
+                "id_cadou"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Fel"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "mănâncă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fel",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Locație"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "găzduiește_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Cadou"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "aduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fel",
+                "Locație",
+                "Persoană"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "servit_la",
+            "weak": true
+        }
+    ]
+}

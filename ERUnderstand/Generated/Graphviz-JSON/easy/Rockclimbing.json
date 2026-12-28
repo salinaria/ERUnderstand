@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Climber": {
+            "attributes": [
+                "climber_id",
+                "name",
+                "experience_level"
+            ],
+            "primary_keys": [
+                "climber_id"
+            ],
+            "weak": false
+        },
+        "Route": {
+            "attributes": [
+                "route_id",
+                "name",
+                "difficulty",
+                "location"
+            ],
+            "primary_keys": [
+                "route_id"
+            ],
+            "weak": false
+        },
+        "Gym": {
+            "attributes": [
+                "gym_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "gym_id"
+            ],
+            "weak": false
+        },
+        "Attempt": {
+            "attributes": [
+                "attempt_id",
+                "date",
+                "success",
+                "route_id",
+                "climber_id"
+            ],
+            "primary_keys": [
+                "attempt_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Climber",
+                "Route"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attempts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Route",
+                "Gym"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "LocatedAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Climber",
+                "Gym"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "MemberOf",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attempt",
+                "Climber",
+                "Route"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Performed",
+            "weak": false,
+            "ternary": true
+        }
+    ]
+}

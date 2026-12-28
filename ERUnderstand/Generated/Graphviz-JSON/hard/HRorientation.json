@@ -1,0 +1,190 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "first_name",
+                "last_name",
+                "job_title",
+                "start_date"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "OrientationSession": {
+            "attributes": [
+                "session_id",
+                "session_date",
+                "session_time",
+                "room_number"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "Trainer": {
+            "attributes": [
+                "trainer_id",
+                "first_name",
+                "last_name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "trainer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "FeedbackForm": {
+            "attributes": [
+                "form_id",
+                "submission_date",
+                "overall_rating",
+                "comments"
+            ],
+            "primary_keys": [
+                "form_id"
+            ],
+            "weak": true
+        },
+        "BenefitsPackage": {
+            "attributes": [
+                "package_id",
+                "package_name",
+                "description",
+                "cost",
+                "type"
+            ],
+            "primary_keys": [
+                "package_id"
+            ],
+            "multivalued": [
+                "insurance_provider"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "OrientationSession"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OrientationSession",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trainer",
+                "OrientationSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "leads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OrientationSession",
+                "FeedbackForm"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "BenefitsPackage"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "selects",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trainer",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "Id",
+                "Name",
+                "Gender",
+                "Address",
+                "Dob",
+                "Doj"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Id"
+            ]
+        },
+        "Department": {
+            "attributes": [
+                "D No",
+                "Name",
+                "Location"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "D_No"
+            ]
+        },
+        "Dependent": {
+            "attributes": [
+                "D_name",
+                "Gender",
+                "Relationship"
+            ],
+            "weak": true,
+            "primary_keys": []
+        },
+        "Project": {
+            "attributes": [
+                "P No",
+                "Name",
+                "Location"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "P_No"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Works in",
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Manager",
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "attributes": [
+                "Since"
+            ],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Dependent_of",
+            "entities": [
+                "Dependent",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Works_on Hours",
+            "entities": [
+                "Employee",
+                "Project"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Department",
+                "Project"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

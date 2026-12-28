@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "bank": {
+      "attributes": [
+        "branch_ID",
+        "bname",
+        "no_of_customers",
+        "city",
+        "state"
+      ],
+      "primary_keys": [
+        "branch_ID"
+      ],
+      "weak": false
+    },
+    "customer": {
+      "attributes": [
+        "cust_ID",
+        "cust_name",
+        "acc_type",
+        "acc_bal",
+        "no_of_loans",
+        "credit_score",
+        "branch_ID",
+        "state"
+      ],
+      "primary_keys": [
+        "cust_ID"
+      ],
+      "weak": false
+    },
+    "loan": {
+      "attributes": [
+        "loan_ID",
+        "loan_type",
+        "cust_ID",
+        "branch_ID",
+        "amount"
+      ],
+      "primary_keys": [
+        "loan_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "customer",
+        "bank"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "branch_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "loan",
+        "bank"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "branch_ID_2",
+      "weak": false
+    }
+  ]
+}

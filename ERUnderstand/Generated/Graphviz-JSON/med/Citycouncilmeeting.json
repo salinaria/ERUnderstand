@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "CouncilMember": {
+            "attributes": [
+                "member_id",
+                "name",
+                "position"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Citizen": {
+            "attributes": [
+                "citizen_id",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "citizen_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "AgendaItem": {
+            "attributes": [
+                "item_id",
+                "title",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "derived": [
+                "attendance_count"
+            ],
+            "weak": false
+        },
+        "PublicComment": {
+            "attributes": [
+                "comment_id",
+                "content",
+                "time"
+            ],
+            "primary_keys": [
+                "comment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "CouncilMember",
+                "Meeting"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "AgendaItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Citizen",
+                "PublicComment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "Features",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Citizen",
+                "AgendaItem"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "InterestedIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CouncilMember",
+                "Citizen",
+                "AgendaItem"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "VoteFor",
+            "weak": false
+        }
+    ]
+}

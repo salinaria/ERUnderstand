@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patient#",
+        "name",
+        "date_of_birth",
+        "address"
+      ],
+      "primary_keys": [
+        "patient#"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Prescription": {
+      "attributes": [
+        "prescriptionNo",
+        "date_written",
+        "dosage",
+        "quantity",
+        "refills_allowed"
+      ],
+      "primary_keys": [
+        "prescriptionNo"
+      ],
+      "weak": false
+    },
+    "Medication": {
+      "attributes": [
+        "medicationNo",
+        "medication_name",
+        "form",
+        "strength"
+      ],
+      "primary_keys": [
+        "medicationNo"
+      ],
+      "weak": false
+    },
+    "Pharmacy": {
+      "attributes": [
+        "pharmacy_no",
+        "pharmacy_name",
+        "phone_number",
+        "address"
+      ],
+      "primary_keys": [
+        "pharmacy_no"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Refill": {
+      "attributes": [
+        "prescription_no",
+        "refill_number",
+        "date_filled"
+      ],
+      "primary_keys": [
+        "prescription_no",
+        "refill_number"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Prescription"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prescription",
+        "Medication"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "is_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prescription",
+        "Pharmacy"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "filled_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Prescription",
+        "Refill"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has_refills",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Pharmacy",
+        "Patient",
+        "Prescription"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "N"
+      ],
+      "name": "handles",
+      "weak": false
+    }
+  ]
+}

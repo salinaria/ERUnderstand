@@ -1,0 +1,130 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresa",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Caz": {
+            "attributes": [
+                "id_caz",
+                "tip_caz",
+                "data_deschidere",
+                "data_inchidere",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_caz"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": false
+        },
+        "Avocat": {
+            "attributes": [
+                "id_avocat",
+                "nume",
+                "specializare",
+                "numar_barou"
+            ],
+            "primary_keys": [
+                "id_avocat"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "id_document",
+                "nume_fisier",
+                "data_incarcare",
+                "id_caz"
+            ],
+            "primary_keys": [
+                "id_document"
+            ],
+            "weak": true
+        },
+        "Programare": {
+            "attributes": [
+                "id_programare",
+                "data_ora",
+                "locatie",
+                "id_avocat",
+                "id_client"
+            ],
+            "primary_keys": [
+                "id_programare"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Caz"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are_caz",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Avocat",
+                "Caz"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "gestioneaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Caz",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contine",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Avocat",
+                "Programare",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "programeaza",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "Songs": {
+      "attributes": [
+        "SongId",
+        "Title"
+      ],
+      "primary_keys": [
+        "SongId"
+      ],
+      "weak": false
+    },
+    "Albums": {
+      "attributes": [
+        "AId",
+        "Title",
+        "Year",
+        "Label",
+        "Type"
+      ],
+      "primary_keys": [
+        "AId"
+      ],
+      "weak": false
+    },
+    "Band": {
+      "attributes": [
+        "Id",
+        "Firstname",
+        "Lastname"
+      ],
+      "primary_keys": [
+        "Id"
+      ],
+      "weak": false
+    },
+    "Instruments": {
+      "attributes": [
+        "SongId",
+        "BandmateId",
+        "Instrument"
+      ],
+      "primary_keys": [
+        "SongId"
+      ],
+      "weak": false
+    },
+    "Performance": {
+      "attributes": [
+        "SongId",
+        "Bandmate",
+        "StagePosition"
+      ],
+      "primary_keys": [
+        "SongId"
+      ],
+      "weak": false
+    },
+    "Tracklists": {
+      "attributes": [
+        "AlbumId",
+        "Position",
+        "SongId"
+      ],
+      "primary_keys": [
+        "AlbumId"
+      ],
+      "weak": false
+    },
+    "Vocals": {
+      "attributes": [
+        "SongId",
+        "Bandmate",
+        "Type"
+      ],
+      "primary_keys": [
+        "SongId"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Instruments",
+        "Band"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "BandmateId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Instruments",
+        "Songs"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SongId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Performance",
+        "Band"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Bandmate",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Performance",
+        "Songs"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SongId_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tracklists",
+        "Albums"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "AlbumId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tracklists",
+        "Songs"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SongId_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Vocals",
+        "Band"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Bandmate_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Vocals",
+        "Songs"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SongId_4",
+      "weak": false
+    }
+  ]
+}

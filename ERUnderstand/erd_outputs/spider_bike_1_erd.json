@@ -1,0 +1,263 @@
+{
+  "entities": [
+    {
+      "name": "station",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "lat",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "long",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "dock_count",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "installation_date",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "attributes": [
+        {
+          "name": "station_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "bikes_available",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "docks_available",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "time",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "trip",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "start_date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "start_station_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "start_station_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "end_date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "end_station_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "end_station_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "bike_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "subscription_type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "zip_code",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "weather",
+      "attributes": [
+        {
+          "name": "date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "max_temperature_f",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "mean_temperature_f",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "min_temperature_f",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "max_dew_point_f",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "mean_dew_point_f",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "min_dew_point_f",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "max_humidity",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "mean_humidity",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "min_humidity",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "max_sea_level_pressure_inches",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "mean_sea_level_pressure_inches",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "min_sea_level_pressure_inches",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "max_visibility_miles",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "mean_visibility_miles",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "min_visibility_miles",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "max_wind_Speed_mph",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "mean_wind_speed_mph",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "max_gust_speed_mph",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "precipitation_inches",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "cloud_cover",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "events",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "wind_dir_degrees",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "zip_code",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "status",
+      "source_key": "station_id",
+      "target_entity": "station",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

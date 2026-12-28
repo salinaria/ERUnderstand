@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "body_builder": {
+      "attributes": [
+        "Body_Builder_ID",
+        "People_ID",
+        "Snatch",
+        "Clean_Jerk",
+        "Total"
+      ],
+      "primary_keys": [
+        "Body_Builder_ID"
+      ],
+      "weak": false
+    },
+    "people": {
+      "attributes": [
+        "People_ID",
+        "Name",
+        "Height",
+        "Weight",
+        "Birth_Date",
+        "Birth_Place"
+      ],
+      "primary_keys": [
+        "People_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "body_builder",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "People_ID",
+      "weak": false
+    }
+  ]
+}

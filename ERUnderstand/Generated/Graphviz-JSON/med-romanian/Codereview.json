@@ -1,0 +1,125 @@
+{
+    "entities": {
+        "RevizieCod": {
+            "attributes": [
+                "id_revizie",
+                "data_creare",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_revizie"
+            ],
+            "weak": false
+        },
+        "Dezvoltator": {
+            "attributes": [
+                "id_dezvoltator",
+                "nume",
+                "email"
+            ],
+            "primary_keys": [
+                "id_dezvoltator"
+            ],
+            "multivalued": [
+                "abilitate"
+            ],
+            "weak": false
+        },
+        "FișierCod": {
+            "attributes": [
+                "id_fisier",
+                "nume_fisier",
+                "cale_fisier",
+                "numar_linii"
+            ],
+            "primary_keys": [
+                "id_fisier"
+            ],
+            "weak": false
+        },
+        "Comentariu": {
+            "attributes": [
+                "id_comentariu",
+                "text_comentariu",
+                "timp_creare"
+            ],
+            "primary_keys": [
+                "id_comentariu"
+            ],
+            "weak": true
+        },
+        "Severitate": {
+            "attributes": [
+                "id_severitate",
+                "nivel",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_severitate"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "RevizieCod",
+                "Dezvoltator"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RevizieCod",
+                "FișierCod"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comentariu",
+                "RevizieCod"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "apartine_de",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Comentariu",
+                "Dezvoltator"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "scris_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comentariu",
+                "Severitate"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "are_severitate",
+            "weak": false
+        }
+    ]
+}

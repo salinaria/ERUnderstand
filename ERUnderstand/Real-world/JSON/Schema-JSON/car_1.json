@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "continents": {
+      "attributes": [
+        "ContId",
+        "Continent"
+      ],
+      "primary_keys": [
+        "ContId"
+      ],
+      "weak": false
+    },
+    "countries": {
+      "attributes": [
+        "CountryId",
+        "CountryName",
+        "Continent"
+      ],
+      "primary_keys": [
+        "CountryId"
+      ],
+      "weak": false
+    },
+    "car_makers": {
+      "attributes": [
+        "Id",
+        "Maker",
+        "FullName",
+        "Country"
+      ],
+      "primary_keys": [
+        "Id"
+      ],
+      "weak": false
+    },
+    "model_list": {
+      "attributes": [
+        "ModelId",
+        "Maker",
+        "Model"
+      ],
+      "primary_keys": [
+        "ModelId"
+      ],
+      "weak": false
+    },
+    "car_names": {
+      "attributes": [
+        "MakeId",
+        "Model",
+        "Make"
+      ],
+      "primary_keys": [
+        "MakeId"
+      ],
+      "weak": false
+    },
+    "cars_data": {
+      "attributes": [
+        "Id",
+        "MPG",
+        "Cylinders",
+        "Edispl",
+        "Horsepower",
+        "Weight",
+        "Accelerate",
+        "Year"
+      ],
+      "primary_keys": [
+        "Id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "countries",
+        "continents"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Continent",
+      "weak": false
+    },
+    {
+      "entities": [
+        "car_makers",
+        "countries"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Country",
+      "weak": false
+    },
+    {
+      "entities": [
+        "model_list",
+        "car_makers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Maker",
+      "weak": false
+    },
+    {
+      "entities": [
+        "car_names",
+        "model_list"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Model",
+      "weak": false
+    },
+    {
+      "entities": [
+        "cars_data",
+        "car_names"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Id",
+      "weak": false
+    }
+  ]
+}

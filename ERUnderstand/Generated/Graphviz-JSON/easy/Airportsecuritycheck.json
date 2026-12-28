@@ -1,0 +1,93 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "dob",
+                "citizenship"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "weak": false
+        },
+        "Baggage": {
+            "attributes": [
+                "baggage_id",
+                "weight",
+                "dimensions",
+                "type"
+            ],
+            "primary_keys": [
+                "baggage_id"
+            ],
+            "weak": false
+        },
+        "SecurityPersonnel": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "badge_number",
+                "security_level"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "ScreeningCheckpoint": {
+            "attributes": [
+                "checkpoint_id",
+                "location",
+                "equipment_type"
+            ],
+            "primary_keys": [
+                "checkpoint_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Baggage"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SecurityPersonnel",
+                "ScreeningCheckpoint"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SecurityPersonnel",
+                "Passenger",
+                "Baggage",
+                "ScreeningCheckpoint"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "screens",
+            "weak": false
+        }
+    ]
+}

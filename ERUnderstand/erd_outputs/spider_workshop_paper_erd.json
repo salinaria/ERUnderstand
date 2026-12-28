@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "name": "workshop",
+      "attributes": [
+        {
+          "name": "Workshop_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Venue",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "submission",
+      "attributes": [
+        {
+          "name": "Submission_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Scores",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Author",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "College",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Acceptance",
+      "attributes": [
+        {
+          "name": "Submission_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Workshop_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Acceptance",
+      "source_key": "Workshop_ID",
+      "target_entity": "workshop",
+      "target_key": "Workshop_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Acceptance",
+      "source_key": "Submission_ID",
+      "target_entity": "submission",
+      "target_key": "Submission_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+    "entities": {
+        "Applicant": {
+            "attributes": [
+                "application_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "nationality"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Passport": {
+            "attributes": [
+                "passport_number",
+                "issue_date",
+                "expiry_date",
+                "issuing_country"
+            ],
+            "primary_keys": [
+                "passport_number"
+            ],
+            "weak": true,
+            "derived": [
+                "valid_until"
+            ]
+        },
+        "VisaApplicationForm": {
+            "attributes": [
+                "form_id",
+                "submission_date",
+                "purpose_of_visit",
+                "duration_of_stay"
+            ],
+            "primary_keys": [
+                "form_id"
+            ],
+            "weak": true
+        },
+        "SupportingDocument": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "description",
+                "upload_date"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Consulate": {
+            "attributes": [
+                "consulate_id",
+                "city",
+                "country"
+            ],
+            "primary_keys": [
+                "consulate_id"
+            ],
+            "weak": false
+        },
+        "VisaOfficer": {
+            "attributes": [
+                "officer_id",
+                "name",
+                "rank"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        },
+        "Visa": {
+            "attributes": [
+                "visa_id",
+                "visa_type",
+                "issue_date",
+                "valid_until",
+                "number_of_entries"
+            ],
+            "primary_keys": [
+                "visa_id"
+            ],
+            "weak": false
+        },
+        "FinancialDocument": {
+            "attributes": [
+                "document_id",
+                "bank_name",
+                "amount"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Applicant",
+                "Passport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "holds",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "VisaApplicationForm"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "completes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "VisaApplicationForm",
+                "SupportingDocument"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Consulate",
+                "VisaOfficer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "VisaApplicationForm",
+                "VisaOfficer",
+                "Consulate"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "processed_by",
+            "weak": true
+        },
+        {
+            "entities": [
+                "VisaApplicationForm",
+                "Visa"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "results_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "Visa"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_granted",
+            "weak": false
+        },
+        {
+            "entities": [
+                "VisaApplicationForm",
+                "FinancialDocument"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        }
+    ]
+}

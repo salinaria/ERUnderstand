@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Skier": {
+            "attributes": [
+                "skier_id",
+                "name",
+                "nationality"
+            ],
+            "primary_keys": [
+                "skier_id"
+            ],
+            "weak": false
+        },
+        "Ski_Event": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "sponsor_name",
+                "industry"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Result": {
+            "attributes": [
+                "result_id",
+                "skier_id",
+                "event_id",
+                "time",
+                "rank"
+            ],
+            "primary_keys": [
+                "result_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Skier",
+                "Ski_Event",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "M"
+            ],
+            "name": "Participates_In",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Skier",
+                "Ski_Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Registers_For",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Skier",
+                "Result"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Achieves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ski_Event",
+                "Result"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Recorded_In",
+            "weak": false
+        }
+    ]
+}

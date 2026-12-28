@@ -1,0 +1,182 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "nationality"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "language_spoken"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "major",
+                "university"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": true
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "field_of_expertise",
+                "years_of_experience"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code",
+                    "country"
+                ]
+            },
+            "weak": true
+        },
+        "Program": {
+            "attributes": [
+                "program_id",
+                "name",
+                "description",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "program_id"
+            ],
+            "weak": false
+        },
+        "Country": {
+            "attributes": [
+                "country_code",
+                "name",
+                "culture_description"
+            ],
+            "primary_keys": [
+                "country_code"
+            ],
+            "weak": false
+        },
+        "Accommodation": {
+            "attributes": [
+                "accommodation_id",
+                "type",
+                "address"
+            ],
+            "primary_keys": [
+                "accommodation_id"
+            ],
+            "weak": true
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Program"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Program"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "leads",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Student",
+                "Teacher"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Person",
+                "Country"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "originates_from",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Accommodation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "lives_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Program",
+                "Country"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "takes_place_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Program",
+                "Event",
+                "Student"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "organizes",
+            "weak": true
+        }
+    ]
+}

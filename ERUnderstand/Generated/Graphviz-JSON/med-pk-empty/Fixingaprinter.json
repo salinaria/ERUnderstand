@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Technician": {
+      "attributes": [
+        "technician#",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Printer": {
+      "attributes": [
+        "serial_number",
+        "model",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Problem": {
+      "attributes": [
+        "problem_no",
+        "description",
+        "date_reported"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "resolution_time"
+      ]
+    },
+    "Repair": {
+      "attributes": [
+        "repair_no",
+        "date_repaired",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Part": {
+      "attributes": [
+        "part_number",
+        "name",
+        "cost"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "supplier"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Technician",
+        "Printer"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "maintains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Printer",
+        "Problem"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "experiences",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Technician",
+        "Repair",
+        "Problem"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "performs",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Repair",
+        "Part"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Repair",
+        "Problem"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "addresses",
+      "weak": false
+    }
+  ]
+}

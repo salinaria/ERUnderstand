@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patientNo",
+        "first_name",
+        "last_name",
+        "date_of_birth",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Chiropractor": {
+      "attributes": [
+        "chiropractorID",
+        "first_name",
+        "last_name",
+        "license_number",
+        "specialization"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Appointment": {
+      "attributes": [
+        "appointmentID",
+        "date",
+        "time",
+        "duration",
+        "room_number"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Treatment": {
+      "attributes": [
+        "treatment_no",
+        "treatment_type",
+        "description",
+        "cost"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Invoice": {
+      "attributes": [
+        "invoice#",
+        "date_issued",
+        "amount_due",
+        "payment_method"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "amount_due"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "schedules",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Chiropractor",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Treatment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Invoice"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Patient",
+        "Invoice"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "receives",
+      "weak": true
+    }
+  ]
+}

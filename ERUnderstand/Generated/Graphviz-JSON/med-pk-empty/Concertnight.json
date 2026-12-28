@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Artist": {
+      "attributes": [
+        "artistNo",
+        "name",
+        "genre"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "website"
+      ],
+      "weak": false
+    },
+    "Venue": {
+      "attributes": [
+        "venue#",
+        "name",
+        "city",
+        "capacity"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Concert": {
+      "attributes": [
+        "concert#",
+        "date",
+        "start_time"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Ticket": {
+      "attributes": [
+        "ticketID",
+        "price",
+        "seat_number",
+        "concert_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Sponsor": {
+      "attributes": [
+        "sponsorID",
+        "name",
+        "contribution_amount"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Artist",
+        "Concert"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Concert",
+        "Venue"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "held_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Ticket",
+        "Concert"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "sold_for",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Concert",
+        "Sponsor"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "sponsored_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Artist",
+        "Concert",
+        "Sponsor"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "N"
+      ],
+      "name": "participates",
+      "weak": true
+    }
+  ]
+}

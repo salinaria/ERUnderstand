@@ -1,0 +1,92 @@
+{
+    "entities": {
+        "Golfer": {
+            "attributes": [
+                "golfer_id",
+                "name",
+                "handicap"
+            ],
+            "primary_keys": [
+                "golfer_id"
+            ],
+            "weak": false
+        },
+        "TeeTime": {
+            "attributes": [
+                "tee_time_id",
+                "date",
+                "time",
+                "number_of_players"
+            ],
+            "primary_keys": [
+                "tee_time_id"
+            ],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "name",
+                "location",
+                "number_of_holes"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Scorecard": {
+            "attributes": [
+                "golfer_id",
+                "tee_time_id",
+                "score",
+                "date_played"
+            ],
+            "primary_keys": [
+                "golfer_id",
+                "tee_time_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Golfer",
+                "TeeTime"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "plays",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TeeTime",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "scheduled_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Golfer",
+                "TeeTime",
+                "Scorecard"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "records",
+            "weak": true
+        }
+    ]
+}

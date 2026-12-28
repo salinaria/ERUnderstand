@@ -1,0 +1,88 @@
+{
+  "entities": [
+    {
+      "name": "gymnast",
+      "attributes": [
+        {
+          "name": "Gymnast_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Floor_Exercise_Points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Pommel_Horse_Points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Rings_Points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Vault_Points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Parallel_Bars_Points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Horizontal_Bar_Points",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Total_Points",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "attributes": [
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Hometown",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "gymnast",
+      "source_key": "Gymnast_ID",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

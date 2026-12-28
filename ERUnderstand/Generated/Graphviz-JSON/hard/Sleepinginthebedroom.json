@@ -1,0 +1,194 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "age"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Bedroom": {
+            "attributes": [
+                "room_number",
+                "size",
+                "is_master"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Bed": {
+            "attributes": [
+                "bed_id",
+                "size",
+                "material"
+            ],
+            "primary_keys": [
+                "bed_id"
+            ],
+            "weak": false
+        },
+        "Pillow": {
+            "attributes": [
+                "pillow_id",
+                "filling_type",
+                "firmness"
+            ],
+            "primary_keys": [
+                "pillow_id"
+            ],
+            "weak": true
+        },
+        "Blanket": {
+            "attributes": [
+                "blanket_id",
+                "material",
+                "thickness"
+            ],
+            "primary_keys": [
+                "blanket_id"
+            ],
+            "weak": true
+        },
+        "Sleep": {
+            "attributes": [
+                "sleep_id",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "sleep_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Dream": {
+            "attributes": [
+                "dream_id",
+                "description",
+                "lucidity"
+            ],
+            "primary_keys": [
+                "dream_id"
+            ],
+            "weak": true,
+            "multivalued": [
+                "themes"
+            ]
+        },
+        "Nightstand": {
+            "attributes": [
+                "nightstand_id",
+                "num_drawers",
+                "material"
+            ],
+            "primary_keys": [
+                "nightstand_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Bedroom"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bedroom",
+                "Bed"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bed",
+                "Pillow"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bed",
+                "Blanket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covered_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Sleep",
+                "Bed"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "sleeps_in",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Sleep",
+                "Dream"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "experiences",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bedroom",
+                "Nightstand"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "furnishes",
+            "weak": false
+        }
+    ]
+}

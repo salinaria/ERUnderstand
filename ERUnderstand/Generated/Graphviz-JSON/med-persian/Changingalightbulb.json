@@ -1,0 +1,117 @@
+{
+    "entities": {
+        "شخص": {
+            "attributes": [
+                "شناسه_شخص",
+                "نام"
+            ],
+            "primary_keys": [
+                "شناسه_شخص"
+            ],
+            "composite": {
+                "name": [
+                    "نام_اولی",
+                    "نام_خانوادگی"
+                ]
+            },
+            "weak": false
+        },
+        "لامپ": {
+            "attributes": [
+                "شناسه_لامپ",
+                "توان",
+                "نوع_لامپ"
+            ],
+            "primary_keys": [
+                "شناسه_لامپ"
+            ],
+            "weak": false
+        },
+        "ابزار": {
+            "attributes": [
+                "شناسه_ابزار",
+                "نام_ابزار"
+            ],
+            "primary_keys": [
+                "شناسه_ابزار"
+            ],
+            "multivalued": [
+                "موارد_استفاده"
+            ],
+            "weak": false
+        },
+        "فیکستور": {
+            "attributes": [
+                "شناسه_فیکستور",
+                "مکان",
+                "نوع_فیکستور"
+            ],
+            "primary_keys": [
+                "شناسه_فیکستور"
+            ],
+            "weak": false
+        },
+        "مرحله": {
+            "attributes": [
+                "شماره_مرحله",
+                "توصیف"
+            ],
+            "primary_keys": [
+                "شماره_مرحله"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "شخص",
+                "لامپ",
+                "فیکستور"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "جایگزین",
+            "weak": false
+        },
+        {
+            "entities": [
+                "شخص",
+                "ابزار"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "استفاده",
+            "weak": false
+        },
+        {
+            "entities": [
+                "لامپ",
+                "فیکستور"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "جای_می‌گیرد",
+            "weak": false
+        },
+        {
+            "entities": [
+                "جایگزین",
+                "مرحله"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": true
+        }
+    ]
+}

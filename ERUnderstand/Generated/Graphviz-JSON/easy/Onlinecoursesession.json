@@ -1,0 +1,106 @@
+{
+    "entities": {
+        "Course": {
+            "attributes": [
+                "course_id",
+                "title",
+                "description",
+                "credits"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "weak": false
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "start_time",
+                "end_time",
+                "location",
+                "date",
+                "course_id"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": true
+        },
+        "Instructor": {
+            "attributes": [
+                "instructor_id",
+                "name",
+                "email",
+                "department"
+            ],
+            "primary_keys": [
+                "instructor_id"
+            ],
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "major",
+                "email"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Instructor",
+                "Course"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "TEACHES",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "PART_OF",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "Session"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ATTENDS",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Course",
+                "Student",
+                "Instructor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "IS_ASSIGNED",
+            "weak": false
+        }
+    ]
+}

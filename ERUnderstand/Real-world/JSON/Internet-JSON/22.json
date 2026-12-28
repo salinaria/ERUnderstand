@@ -1,0 +1,83 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "Account_Number",
+                "Email",
+                "First_name",
+                "Last_name"
+            ],
+            "multivalued": [
+                "Phone"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Account_Number"
+            ]
+        },
+        "Order": {
+            "attributes": [
+                "Number",
+                "Date",
+                "Quantity"
+            ],
+            "multivalued": [
+                "Payment"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Number"
+            ]
+        },
+        "Product": {
+            "attributes": [
+                "Product_Number",
+                "Product_Name",
+                "Price"
+            ],
+            "weak": true,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "gives",
+            "entities": [
+                "Employee",
+                "Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Purchases",
+            "entities": [
+                "Employee",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Contains",
+            "entities": [
+                "Order",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "1..N"
+            ],
+            "weak": true
+        }
+    ]
+}

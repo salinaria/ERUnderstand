@@ -1,0 +1,62 @@
+{
+    "entities": {
+        "Candidate": {
+            "attributes": [
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Name"
+            ]
+        },
+        "Company": {
+            "attributes": [
+                "Cname"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Cname"
+            ]
+        },
+        "Interview": {
+            "composite": {
+                "Dept_date": [
+                    "Department",
+                    "Date"
+                ]
+            },
+            "weak": true,
+            "primary_keys": [
+                "Dept_date"
+            ]
+        },
+        "Job_offer": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "CCI",
+            "entities": [
+                "Candidate",
+                "Company",
+                "Interview"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": true
+        },
+        {
+            "name": "Results_in",
+            "entities": [
+                "Interview",
+                "Job_offer"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

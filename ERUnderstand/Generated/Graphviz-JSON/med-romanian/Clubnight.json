@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume",
+                "vârstă"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "numere_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Membru": {
+            "attributes": [
+                "id_membru",
+                "tip_membru",
+                "dată_alăturare"
+            ],
+            "primary_keys": [
+                "id_membru"
+            ],
+            "derived": [
+                "dată_expirare_membru"
+            ],
+            "weak": true
+        },
+        "Invitat": {
+            "attributes": [
+                "id_invitat",
+                "timp_intrare"
+            ],
+            "primary_keys": [
+                "id_invitat"
+            ],
+            "weak": true
+        },
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "nume_eveniment",
+                "dată",
+                "timp"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "weak": false
+        },
+        "Băutură": {
+            "attributes": [
+                "id_băutură",
+                "nume_băutură",
+                "preț",
+                "volum"
+            ],
+            "primary_keys": [
+                "id_băutură"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Membru",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Invitat",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Eveniment",
+                "Băutură",
+                "Persoană"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "furnizează",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "subclasses": [
+                "Membru",
+                "Invitat"
+            ],
+            "rel_name": "Este",
+            "superclass": "Persoană"
+        },
+        {
+            "entities": [
+                "Băutură",
+                "Persoană"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "servește",
+            "weak": false
+        }
+    ]
+}

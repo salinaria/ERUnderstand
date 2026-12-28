@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "ranking"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": false
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        },
+        "Referee": {
+            "attributes": [
+                "referee_id",
+                "name",
+                "experience"
+            ],
+            "primary_keys": [
+                "referee_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "PlaysIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Match",
+                "Tournament"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "PartOf",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Referee",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Supervises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Referee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "AssignedTo",
+            "weak": false
+        }
+    ]
+}

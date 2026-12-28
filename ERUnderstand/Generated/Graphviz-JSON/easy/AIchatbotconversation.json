@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "Chatbot": {
+            "attributes": [
+                "chatbot_id",
+                "name",
+                "purpose"
+            ],
+            "primary_keys": [
+                "chatbot_id"
+            ],
+            "weak": false
+        },
+        "Message": {
+            "attributes": [
+                "message_id",
+                "content",
+                "timestamp",
+                "user_id",
+                "chatbot_id"
+            ],
+            "primary_keys": [
+                "message_id"
+            ],
+            "weak": true
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Message"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chatbot",
+                "Message"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Message",
+                "Topic"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Message",
+                "User",
+                "Chatbot"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "interacts_in",
+            "weak": true
+        }
+    ]
+}

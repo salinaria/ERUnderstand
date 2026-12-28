@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "architect": {
+      "attributes": [
+        "id",
+        "name",
+        "nationality",
+        "gender"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "bridge": {
+      "attributes": [
+        "architect_id",
+        "id",
+        "name",
+        "location",
+        "length_meters",
+        "length_feet"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "mill": {
+      "attributes": [
+        "architect_id",
+        "id",
+        "location",
+        "name",
+        "type",
+        "built_year",
+        "notes"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "bridge",
+        "architect"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "architect_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "mill",
+        "architect"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "architect_id_2",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+    "entities": {
+        "Swimmer": {
+            "attributes": [
+                "swimmer_id",
+                "name",
+                "date_of_birth",
+                "country"
+            ],
+            "primary_keys": [
+                "swimmer_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "distance",
+                "stroke"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "coach"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Performance": {
+            "attributes": [
+                "event_id",
+                "swimmer_id",
+                "time",
+                "rank",
+                "date"
+            ],
+            "primary_keys": [
+                "event_id",
+                "swimmer_id",
+                "date"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Swimmer",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "BelongsTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Swimmer",
+                "Event",
+                "Performance"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "ParticipatesIn",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Event",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "CompetesAgainst",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Swimmer",
+                "Performance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Achieves",
+            "weak": false
+        }
+    ]
+}

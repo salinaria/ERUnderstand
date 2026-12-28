@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer#",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "product_no",
+        "product_name",
+        "price",
+        "quantity"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "discounted_price"
+      ],
+      "weak": false
+    },
+    "Order": {
+      "attributes": [
+        "orderID",
+        "order_date",
+        "total_amount"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Payment": {
+      "attributes": [
+        "paymentID",
+        "payment_date",
+        "payment_method",
+        "amount"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Store": {
+      "attributes": [
+        "storeID",
+        "store_name",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Order"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "places",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "Product"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Product",
+        "Store"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "stocked_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer",
+        "Product",
+        "Store"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "bought_from",
+      "weak": false,
+      "ternary": true
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "Voter": {
+      "attributes": [
+        "voterID",
+        "name",
+        "address"
+      ],
+      "primary_keys": [
+        "voterID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "VotingStation": {
+      "attributes": [
+        "stationNo",
+        "location",
+        "capacity"
+      ],
+      "primary_keys": [
+        "stationNo"
+      ],
+      "weak": false
+    },
+    "Candidate": {
+      "attributes": [
+        "candidate#",
+        "candidate_name",
+        "party"
+      ],
+      "primary_keys": [
+        "candidate#"
+      ],
+      "weak": false
+    },
+    "Election": {
+      "attributes": [
+        "election_no",
+        "election_date",
+        "election_type"
+      ],
+      "primary_keys": [
+        "election_no"
+      ],
+      "derived": [
+        "voter_turnout"
+      ],
+      "weak": false
+    },
+    "Ballot": {
+      "attributes": [
+        "ballotID",
+        "submission_time",
+        "station_id",
+        "voter_id"
+      ],
+      "primary_keys": [
+        "ballotID"
+      ],
+      "composite": {
+        "submission_time": [
+          "date",
+          "time"
+        ]
+      },
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Voter",
+        "Ballot"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "submits",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Ballot",
+        "Candidate"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "votes_for",
+      "weak": true
+    },
+    {
+      "entities": [
+        "VotingStation",
+        "Ballot"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "receives",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Election",
+        "Candidate"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Election",
+        "VotingStation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "utilizes",
+      "weak": false
+    }
+  ]
+}

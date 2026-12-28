@@ -1,0 +1,175 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Alumnus": {
+            "attributes": [
+                "alumnus_id",
+                "graduation_year",
+                "current_occupation"
+            ],
+            "primary_keys": [
+                "alumnus_id"
+            ],
+            "weak": true
+        },
+        "Faculty": {
+            "attributes": [
+                "faculty_id",
+                "department",
+                "title"
+            ],
+            "primary_keys": [
+                "faculty_id"
+            ],
+            "weak": true
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "relationship_to_alumnus"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "event_date",
+                "location"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "derived": [
+                "number_of_attendees"
+            ],
+            "weak": false
+        },
+        "Donation": {
+            "attributes": [
+                "donation_id",
+                "amount",
+                "date"
+            ],
+            "primary_keys": [
+                "donation_id"
+            ],
+            "weak": true
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "award_name"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Alumnus",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Faculty",
+                "Event"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Alumnus",
+                "Guest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "brings",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Alumnus",
+                "Faculty"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Alumnus",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Donation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "benefits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Alumnus",
+                "Award"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        }
+    ]
+}

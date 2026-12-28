@@ -1,0 +1,154 @@
+{
+  "entities": [
+    {
+      "name": "region",
+      "attributes": [
+        {
+          "name": "Region_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Region_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Label",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Format",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Catalogue",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "party",
+      "attributes": [
+        {
+          "name": "Party_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Minister",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Took_office",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Left_office",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Region_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Party_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "member",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Member_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Party_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "In_office",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "party_events",
+      "attributes": [
+        {
+          "name": "Event_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Event_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Party_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Member_in_charge_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "party",
+      "source_key": "Region_ID",
+      "target_entity": "region",
+      "target_key": "Region_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "member",
+      "source_key": "Party_ID",
+      "target_entity": "party",
+      "target_key": "Party_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "party_events",
+      "source_key": "Member_in_charge_ID",
+      "target_entity": "member",
+      "target_key": "Member_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "party_events",
+      "source_key": "Party_ID",
+      "target_entity": "party",
+      "target_key": "Party_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

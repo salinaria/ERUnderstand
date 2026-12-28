@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personID",
+        "name"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Lightbulb": {
+      "attributes": [
+        "bulb_no",
+        "wattage",
+        "bulb_type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Tool": {
+      "attributes": [
+        "toolNo",
+        "tool_name"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "uses"
+      ],
+      "weak": false
+    },
+    "Fixture": {
+      "attributes": [
+        "fixtureNo",
+        "location",
+        "fixture_type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Step": {
+      "attributes": [
+        "step_number",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "Lightbulb",
+        "Fixture"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "replaces",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Tool"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lightbulb",
+        "Fixture"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "fits_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "replaces",
+        "Step"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "involves",
+      "weak": true
+    }
+  ]
+}

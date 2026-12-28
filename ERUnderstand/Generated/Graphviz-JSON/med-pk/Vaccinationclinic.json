@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patientNo",
+        "name",
+        "date_of_birth",
+        "address"
+      ],
+      "primary_keys": [
+        "patientNo"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Vaccine": {
+      "attributes": [
+        "vaccineNo",
+        "name",
+        "manufacturer",
+        "dosage"
+      ],
+      "primary_keys": [
+        "vaccineNo"
+      ],
+      "weak": false
+    },
+    "Appointment": {
+      "attributes": [
+        "appointmentNo",
+        "date",
+        "time",
+        "status"
+      ],
+      "primary_keys": [
+        "appointmentNo"
+      ],
+      "derived": [
+        "age"
+      ],
+      "weak": true
+    },
+    "HealthcareWorker": {
+      "attributes": [
+        "worker_no",
+        "name",
+        "specialization"
+      ],
+      "primary_keys": [
+        "worker_no"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location#",
+        "name",
+        "address",
+        "capacity"
+      ],
+      "primary_keys": [
+        "location#"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "schedules",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Vaccine"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "administers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "HealthcareWorker",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "takes_place_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patient",
+        "Vaccine",
+        "HealthcareWorker"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "receives",
+      "weak": true
+    }
+  ]
+}

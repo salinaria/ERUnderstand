@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Golfer": {
+            "attributes": [
+                "golfer_id",
+                "name",
+                "handicap"
+            ],
+            "primary_keys": [
+                "golfer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "TeeTime": {
+            "attributes": [
+                "tee_time_id",
+                "date",
+                "time",
+                "holes_played"
+            ],
+            "primary_keys": [
+                "tee_time_id"
+            ],
+            "weak": false
+        },
+        "Course": {
+            "attributes": [
+                "course_id",
+                "name",
+                "location",
+                "number_of_holes"
+            ],
+            "primary_keys": [
+                "course_id"
+            ],
+            "composite": {
+                "location": [
+                    "address",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Score": {
+            "attributes": [
+                "tee_time_id",
+                "golfer_id",
+                "score_value",
+                "date"
+            ],
+            "primary_keys": [
+                "tee_time_id",
+                "golfer_id"
+            ],
+            "weak": true
+        },
+        "Membership": {
+            "attributes": [
+                "membership_id",
+                "type",
+                "start_date",
+                "end_date",
+                "fee"
+            ],
+            "primary_keys": [
+                "membership_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Golfer",
+                "TeeTime"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "books",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Golfer",
+                "Membership"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TeeTime",
+                "Course"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Golfer",
+                "TeeTime",
+                "Score"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "achieves",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,186 @@
+{
+    "entities": {
+        "Traveler": {
+            "attributes": [
+                "traveler_id",
+                "name",
+                "nationality"
+            ],
+            "primary_keys": [
+                "traveler_id"
+            ],
+            "multivalued": [
+                "languages_spoken"
+            ],
+            "weak": false
+        },
+        "Trip": {
+            "attributes": [
+                "trip_id",
+                "start_date",
+                "end_date",
+                "description"
+            ],
+            "primary_keys": [
+                "trip_id"
+            ],
+            "derived": [
+                "total_cost"
+            ],
+            "weak": false
+        },
+        "Country": {
+            "attributes": [
+                "country_code",
+                "name",
+                "currency"
+            ],
+            "primary_keys": [
+                "country_code"
+            ],
+            "weak": false
+        },
+        "Accommodation": {
+            "attributes": [
+                "accommodation_id",
+                "name",
+                "type",
+                "price_per_night"
+            ],
+            "primary_keys": [
+                "accommodation_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Visa": {
+            "attributes": [
+                "visa_id",
+                "application_date",
+                "expiry_date",
+                "visa_type"
+            ],
+            "primary_keys": [
+                "visa_id"
+            ],
+            "weak": true
+        },
+        "Expense": {
+            "attributes": [
+                "expense_id",
+                "date",
+                "amount",
+                "category"
+            ],
+            "primary_keys": [
+                "expense_id"
+            ],
+            "composite": {
+                "amount": [
+                    "currency_type",
+                    "amount_value"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Traveler",
+                "Trip"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Country"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Accommodation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Country",
+                "Visa"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Trip",
+                "Expense"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "incurs",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Traveler",
+                "Expense"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": false
+        }
+    ]
+}

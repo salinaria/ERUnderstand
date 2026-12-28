@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer_no",
+        "first_name",
+        "last_name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "customer_no"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ],
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "productNo",
+        "name",
+        "description",
+        "price",
+        "manufacturer"
+      ],
+      "primary_keys": [
+        "productNo"
+      ],
+      "weak": false
+    },
+    "Order": {
+      "attributes": [
+        "orderNo",
+        "order_date",
+        "shipping_address"
+      ],
+      "primary_keys": [
+        "orderNo"
+      ],
+      "derived": [
+        "total_amount"
+      ],
+      "weak": true
+    },
+    "Payment": {
+      "attributes": [
+        "paymentNo",
+        "payment_date",
+        "payment_method",
+        "amount"
+      ],
+      "primary_keys": [
+        "paymentNo"
+      ],
+      "weak": false
+    },
+    "Delivery": {
+      "attributes": [
+        "deliveryID",
+        "delivery_date",
+        "status"
+      ],
+      "primary_keys": [
+        "deliveryID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Order"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "places",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "Product"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "made_with",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order",
+        "Delivery"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "associated_with",
+      "weak": false
+    }
+  ]
+}

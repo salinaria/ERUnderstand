@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "Plaintiff": {
+      "attributes": [
+        "plaintiffNo",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "plaintiffNo"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Defendant": {
+      "attributes": [
+        "defendantID",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "defendantID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Lawsuit": {
+      "attributes": [
+        "lawsuitID",
+        "case_number",
+        "filing_date",
+        "type"
+      ],
+      "primary_keys": [
+        "lawsuitID"
+      ],
+      "derived": [
+        "days_pending"
+      ],
+      "weak": false
+    },
+    "Court": {
+      "attributes": [
+        "courtNo",
+        "name",
+        "location"
+      ],
+      "primary_keys": [
+        "courtNo"
+      ],
+      "weak": false
+    },
+    "Evidence": {
+      "attributes": [
+        "evidence_no",
+        "description",
+        "type",
+        "date_submitted"
+      ],
+      "primary_keys": [
+        "evidence_no"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Plaintiff",
+        "Lawsuit"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "files",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Defendant",
+        "Lawsuit"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "is_against",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lawsuit",
+        "Court"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "is_heard_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Lawsuit",
+        "Evidence"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Lawsuit",
+        "Plaintiff",
+        "Defendant"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "involves",
+      "weak": false
+    }
+  ]
+}

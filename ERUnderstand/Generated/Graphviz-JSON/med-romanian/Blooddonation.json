@@ -1,0 +1,130 @@
+{
+    "entities": {
+        "Donator": {
+            "attributes": [
+                "id_donator",
+                "nume",
+                "data_nasterii",
+                "tip_sange"
+            ],
+            "primary_keys": [
+                "id_donator"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "CentruDonare": {
+            "attributes": [
+                "id_centru",
+                "nume",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_centru"
+            ],
+            "weak": false
+        },
+        "PungaSange": {
+            "attributes": [
+                "id_punga",
+                "data_colectare",
+                "data_expirare",
+                "volum"
+            ],
+            "primary_keys": [
+                "id_punga"
+            ],
+            "derived": [
+                "timp_stocare"
+            ],
+            "weak": true
+        },
+        "Destinatar": {
+            "attributes": [
+                "id_destinatar",
+                "nume",
+                "tip_sange",
+                "id_spital"
+            ],
+            "primary_keys": [
+                "id_destinatar"
+            ],
+            "weak": false
+        },
+        "Spital": {
+            "attributes": [
+                "id_spital",
+                "nume",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_spital"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Donator",
+                "PungaSange"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Donează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PungaSange",
+                "Destinatar"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Primește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donator",
+                "CentruDonare"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Vizitează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PungaSange",
+                "CentruDonare"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Stocat_la",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Destinatar",
+                "Spital"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Tratată_la",
+            "weak": false
+        }
+    ]
+}

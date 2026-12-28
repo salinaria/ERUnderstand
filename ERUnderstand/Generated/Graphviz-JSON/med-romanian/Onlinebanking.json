@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "ID_client",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "ID_client"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Cont": {
+            "attributes": [
+                "număr_cont",
+                "tip_cont",
+                "sold"
+            ],
+            "primary_keys": [
+                "număr_cont"
+            ],
+            "derived": [
+                "fonduri_disponibile"
+            ],
+            "weak": false
+        },
+        "Tranzacție": {
+            "attributes": [
+                "ID_tranzacție",
+                "dată_tranzacție",
+                "tip_tranzacție",
+                "sumă"
+            ],
+            "primary_keys": [
+                "ID_tranzacție"
+            ],
+            "weak": true
+        },
+        "Împrumut": {
+            "attributes": [
+                "număr_împrumut",
+                "sumă_împrumut",
+                "rată_dobândă",
+                "dată_început"
+            ],
+            "primary_keys": [
+                "număr_împrumut"
+            ],
+            "weak": false
+        },
+        "Sucursală": {
+            "attributes": [
+                "ID_sucursală",
+                "nume_sucursală",
+                "adresă_sucursală"
+            ],
+            "primary_keys": [
+                "ID_sucursală"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Cont"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cont",
+                "Tranzacție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "înregistrează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Client",
+                "Împrumut"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ia",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Împrumut",
+                "Cont"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "plătește_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Cont",
+                "Sucursală"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "localizat_la",
+            "weak": false
+        }
+    ]
+}

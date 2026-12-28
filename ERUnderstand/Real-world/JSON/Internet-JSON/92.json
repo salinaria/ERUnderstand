@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "City": {
+            "attributes": [
+                "Name",
+                "State"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Person": {
+            "attributes": [
+                "Last name",
+                "Age"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Enrolled": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Graduate Student": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Course": {
+            "attributes": [
+                "Title",
+                "Description",
+                "Credits"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Time": {
+            "attributes": [
+                "Day",
+                "Hour"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Room": {
+            "attributes": [
+                "Number",
+                "Building"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Professor": {
+            "attributes": [
+                "Tenure status",
+                "Title"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Belongs to",
+            "entities": [
+                "Person",
+                "Professor"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Advised by",
+            "entities": [
+                "Graduate Student",
+                "Professor"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Taught by",
+            "entities": [
+                "Course",
+                "Professor"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Meets",
+            "entities": [
+                "Course",
+                "Time",
+                "Room"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Resident",
+            "entities": [
+                "Student",
+                "City"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Birth Place",
+            "entities": [
+                "Person",
+                "City"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Enrolled",
+            "entities": [
+                "Student",
+                "Course"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,218 @@
+{
+    "entities": {
+        "Rehearsal": {
+            "attributes": [
+                "rehearsal_id",
+                "date",
+                "start_time",
+                "end_time",
+                "location"
+            ],
+            "primary_keys": [
+                "rehearsal_id"
+            ],
+            "weak": false
+        },
+        "Musician": {
+            "attributes": [
+                "musician_id",
+                "name",
+                "instrument"
+            ],
+            "primary_keys": [
+                "musician_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Piece": {
+            "attributes": [
+                "piece_id",
+                "title",
+                "composer",
+                "duration"
+            ],
+            "primary_keys": [
+                "piece_id"
+            ],
+            "weak": false
+        },
+        "Part": {
+            "attributes": [
+                "part_id",
+                "instrumentation",
+                "difficulty"
+            ],
+            "primary_keys": [
+                "part_id"
+            ],
+            "composite": {
+                "difficulty": [
+                    "level",
+                    "description"
+                ]
+            },
+            "weak": true
+        },
+        "Section": {
+            "attributes": [
+                "section_id",
+                "name",
+                "start_measure",
+                "end_measure"
+            ],
+            "primary_keys": [
+                "section_id"
+            ],
+            "weak": true
+        },
+        "Attendance": {
+            "attributes": [
+                "rehearsal_id",
+                "musician_id",
+                "arrival_time",
+                "departure_time"
+            ],
+            "primary_keys": [
+                "rehearsal_id",
+                "musician_id"
+            ],
+            "weak": true
+        },
+        "Conductor": {
+            "attributes": [
+                "conductor_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "conductor_id"
+            ],
+            "weak": false
+        },
+        "Performance": {
+            "attributes": [
+                "performance_id",
+                "date",
+                "time",
+                "venue"
+            ],
+            "primary_keys": [
+                "performance_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Rehearsal",
+                "Piece"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Musician",
+                "Rehearsal"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rehearsal",
+                "Conductor"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "led_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Piece",
+                "Part"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "comprises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Part",
+                "Section"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Piece",
+                "Performance"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "performed_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Part",
+                "Musician"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "played_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Attendance",
+                "Rehearsal"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "recorded_at",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Attendance",
+                "Musician"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attendance_for",
+            "weak": true
+        }
+    ]
+}

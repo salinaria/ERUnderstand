@@ -1,0 +1,87 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": false
+        },
+        "Table": {
+            "attributes": [
+                "table_number",
+                "capacity"
+            ],
+            "primary_keys": [
+                "table_number"
+            ],
+            "weak": false
+        },
+        "Vendor": {
+            "attributes": [
+                "vendor_id",
+                "name",
+                "service_type"
+            ],
+            "primary_keys": [
+                "vendor_id"
+            ],
+            "weak": false
+        },
+        "Service": {
+            "attributes": [
+                "service_id",
+                "description",
+                "cost"
+            ],
+            "primary_keys": [
+                "service_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Table"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "SitsAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vendor",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vendor",
+                "Service",
+                "Table"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Assigns",
+            "weak": false
+        }
+    ]
+}

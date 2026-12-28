@@ -1,0 +1,103 @@
+{
+  "entities": [
+    {
+      "name": "Rooms",
+      "attributes": [
+        {
+          "name": "RoomId",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "roomName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "beds",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "bedType",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "maxOccupancy",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "basePrice",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "decor",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Reservations",
+      "attributes": [
+        {
+          "name": "Code",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Room",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CheckIn",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CheckOut",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Rate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "LastName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "FirstName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Adults",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Kids",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Reservations",
+      "source_key": "Room",
+      "target_entity": "Rooms",
+      "target_key": "RoomId",
+      "type": "foreign_key"
+    }
+  ]
+}

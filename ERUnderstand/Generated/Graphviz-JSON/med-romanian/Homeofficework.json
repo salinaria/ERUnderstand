@@ -1,0 +1,148 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "nume",
+                "adresă",
+                "salariu"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Sarcină": {
+            "attributes": [
+                "id_sarcină",
+                "descriere",
+                "termen_limită"
+            ],
+            "primary_keys": [
+                "id_sarcină"
+            ],
+            "derived": [
+                "timp_rămas"
+            ],
+            "weak": false
+        },
+        "Proiect": {
+            "attributes": [
+                "id_proiect",
+                "nume_proiect",
+                "buget"
+            ],
+            "primary_keys": [
+                "id_proiect"
+            ],
+            "weak": false
+        },
+        "Echipament": {
+            "attributes": [
+                "id_echipament",
+                "tip",
+                "model",
+                "dată_cumpărare"
+            ],
+            "primary_keys": [
+                "id_echipament"
+            ],
+            "multivalued": [
+                "număr_de_serie"
+            ],
+            "weak": false
+        },
+        "Întâlnire": {
+            "attributes": [
+                "id_întâlnire",
+                "dată_oră",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_întâlnire"
+            ],
+            "weak": false
+        },
+        "BirouAcasa": {
+            "attributes": [
+                "id_birou",
+                "dimensiuni",
+                "mobilier"
+            ],
+            "primary_keys": [
+                "id_birou"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "Sarcină"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "atribuit_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Proiect"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "lucrează_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sarcină",
+                "Proiect"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "parte_din",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BirouAcasa",
+                "Angajat"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Localizat",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Întâlnire"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "participă",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+{
+  "entities": [
+    {
+      "name": "poker_player",
+      "attributes": [
+        {
+          "name": "Poker_Player_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Final_Table_Made",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Best_Finish",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Money_Rank",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Earnings",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "attributes": [
+        {
+          "name": "People_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Birth_Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "poker_player",
+      "source_key": "People_ID",
+      "target_entity": "people",
+      "target_key": "People_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "city"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "player_name",
+                "jersey_number"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "Statistic": {
+            "attributes": [
+                "game_id",
+                "player_id",
+                "points",
+                "rebounds",
+                "assists"
+            ],
+            "primary_keys": [
+                "game_id",
+                "player_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "hosts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Game",
+                "Statistic"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "records",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Game",
+                "Team"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "opposes",
+            "weak": false
+        }
+    ]
+}

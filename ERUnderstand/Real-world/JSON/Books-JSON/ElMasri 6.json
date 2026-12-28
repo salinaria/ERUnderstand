@@ -1,0 +1,79 @@
+{
+    "entities": {
+        "Supplier": {
+            "attributes": [
+                "Sname"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Sname"
+            ]
+        },
+        "Project": {
+            "attributes": [
+                "Proj_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Proj_name"
+            ]
+        },
+        "Part": {
+            "attributes": [
+                "Part_no"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Part_no"
+            ]
+        },
+        "Supply": {
+            "attributes": [
+                "Quantity"
+            ],
+            "weak": true,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "SS",
+            "entities": [
+                "Supplier",
+                "Supply"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": true
+        },
+        {
+            "name": "SPJ",
+            "entities": [
+                "Supply",
+                "Project"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": true
+        },
+        {
+            "name": "SP",
+            "entities": [
+                "Supply",
+                "Part"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": true
+        }
+    ]
+}

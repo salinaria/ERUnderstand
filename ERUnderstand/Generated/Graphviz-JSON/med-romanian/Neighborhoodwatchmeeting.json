@@ -1,0 +1,147 @@
+{
+    "entities": {
+        "Rezident": {
+            "attributes": [
+                "id_rezident",
+                "nume",
+                "adresă",
+                "numar_de_telefon"
+            ],
+            "primary_keys": [
+                "id_rezident"
+            ],
+            "multivalued": [
+                "numar_de_telefon"
+            ],
+            "weak": false
+        },
+        "Întâlnire": {
+            "attributes": [
+                "id_întâlnire",
+                "dată",
+                "oră",
+                "locație",
+                "agendă"
+            ],
+            "primary_keys": [
+                "id_întâlnire"
+            ],
+            "weak": false
+        },
+        "Incident": {
+            "attributes": [
+                "id_incident",
+                "dată",
+                "oră",
+                "locație",
+                "descriere",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_incident"
+            ],
+            "derived": [
+                "timp_de_răspuns"
+            ],
+            "weak": false
+        },
+        "Suspect": {
+            "attributes": [
+                "id_suspect",
+                "nume",
+                "descriere",
+                "alias_cunoscut"
+            ],
+            "primary_keys": [
+                "id_suspect"
+            ],
+            "multivalued": [
+                "alias_cunoscut"
+            ],
+            "weak": true
+        },
+        "Ofițer": {
+            "attributes": [
+                "id_ofițer",
+                "număr_insignă",
+                "nume",
+                "grad",
+                "secție"
+            ],
+            "primary_keys": [
+                "id_ofițer"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Rezident",
+                "Întâlnire"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezident",
+                "Incident"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "raportează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Suspect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "implicat_în",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Ofițer",
+                "Incident"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "investighează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ofițer",
+                "Rezident",
+                "Incident"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "evaluează",
+            "weak": false
+        }
+    ]
+}

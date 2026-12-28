@@ -1,0 +1,244 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Patient": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PregnantWoman": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "HealthcareProvider": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Nurse": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Midwife": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Examination": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PhysicalExam": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Ultrasound": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BloodTest": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "UrineTest": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Measurement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "WeightMeasurement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "BloodPressureMeasurement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FundalHeightMeasurement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Fetus": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Firstborn": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "SubsequentChild": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Complication": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "GestationalDiabetes": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Preeclampsia": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Eclampsia": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "PlacentaPrevia": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Medication": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Vitamin": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "IronSupplement": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "FolicAcid": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "RoutineCheckup": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "EmergencyAppointment": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Vaccination": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "Patient",
+                "HealthcareProvider"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "PregnantWoman"
+            ],
+            "rel_name": "IsA-Patient",
+            "superclass": "Patient"
+        },
+        {
+            "subclasses": [
+                "Doctor",
+                "Nurse",
+                "Midwife"
+            ],
+            "rel_name": "IsA-HealthcareProvider",
+            "superclass": "HealthcareProvider"
+        },
+        {
+            "subclasses": [
+                "PhysicalExam",
+                "Ultrasound",
+                "BloodTest",
+                "UrineTest"
+            ],
+            "rel_name": "IsA-Examination",
+            "superclass": "Examination"
+        },
+        {
+            "subclasses": [
+                "WeightMeasurement",
+                "BloodPressureMeasurement",
+                "FundalHeightMeasurement"
+            ],
+            "rel_name": "IsA-Measurement",
+            "superclass": "Measurement"
+        },
+        {
+            "subclasses": [
+                "Firstborn",
+                "SubsequentChild"
+            ],
+            "rel_name": "IsA-Fetus",
+            "superclass": "Fetus"
+        },
+        {
+            "subclasses": [
+                "GestationalDiabetes",
+                "Preeclampsia",
+                "Eclampsia",
+                "PlacentaPrevia"
+            ],
+            "rel_name": "IsA-Complication",
+            "superclass": "Complication"
+        },
+        {
+            "subclasses": [
+                "Vitamin",
+                "IronSupplement",
+                "FolicAcid"
+            ],
+            "rel_name": "IsA-Medication",
+            "superclass": "Medication"
+        },
+        {
+            "subclasses": [
+                "RoutineCheckup",
+                "EmergencyAppointment"
+            ],
+            "rel_name": "IsA-Appointment",
+            "superclass": "Appointment"
+        }
+    ]
+}

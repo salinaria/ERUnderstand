@@ -1,0 +1,559 @@
+{
+    "entities": {
+        "Candidate": {
+            "attributes": [
+                "candidate_id",
+                "first_name",
+                "last_name",
+                "email",
+                "phone_number",
+                "linkedin_profile"
+            ],
+            "primary_keys": [
+                "candidate_id"
+            ],
+            "multivalued": [
+                "phone_number",
+                "email"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Resume": {
+            "attributes": [
+                "resume_id",
+                "file_path",
+                "upload_date"
+            ],
+            "primary_keys": [
+                "resume_id"
+            ],
+            "weak": true
+        },
+        "Application": {
+            "attributes": [
+                "application_id",
+                "application_date",
+                "status"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "derived": [
+                "days_since_application"
+            ],
+            "weak": false
+        },
+        "JobPosting": {
+            "attributes": [
+                "job_id",
+                "title",
+                "description",
+                "location",
+                "salary_range"
+            ],
+            "primary_keys": [
+                "job_id"
+            ],
+            "weak": false,
+            "composite": {
+                "salary_range": [
+                    "min_salary",
+                    "max_salary"
+                ]
+            }
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "Skill": {
+            "attributes": [
+                "skill_id",
+                "skill_name"
+            ],
+            "primary_keys": [
+                "skill_id"
+            ],
+            "weak": false
+        },
+        "Experience": {
+            "attributes": [
+                "experience_id",
+                "company_name",
+                "job_title",
+                "start_date",
+                "end_date",
+                "description"
+            ],
+            "primary_keys": [
+                "experience_id"
+            ],
+            "weak": true
+        },
+        "Education": {
+            "attributes": [
+                "education_id",
+                "institution_name",
+                "degree",
+                "major",
+                "graduation_date"
+            ],
+            "primary_keys": [
+                "education_id"
+            ],
+            "weak": true
+        },
+        "Interviewer": {
+            "attributes": [
+                "interviewer_id",
+                "first_name",
+                "last_name",
+                "title"
+            ],
+            "primary_keys": [
+                "interviewer_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Interview": {
+            "attributes": [
+                "interview_id",
+                "date",
+                "time",
+                "type",
+                "feedback"
+            ],
+            "primary_keys": [
+                "interview_id"
+            ],
+            "weak": false
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "category"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": false
+        },
+        "Answer": {
+            "attributes": [
+                "answer_id",
+                "text",
+                "score"
+            ],
+            "primary_keys": [
+                "answer_id"
+            ],
+            "weak": true
+        },
+        "Reference": {
+            "attributes": [
+                "reference_id",
+                "referee_name",
+                "referee_title",
+                "referee_contact"
+            ],
+            "primary_keys": [
+                "reference_id"
+            ],
+            "weak": true
+        },
+        "Offer": {
+            "attributes": [
+                "offer_id",
+                "salary",
+                "start_date",
+                "benefits",
+                "status"
+            ],
+            "primary_keys": [
+                "offer_id"
+            ],
+            "weak": false
+        },
+        "BackgroundCheck": {
+            "attributes": [
+                "check_id",
+                "type",
+                "status",
+                "date_completed"
+            ],
+            "primary_keys": [
+                "check_id"
+            ],
+            "weak": false
+        },
+        "HiringManager": {
+            "attributes": [
+                "manager_id",
+                "first_name",
+                "last_name"
+            ],
+            "primary_keys": [
+                "manager_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Recruiter": {
+            "attributes": [
+                "recruiter_id",
+                "first_name",
+                "last_name"
+            ],
+            "primary_keys": [
+                "recruiter_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "description"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "task_name",
+                "description",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": true
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "first_name",
+                "last_name"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Candidate",
+                "Resume"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Candidate",
+                "Application"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "applies_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Application",
+                "JobPosting"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "JobPosting",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "JobPosting",
+                "Skill"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Candidate",
+                "Skill"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "possesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Candidate",
+                "Experience"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Candidate",
+                "Education"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interviewer",
+                "Interview"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interview",
+                "Candidate"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "is_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interview",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interview",
+                "Answer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Candidate",
+                "Reference"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Application",
+                "Offer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "results_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Candidate",
+                "Offer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Offer",
+                "BackgroundCheck"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "JobPosting",
+                "HiringManager"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "managed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Application",
+                "Recruiter"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Candidate",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "worked_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "works_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Task"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "HiringManager",
+                "Recruiter"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Employee"
+        }
+    ]
+}

@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Coș de rufe": {
+            "attributes": [
+                "id_coș",
+                "material",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_coș"
+            ],
+            "weak": false
+        },
+        "Articol de îmbrăcăminte": {
+            "attributes": [
+                "id_articol",
+                "tip",
+                "culoare",
+                "țesătură"
+            ],
+            "primary_keys": [
+                "id_articol"
+            ],
+            "weak": true,
+            "derived": [
+                "instrucții_spălare"
+            ]
+        },
+        "Mașină de spălat": {
+            "attributes": [
+                "id_mașină",
+                "model",
+                "capacitate",
+                "tip_ciclu"
+            ],
+            "primary_keys": [
+                "id_mașină"
+            ],
+            "weak": false
+        },
+        "Detergent": {
+            "attributes": [
+                "id_detergent",
+                "marcă",
+                "tip",
+                "volum"
+            ],
+            "primary_keys": [
+                "id_detergent"
+            ],
+            "weak": false
+        },
+        "Uscător": {
+            "attributes": [
+                "id_uscător",
+                "model",
+                "capacitate",
+                "setări_căldură"
+            ],
+            "primary_keys": [
+                "id_uscător"
+            ],
+            "weak": false
+        },
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "nume"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Coș de rufe",
+                "Articol de îmbrăcăminte"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Articol de îmbrăcăminte",
+                "Mașină de spălat",
+                "Detergent"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "este_spălat_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Articol de îmbrăcăminte",
+                "Uscător"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "este_uscat_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Coș de rufe"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "deține",
+            "weak": false
+        }
+    ]
+}

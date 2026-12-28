@@ -1,0 +1,105 @@
+{
+  "entities": [
+    {
+      "name": "station",
+      "attributes": [
+        {
+          "name": "Station_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Annual_entry_exit",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Annual_interchanges",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Total_Passengers",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Main_Services",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Number_of_Platforms",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "train",
+      "attributes": [
+        {
+          "name": "Train_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Time",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Service",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "train_station",
+      "attributes": [
+        {
+          "name": "Train_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Station_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "train_station",
+      "source_key": "Station_ID",
+      "target_entity": "station",
+      "target_key": "Station_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "train_station",
+      "source_key": "Train_ID",
+      "target_entity": "train",
+      "target_key": "Train_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

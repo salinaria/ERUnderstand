@@ -1,0 +1,217 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "duration"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "derived": [
+                "total_price"
+            ],
+            "weak": false
+        },
+        "Stylist": {
+            "attributes": [
+                "stylist_id",
+                "first_name",
+                "last_name",
+                "commission_rate"
+            ],
+            "primary_keys": [
+                "stylist_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Service": {
+            "attributes": [
+                "service_id",
+                "service_name",
+                "price"
+            ],
+            "primary_keys": [
+                "service_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "product_name",
+                "description",
+                "cost",
+                "quantity_in_stock"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Review": {
+            "attributes": [
+                "review_id",
+                "rating",
+                "comment",
+                "review_date"
+            ],
+            "primary_keys": [
+                "review_id"
+            ],
+            "weak": true
+        },
+        "LoyaltyProgram": {
+            "attributes": [
+                "program_id",
+                "program_name",
+                "discount_rate"
+            ],
+            "primary_keys": [
+                "program_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Stylist"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "performed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Stylist",
+                "Service"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "specializes_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Review",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "creates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "LoyaltyProgram"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "participates_in",
+            "weak": false
+        }
+    ]
+}

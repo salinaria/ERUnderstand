@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "mountain": {
+      "attributes": [
+        "id",
+        "name",
+        "Height",
+        "Prominence",
+        "Range",
+        "Country"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "camera_lens": {
+      "attributes": [
+        "id",
+        "brand",
+        "name",
+        "focal_length_mm",
+        "max_aperture"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "photos": {
+      "attributes": [
+        "id",
+        "camera_lens_id",
+        "mountain_id",
+        "color",
+        "name"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "photos",
+        "mountain"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "mountain_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "photos",
+        "camera_lens"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "camera_lens_id",
+      "weak": false
+    }
+  ]
+}

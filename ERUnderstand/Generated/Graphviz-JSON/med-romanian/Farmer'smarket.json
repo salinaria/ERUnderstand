@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Fermier": {
+            "attributes": [
+                "id_fermier",
+                "nume",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_fermier"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume",
+                "descriere",
+                "pret"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "composite": {
+                "pret": [
+                    "suma",
+                    "moneda"
+                ]
+            },
+            "weak": false
+        },
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Taraba_de_Piata": {
+            "attributes": [
+                "id_tarabă",
+                "locatie",
+                "taxa_chirie"
+            ],
+            "primary_keys": [
+                "id_tarabă"
+            ],
+            "derived": [
+                "zile_deschise"
+            ],
+            "weak": false
+        },
+        "Vanzare": {
+            "attributes": [
+                "id_vanzare",
+                "data_vanzare",
+                "cantitate",
+                "metoda_plata"
+            ],
+            "primary_keys": [
+                "id_vanzare"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Fermier",
+                "Taraba_de_Piata"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Închiriază",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Fermier",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Produce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Vanzare",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Cumpără",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Produs",
+                "Vanzare",
+                "Client"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Taraba_de_Piata",
+                "Vanzare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Are_loc_la",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,115 @@
+{
+    "entities": {
+        "Database": {
+            "attributes": [
+                "database_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "database_id"
+            ],
+            "weak": false
+        },
+        "Table": {
+            "attributes": [
+                "table_id",
+                "table_name",
+                "creation_date",
+                "database_id"
+            ],
+            "primary_keys": [
+                "table_id"
+            ],
+            "weak": false
+        },
+        "Column": {
+            "attributes": [
+                "column_id",
+                "column_name",
+                "data_type",
+                "table_id"
+            ],
+            "primary_keys": [
+                "column_id"
+            ],
+            "weak": false
+        },
+        "Permission": {
+            "attributes": [
+                "permission_id",
+                "permission_type",
+                "grant_date",
+                "user_id",
+                "table_id"
+            ],
+            "primary_keys": [
+                "permission_id"
+            ],
+            "weak": false
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Table",
+                "Database"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Column",
+                "Table"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Permission",
+                "Table",
+                "User"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "grants_access_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Permission",
+                "User"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_granted_to",
+            "weak": false
+        }
+    ]
+}

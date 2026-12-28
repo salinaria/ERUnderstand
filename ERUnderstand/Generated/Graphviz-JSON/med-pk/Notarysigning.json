@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "Document": {
+      "attributes": [
+        "documentID",
+        "title",
+        "type",
+        "creation_date"
+      ],
+      "primary_keys": [
+        "documentID"
+      ],
+      "weak": false
+    },
+    "Notary": {
+      "attributes": [
+        "notary#",
+        "license_number",
+        "address"
+      ],
+      "primary_keys": [
+        "notary#"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Signer": {
+      "attributes": [
+        "signerID",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "signerID"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "SigningEvent": {
+      "attributes": [
+        "eventNo",
+        "event_date",
+        "event_time",
+        "location"
+      ],
+      "primary_keys": [
+        "eventNo"
+      ],
+      "weak": true
+    },
+    "Payment": {
+      "attributes": [
+        "payment_no",
+        "payment_date",
+        "amount",
+        "payment_type"
+      ],
+      "primary_keys": [
+        "payment_no"
+      ],
+      "derived": [
+        "total_amount_due"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Document",
+        "Signer"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "authored_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Notary",
+        "SigningEvent"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Signer",
+        "SigningEvent",
+        "Document"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "participates_in",
+      "weak": true
+    },
+    {
+      "entities": [
+        "SigningEvent",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "requires",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Notary",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "receives",
+      "weak": false
+    }
+  ]
+}

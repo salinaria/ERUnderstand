@@ -1,0 +1,194 @@
+{
+  "entities": [
+    {
+      "name": "player",
+      "attributes": [
+        {
+          "name": "Player_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Sponsor_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Player_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Residence",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Occupation",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Votes",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Rank",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "club",
+      "attributes": [
+        {
+          "name": "Club_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Club_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Region",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Start_year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "coach",
+      "attributes": [
+        {
+          "name": "Coach_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Coach_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Club_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Rank",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "player_coach",
+      "attributes": [
+        {
+          "name": "Player_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Coach_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Starting_year",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "match_result",
+      "attributes": [
+        {
+          "name": "Rank",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Club_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Gold",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Big_Silver",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Small_Silver",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Bronze",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Points",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "coach",
+      "source_key": "Club_ID",
+      "target_entity": "club",
+      "target_key": "Club_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "player_coach",
+      "source_key": "Coach_ID",
+      "target_entity": "coach",
+      "target_key": "Coach_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "player_coach",
+      "source_key": "Player_ID",
+      "target_entity": "player",
+      "target_key": "Player_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "match_result",
+      "source_key": "Club_ID",
+      "target_entity": "club",
+      "target_key": "Club_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

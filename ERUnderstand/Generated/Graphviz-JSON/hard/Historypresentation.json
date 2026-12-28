@@ -1,0 +1,183 @@
+{
+    "entities": {
+        "HistoricalEvent": {
+            "attributes": [
+                "event_id",
+                "name",
+                "date",
+                "description"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "weak": false
+        },
+        "HistoricalFigure": {
+            "attributes": [
+                "figure_id",
+                "name",
+                "birth_date",
+                "death_date"
+            ],
+            "primary_keys": [
+                "figure_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "occupation"
+            ],
+            "weak": false
+        },
+        "TimePeriod": {
+            "attributes": [
+                "period_id",
+                "name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "period_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "name",
+                "latitude",
+                "longitude"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Presentation": {
+            "attributes": [
+                "presentation_id",
+                "title",
+                "date",
+                "presenter"
+            ],
+            "primary_keys": [
+                "presentation_id"
+            ],
+            "weak": false
+        },
+        "Slide": {
+            "attributes": [
+                "slide_id",
+                "order",
+                "content"
+            ],
+            "primary_keys": [
+                "slide_id"
+            ],
+            "weak": true
+        },
+        "Source": {
+            "attributes": [
+                "source_id",
+                "title",
+                "author",
+                "publication_date",
+                "source_type"
+            ],
+            "primary_keys": [
+                "source_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "HistoricalEvent",
+                "HistoricalFigure"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "involved_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "HistoricalEvent",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "occurred_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "HistoricalEvent",
+                "TimePeriod"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "falls_within",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Presentation",
+                "Slide"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Slide",
+                "HistoricalEvent"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "depicts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "HistoricalEvent",
+                "Source"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "referenced_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TimePeriod",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "coexisted_at",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nașterii",
+                "adresă",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Naștere": {
+            "attributes": [
+                "id_naștere",
+                "data_ora",
+                "tip_naștere",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_naștere"
+            ],
+            "derived": [
+                "cost_total"
+            ],
+            "weak": false
+        },
+        "Bebeluș": {
+            "attributes": [
+                "id_bebeluș",
+                "greutate_la_naștere",
+                "scor_Apgar"
+            ],
+            "primary_keys": [
+                "id_bebeluș"
+            ],
+            "weak": true
+        },
+        "Doctor": {
+            "attributes": [
+                "id_doctor",
+                "nume",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_doctor"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Medicament": {
+            "attributes": [
+                "id_medicament",
+                "nume",
+                "doză"
+            ],
+            "primary_keys": [
+                "id_medicament"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Naștere"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "se supune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Naștere",
+                "Bebeluș"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "rezultă în",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Naștere"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "asistă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Naștere",
+                "Medicament",
+                "Doctor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "prescrie",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bebeluș",
+                "Pacient"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "este_copil_al",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,382 @@
+{
+  "entities": {
+    "author": {
+      "attributes": [
+        "aid",
+        "homepage",
+        "name",
+        "oid"
+      ],
+      "primary_keys": [
+        "aid"
+      ],
+      "weak": false
+    },
+    "conference": {
+      "attributes": [
+        "cid",
+        "homepage",
+        "name"
+      ],
+      "primary_keys": [
+        "cid"
+      ],
+      "weak": false
+    },
+    "domain": {
+      "attributes": [
+        "did",
+        "name"
+      ],
+      "primary_keys": [
+        "did"
+      ],
+      "weak": false
+    },
+    "domain_author": {
+      "attributes": [
+        "aid",
+        "did"
+      ],
+      "primary_keys": [
+        "did"
+      ],
+      "weak": false
+    },
+    "domain_conference": {
+      "attributes": [
+        "cid",
+        "did"
+      ],
+      "primary_keys": [
+        "did"
+      ],
+      "weak": false
+    },
+    "journal": {
+      "attributes": [
+        "homepage",
+        "jid",
+        "name"
+      ],
+      "primary_keys": [
+        "jid"
+      ],
+      "weak": false
+    },
+    "domain_journal": {
+      "attributes": [
+        "did",
+        "jid"
+      ],
+      "primary_keys": [
+        "did"
+      ],
+      "weak": false
+    },
+    "keyword": {
+      "attributes": [
+        "keyword",
+        "kid"
+      ],
+      "primary_keys": [
+        "kid"
+      ],
+      "weak": false
+    },
+    "domain_keyword": {
+      "attributes": [
+        "did",
+        "kid"
+      ],
+      "primary_keys": [
+        "did"
+      ],
+      "weak": false
+    },
+    "publication": {
+      "attributes": [
+        "abstract",
+        "cid",
+        "citation_num",
+        "jid",
+        "pid",
+        "reference_num",
+        "title",
+        "year"
+      ],
+      "primary_keys": [
+        "pid"
+      ],
+      "weak": false
+    },
+    "domain_publication": {
+      "attributes": [
+        "did",
+        "pid"
+      ],
+      "primary_keys": [
+        "did"
+      ],
+      "weak": false
+    },
+    "organization": {
+      "attributes": [
+        "continent",
+        "homepage",
+        "name",
+        "oid"
+      ],
+      "primary_keys": [
+        "oid"
+      ],
+      "weak": false
+    },
+    "publication_keyword": {
+      "attributes": [
+        "pid",
+        "kid"
+      ],
+      "primary_keys": [
+        "kid"
+      ],
+      "weak": false
+    },
+    "writes": {
+      "attributes": [
+        "aid",
+        "pid"
+      ],
+      "primary_keys": [
+        "aid"
+      ],
+      "weak": false
+    },
+    "cite": {
+      "attributes": [
+        "cited",
+        "citing"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "domain_author",
+        "domain"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "did",
+      "weak": false
+    },
+    {
+      "entities": [
+        "domain_author",
+        "author"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "aid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "domain_conference",
+        "domain"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "did_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "domain_conference",
+        "conference"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "cid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "domain_journal",
+        "domain"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "did_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "domain_journal",
+        "journal"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "jid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "domain_keyword",
+        "domain"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "did_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "domain_keyword",
+        "keyword"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "kid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "publication",
+        "conference"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "cid_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "publication",
+        "journal"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "jid_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "domain_publication",
+        "domain"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "did_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "domain_publication",
+        "publication"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "pid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "publication_keyword",
+        "keyword"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "kid_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "publication_keyword",
+        "publication"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "pid_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "writes",
+        "author"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "aid_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "writes",
+        "publication"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "pid_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "cite",
+        "publication"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "citing",
+      "weak": false
+    },
+    {
+      "entities": [
+        "cite",
+        "publication"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "cited",
+      "weak": false
+    }
+  ]
+}

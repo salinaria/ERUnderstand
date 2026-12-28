@@ -1,0 +1,165 @@
+{
+    "entities": {
+        "Proprietar": {
+            "attributes": [
+                "id_proprietar",
+                "nume",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_proprietar"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "stat",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Antreprenor": {
+            "attributes": [
+                "id_antreprenor",
+                "nume_companie",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_antreprenor"
+            ],
+            "multivalued": [
+                "specialitate"
+            ],
+            "weak": false
+        },
+        "Proiect": {
+            "attributes": [
+                "id_proiect",
+                "descriere",
+                "data_inceput",
+                "data_sfarsit"
+            ],
+            "primary_keys": [
+                "id_proiect"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": false
+        },
+        "Sarcina": {
+            "attributes": [
+                "id_sarcina",
+                "nume_sarcina",
+                "ore_estimate",
+                "ore_actuale",
+                "status",
+                "id_proiect"
+            ],
+            "primary_keys": [
+                "id_sarcina"
+            ],
+            "weak": true
+        },
+        "Material": {
+            "attributes": [
+                "id_material",
+                "nume",
+                "pret_unitate"
+            ],
+            "primary_keys": [
+                "id_material"
+            ],
+            "weak": false
+        },
+        "Plata": {
+            "attributes": [
+                "id_plata",
+                "suma",
+                "data",
+                "id_proiect"
+            ],
+            "primary_keys": [
+                "id_plata"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Proprietar",
+                "Proiect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "detine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Antreprenor",
+                "Proiect"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "gestioneaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proiect",
+                "Sarcina"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consta_din",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Proiect",
+                "Plata"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "primeste",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Sarcina",
+                "Material"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "necesita",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Antreprenor",
+                "Material",
+                "Proiect"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "utilizeaza",
+            "weak": false
+        }
+    ]
+}

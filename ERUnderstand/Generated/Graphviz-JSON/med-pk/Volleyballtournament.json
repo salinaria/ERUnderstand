@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "Team": {
+      "attributes": [
+        "teamNo",
+        "team_name",
+        "city"
+      ],
+      "primary_keys": [
+        "teamNo"
+      ],
+      "weak": false
+    },
+    "Player": {
+      "attributes": [
+        "playerID",
+        "player_name",
+        "position",
+        "date_of_birth"
+      ],
+      "primary_keys": [
+        "playerID"
+      ],
+      "composite": {
+        "player_name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Game": {
+      "attributes": [
+        "gameID",
+        "date",
+        "location",
+        "start_time",
+        "end_time"
+      ],
+      "primary_keys": [
+        "gameID"
+      ],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Tournament": {
+      "attributes": [
+        "tournament#",
+        "tournament_name",
+        "start_date",
+        "end_date"
+      ],
+      "primary_keys": [
+        "tournament#"
+      ],
+      "multivalued": [
+        "sponsor"
+      ],
+      "weak": false
+    },
+    "Set": {
+      "attributes": [
+        "set_number",
+        "score_team1",
+        "score_team2"
+      ],
+      "primary_keys": [
+        "set_number"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player",
+        "Team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "plays_for",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Team",
+        "Game"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Game",
+        "Set"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "consists_of",
+      "weak": true,
+      "identifying_relationship": true
+    },
+    {
+      "entities": [
+        "Tournament",
+        "Team"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "features",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tournament",
+        "Game"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    }
+  ]
+}

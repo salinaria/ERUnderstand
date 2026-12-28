@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "Holiday": {
+      "attributes": [
+        "holidayNo",
+        "holiday_name",
+        "date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Decoration": {
+      "attributes": [
+        "decoration_no",
+        "decoration_type",
+        "color",
+        "quantity"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "size": [
+          "height",
+          "width",
+          "depth"
+        ]
+      },
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location#",
+        "location_name",
+        "room"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Decorating_Task": {
+      "attributes": [
+        "taskID",
+        "description",
+        "status"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "deadline"
+      ],
+      "weak": true
+    },
+    "Person": {
+      "attributes": [
+        "person_no",
+        "name"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Decoration",
+        "Holiday"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "associated_with",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Decoration",
+        "Location"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "placed_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Location",
+        "Decorating_Task"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "assigned_to",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Holiday",
+        "Person",
+        "Decorating_Task"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "prepared_by",
+      "weak": false
+    }
+  ]
+}

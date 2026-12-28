@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "OvertimeRecord": {
+            "attributes": [
+                "record_id",
+                "date",
+                "hours_worked",
+                "reason"
+            ],
+            "primary_keys": [
+                "record_id"
+            ],
+            "weak": true
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "project_name",
+                "deadline"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "description",
+                "priority"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "OvertimeRecord"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "files",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OvertimeRecord",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Project",
+                "Task"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "works_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Task",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "part_of",
+            "weak": false
+        }
+    ]
+}

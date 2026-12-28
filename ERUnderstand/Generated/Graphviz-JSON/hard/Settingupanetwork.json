@@ -1,0 +1,177 @@
+{
+    "entities": {
+        "Network": {
+            "attributes": [
+                "network_id",
+                "network_name",
+                "ip_address_range"
+            ],
+            "primary_keys": [
+                "network_id"
+            ],
+            "weak": false
+        },
+        "Device": {
+            "attributes": [
+                "device_id",
+                "device_name",
+                "mac_address"
+            ],
+            "primary_keys": [
+                "device_id"
+            ],
+            "multivalued": [
+                "supported_protocols"
+            ],
+            "weak": false
+        },
+        "Firewall": {
+            "attributes": [
+                "firewall_id",
+                "ruleset_version",
+                "logging_level"
+            ],
+            "primary_keys": [
+                "firewall_id"
+            ],
+            "weak": true
+        },
+        "Configuration": {
+            "attributes": [
+                "config_id",
+                "applied_date",
+                "configuration_type",
+                "description"
+            ],
+            "primary_keys": [
+                "config_id"
+            ],
+            "derived": [
+                "effective_date"
+            ],
+            "weak": false
+        },
+        "UserAccount": {
+            "attributes": [
+                "username",
+                "password_hash",
+                "account_status"
+            ],
+            "primary_keys": [
+                "username"
+            ],
+            "composite": {
+                "security_question": [
+                    "question_id",
+                    "answer"
+                ]
+            },
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "building_name",
+                "room_number"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "SecurityGroup": {
+            "attributes": [
+                "group_id",
+                "group_name",
+                "permissions"
+            ],
+            "primary_keys": [
+                "group_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Network",
+                "Device"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Device",
+                "Configuration"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "UserAccount",
+                "SecurityGroup",
+                "Device"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Device",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "isLocatedAt",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Network",
+                "UserAccount"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "allows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Firewall",
+                "Network"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "protects",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Firewall"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Device"
+        }
+    ]
+}

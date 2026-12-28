@@ -1,0 +1,106 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "hire_date"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "OrientationSession": {
+            "attributes": [
+                "session_id",
+                "date",
+                "location"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "rating",
+                "comment",
+                "employee_id",
+                "session_id"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "OrientationSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OrientationSession",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "OrientationSession",
+                "Topic"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "Learns",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Feedback",
+                "OrientationSession"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "GivesFeedback",
+            "weak": true,
+            "ternary": true
+        }
+    ]
+}

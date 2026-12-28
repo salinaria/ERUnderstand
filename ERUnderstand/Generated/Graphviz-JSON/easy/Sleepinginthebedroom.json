@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Bedroom": {
+            "attributes": [
+                "bedroom_id",
+                "size",
+                "location"
+            ],
+            "primary_keys": [
+                "bedroom_id"
+            ],
+            "weak": false
+        },
+        "Bed": {
+            "attributes": [
+                "bed_id",
+                "type",
+                "size"
+            ],
+            "primary_keys": [
+                "bed_id"
+            ],
+            "weak": true
+        },
+        "Time": {
+            "attributes": [
+                "time_id",
+                "duration",
+                "date"
+            ],
+            "primary_keys": [
+                "time_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Bedroom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Bed",
+                "Time"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "sleeps_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bed",
+                "Bedroom"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_located_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bed",
+                "Time"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_slept_on_at",
+            "weak": false
+        }
+    ]
+}

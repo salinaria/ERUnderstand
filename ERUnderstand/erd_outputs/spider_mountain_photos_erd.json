@@ -1,0 +1,115 @@
+{
+  "entities": [
+    {
+      "name": "mountain",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Prominence",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Range",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "camera_lens",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "brand",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "focal_length_mm",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "max_aperture",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "photos",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "camera_lens_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "mountain_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "color",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "photos",
+      "source_key": "mountain_id",
+      "target_entity": "mountain",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "photos",
+      "source_key": "camera_lens_id",
+      "target_entity": "camera_lens",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Pregnancy": {
+            "attributes": [
+                "pregnancy_id",
+                "estimated_delivery_date",
+                "conception_date",
+                "gestational_age"
+            ],
+            "primary_keys": [
+                "pregnancy_id"
+            ],
+            "derived": [
+                "gestational_age"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "name",
+                "specialty"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "reason"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": true,
+            "composite": {
+                "datetime": [
+                    "date",
+                    "time"
+                ]
+            }
+        },
+        "Test": {
+            "attributes": [
+                "test_id",
+                "test_name",
+                "result",
+                "normal_range"
+            ],
+            "primary_keys": [
+                "test_id"
+            ],
+            "weak": false
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "name",
+                "dosage",
+                "frequency"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Fetus": {
+            "attributes": [
+                "fetus_id",
+                "gender",
+                "heart_rate",
+                "weight"
+            ],
+            "primary_keys": [
+                "fetus_id"
+            ],
+            "weak": true
+        },
+        "VitalSign": {
+            "attributes": [
+                "vitalsign_id",
+                "blood_pressure",
+                "weight",
+                "heart_rate"
+            ],
+            "primary_keys": [
+                "vitalsign_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Pregnancy"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Patient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "treats",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Test"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prescribes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pregnancy",
+                "Fetus"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Pregnancy",
+                "VitalSign",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "records",
+            "weak": true
+        }
+    ]
+}

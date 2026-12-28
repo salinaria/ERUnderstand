@@ -1,0 +1,248 @@
+{
+    "entities": {
+        "Subsidiary": {
+            "attributes": [
+                "SID",
+                "Address",
+                "S_name",
+                "Area"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "SID"
+            ]
+        },
+        "City": {
+            "attributes": [
+                "City_ID",
+                "C_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "City_ID"
+            ]
+        },
+        "User": {
+            "attributes": [
+                "User_ID",
+                "User_type",
+                "Password",
+                "Username"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "User_ID"
+            ]
+        },
+        "Customer": {
+            "attributes": [
+                "CID",
+                "Address",
+                "Contact number"
+            ],
+            "composite": {
+                "Name": [
+                    "Fname",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "CID"
+            ]
+        },
+        "Vehicle": {
+            "attributes": [
+                "Registration_no",
+                "Model",
+                "Type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Registration_no"
+            ]
+        },
+        "Staff": {
+            "attributes": [
+                "SID",
+                "Contact number"
+            ],
+            "composite": {
+                "Name": [
+                    "F_name",
+                    "Lname"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "SID"
+            ]
+        },
+        "Driver": {
+            "attributes": [
+                "Licence_no",
+                "Licence"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Licence_no"
+            ]
+        },
+        "Supervisor": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Booking": {
+            "attributes": [
+                "BID",
+                "Delivery date",
+                "Return date",
+                "Status"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "BID"
+            ]
+        },
+        "Business": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Regular": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Pick": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Pick & Drop": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Belongs to",
+            "entities": [
+                "Subsidiary",
+                "City"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Related to",
+            "entities": [
+                "Customer",
+                "City"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Customer",
+                "User"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Hold",
+            "entities": [
+                "Subsidiary",
+                "Vehicle"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Check",
+            "entities": [
+                "Vehicle",
+                "Supervisor"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Contains",
+            "entities": [
+                "Vehicle",
+                "Booking"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..M",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Overlook",
+            "entities": [
+                "Supervisor",
+                "Booking"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Allocated to",
+            "entities": [
+                "Driver",
+                "Booking"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Make",
+            "entities": [
+                "Customer",
+                "Booking"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

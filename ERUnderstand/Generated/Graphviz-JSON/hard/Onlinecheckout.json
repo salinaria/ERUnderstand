@@ -1,0 +1,209 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "shipping_address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount",
+                "shipping_address"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "derived": [
+                "total_amount"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "product_name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "OrderItem": {
+            "attributes": [
+                "order_id",
+                "product_id",
+                "quantity",
+                "price"
+            ],
+            "primary_keys": [
+                "order_id",
+                "product_id"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": false
+        },
+        "Shipping": {
+            "attributes": [
+                "shipping_id",
+                "shipping_date",
+                "shipping_method",
+                "delivery_date"
+            ],
+            "primary_keys": [
+                "shipping_id"
+            ],
+            "weak": false
+        },
+        "DiscountCoupon": {
+            "attributes": [
+                "coupon_code",
+                "discount_percentage",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "coupon_code"
+            ],
+            "weak": false
+        },
+        "ShoppingCart": {
+            "attributes": [
+                "cart_id",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "cart_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Product",
+                "OrderItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_ordered",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "paid_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Shipping"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_shipped_via",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "DiscountCoupon"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "applies",
+            "weak": false,
+            "optional": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "ShoppingCart"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "ShoppingCart",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        }
+    ]
+}

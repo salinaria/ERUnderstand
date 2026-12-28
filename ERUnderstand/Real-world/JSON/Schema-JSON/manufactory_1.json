@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Manufacturers": {
+      "attributes": [
+        "Code",
+        "Name",
+        "Headquarter",
+        "Founder",
+        "Revenue"
+      ],
+      "primary_keys": [
+        "Code"
+      ],
+      "weak": false
+    },
+    "Products": {
+      "attributes": [
+        "Code",
+        "Name",
+        "Price",
+        "Manufacturer"
+      ],
+      "primary_keys": [
+        "Code"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Products",
+        "Manufacturers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Manufacturer",
+      "weak": false
+    }
+  ]
+}

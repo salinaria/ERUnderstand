@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "user": {
+      "attributes": [
+        "Authority",
+        "gender",
+        "phone",
+        "username",
+        "Avatar"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "article": {
+      "attributes": [
+        "Client number",
+        "Salesman number",
+        "Shipping date",
+        "Invoice number"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Name issuer": {
+      "attributes": [
+        "Name",
+        "Introduction"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "category": {
+      "attributes": [
+        "name",
+        "frequency"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "label": {
+      "attributes": [
+        "frequency"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Source": {
+      "attributes": [
+        "Name"
+      ],
+      "weak": false,
+      "primary_keys": []
+    }
+  },
+  "relationships": [
+    {
+      "name": "reference",
+      "entities": [
+        "Source",
+        "Name issuer"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "attention",
+      "entities": [
+        "user",
+        "Name issuer"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Browse",
+      "entities": [
+        "user",
+        "article"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "like",
+      "entities": [
+        "user",
+        "article"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "recommend",
+      "entities": [
+        "user",
+        "category"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "classification",
+      "entities": [
+        "article",
+        "category"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "statistics",
+      "entities": [
+        "article",
+        "label"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    }
+  ]
+}

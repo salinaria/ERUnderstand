@@ -1,0 +1,55 @@
+{
+    "entities": {
+        "Project": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Parts": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Supplier": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Uses",
+            "entities": [
+                "Project",
+                "Parts"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Sold",
+            "entities": [
+                "Project",
+                "Supplier"
+            ],
+            "attributes": [
+                "Date"
+            ],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Supplies",
+            "entities": [
+                "Supplier",
+                "Parts"
+            ],
+            "attributes": [
+                "Price"
+            ],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

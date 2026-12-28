@@ -1,0 +1,115 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "Student_id",
+                "Student_name",
+                "Class_id"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Student_id"
+            ]
+        },
+        "Class": {
+            "attributes": [
+                "Class_ID",
+                "Description"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Class_ID"
+            ]
+        },
+        "Subjects": {
+            "attributes": [
+                "Subject_id",
+                "Class_id",
+                "Subject_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Subject_id"
+            ]
+        },
+        "Lecturer": {
+            "attributes": [
+                "Lecturer_id",
+                "Lect_name",
+                "Class_id",
+                "Subject_id"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Lecturer_id"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Attends",
+            "entities": [
+                "Student",
+                "Class"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Class",
+                "Subjects"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Takes",
+            "entities": [
+                "Lecturer",
+                "Subjects"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Teaches",
+            "entities": [
+                "Lecturer",
+                "Subjects"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Teaches",
+            "entities": [
+                "Lecturer",
+                "Student"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

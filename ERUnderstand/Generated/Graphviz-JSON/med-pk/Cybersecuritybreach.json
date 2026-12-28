@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "UserAccount": {
+      "attributes": [
+        "account#",
+        "username",
+        "password_hash",
+        "creation_date"
+      ],
+      "primary_keys": [
+        "account#"
+      ],
+      "multivalued": [
+        "security_question"
+      ],
+      "weak": false
+    },
+    "System": {
+      "attributes": [
+        "systemNo",
+        "system_name",
+        "ip_address",
+        "operating_system"
+      ],
+      "primary_keys": [
+        "systemNo"
+      ],
+      "derived": [
+        "uptime"
+      ],
+      "weak": false
+    },
+    "Vulnerability": {
+      "attributes": [
+        "vulnerability#",
+        "cve_id",
+        "description",
+        "severity"
+      ],
+      "primary_keys": [
+        "vulnerability#"
+      ],
+      "composite": {
+        "cvss_score": [
+          "base_score",
+          "impact_score",
+          "exploitability_score"
+        ]
+      },
+      "weak": false
+    },
+    "AttackEvent": {
+      "attributes": [
+        "eventNo",
+        "timestamp",
+        "attack_type",
+        "source_ip"
+      ],
+      "primary_keys": [
+        "eventNo"
+      ],
+      "weak": false
+    },
+    "LogEntry": {
+      "attributes": [
+        "logID",
+        "log_timestamp",
+        "log_level",
+        "log_message",
+        "account_id_ref",
+        "system_id_ref"
+      ],
+      "primary_keys": [
+        "logID"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "UserAccount",
+        "System"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "logged_into",
+      "weak": false
+    },
+    {
+      "entities": [
+        "System",
+        "Vulnerability"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "affected_by",
+      "weak": false
+    },
+    {
+      "entities": [
+        "AttackEvent",
+        "System"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "targeted",
+      "weak": false
+    },
+    {
+      "entities": [
+        "LogEntry",
+        "UserAccount",
+        "System"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "entities": [
+        "AttackEvent",
+        "UserAccount"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "originated_from",
+      "weak": false
+    }
+  ]
+}

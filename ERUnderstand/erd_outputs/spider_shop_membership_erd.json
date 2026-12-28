@@ -1,0 +1,144 @@
+{
+  "entities": [
+    {
+      "name": "member",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Card_Number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Hometown",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Level",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "branch",
+      "attributes": [
+        {
+          "name": "Branch_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Open_year",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Address_road",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "City",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "membership_amount",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "membership_register_branch",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Branch_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Register_Year",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "purchase",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Branch_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Total_pounds",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "membership_register_branch",
+      "source_key": "Branch_ID",
+      "target_entity": "branch",
+      "target_key": "Branch_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "membership_register_branch",
+      "source_key": "Member_ID",
+      "target_entity": "member",
+      "target_key": "Member_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "purchase",
+      "source_key": "Branch_ID",
+      "target_entity": "branch",
+      "target_key": "Branch_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "purchase",
+      "source_key": "Member_ID",
+      "target_entity": "member",
+      "target_key": "Member_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "primary_keys": [
+        "StuID"
+      ],
+      "weak": false
+    },
+    "Faculty": {
+      "attributes": [
+        "FacID",
+        "Lname",
+        "Fname",
+        "Rank",
+        "Sex",
+        "Phone",
+        "Room",
+        "Building"
+      ],
+      "primary_keys": [
+        "FacID"
+      ],
+      "weak": false
+    },
+    "Department": {
+      "attributes": [
+        "DNO",
+        "Division",
+        "DName",
+        "Room",
+        "Building",
+        "DPhone"
+      ],
+      "primary_keys": [
+        "DNO"
+      ],
+      "weak": false
+    },
+    "Member_of": {
+      "attributes": [
+        "FacID",
+        "DNO",
+        "Appt_Type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Course": {
+      "attributes": [
+        "CID",
+        "CName",
+        "Credits",
+        "Instructor",
+        "Days",
+        "Hours",
+        "DNO"
+      ],
+      "primary_keys": [
+        "CID"
+      ],
+      "weak": false
+    },
+    "Minor_in": {
+      "attributes": [
+        "StuID",
+        "DNO"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Enrolled_in": {
+      "attributes": [
+        "StuID",
+        "CID",
+        "Grade"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Gradeconversion": {
+      "attributes": [
+        "lettergrade",
+        "gradepoint"
+      ],
+      "primary_keys": [
+        "lettergrade"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Member_of",
+        "Department"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DNO",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Member_of",
+        "Faculty"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "FacID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Course",
+        "Department"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DNO_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Course",
+        "Faculty"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Instructor",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Minor_in",
+        "Department"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "DNO_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Minor_in",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StuID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Enrolled_in",
+        "Gradeconversion"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Grade",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Enrolled_in",
+        "Course"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Enrolled_in",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StuID_2",
+      "weak": false
+    }
+  ]
+}

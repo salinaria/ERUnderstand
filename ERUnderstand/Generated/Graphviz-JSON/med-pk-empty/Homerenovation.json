@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "Homeowner": {
+      "attributes": [
+        "homeownerNo",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Contractor": {
+      "attributes": [
+        "contractor#",
+        "company_name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "specialty"
+      ],
+      "weak": false
+    },
+    "Project": {
+      "attributes": [
+        "projectID",
+        "description",
+        "start_date",
+        "end_date"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Task": {
+      "attributes": [
+        "taskID",
+        "task_name",
+        "estimated_hours",
+        "actual_hours",
+        "status",
+        "project_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Material": {
+      "attributes": [
+        "materialID",
+        "name",
+        "unit_price"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Payment": {
+      "attributes": [
+        "paymentID",
+        "amount",
+        "date",
+        "project_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Homeowner",
+        "Project"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Contractor",
+        "Project"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "manages",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project",
+        "Task"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "consists_of",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Project",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "receives",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Task",
+        "Material"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "requires",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Contractor",
+        "Material",
+        "Project"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    }
+  ]
+}

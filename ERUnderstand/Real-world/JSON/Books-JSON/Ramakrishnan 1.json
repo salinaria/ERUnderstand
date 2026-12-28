@@ -1,0 +1,79 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "Name",
+                "Lot",
+                "SSN"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        },
+        "Hourly_wages": {
+            "attributes": [
+                "Hours_worked",
+                "Hourly_wages"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Contract_Emps": {
+            "attributes": [
+                "Contradicted"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Hourly_wages_IsA_Employee",
+            "entities": [
+                "Hourly_wages",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Contract_Emps_IsA_Employee",
+            "entities": [
+                "Contract_Emps",
+                "Employee"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Contract_Emps",
+            "subclasses": [
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Hourly_wages",
+            "subclasses": [
+                "Employee"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Contract_Emps",
+            "subclasses": [
+                "Employee"
+            ]
+        }
+    ]
+}

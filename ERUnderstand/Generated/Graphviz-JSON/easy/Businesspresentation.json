@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Presentation": {
+            "attributes": [
+                "presentation_id",
+                "title",
+                "date",
+                "duration"
+            ],
+            "primary_keys": [
+                "presentation_id"
+            ],
+            "weak": false
+        },
+        "Presenter": {
+            "attributes": [
+                "presenter_id",
+                "name",
+                "affiliation"
+            ],
+            "primary_keys": [
+                "presenter_id"
+            ],
+            "weak": false
+        },
+        "Audience": {
+            "attributes": [
+                "audience_id",
+                "size",
+                "demographics"
+            ],
+            "primary_keys": [
+                "audience_id"
+            ],
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "feedback_id",
+                "presentation_id",
+                "audience_id",
+                "rating",
+                "comment"
+            ],
+            "primary_keys": [
+                "feedback_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Presentation",
+                "Presenter"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Delivers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Presentation",
+                "Audience"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "AttendedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Feedback",
+                "Presentation",
+                "Audience"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Gives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Audience",
+                "Presenter"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Interacts",
+            "weak": false
+        }
+    ]
+}

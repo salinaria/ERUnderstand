@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "date_of_birth",
+                "dominant_hand"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "multivalued": [
+                "contact_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "date",
+                "start_time",
+                "end_time"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Tournament": {
+            "attributes": [
+                "tournament_id",
+                "name",
+                "start_date",
+                "end_date",
+                "location"
+            ],
+            "primary_keys": [
+                "tournament_id"
+            ],
+            "weak": false
+        },
+        "Match": {
+            "attributes": [
+                "match_id",
+                "match_number",
+                "score"
+            ],
+            "primary_keys": [
+                "match_id"
+            ],
+            "weak": true
+        },
+        "Umpire": {
+            "attributes": [
+                "umpire_id",
+                "name",
+                "rating"
+            ],
+            "primary_keys": [
+                "umpire_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Game"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "plays_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tournament",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Match"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Umpire",
+                "Game"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "officiates",
+            "weak": false
+        }
+    ]
+}

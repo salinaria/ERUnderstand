@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Conflict": {
+            "attributes": [
+                "conflict_id",
+                "description",
+                "date",
+                "status"
+            ],
+            "primary_keys": [
+                "conflict_id"
+            ],
+            "weak": false
+        },
+        "Party": {
+            "attributes": [
+                "party_id",
+                "name",
+                "contact_info"
+            ],
+            "primary_keys": [
+                "party_id"
+            ],
+            "weak": false
+        },
+        "Resolution": {
+            "attributes": [
+                "resolution_id",
+                "description",
+                "date"
+            ],
+            "primary_keys": [
+                "resolution_id"
+            ],
+            "weak": false
+        },
+        "Mediator": {
+            "attributes": [
+                "mediator_id",
+                "name",
+                "credentials"
+            ],
+            "primary_keys": [
+                "mediator_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Conflict",
+                "Party"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conflict",
+                "Resolution"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Leads_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Conflict",
+                "Mediator"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Mediator",
+                "Party"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Represents",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Turist": {
+            "attributes": [
+                "id_turist",
+                "nume",
+                "naționalitate"
+            ],
+            "primary_keys": [
+                "id_turist"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "țară"
+                ]
+            }
+        },
+        "Atracție": {
+            "attributes": [
+                "id_atracție",
+                "nume_atracție",
+                "descriere",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_atracție"
+            ],
+            "weak": false
+        },
+        "Ghid": {
+            "attributes": [
+                "id_ghid",
+                "nume_ghid",
+                "limbă"
+            ],
+            "primary_keys": [
+                "id_ghid"
+            ],
+            "weak": false
+        },
+        "Hotel": {
+            "attributes": [
+                "id_hotel",
+                "nume_hotel",
+                "adresă",
+                "rating"
+            ],
+            "primary_keys": [
+                "id_hotel"
+            ],
+            "weak": false
+        },
+        "Rezervare": {
+            "attributes": [
+                "id_rezervare",
+                "dată_început",
+                "dată_sfârșit",
+                "număr_de_oaspeți"
+            ],
+            "primary_keys": [
+                "id_rezervare"
+            ],
+            "weak": true,
+            "derived": [
+                "cost_total"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Turist",
+                "Atracție"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "vizitează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Turist",
+                "Ghid",
+                "Atracție"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "tur_ghidat",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Turist",
+                "Hotel",
+                "Rezervare"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "rezervă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Hotel",
+                "Atracție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "este_aproape",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rezervare",
+                "Hotel"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "pentru_hotel",
+            "weak": true
+        }
+    ]
+}

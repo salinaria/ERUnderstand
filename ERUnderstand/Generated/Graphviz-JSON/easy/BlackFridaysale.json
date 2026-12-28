@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Sale": {
+            "attributes": [
+                "sale_id",
+                "sale_date",
+                "discount_percentage"
+            ],
+            "primary_keys": [
+                "sale_id"
+            ],
+            "weak": false
+        },
+        "PurchaseItem": {
+            "attributes": [
+                "sale_id",
+                "product_id",
+                "quantity",
+                "sale_price"
+            ],
+            "primary_keys": [
+                "sale_id",
+                "product_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Sale"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sale",
+                "PurchaseItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Product",
+                "PurchaseItem"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_item_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sale",
+                "Product",
+                "Customer"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "triggered_by",
+            "weak": true
+        }
+    ]
+}

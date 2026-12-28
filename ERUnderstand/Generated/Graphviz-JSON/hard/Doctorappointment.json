@@ -1,0 +1,228 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "name",
+                "specialization",
+                "clinic_address"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "room_number"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "Prescription": {
+            "attributes": [
+                "prescription_id",
+                "date_prescribed",
+                "dosage",
+                "appointment_id"
+            ],
+            "primary_keys": [
+                "prescription_id"
+            ],
+            "weak": true
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Billing": {
+            "attributes": [
+                "bill_id",
+                "amount",
+                "date_issued",
+                "date_due",
+                "payment_status"
+            ],
+            "primary_keys": [
+                "bill_id"
+            ],
+            "derived": [
+                "amount"
+            ],
+            "weak": false
+        },
+        "Insurance": {
+            "attributes": [
+                "insurance_id",
+                "company_name",
+                "policy_number"
+            ],
+            "primary_keys": [
+                "insurance_id"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "position"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "Receptionist": {
+            "attributes": [
+                "receptionist_id",
+                "shift"
+            ],
+            "primary_keys": [
+                "receptionist_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Prescription"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Prescription",
+                "Medication"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Billing"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Billing",
+                "Insurance",
+                "Patient"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Receptionist",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Manages",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Receptionist"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Employee"
+        },
+        {
+            "entities": [
+                "Patient",
+                "Insurance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": false
+        }
+    ]
+}

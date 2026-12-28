@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "person_no",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "person_no"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "locationID",
+        "address",
+        "type"
+      ],
+      "primary_keys": [
+        "locationID"
+      ],
+      "weak": false
+    },
+    "Activity": {
+      "attributes": [
+        "activity#",
+        "description",
+        "duration"
+      ],
+      "primary_keys": [
+        "activity#"
+      ],
+      "weak": false
+    },
+    "Conversation": {
+      "attributes": [
+        "conversation_no",
+        "topic",
+        "rating",
+        "person_id"
+      ],
+      "primary_keys": [
+        "conversation_no"
+      ],
+      "derived": [
+        "rating"
+      ],
+      "weak": true
+    },
+    "Impression": {
+      "attributes": [
+        "impression_no",
+        "level",
+        "note",
+        "person_id"
+      ],
+      "primary_keys": [
+        "impression_no"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "takes_place_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Activity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Conversation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Impression"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "leaves",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Location",
+        "Activity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "offers",
+      "weak": false
+    }
+  ]
+}

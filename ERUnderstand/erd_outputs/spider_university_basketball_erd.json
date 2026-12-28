@@ -1,0 +1,123 @@
+{
+  "entities": [
+    {
+      "name": "basketball_match",
+      "attributes": [
+        {
+          "name": "Team_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "School_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Team_Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ACC_Regular_Season",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ACC_Percent",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ACC_Home",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ACC_Road",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "All_Games",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "All_Games_Percent",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "All_Home",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "All_Road",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "All_Neutral",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "university",
+      "attributes": [
+        {
+          "name": "School_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "School",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Founded",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Affiliation",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Enrollment",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Nickname",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Primary_conference",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "basketball_match",
+      "source_key": "School_ID",
+      "target_entity": "university",
+      "target_key": "School_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

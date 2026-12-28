@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "prenume",
+                "nume_de_familie",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Bijuterie": {
+            "attributes": [
+                "id_bijuterie",
+                "nume",
+                "descriere",
+                "pret"
+            ],
+            "primary_keys": [
+                "id_bijuterie"
+            ],
+            "derived": [
+                "pret_redus"
+            ],
+            "weak": false
+        },
+        "Categorie": {
+            "attributes": [
+                "id_categorie",
+                "nume_categorie"
+            ],
+            "primary_keys": [
+                "id_categorie"
+            ],
+            "weak": false
+        },
+        "Comanda": {
+            "attributes": [
+                "id_comanda",
+                "data_comanda",
+                "suma_totala"
+            ],
+            "primary_keys": [
+                "id_comanda"
+            ],
+            "derived": [
+                "data_livrare"
+            ],
+            "weak": true
+        },
+        "Recenzie": {
+            "attributes": [
+                "id_recenzie",
+                "evaluare",
+                "comentariu"
+            ],
+            "primary_keys": [
+                "id_recenzie"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Comanda"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plaseaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comanda",
+                "Bijuterie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bijuterie",
+                "Categorie"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "apartine_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Bijuterie",
+                "Recenzie",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "evalueaza",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Client",
+                "Bijuterie"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "favorite",
+            "weak": false
+        }
+    ]
+}

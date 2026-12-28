@@ -1,0 +1,184 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CourtParticipant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LegalProfessional": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Lawyer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ProsecutingAttorney": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "DefenseAttorney": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "ExpertWitness": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "LayWitness": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Defendant": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Plaintiff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Bailiff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CourtReporter": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Jury": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Juror": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "CourtStaff": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Clerk": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Victim": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Observer": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        },
+        "MediaRepresentative": {
+            "attributes": [],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "subclasses": [
+                "CourtParticipant"
+            ],
+            "rel_name": "IsA-Person",
+            "superclass": "Person"
+        },
+        {
+            "subclasses": [
+                "LegalProfessional",
+                "Bailiff",
+                "CourtReporter",
+                "CourtStaff",
+                "Observer",
+                "Witness"
+            ],
+            "rel_name": "IsA-CourtParticipant",
+            "superclass": "CourtParticipant"
+        },
+        {
+            "subclasses": [
+                "Judge",
+                "Lawyer"
+            ],
+            "rel_name": "IsA-LegalProfessional",
+            "superclass": "LegalProfessional"
+        },
+        {
+            "subclasses": [
+                "ProsecutingAttorney",
+                "DefenseAttorney"
+            ],
+            "rel_name": "IsA-Lawyer",
+            "superclass": "Lawyer"
+        },
+        {
+            "subclasses": [
+                "Defendant",
+                "Plaintiff",
+                "Victim"
+            ],
+            "rel_name": "IsA-CourtParticipant",
+            "superclass": "CourtParticipant"
+        },
+        {
+            "subclasses": [
+                "ExpertWitness",
+                "LayWitness"
+            ],
+            "rel_name": "IsA-Witness",
+            "superclass": "Witness"
+        },
+        {
+            "subclasses": [
+                "Clerk"
+            ],
+            "rel_name": "IsA-CourtStaff",
+            "superclass": "CourtStaff"
+        },
+        {
+            "subclasses": [
+                "Juror"
+            ],
+            "rel_name": "IsA-Jury",
+            "superclass": "Jury"
+        },
+        {
+            "subclasses": [
+                "MediaRepresentative"
+            ],
+            "rel_name": "IsA-Observer",
+            "superclass": "Observer"
+        }
+    ]
+}

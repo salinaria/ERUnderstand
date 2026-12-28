@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "name": "architect",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "bridge",
+      "attributes": [
+        {
+          "name": "architect_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "length_meters",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "length_feet",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "mill",
+      "attributes": [
+        {
+          "name": "architect_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "built_year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "bridge",
+      "source_key": "architect_id",
+      "target_entity": "architect",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "mill",
+      "source_key": "architect_id",
+      "target_entity": "architect",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

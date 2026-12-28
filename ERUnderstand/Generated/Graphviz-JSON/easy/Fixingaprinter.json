@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Printer": {
+            "attributes": [
+                "printer_id",
+                "model",
+                "location"
+            ],
+            "primary_keys": [
+                "printer_id"
+            ],
+            "weak": false
+        },
+        "Technician": {
+            "attributes": [
+                "technician_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "technician_id"
+            ],
+            "weak": false
+        },
+        "ProblemReport": {
+            "attributes": [
+                "report_id",
+                "description",
+                "date_reported",
+                "severity"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": true
+        },
+        "SparePart": {
+            "attributes": [
+                "part_id",
+                "name",
+                "cost"
+            ],
+            "primary_keys": [
+                "part_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "ProblemReport",
+                "Printer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "concerns",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Technician",
+                "ProblemReport"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "handles",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ProblemReport",
+                "SparePart",
+                "Technician"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SparePart",
+                "Printer"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "compatible_with",
+            "weak": false
+        }
+    ]
+}

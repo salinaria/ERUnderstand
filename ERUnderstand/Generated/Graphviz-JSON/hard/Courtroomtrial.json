@@ -1,0 +1,217 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "judge_id",
+                "courtroom_number"
+            ],
+            "primary_keys": [
+                "judge_id"
+            ],
+            "weak": false
+        },
+        "Lawyer": {
+            "attributes": [
+                "lawyer_id",
+                "bar_number",
+                "specialty"
+            ],
+            "primary_keys": [
+                "lawyer_id"
+            ],
+            "weak": false
+        },
+        "Defendant": {
+            "attributes": [
+                "defendant_id",
+                "criminal_record"
+            ],
+            "primary_keys": [
+                "defendant_id"
+            ],
+            "weak": false
+        },
+        "Plaintiff": {
+            "attributes": [
+                "plaintiff_id",
+                "victim_impact_statement"
+            ],
+            "primary_keys": [
+                "plaintiff_id"
+            ],
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [
+                "witness_id",
+                "testimony"
+            ],
+            "primary_keys": [
+                "witness_id"
+            ],
+            "weak": true
+        },
+        "Case": {
+            "attributes": [
+                "case_id",
+                "case_number",
+                "date_filed",
+                "case_type"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "derived": [
+                "estimated_duration"
+            ],
+            "weak": false
+        },
+        "Evidence": {
+            "attributes": [
+                "evidence_id",
+                "description",
+                "type",
+                "case_id"
+            ],
+            "primary_keys": [
+                "evidence_id"
+            ],
+            "multivalued": [
+                "evidence_photos"
+            ],
+            "weak": true
+        },
+        "Verdict": {
+            "attributes": [
+                "case_id",
+                "verdict_date",
+                "decision",
+                "sentence"
+            ],
+            "primary_keys": [
+                "case_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Judge",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "presides_over",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lawyer",
+                "Defendant",
+                "Case"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "defends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lawyer",
+                "Plaintiff",
+                "Case"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "represents",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Witness",
+                "Case"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "testifies_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Evidence",
+                "Case"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "related_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Case",
+                "Verdict"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Judge",
+                "Lawyer",
+                "Defendant",
+                "Plaintiff",
+                "Witness"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Verdict"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "receives",
+            "weak": false
+        }
+    ]
+}

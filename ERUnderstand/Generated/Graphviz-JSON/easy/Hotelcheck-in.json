@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": false
+        },
+        "Room": {
+            "attributes": [
+                "room_number",
+                "room_type",
+                "price"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Booking": {
+            "attributes": [
+                "booking_id",
+                "check_in_date",
+                "check_out_date"
+            ],
+            "primary_keys": [
+                "booking_id"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Booking",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "reserves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Payment",
+                "Booking"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "concerns",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Guest",
+                "Room",
+                "Booking"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "stays_in",
+            "weak": false
+        }
+    ]
+}

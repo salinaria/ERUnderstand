@@ -1,0 +1,338 @@
+{
+  "entities": {
+    "categories": {
+      "attributes": [
+        "category_id",
+        "category_name",
+        "description",
+        "picture"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "customer_customer_demo": {
+      "attributes": [
+        "customer_id",
+        "customer_type_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "customer_demographics": {
+      "attributes": [
+        "customer_type_id",
+        "customer_desc"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "customers": {
+      "attributes": [
+        "customer_id",
+        "company_name",
+        "contact_name",
+        "contact_title",
+        "address",
+        "city",
+        "region",
+        "postal_code",
+        "country",
+        "phone",
+        "fax"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "employees": {
+      "attributes": [
+        "employee_id",
+        "last_name",
+        "first_name",
+        "title",
+        "title_of_courtesy",
+        "birth_date",
+        "hire_date",
+        "address",
+        "city",
+        "region",
+        "postal_code",
+        "country",
+        "home_phone",
+        "extension",
+        "photo",
+        "notes",
+        "reports_to",
+        "photo_path"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "employee_territories": {
+      "attributes": [
+        "employee_id",
+        "territory_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "order_details": {
+      "attributes": [
+        "order_id",
+        "product_id",
+        "unit_price",
+        "quantity",
+        "discount"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "orders": {
+      "attributes": [
+        "order_id",
+        "customer_id",
+        "employee_id",
+        "order_date",
+        "required_date",
+        "shipped_date",
+        "ship_via",
+        "freight",
+        "ship_name",
+        "ship_address",
+        "ship_city",
+        "ship_region",
+        "ship_postal_code",
+        "ship_country"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "products": {
+      "attributes": [
+        "product_id",
+        "product_name",
+        "supplier_id",
+        "category_id",
+        "quantity_per_unit",
+        "unit_price",
+        "units_in_stock",
+        "units_on_order",
+        "reorder_level",
+        "discontinued"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "region": {
+      "attributes": [
+        "region_id",
+        "region_description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "shippers": {
+      "attributes": [
+        "shipper_id",
+        "company_name",
+        "phone"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "suppliers": {
+      "attributes": [
+        "supplier_id",
+        "company_name",
+        "contact_name",
+        "contact_title",
+        "address",
+        "city",
+        "region",
+        "postal_code",
+        "country",
+        "phone",
+        "fax",
+        "homepage"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "territories": {
+      "attributes": [
+        "territory_id",
+        "territory_description",
+        "region_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "us_states": {
+      "attributes": [
+        "state_id",
+        "state_name",
+        "state_abbr",
+        "state_region"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "orders",
+        "customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "orders",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "employee_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "orders",
+        "shippers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ship_via",
+      "weak": false
+    },
+    {
+      "entities": [
+        "order_details",
+        "products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "order_details",
+        "orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "order_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "products",
+        "categories"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "category_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "products",
+        "suppliers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "supplier_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "territories",
+        "region"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "region_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "employee_territories",
+        "territories"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "territory_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "employee_territories",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "employee_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "customer_customer_demo",
+        "customer_demographics"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_type_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "customer_customer_demo",
+        "customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "employees",
+        "employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "reports_to",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "entities": [
+    {
+      "name": "county_public_safety",
+      "attributes": [
+        {
+          "name": "County_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Population",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Police_officers",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Residents_per_officer",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Case_burden",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Crime_rate",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Police_force",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "city",
+      "attributes": [
+        {
+          "name": "City_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "County_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "White",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Black",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Amerindian",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Asian",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Multiracial",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Hispanic",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "city",
+      "source_key": "County_ID",
+      "target_entity": "county_public_safety",
+      "target_key": "County_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

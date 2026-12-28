@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Tehnician": {
+            "attributes": [
+                "id_tehnician",
+                "nume",
+                "numar_telefon"
+            ],
+            "primary_keys": [
+                "id_tehnician"
+            ],
+            "weak": false,
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Imprimantă": {
+            "attributes": [
+                "numar_serie",
+                "model",
+                "locație"
+            ],
+            "primary_keys": [
+                "numar_serie"
+            ],
+            "weak": false
+        },
+        "Problemă": {
+            "attributes": [
+                "id_problemă",
+                "descriere",
+                "data_raportata"
+            ],
+            "primary_keys": [
+                "id_problemă"
+            ],
+            "weak": false,
+            "derived": [
+                "timp_rezolutie"
+            ]
+        },
+        "Reparație": {
+            "attributes": [
+                "id_reparație",
+                "data_reparata",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_reparație"
+            ],
+            "weak": true
+        },
+        "Piesă": {
+            "attributes": [
+                "numar_piesă",
+                "nume",
+                "cost"
+            ],
+            "primary_keys": [
+                "numar_piesă"
+            ],
+            "multivalued": [
+                "furnizor"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Tehnician",
+                "Imprimantă"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "menține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Imprimantă",
+                "Problemă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "experimentează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Tehnician",
+                "Reparație",
+                "Problemă"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "efectuează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Reparație",
+                "Piesă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reparație",
+                "Problemă"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "abordează",
+            "weak": false
+        }
+    ]
+}

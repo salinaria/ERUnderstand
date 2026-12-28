@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "Parcel Geometry": {
+      "attributes": [
+        "Old_object_id",
+        "New_object_id",
+        "Lot",
+        "Obtained by",
+        "tmin",
+        "tmax"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Old_object_id",
+        "New_object_id",
+        "tmin"
+      ]
+    },
+    "Owners": {
+      "attributes": [
+        "tmin",
+        "tmax",
+        "Birth date",
+        "Birth place",
+        "Name",
+        "Last name",
+        "Father's name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "tmin"
+      ]
+    },
+    "Condominium Restraint": {
+      "attributes": [
+        "tmin",
+        "tmax",
+        "Restraint",
+        "Lot"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "tmin"
+      ]
+    },
+    "Con. ownership History": {
+      "attributes": [
+        "tmin",
+        "Lot",
+        "tmax"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "tmin"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owned",
+      "entities": [
+        "Parcel Geometry",
+        "Owners"
+      ],
+      "attributes": [
+        "Owner_id"
+      ],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Owned",
+      "entities": [
+        "Con. ownership History",
+        "Owners"
+      ],
+      "attributes": [
+        "Owner_id"
+      ],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Owned",
+      "entities": [
+        "Condominium Restraint",
+        "Owners"
+      ],
+      "attributes": [
+        "Owner_id"
+      ],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Contains",
+      "entities": [
+        "Parcel Geometry",
+        "Condominium Restraint"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Contains",
+      "entities": [
+        "Condominium Restraint",
+        "Con. ownership History"
+      ],
+      "attributes": [
+        "Object_id"
+      ],
+      "cardinality": [
+        "many",
+        "many"
+      ],
+      "weak": false
+    }
+  ]
+}

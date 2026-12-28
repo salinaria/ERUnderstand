@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Account": {
+            "attributes": [
+                "account_number",
+                "account_type",
+                "balance",
+                "date_opened"
+            ],
+            "primary_keys": [
+                "account_number"
+            ],
+            "weak": false
+        },
+        "Transaction": {
+            "attributes": [
+                "transaction_id",
+                "transaction_type",
+                "amount",
+                "transaction_date",
+                "description"
+            ],
+            "primary_keys": [
+                "transaction_id"
+            ],
+            "weak": false
+        },
+        "Loan": {
+            "attributes": [
+                "loan_id",
+                "loan_amount",
+                "interest_rate",
+                "loan_term"
+            ],
+            "primary_keys": [
+                "loan_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Account"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Account",
+                "Transaction"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involved_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Loan"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Account",
+                "Loan"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_collateral_for",
+            "weak": false
+        }
+    ]
+}

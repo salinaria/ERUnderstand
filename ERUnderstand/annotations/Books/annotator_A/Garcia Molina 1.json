@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "Movies": {
+      "attributes": [
+        "title",
+        "year",
+        "length",
+        "filmType"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "title",
+        "year"
+      ]
+    },
+    "Stars": {
+      "attributes": [
+        "Name",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Name"
+      ]
+    },
+    "Studio": {
+      "attributes": [
+        "Name",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Stars-in",
+      "entities": [
+        "Movies",
+        "Stars"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Owns",
+      "entities": [
+        "Studio",
+        "Movies"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": false
+    }
+  ]
+}

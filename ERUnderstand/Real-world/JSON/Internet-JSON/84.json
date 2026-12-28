@@ -1,0 +1,121 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "User_ID",
+                "User_name",
+                "User_email",
+                "User_Add"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Login": {
+            "attributes": [
+                "Login_ID",
+                "Login_Role_ID",
+                "Login_Username",
+                "User_Password"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Roles": {
+            "attributes": [
+                "Role_ID",
+                "Role_Name",
+                "Role_Desc"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Permission": {
+            "attributes": [
+                "Per_ID",
+                "Per_Role_ID",
+                "Per_Module",
+                "Per_Name"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Customer": {
+            "attributes": [
+                "Cus_ID",
+                "Cus_name",
+                "Cus_mobile",
+                "Cus_email",
+                "Cus_Add",
+                "Sto_Pass"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "User_ID",
+                "User_mobile",
+                "User_email",
+                "User_Add"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "User_ID",
+                "User_name",
+                "User_mobile",
+                "User_email",
+                "User_Add"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Stores": {
+            "attributes": [
+                "Sto_ID",
+                "Sto_Type",
+                "Sto_Desc"
+            ],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "name": "Has",
+            "entities": [
+                "User",
+                "Login",
+                "Roles",
+                "Permission"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Manage",
+            "entities": [
+                "User",
+                "Customer",
+                "Payment",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Has",
+            "entities": [
+                "Stores",
+                "Payment"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

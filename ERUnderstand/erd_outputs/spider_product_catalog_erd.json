@@ -1,0 +1,204 @@
+{
+  "entities": [
+    {
+      "name": "Attribute_Definitions",
+      "attributes": [
+        {
+          "name": "attribute_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "attribute_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "attribute_data_type",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Catalogs",
+      "attributes": [
+        {
+          "name": "catalog_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "catalog_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "catalog_publisher",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_publication",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_latest_revision",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Catalog_Structure",
+      "attributes": [
+        {
+          "name": "catalog_level_number",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "catalog_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "catalog_level_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Catalog_Contents",
+      "attributes": [
+        {
+          "name": "catalog_entry_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "catalog_level_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "parent_entry_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "previous_entry_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "next_entry_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "catalog_entry_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_stock_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "price_in_dollars",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "price_in_euros",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "price_in_pounds",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "capacity",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "length",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "height",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "width",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Catalog_Contents_Additional_Attributes",
+      "attributes": [
+        {
+          "name": "catalog_entry_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "catalog_level_number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "attribute_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "attribute_value",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Catalog_Structure",
+      "source_key": "catalog_id",
+      "target_entity": "Catalogs",
+      "target_key": "catalog_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Catalog_Contents",
+      "source_key": "catalog_level_number",
+      "target_entity": "Catalog_Structure",
+      "target_key": "catalog_level_number",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Catalog_Contents_Additional_Attributes",
+      "source_key": "catalog_level_number",
+      "target_entity": "Catalog_Structure",
+      "target_key": "catalog_level_number",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Catalog_Contents_Additional_Attributes",
+      "source_key": "catalog_entry_id",
+      "target_entity": "Catalog_Contents",
+      "target_key": "catalog_entry_id",
+      "type": "foreign_key"
+    }
+  ]
+}

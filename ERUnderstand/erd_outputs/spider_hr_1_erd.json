@@ -1,0 +1,265 @@
+{
+  "entities": [
+    {
+      "name": "regions",
+      "attributes": [
+        {
+          "name": "REGION_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "REGION_NAME",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "countries",
+      "attributes": [
+        {
+          "name": "COUNTRY_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "COUNTRY_NAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "REGION_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "departments",
+      "attributes": [
+        {
+          "name": "DEPARTMENT_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "MANAGER_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "LOCATION_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "jobs",
+      "attributes": [
+        {
+          "name": "JOB_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "JOB_TITLE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "MIN_SALARY",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "MAX_SALARY",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "employees",
+      "attributes": [
+        {
+          "name": "EMPLOYEE_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "FIRST_NAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "LAST_NAME",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "EMAIL",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "PHONE_NUMBER",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "HIRE_DATE",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "JOB_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "SALARY",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "COMMISSION_PCT",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "MANAGER_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "job_history",
+      "attributes": [
+        {
+          "name": "EMPLOYEE_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "START_DATE",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "END_DATE",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "JOB_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "locations",
+      "attributes": [
+        {
+          "name": "LOCATION_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "STREET_ADDRESS",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "POSTAL_CODE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CITY",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "STATE_PROVINCE",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "COUNTRY_ID",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "countries",
+      "source_key": "REGION_ID",
+      "target_entity": "regions",
+      "target_key": "REGION_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "employees",
+      "source_key": "JOB_ID",
+      "target_entity": "jobs",
+      "target_key": "JOB_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "employees",
+      "source_key": "DEPARTMENT_ID",
+      "target_entity": "departments",
+      "target_key": "DEPARTMENT_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "job_history",
+      "source_key": "JOB_ID",
+      "target_entity": "jobs",
+      "target_key": "JOB_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "job_history",
+      "source_key": "DEPARTMENT_ID",
+      "target_entity": "departments",
+      "target_key": "DEPARTMENT_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "job_history",
+      "source_key": "EMPLOYEE_ID",
+      "target_entity": "employees",
+      "target_key": "EMPLOYEE_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "locations",
+      "source_key": "COUNTRY_ID",
+      "target_entity": "countries",
+      "target_key": "COUNTRY_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

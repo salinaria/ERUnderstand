@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "grapes": {
+      "attributes": [
+        "ID",
+        "Grape",
+        "Color"
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "weak": false
+    },
+    "appellations": {
+      "attributes": [
+        "No",
+        "Appelation",
+        "County",
+        "State",
+        "Area",
+        "isAVA"
+      ],
+      "primary_keys": [
+        "No"
+      ],
+      "weak": false
+    },
+    "wine": {
+      "attributes": [
+        "No",
+        "Grape",
+        "Winery",
+        "Appelation",
+        "State",
+        "Name",
+        "Year",
+        "Price",
+        "Score",
+        "Cases",
+        "Drink"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "wine",
+        "appellations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Appelation",
+      "weak": false
+    },
+    {
+      "entities": [
+        "wine",
+        "grapes"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Grape",
+      "weak": false
+    }
+  ]
+}

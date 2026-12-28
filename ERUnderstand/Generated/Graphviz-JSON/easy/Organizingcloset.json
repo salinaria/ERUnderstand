@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Owner": {
+            "attributes": [
+                "owner_id",
+                "name"
+            ],
+            "primary_keys": [
+                "owner_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "acquisition_date"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "location_name",
+                "type"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Bin": {
+            "attributes": [
+                "bin_id",
+                "bin_label",
+                "capacity"
+            ],
+            "primary_keys": [
+                "bin_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Owner",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "is_stored_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Location",
+                "Bin"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Location",
+                "Owner",
+                "Date"
+            ],
+            "attributes": [
+                "date"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "organizes",
+            "weak": false
+        }
+    ]
+}

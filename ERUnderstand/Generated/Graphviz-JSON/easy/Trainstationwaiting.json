@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "age"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "weak": false
+        },
+        "Train": {
+            "attributes": [
+                "train_number",
+                "departure_time",
+                "arrival_time"
+            ],
+            "primary_keys": [
+                "train_number"
+            ],
+            "weak": false
+        },
+        "Platform": {
+            "attributes": [
+                "platform_number"
+            ],
+            "primary_keys": [
+                "platform_number"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_number",
+                "seat_number",
+                "price",
+                "train_number"
+            ],
+            "primary_keys": [
+                "ticket_number"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Passenger",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "buys",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Train",
+                "Platform"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "arrives_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ticket",
+                "Train"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "valid_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Train",
+                "Platform"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "waits_for",
+            "weak": false
+        }
+    ]
+}

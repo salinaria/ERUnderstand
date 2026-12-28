@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "userId",
+        "name"
+      ],
+      "primary_keys": [
+        "userId"
+      ],
+      "weak": false
+    },
+    "Movie": {
+      "attributes": [
+        "movieId",
+        "title",
+        "releaseYear"
+      ],
+      "primary_keys": [
+        "movieId"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Movie"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "rated",
+      "weak": false
+    }
+  ]
+}

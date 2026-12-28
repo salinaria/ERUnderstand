@@ -1,0 +1,189 @@
+{
+    "entities": {
+        "PROFESSOR": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "EMPLOYEE": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "SCHOOL": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "DEPARTMENT": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "COURSE": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "CLASS": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "STUDENT": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "ENROLL": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "is an",
+            "entities": [
+                "PROFESSOR",
+                "EMPLOYEE"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "is dean of",
+            "entities": [
+                "PROFESSOR",
+                "SCHOOL"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "zero_or_one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "operates",
+            "entities": [
+                "SCHOOL",
+                "DEPARTMENT"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "is assigned to",
+            "entities": [
+                "PROFESSOR",
+                "DEPARTMENT"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "chairs",
+            "entities": [
+                "PROFESSOR",
+                "DEPARTMENT"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "offers",
+            "entities": [
+                "DEPARTMENT",
+                "COURSE"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "DEPARTMENT",
+                "STUDENT"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "generates",
+            "entities": [
+                "COURSE",
+                "CLASS"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "teaches",
+            "entities": [
+                "PROFESSOR",
+                "CLASS"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "advises",
+            "entities": [
+                "PROFESSOR",
+                "STUDENT"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "ENROLL",
+            "entities": [
+                "STUDENT",
+                "CLASS"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

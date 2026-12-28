@@ -1,0 +1,174 @@
+{
+    "entities": {
+        "Company": {
+            "attributes": [
+                "name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Item": {
+            "attributes": [
+                "name",
+                "price"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Customer": {
+            "attributes": [
+                "name",
+                "contact",
+                "address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Shopping Cart": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Purchase Order": {
+            "attributes": [
+                "orderNum"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Credit Card": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "E-Commerce": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Shipment": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "creates",
+            "entities": [
+                "Company",
+                "Item"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "orders",
+            "entities": [
+                "Item",
+                "Customer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Shopping Cart",
+                "Item"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "creates",
+            "entities": [
+                "Shopping Cart",
+                "Purchase Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Purchase Order",
+                "Item"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Customer",
+                "Credit Card"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "processes",
+            "entities": [
+                "E-Commerce",
+                "Purchase Order"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "shipsItem",
+            "entities": [
+                "Customer",
+                "Shipment"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "forwardsOrder",
+            "entities": [
+                "Shipment",
+                "E-Commerce"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

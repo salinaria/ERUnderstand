@@ -1,0 +1,133 @@
+{
+    "entities": {
+        "Report": {
+            "attributes": [
+                "report_id",
+                "title",
+                "date_created"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": false
+        },
+        "Section": {
+            "attributes": [
+                "section_id",
+                "title",
+                "word_count"
+            ],
+            "primary_keys": [
+                "section_id"
+            ],
+            "weak": true
+        },
+        "Author": {
+            "attributes": [
+                "author_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "author_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "Reviewer": {
+            "attributes": [
+                "reviewer_id",
+                "name",
+                "expertise"
+            ],
+            "primary_keys": [
+                "reviewer_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Report",
+                "Section"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Report",
+                "Author"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "written_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Report",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Report",
+                "Reviewer"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "reviewed_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Report",
+                "Reviewer",
+                "Author"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "feedback",
+            "weak": false
+        }
+    ]
+}

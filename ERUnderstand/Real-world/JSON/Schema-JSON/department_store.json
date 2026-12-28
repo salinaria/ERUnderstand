@@ -1,0 +1,330 @@
+{
+  "entities": {
+    "Addresses": {
+      "attributes": [
+        "address_id",
+        "address_details"
+      ],
+      "primary_keys": [
+        "address_id"
+      ],
+      "weak": false
+    },
+    "Staff": {
+      "attributes": [
+        "staff_id",
+        "staff_gender",
+        "staff_name"
+      ],
+      "primary_keys": [
+        "staff_id"
+      ],
+      "weak": false
+    },
+    "Suppliers": {
+      "attributes": [
+        "supplier_id",
+        "supplier_name",
+        "supplier_phone"
+      ],
+      "primary_keys": [
+        "supplier_id"
+      ],
+      "weak": false
+    },
+    "Department_Store_Chain": {
+      "attributes": [
+        "dept_store_chain_id",
+        "dept_store_chain_name"
+      ],
+      "primary_keys": [
+        "dept_store_chain_id"
+      ],
+      "weak": false
+    },
+    "Customers": {
+      "attributes": [
+        "customer_id",
+        "payment_method_code",
+        "customer_code",
+        "customer_name",
+        "customer_address",
+        "customer_phone",
+        "customer_email"
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "weak": false
+    },
+    "Products": {
+      "attributes": [
+        "product_id",
+        "product_type_code",
+        "product_name",
+        "product_price"
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "weak": false
+    },
+    "Supplier_Addresses": {
+      "attributes": [
+        "supplier_id",
+        "address_id",
+        "date_from",
+        "date_to"
+      ],
+      "primary_keys": [
+        "supplier_id"
+      ],
+      "weak": false
+    },
+    "Customer_Addresses": {
+      "attributes": [
+        "customer_id",
+        "address_id",
+        "date_from",
+        "date_to"
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "weak": false
+    },
+    "Customer_Orders": {
+      "attributes": [
+        "order_id",
+        "customer_id",
+        "order_status_code",
+        "order_date"
+      ],
+      "primary_keys": [
+        "order_id"
+      ],
+      "weak": false
+    },
+    "Department_Stores": {
+      "attributes": [
+        "dept_store_id",
+        "dept_store_chain_id",
+        "store_name",
+        "store_address",
+        "store_phone",
+        "store_email"
+      ],
+      "primary_keys": [
+        "dept_store_id"
+      ],
+      "weak": false
+    },
+    "Departments": {
+      "attributes": [
+        "department_id",
+        "dept_store_id",
+        "department_name"
+      ],
+      "primary_keys": [
+        "department_id"
+      ],
+      "weak": false
+    },
+    "Order_Items": {
+      "attributes": [
+        "order_item_id",
+        "order_id",
+        "product_id"
+      ],
+      "primary_keys": [
+        "order_item_id"
+      ],
+      "weak": false
+    },
+    "Product_Suppliers": {
+      "attributes": [
+        "product_id",
+        "supplier_id",
+        "date_supplied_from",
+        "date_supplied_to",
+        "total_amount_purchased",
+        "total_value_purchased"
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "weak": false
+    },
+    "Staff_Department_Assignments": {
+      "attributes": [
+        "staff_id",
+        "department_id",
+        "date_assigned_from",
+        "job_title_code",
+        "date_assigned_to"
+      ],
+      "primary_keys": [
+        "staff_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Supplier_Addresses",
+        "Suppliers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "supplier_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Supplier_Addresses",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Addresses",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Addresses",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer_Orders",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Department_Stores",
+        "Department_Store_Chain"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dept_store_chain_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Departments",
+        "Department_Stores"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "dept_store_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Items",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Order_Items",
+        "Customer_Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "order_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product_Suppliers",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "product_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Product_Suppliers",
+        "Suppliers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "supplier_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Staff_Department_Assignments",
+        "Staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "staff_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Staff_Department_Assignments",
+        "Departments"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "department_id",
+      "weak": false
+    }
+  ]
+}

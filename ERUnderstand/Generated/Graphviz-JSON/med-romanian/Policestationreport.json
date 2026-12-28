@@ -1,0 +1,140 @@
+{
+    "entities": {
+        "Incident": {
+            "attributes": [
+                "id_incident",
+                "tip_incident",
+                "data_incident",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_incident"
+            ],
+            "weak": false
+        },
+        "Ofițer": {
+            "attributes": [
+                "id_ofițer",
+                "numar_insigna",
+                "nume",
+                "grad"
+            ],
+            "primary_keys": [
+                "id_ofițer"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "multivalued": [
+                "numar_de_telefon"
+            ],
+            "weak": false
+        },
+        "Victimă": {
+            "attributes": [
+                "id_victimă",
+                "nume",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_victimă"
+            ],
+            "weak": false
+        },
+        "Suspect": {
+            "attributes": [
+                "id_suspect",
+                "nume",
+                "adresa",
+                "alias_cunoscut"
+            ],
+            "primary_keys": [
+                "id_suspect"
+            ],
+            "multivalued": [
+                "alias_cunoscut"
+            ],
+            "weak": false
+        },
+        "Vehicul": {
+            "attributes": [
+                "id_vehicul",
+                "placa_de_inmatriculare",
+                "marca",
+                "model",
+                "an"
+            ],
+            "primary_keys": [
+                "id_vehicul"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Incident",
+                "Ofițer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "RaportatDe",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Victimă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ImplicaVictima",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Suspect"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ImplicaSuspect",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Vehicul"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ImplicaVehicul",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "Ofițer",
+                "Suspect"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "InvestigatDe",
+            "weak": true
+        }
+    ]
+}

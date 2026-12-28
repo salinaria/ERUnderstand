@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "venue": {
+      "attributes": [
+        "venueId",
+        "venueName"
+      ],
+      "primary_keys": [
+        "venueId"
+      ],
+      "weak": false
+    },
+    "author": {
+      "attributes": [
+        "authorId",
+        "authorName"
+      ],
+      "primary_keys": [
+        "authorId"
+      ],
+      "weak": false
+    },
+    "dataset": {
+      "attributes": [
+        "datasetId",
+        "datasetName"
+      ],
+      "primary_keys": [
+        "datasetId"
+      ],
+      "weak": false
+    },
+    "journal": {
+      "attributes": [
+        "journalId",
+        "journalName"
+      ],
+      "primary_keys": [
+        "journalId"
+      ],
+      "weak": false
+    },
+    "keyphrase": {
+      "attributes": [
+        "keyphraseId",
+        "keyphraseName"
+      ],
+      "primary_keys": [
+        "keyphraseId"
+      ],
+      "weak": false
+    },
+    "paper": {
+      "attributes": [
+        "paperId",
+        "title",
+        "venueId",
+        "year",
+        "numCiting",
+        "numCitedBy",
+        "journalId"
+      ],
+      "primary_keys": [
+        "paperId"
+      ],
+      "weak": false
+    },
+    "cite": {
+      "attributes": [
+        "citingPaperId",
+        "citedPaperId"
+      ],
+      "primary_keys": [
+        "citingPaperId"
+      ],
+      "weak": false
+    },
+    "paperDataset": {
+      "attributes": [
+        "paperId",
+        "datasetId"
+      ],
+      "primary_keys": [
+        "datasetId"
+      ],
+      "weak": false
+    },
+    "paperKeyphrase": {
+      "attributes": [
+        "paperId",
+        "keyphraseId"
+      ],
+      "primary_keys": [
+        "keyphraseId"
+      ],
+      "weak": false
+    },
+    "writes": {
+      "attributes": [
+        "paperId",
+        "authorId"
+      ],
+      "primary_keys": [
+        "paperId"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "paper",
+        "venue"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "venueId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "paper",
+        "journal"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "journalId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "cite",
+        "paper"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "citingPaperId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "cite",
+        "paper"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "citedPaperId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "paperKeyphrase",
+        "keyphrase"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "keyphraseId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "paperKeyphrase",
+        "paper"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "paperId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "writes",
+        "author"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "authorId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "writes",
+        "paper"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "paperId_2",
+      "weak": false
+    }
+  ]
+}

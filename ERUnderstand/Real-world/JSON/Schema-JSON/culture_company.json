@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "book_club": {
+      "attributes": [
+        "book_club_id",
+        "Year",
+        "Author_or_Editor",
+        "Book_Title",
+        "Publisher",
+        "Category",
+        "Result"
+      ],
+      "primary_keys": [
+        "book_club_id"
+      ],
+      "weak": false
+    },
+    "movie": {
+      "attributes": [
+        "movie_id",
+        "Title",
+        "Year",
+        "Director",
+        "Budget_million",
+        "Gross_worldwide"
+      ],
+      "primary_keys": [
+        "movie_id"
+      ],
+      "weak": false
+    },
+    "culture_company": {
+      "attributes": [
+        "Company_name",
+        "Type",
+        "Incorporated_in",
+        "Group_Equity_Shareholding",
+        "book_club_id",
+        "movie_id"
+      ],
+      "primary_keys": [
+        "Company_name"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "culture_company",
+        "movie"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "movie_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "culture_company",
+        "book_club"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "book_club_id",
+      "weak": false
+    }
+  ]
+}

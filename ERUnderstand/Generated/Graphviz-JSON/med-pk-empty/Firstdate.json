@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personNo",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location_no",
+        "address",
+        "type"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Activity": {
+      "attributes": [
+        "activity_no",
+        "description",
+        "duration"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Conversation": {
+      "attributes": [
+        "conversationNo",
+        "topic",
+        "rating",
+        "person_id"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "rating"
+      ],
+      "weak": true
+    },
+    "Impression": {
+      "attributes": [
+        "impressionID",
+        "level",
+        "note",
+        "person_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "takes_place_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Activity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Conversation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Impression"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "leaves",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Location",
+        "Activity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "offers",
+      "weak": false
+    }
+  ]
+}

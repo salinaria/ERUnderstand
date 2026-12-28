@@ -1,0 +1,742 @@
+{
+  "entities": {
+    "all_star": {
+      "attributes": [
+        "player_id",
+        "year",
+        "game_num",
+        "game_id",
+        "team_id",
+        "league_id",
+        "gp",
+        "starting_pos"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "appearances": {
+      "attributes": [
+        "year",
+        "team_id",
+        "league_id",
+        "player_id",
+        "g_all",
+        "gs",
+        "g_batting",
+        "g_defense",
+        "g_p",
+        "g_c",
+        "g_1b",
+        "g_2b",
+        "g_3b",
+        "g_ss",
+        "g_lf",
+        "g_cf",
+        "g_rf",
+        "g_of",
+        "g_dh",
+        "g_ph",
+        "g_pr"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "manager_award": {
+      "attributes": [
+        "player_id",
+        "award_id",
+        "year",
+        "league_id",
+        "tie",
+        "notes"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "player_award": {
+      "attributes": [
+        "player_id",
+        "award_id",
+        "year",
+        "league_id",
+        "tie",
+        "notes"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "manager_award_vote": {
+      "attributes": [
+        "award_id",
+        "year",
+        "league_id",
+        "player_id",
+        "points_won",
+        "points_max",
+        "votes_first"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "player_award_vote": {
+      "attributes": [
+        "award_id",
+        "year",
+        "league_id",
+        "player_id",
+        "points_won",
+        "points_max",
+        "votes_first"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "batting": {
+      "attributes": [
+        "player_id",
+        "year",
+        "stint",
+        "team_id",
+        "league_id",
+        "g",
+        "ab",
+        "r",
+        "h",
+        "double",
+        "triple",
+        "hr",
+        "rbi",
+        "sb",
+        "cs",
+        "bb",
+        "so",
+        "ibb",
+        "hbp",
+        "sh",
+        "sf",
+        "g_idp"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "batting_postseason": {
+      "attributes": [
+        "year",
+        "round",
+        "player_id",
+        "team_id",
+        "league_id",
+        "g",
+        "ab",
+        "r",
+        "h",
+        "double",
+        "triple",
+        "hr",
+        "rbi",
+        "sb",
+        "cs",
+        "bb",
+        "so",
+        "ibb",
+        "hbp",
+        "sh",
+        "sf",
+        "g_idp"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "player_college": {
+      "attributes": [
+        "player_id",
+        "college_id",
+        "year"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "fielding": {
+      "attributes": [
+        "player_id",
+        "year",
+        "stint",
+        "team_id",
+        "league_id",
+        "pos",
+        "g",
+        "gs",
+        "inn_outs",
+        "po",
+        "a",
+        "e",
+        "dp",
+        "pb",
+        "wp",
+        "sb",
+        "cs",
+        "zr"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "fielding_outfield": {
+      "attributes": [
+        "player_id",
+        "year",
+        "stint",
+        "glf",
+        "gcf",
+        "grf"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "fielding_postseason": {
+      "attributes": [
+        "player_id",
+        "year",
+        "team_id",
+        "league_id",
+        "round",
+        "pos",
+        "g",
+        "gs",
+        "inn_outs",
+        "po",
+        "a",
+        "e",
+        "dp",
+        "tp",
+        "pb",
+        "sb",
+        "cs"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "hall_of_fame": {
+      "attributes": [
+        "player_id",
+        "yearid",
+        "votedby",
+        "ballots",
+        "needed",
+        "votes",
+        "inducted",
+        "category",
+        "needed_note"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "home_game": {
+      "attributes": [
+        "year",
+        "league_id",
+        "team_id",
+        "park_id",
+        "span_first",
+        "span_last",
+        "games",
+        "openings",
+        "attendance"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "manager": {
+      "attributes": [
+        "player_id",
+        "year",
+        "team_id",
+        "league_id",
+        "inseason",
+        "g",
+        "w",
+        "l",
+        "rank",
+        "plyr_mgr"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "manager_half": {
+      "attributes": [
+        "player_id",
+        "year",
+        "team_id",
+        "league_id",
+        "inseason",
+        "half",
+        "g",
+        "w",
+        "l",
+        "rank"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "player": {
+      "attributes": [
+        "player_id",
+        "birth_year",
+        "birth_month",
+        "birth_day",
+        "birth_country",
+        "birth_state",
+        "birth_city",
+        "death_year",
+        "death_month",
+        "death_day",
+        "death_country",
+        "death_state",
+        "death_city",
+        "name_first",
+        "name_last",
+        "name_given",
+        "weight",
+        "height",
+        "bats",
+        "throws",
+        "debut",
+        "final_game",
+        "retro_id",
+        "bbref_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "park": {
+      "attributes": [
+        "park_id",
+        "park_name",
+        "park_alias",
+        "city",
+        "state",
+        "country"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "pitching": {
+      "attributes": [
+        "player_id",
+        "year",
+        "stint",
+        "team_id",
+        "league_id",
+        "w",
+        "l",
+        "g",
+        "gs",
+        "cg",
+        "sho",
+        "sv",
+        "ipouts",
+        "h",
+        "er",
+        "hr",
+        "bb",
+        "so",
+        "baopp",
+        "era",
+        "ibb",
+        "wp",
+        "hbp",
+        "bk",
+        "bfp",
+        "gf",
+        "r",
+        "sh",
+        "sf",
+        "g_idp"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "pitching_postseason": {
+      "attributes": [
+        "player_id",
+        "year",
+        "round",
+        "team_id",
+        "league_id",
+        "w",
+        "l",
+        "g",
+        "gs",
+        "cg",
+        "sho",
+        "sv",
+        "ipouts",
+        "h",
+        "er",
+        "hr",
+        "bb",
+        "so",
+        "baopp",
+        "era",
+        "ibb",
+        "wp",
+        "hbp",
+        "bk",
+        "bfp",
+        "gf",
+        "r",
+        "sh",
+        "sf",
+        "g_idp"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "salary": {
+      "attributes": [
+        "year",
+        "team_id",
+        "league_id",
+        "player_id",
+        "salary"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "college": {
+      "attributes": [
+        "college_id",
+        "name_full",
+        "city",
+        "state",
+        "country"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "postseason": {
+      "attributes": [
+        "year",
+        "round",
+        "team_id_winner",
+        "league_id_winner",
+        "team_id_loser",
+        "league_id_loser",
+        "wins",
+        "losses",
+        "ties"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "team": {
+      "attributes": [
+        "year",
+        "league_id",
+        "team_id",
+        "franchise_id",
+        "div_id",
+        "rank",
+        "g",
+        "ghome",
+        "w",
+        "l",
+        "div_win",
+        "wc_win",
+        "lg_win",
+        "ws_win",
+        "r",
+        "ab",
+        "h",
+        "double",
+        "triple",
+        "hr",
+        "bb",
+        "so",
+        "sb",
+        "cs",
+        "hbp",
+        "sf",
+        "ra",
+        "er",
+        "era",
+        "cg",
+        "sho",
+        "sv",
+        "ipouts",
+        "ha",
+        "hra",
+        "bba",
+        "soa",
+        "e",
+        "dp",
+        "fp",
+        "name",
+        "park",
+        "attendance",
+        "bpf",
+        "ppf",
+        "team_id_br",
+        "team_id_lahman45",
+        "team_id_retro"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "team_franchise": {
+      "attributes": [
+        "franchise_id",
+        "franchise_name",
+        "active",
+        "na_assoc"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "team_half": {
+      "attributes": [
+        "year",
+        "league_id",
+        "team_id",
+        "half",
+        "div_id",
+        "div_win",
+        "rank",
+        "g",
+        "w",
+        "l"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "all_star",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "appearances",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "appearances",
+        "team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "team_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "manager_award",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "player_award",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "player_award_vote",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_5",
+      "weak": false
+    },
+    {
+      "entities": [
+        "batting",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_6",
+      "weak": false
+    },
+    {
+      "entities": [
+        "batting_postseason",
+        "team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "team_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "batting_postseason",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_7",
+      "weak": false
+    },
+    {
+      "entities": [
+        "player_college",
+        "college"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "college_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "player_college",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_8",
+      "weak": false
+    },
+    {
+      "entities": [
+        "fielding",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_9",
+      "weak": false
+    },
+    {
+      "entities": [
+        "fielding_outfield",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_10",
+      "weak": false
+    },
+    {
+      "entities": [
+        "fielding_postseason",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_11",
+      "weak": false
+    },
+    {
+      "entities": [
+        "hall_of_fame",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "player_id_12",
+      "weak": false
+    },
+    {
+      "entities": [
+        "home_game",
+        "park"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "park_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "home_game",
+        "team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "team_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "manager",
+        "team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "team_id_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "manager_half",
+        "team"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "team_id_5",
+      "weak": false
+    }
+  ]
+}

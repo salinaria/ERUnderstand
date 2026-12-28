@@ -1,0 +1,499 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "gender",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Doctor": {
+            "attributes": [
+                "doctor_id",
+                "name",
+                "specialization",
+                "phone_number",
+                "email"
+            ],
+            "primary_keys": [
+                "doctor_id"
+            ],
+            "multivalued": [
+                "phone_number",
+                "email"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "room_number",
+                "duration"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Prescription": {
+            "attributes": [
+                "prescription_id",
+                "date_prescribed",
+                "dosage",
+                "quantity"
+            ],
+            "primary_keys": [
+                "prescription_id"
+            ],
+            "weak": false
+        },
+        "Medicine": {
+            "attributes": [
+                "medicine_id",
+                "name",
+                "manufacturer",
+                "form"
+            ],
+            "primary_keys": [
+                "medicine_id"
+            ],
+            "weak": false
+        },
+        "MedicalHistory": {
+            "attributes": [
+                "history_id",
+                "date",
+                "description"
+            ],
+            "primary_keys": [
+                "history_id"
+            ],
+            "weak": false
+        },
+        "Diagnosis": {
+            "attributes": [
+                "diagnosis_id",
+                "name",
+                "description",
+                "severity"
+            ],
+            "primary_keys": [
+                "diagnosis_id"
+            ],
+            "weak": false
+        },
+        "InsuranceProvider": {
+            "attributes": [
+                "provider_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "provider_id"
+            ],
+            "weak": false
+        },
+        "InsurancePolicy": {
+            "attributes": [
+                "policy_id",
+                "policy_number",
+                "coverage_details",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "policy_id"
+            ],
+            "weak": false
+        },
+        "Billing": {
+            "attributes": [
+                "bill_id",
+                "date",
+                "amount",
+                "payment_method",
+                "status"
+            ],
+            "primary_keys": [
+                "bill_id"
+            ],
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "LabTest": {
+            "attributes": [
+                "test_id",
+                "name",
+                "description",
+                "normal_range",
+                "units"
+            ],
+            "primary_keys": [
+                "test_id"
+            ],
+            "weak": false
+        },
+        "LabResult": {
+            "attributes": [
+                "result_id",
+                "date",
+                "value",
+                "notes"
+            ],
+            "primary_keys": [
+                "result_id"
+            ],
+            "weak": false,
+            "composite": {
+                "value": [
+                    "numerical_value",
+                    "text_value"
+                ]
+            }
+        },
+        "Nurse": {
+            "attributes": [
+                "nurse_id",
+                "name",
+                "registration_number"
+            ],
+            "primary_keys": [
+                "nurse_id"
+            ],
+            "weak": false
+        },
+        "Referral": {
+            "attributes": [
+                "referral_id",
+                "referral_date",
+                "reason",
+                "referred_to"
+            ],
+            "primary_keys": [
+                "referral_id"
+            ],
+            "weak": false
+        },
+        "Specialty": {
+            "attributes": [
+                "specialty_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "specialty_id"
+            ],
+            "weak": false
+        },
+        "Symptom": {
+            "attributes": [
+                "symptom_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "symptom_id"
+            ],
+            "weak": false
+        },
+        "Allergy": {
+            "attributes": [
+                "allergy_id",
+                "name",
+                "reaction"
+            ],
+            "primary_keys": [
+                "allergy_id"
+            ],
+            "weak": false
+        },
+        "Vaccination": {
+            "attributes": [
+                "vaccination_id",
+                "name",
+                "date_administered"
+            ],
+            "primary_keys": [
+                "vaccination_id"
+            ],
+            "weak": false
+        },
+        "Record": {
+            "attributes": [
+                "record_id",
+                "date_created",
+                "details"
+            ],
+            "primary_keys": [
+                "record_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Prescription"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ResultsIn",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Prescription",
+                "Medicine"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "MedicalHistory"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Diagnosis"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "LeadsTo",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Patient",
+                "InsurancePolicy"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "CoveredBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "InsurancePolicy",
+                "InsuranceProvider"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "IssuedBy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Billing"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Generates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "WorksIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "LabTest"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "LabTest",
+                "LabResult"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Produces",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Nurse",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Assists",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Referral"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Doctor",
+                "Specialty"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "SpecializesIn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Symptom"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "HasSymptom",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Allergy"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "HasAllergy",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Vaccination"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "ReceivesVaccination",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Record"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Owns",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Doctor",
+                "Nurse"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Record"
+        }
+    ]
+}

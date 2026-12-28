@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "manufacturer": {
+      "attributes": [
+        "Manufacturer_ID",
+        "Open_Year",
+        "Name",
+        "Num_of_Factories",
+        "Num_of_Shops"
+      ],
+      "primary_keys": [
+        "Manufacturer_ID"
+      ],
+      "weak": false
+    },
+    "furniture": {
+      "attributes": [
+        "Furniture_ID",
+        "Name",
+        "Num_of_Component",
+        "Market_Rate"
+      ],
+      "primary_keys": [
+        "Furniture_ID"
+      ],
+      "weak": false
+    },
+    "furniture_manufacte": {
+      "attributes": [
+        "Manufacturer_ID",
+        "Furniture_ID",
+        "Price_in_Dollar"
+      ],
+      "primary_keys": [
+        "Manufacturer_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "furniture_manufacte",
+        "furniture"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Furniture_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "furniture_manufacte",
+        "manufacturer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Manufacturer_ID",
+      "weak": false
+    }
+  ]
+}

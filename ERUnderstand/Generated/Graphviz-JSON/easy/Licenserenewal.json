@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "License": {
+            "attributes": [
+                "license_number",
+                "license_type",
+                "issue_date",
+                "expiration_date"
+            ],
+            "primary_keys": [
+                "license_number"
+            ],
+            "weak": false
+        },
+        "Licensee": {
+            "attributes": [
+                "licensee_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "licensee_id"
+            ],
+            "weak": false
+        },
+        "RenewalApplication": {
+            "attributes": [
+                "application_id",
+                "submission_date",
+                "status"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "weak": false
+        },
+        "RenewalRequirement": {
+            "attributes": [
+                "requirement_id",
+                "description",
+                "completion_date"
+            ],
+            "primary_keys": [
+                "requirement_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "License",
+                "Licensee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "BelongsTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RenewalApplication",
+                "License"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "AppliesTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "RenewalRequirement",
+                "RenewalApplication"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "FulfilledBy",
+            "weak": true
+        },
+        {
+            "entities": [
+                "RenewalApplication",
+                "Licensee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "SubmittedBy",
+            "weak": false
+        }
+    ]
+}

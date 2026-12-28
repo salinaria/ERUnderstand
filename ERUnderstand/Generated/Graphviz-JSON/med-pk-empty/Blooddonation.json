@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "Donor": {
+      "attributes": [
+        "donor#",
+        "name",
+        "date_of_birth",
+        "blood_type"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "DonationCenter": {
+      "attributes": [
+        "center#",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "BloodBag": {
+      "attributes": [
+        "bagID",
+        "collection_date",
+        "expiry_date",
+        "volume"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "storage_time"
+      ],
+      "weak": true
+    },
+    "Recipient": {
+      "attributes": [
+        "recipient_no",
+        "name",
+        "blood_type",
+        "hospital_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Hospital": {
+      "attributes": [
+        "hospital_no",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Donor",
+        "BloodBag"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "donates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BloodBag",
+        "Recipient"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "receives",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Donor",
+        "DonationCenter"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "visits",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BloodBag",
+        "DonationCenter"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "stored_at",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Recipient",
+        "Hospital"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "treated_at",
+      "weak": false
+    }
+  ]
+}

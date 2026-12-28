@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Experiment": {
+            "attributes": [
+                "id_experient",
+                "titlu",
+                "descriere",
+                "data_efectuata"
+            ],
+            "primary_keys": [
+                "id_experient"
+            ],
+            "weak": false
+        },
+        "Cercetator": {
+            "attributes": [
+                "id_cercetator",
+                "nume",
+                "afiliere"
+            ],
+            "primary_keys": [
+                "id_cercetator"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Echipament": {
+            "attributes": [
+                "id_echipament",
+                "nume",
+                "model",
+                "fabricant"
+            ],
+            "primary_keys": [
+                "id_echipament"
+            ],
+            "multivalued": [
+                "specificatii"
+            ],
+            "weak": false
+        },
+        "Material": {
+            "attributes": [
+                "id_material",
+                "nume",
+                "formula_chimica",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_material"
+            ],
+            "weak": false
+        },
+        "PunctDeDate": {
+            "attributes": [
+                "id_punct_date",
+                "valoare",
+                "timestamp",
+                "id_experient"
+            ],
+            "primary_keys": [
+                "id_punct_date"
+            ],
+            "derived": [
+                "rezultat_analiza"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Experiment",
+                "Cercetator"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectuat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Experiment",
+                "Echipament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizeaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Experiment",
+                "Material"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "necesita",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Experiment",
+                "PunctDeDate"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "genereaza",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Material",
+                "Echipament"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "prelucrat_de",
+            "weak": false
+        }
+    ]
+}

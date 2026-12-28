@@ -1,0 +1,116 @@
+{
+    "entities": {
+        "شخص": {
+            "attributes": [
+                "شناسه_شخص",
+                "نام",
+                "آدرس"
+            ],
+            "primary_keys": [
+                "شناسه_شخص"
+            ],
+            "multivalued": [
+                "شماره_تلفن"
+            ],
+            "weak": false
+        },
+        "دانشجو": {
+            "attributes": [
+                "شناسه_دانشجو",
+                "تاریخ_ثبت_نام"
+            ],
+            "primary_keys": [
+                "شناسه_دانشجو"
+            ],
+            "derived": [
+                "سن"
+            ],
+            "weak": true
+        },
+        "استاد": {
+            "attributes": [
+                "شناسه_استاد",
+                "تخصص"
+            ],
+            "primary_keys": [
+                "شناسه_استاد"
+            ],
+            "composite": {
+                "نام": [
+                    "نام_اول",
+                    "نام_خانوادگی"
+                ]
+            },
+            "weak": true
+        },
+        "درس": {
+            "attributes": [
+                "کد_درس",
+                "عنوان",
+                "واحد"
+            ],
+            "primary_keys": [
+                "کد_درس"
+            ],
+            "weak": false
+        },
+        "تکلیف": {
+            "attributes": [
+                "شناسه_تکلیف",
+                "عنوان",
+                "تاریخ_سررسید",
+                "کد_درس"
+            ],
+            "primary_keys": [
+                "شناسه_تکلیف"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "دانشجو",
+                "درس"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "ثبت_نام_در",
+            "weak": false
+        },
+        {
+            "entities": [
+                "استاد",
+                "درس"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "تدریس",
+            "weak": false
+        },
+        {
+            "entities": [
+                "تکلیف",
+                "درس"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "تعلق_به",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "دانشجو",
+                "استاد"
+            ],
+            "rel_name": "است_از",
+            "superclass": "شخص"
+        }
+    ]
+}

@@ -1,0 +1,447 @@
+{
+  "entities": [
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "address_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "staff_gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "staff_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "attributes": [
+        {
+          "name": "supplier_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "supplier_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "supplier_phone",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Department_Store_Chain",
+      "attributes": [
+        {
+          "name": "dept_store_chain_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "dept_store_chain_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "payment_method_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "customer_email",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "product_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_price",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Supplier_Addresses",
+      "attributes": [
+        {
+          "name": "supplier_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_to",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Addresses",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_to",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Orders",
+      "attributes": [
+        {
+          "name": "order_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "order_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "order_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Department_Stores",
+      "attributes": [
+        {
+          "name": "dept_store_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "dept_store_chain_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "store_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "store_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "store_phone",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "store_email",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "attributes": [
+        {
+          "name": "department_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "dept_store_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "department_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Order_Items",
+      "attributes": [
+        {
+          "name": "order_item_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "order_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Product_Suppliers",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "supplier_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_supplied_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_supplied_to",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "total_amount_purchased",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "total_value_purchased",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Staff_Department_Assignments",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "department_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_assigned_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "job_title_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_assigned_to",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Supplier_Addresses",
+      "source_key": "supplier_id",
+      "target_entity": "Suppliers",
+      "target_key": "supplier_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Supplier_Addresses",
+      "source_key": "address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Addresses",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Addresses",
+      "source_key": "address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customer_Orders",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Department_Stores",
+      "source_key": "dept_store_chain_id",
+      "target_entity": "Department_Store_Chain",
+      "target_key": "dept_store_chain_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Departments",
+      "source_key": "dept_store_id",
+      "target_entity": "Department_Stores",
+      "target_key": "dept_store_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Items",
+      "source_key": "product_id",
+      "target_entity": "Products",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Order_Items",
+      "source_key": "order_id",
+      "target_entity": "Customer_Orders",
+      "target_key": "order_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Product_Suppliers",
+      "source_key": "product_id",
+      "target_entity": "Products",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Product_Suppliers",
+      "source_key": "supplier_id",
+      "target_entity": "Suppliers",
+      "target_key": "supplier_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Staff_Department_Assignments",
+      "source_key": "staff_id",
+      "target_entity": "Staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Staff_Department_Assignments",
+      "source_key": "department_id",
+      "target_entity": "Departments",
+      "target_key": "department_id",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "entities": [
+    {
+      "name": "categories",
+      "attributes": [
+        {
+          "name": "category_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "category_name",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "picture",
+          "type": "bytea",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "customer_customer_demo",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "character varying(5)",
+          "primary_key": false
+        },
+        {
+          "name": "customer_type_id",
+          "type": "character varying(5)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "customer_demographics",
+      "attributes": [
+        {
+          "name": "customer_type_id",
+          "type": "character varying(5)",
+          "primary_key": false
+        },
+        {
+          "name": "customer_desc",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "character varying(5)",
+          "primary_key": false
+        },
+        {
+          "name": "company_name",
+          "type": "character varying(40)",
+          "primary_key": false
+        },
+        {
+          "name": "contact_name",
+          "type": "character varying(30)",
+          "primary_key": false
+        },
+        {
+          "name": "contact_title",
+          "type": "character varying(30)",
+          "primary_key": false
+        },
+        {
+          "name": "address",
+          "type": "character varying(60)",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "region",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "postal_code",
+          "type": "character varying(10)",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "type": "character varying(24)",
+          "primary_key": false
+        },
+        {
+          "name": "fax",
+          "type": "character varying(24)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "employees",
+      "attributes": [
+        {
+          "name": "employee_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "character varying(20)",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "character varying(10)",
+          "primary_key": false
+        },
+        {
+          "name": "title",
+          "type": "character varying(30)",
+          "primary_key": false
+        },
+        {
+          "name": "title_of_courtesy",
+          "type": "character varying(25)",
+          "primary_key": false
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "primary_key": false
+        },
+        {
+          "name": "hire_date",
+          "type": "date",
+          "primary_key": false
+        },
+        {
+          "name": "address",
+          "type": "character varying(60)",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "region",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "postal_code",
+          "type": "character varying(10)",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "home_phone",
+          "type": "character varying(24)",
+          "primary_key": false
+        },
+        {
+          "name": "extension",
+          "type": "character varying(4)",
+          "primary_key": false
+        },
+        {
+          "name": "photo",
+          "type": "bytea",
+          "primary_key": false
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "reports_to",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "photo_path",
+          "type": "character varying(255)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "employee_territories",
+      "attributes": [
+        {
+          "name": "employee_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "territory_id",
+          "type": "character varying(20)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "order_details",
+      "attributes": [
+        {
+          "name": "order_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "product_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "unit_price",
+          "type": "real",
+          "primary_key": false
+        },
+        {
+          "name": "quantity",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "discount",
+          "type": "real",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "attributes": [
+        {
+          "name": "order_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "character varying(5)",
+          "primary_key": false
+        },
+        {
+          "name": "employee_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "order_date",
+          "type": "date",
+          "primary_key": false
+        },
+        {
+          "name": "required_date",
+          "type": "date",
+          "primary_key": false
+        },
+        {
+          "name": "shipped_date",
+          "type": "date",
+          "primary_key": false
+        },
+        {
+          "name": "ship_via",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "freight",
+          "type": "real",
+          "primary_key": false
+        },
+        {
+          "name": "ship_name",
+          "type": "character varying(40)",
+          "primary_key": false
+        },
+        {
+          "name": "ship_address",
+          "type": "character varying(60)",
+          "primary_key": false
+        },
+        {
+          "name": "ship_city",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "ship_region",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "ship_postal_code",
+          "type": "character varying(10)",
+          "primary_key": false
+        },
+        {
+          "name": "ship_country",
+          "type": "character varying(15)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "product_name",
+          "type": "character varying(40)",
+          "primary_key": false
+        },
+        {
+          "name": "supplier_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "category_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "quantity_per_unit",
+          "type": "character varying(20)",
+          "primary_key": false
+        },
+        {
+          "name": "unit_price",
+          "type": "real",
+          "primary_key": false
+        },
+        {
+          "name": "units_in_stock",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "units_on_order",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "reorder_level",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "discontinued",
+          "type": "integer",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "attributes": [
+        {
+          "name": "region_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "region_description",
+          "type": "character varying(60)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "shippers",
+      "attributes": [
+        {
+          "name": "shipper_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "company_name",
+          "type": "character varying(40)",
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "type": "character varying(24)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "suppliers",
+      "attributes": [
+        {
+          "name": "supplier_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "company_name",
+          "type": "character varying(40)",
+          "primary_key": false
+        },
+        {
+          "name": "contact_name",
+          "type": "character varying(30)",
+          "primary_key": false
+        },
+        {
+          "name": "contact_title",
+          "type": "character varying(30)",
+          "primary_key": false
+        },
+        {
+          "name": "address",
+          "type": "character varying(60)",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "region",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "postal_code",
+          "type": "character varying(10)",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "character varying(15)",
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "type": "character varying(24)",
+          "primary_key": false
+        },
+        {
+          "name": "fax",
+          "type": "character varying(24)",
+          "primary_key": false
+        },
+        {
+          "name": "homepage",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "territories",
+      "attributes": [
+        {
+          "name": "territory_id",
+          "type": "character varying(20)",
+          "primary_key": false
+        },
+        {
+          "name": "territory_description",
+          "type": "character varying(60)",
+          "primary_key": false
+        },
+        {
+          "name": "region_id",
+          "type": "smallint",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "us_states",
+      "attributes": [
+        {
+          "name": "state_id",
+          "type": "smallint",
+          "primary_key": false
+        },
+        {
+          "name": "state_name",
+          "type": "character varying(100)",
+          "primary_key": false
+        },
+        {
+          "name": "state_abbr",
+          "type": "character varying(2)",
+          "primary_key": false
+        },
+        {
+          "name": "state_region",
+          "type": "character varying(50)",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "orders",
+      "source_key": "customer_id",
+      "target_entity": "customers",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "orders",
+      "source_key": "employee_id",
+      "target_entity": "employees",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "orders",
+      "source_key": "ship_via",
+      "target_entity": "shippers",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "order_details",
+      "source_key": "product_id",
+      "target_entity": "products",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "order_details",
+      "source_key": "order_id",
+      "target_entity": "orders",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "products",
+      "source_key": "category_id",
+      "target_entity": "categories",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "products",
+      "source_key": "supplier_id",
+      "target_entity": "suppliers",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "territories",
+      "source_key": "region_id",
+      "target_entity": "region",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "employee_territories",
+      "source_key": "territory_id",
+      "target_entity": "territories",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "employee_territories",
+      "source_key": "employee_id",
+      "target_entity": "employees",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "customer_customer_demo",
+      "source_key": "customer_type_id",
+      "target_entity": "customer_demographics",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "customer_customer_demo",
+      "source_key": "customer_id",
+      "target_entity": "customers",
+      "target_key": "id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "employees",
+      "source_key": "reports_to",
+      "target_entity": "employees",
+      "target_key": "id",
+      "type": "foreign_key"
+    }
+  ]
+}

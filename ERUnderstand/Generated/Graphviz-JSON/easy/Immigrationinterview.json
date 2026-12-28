@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Applicant": {
+            "attributes": [
+                "applicant_id",
+                "name",
+                "date_of_birth",
+                "country_of_origin"
+            ],
+            "primary_keys": [
+                "applicant_id"
+            ],
+            "weak": false
+        },
+        "Interviewer": {
+            "attributes": [
+                "interviewer_id",
+                "name",
+                "title"
+            ],
+            "primary_keys": [
+                "interviewer_id"
+            ],
+            "weak": false
+        },
+        "Interview": {
+            "attributes": [
+                "interview_id",
+                "date",
+                "time",
+                "location",
+                "applicant_id",
+                "interviewer_id"
+            ],
+            "primary_keys": [
+                "interview_id"
+            ],
+            "weak": true
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "topic"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Applicant",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interviewer",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interview",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Interview",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "answers",
+            "weak": true
+        }
+    ]
+}

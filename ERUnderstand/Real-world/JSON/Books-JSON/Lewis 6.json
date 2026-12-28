@@ -1,0 +1,52 @@
+{
+    "entities": {
+        "Transcript": {
+            "attributes": [
+                "Grade"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Semester": {
+            "attributes": [
+                "Enrollment"
+            ],
+            "multivalued": [
+                "Holidays"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Course": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Enrolled",
+            "entities": [
+                "Student",
+                "Course",
+                "Semester",
+                "Transcript"
+            ],
+            "attributes": [
+                "Credits"
+            ],
+            "cardinality": [
+                "1..*",
+                "many",
+                "many",
+                "1..*"
+            ],
+            "weak": false
+        }
+    ]
+}

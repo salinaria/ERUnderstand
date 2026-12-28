@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "city": {
+      "attributes": [
+        "City_ID",
+        "Official_Name",
+        "Status",
+        "Area_km_2",
+        "Population",
+        "Census_Ranking"
+      ],
+      "primary_keys": [
+        "City_ID"
+      ],
+      "weak": false
+    },
+    "farm": {
+      "attributes": [
+        "Farm_ID",
+        "Year",
+        "Total_Horses",
+        "Working_Horses",
+        "Total_Cattle",
+        "Oxen",
+        "Bulls",
+        "Cows",
+        "Pigs",
+        "Sheep_and_Goats"
+      ],
+      "primary_keys": [
+        "Farm_ID"
+      ],
+      "weak": false
+    },
+    "farm_competition": {
+      "attributes": [
+        "Competition_ID",
+        "Year",
+        "Theme",
+        "Host_city_ID",
+        "Hosts"
+      ],
+      "primary_keys": [
+        "Competition_ID"
+      ],
+      "weak": false
+    },
+    "competition_record": {
+      "attributes": [
+        "Competition_ID",
+        "Farm_ID",
+        "Rank"
+      ],
+      "primary_keys": [
+        "Competition_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "farm_competition",
+        "city"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Host_city_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "competition_record",
+        "farm"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Farm_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "competition_record",
+        "farm_competition"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Competition_ID",
+      "weak": false
+    }
+  ]
+}

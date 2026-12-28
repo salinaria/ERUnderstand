@@ -1,0 +1,62 @@
+{
+    "entities": {
+        "Movies": {
+            "attributes": [
+                "title",
+                "year",
+                "length",
+                "filmType"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "title",
+                "year"
+            ]
+        },
+        "Cartoons": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Murder-Mysteries": {
+            "attributes": [
+                "Weapon"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Voices",
+            "entities": [
+                "Cartoons",
+                "to Stars"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Movies",
+            "subclasses": [
+                "Murder-Mysteries"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Movies",
+            "subclasses": [
+                "Cartoons"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Movies",
+            "subclasses": [
+                "Murder-Mysteries"
+            ]
+        }
+    ]
+}

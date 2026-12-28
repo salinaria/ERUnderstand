@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Participanți": {
+            "attributes": [
+                "id_participant",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_participant"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "nume",
+                "dată",
+                "locație",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "derived": [
+                "locuri_disponibile"
+            ],
+            "weak": false
+        },
+        "Stand": {
+            "attributes": [
+                "număr_stand",
+                "tip",
+                "taxă"
+            ],
+            "primary_keys": [
+                "număr_stand"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "id_sponsor",
+                "nume",
+                "persoană_contact",
+                "email_contact"
+            ],
+            "primary_keys": [
+                "id_sponsor"
+            ],
+            "weak": false
+        },
+        "Voluntar": {
+            "attributes": [
+                "id_voluntar",
+                "disponibilitate",
+                "abilități"
+            ],
+            "primary_keys": [
+                "id_voluntar"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participanți",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Eveniment",
+                "Stand"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prezintă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sponsor",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sponsorizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Voluntar",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "asistă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Participanți",
+                "Stand",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "expune_la",
+            "weak": true
+        }
+    ]
+}

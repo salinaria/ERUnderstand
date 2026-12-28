@@ -1,0 +1,71 @@
+{
+    "entities": {
+        "Product": {
+            "attributes": [
+                "price",
+                "name",
+                "category"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Company": {
+            "attributes": [
+                "name",
+                "stockprice"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Person": {
+            "attributes": [
+                "address",
+                "name",
+                "ssn"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "makes",
+            "entities": [
+                "Product",
+                "Company"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "buys",
+            "entities": [
+                "Person",
+                "Product"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "employs",
+            "entities": [
+                "Company",
+                "Person"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,170 @@
+{
+  "entities": [
+    {
+      "name": "city",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "CountryCode",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "District",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Population",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "sqlite_sequence",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "seq",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "attributes": [
+        {
+          "name": "Code",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Continent",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Region",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "SurfaceArea",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "IndepYear",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Population",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "LifeExpectancy",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "GNP",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "GNPOld",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "LocalName",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "GovernmentForm",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "HeadOfState",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Capital",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Code2",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "countrylanguage",
+      "attributes": [
+        {
+          "name": "CountryCode",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Language",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "IsOfficial",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Percentage",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "city",
+      "source_key": "CountryCode",
+      "target_entity": "country",
+      "target_key": "Code",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "countrylanguage",
+      "source_key": "CountryCode",
+      "target_entity": "country",
+      "target_key": "Code",
+      "type": "foreign_key"
+    }
+  ]
+}

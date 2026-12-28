@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "Offices": {
+      "attributes": [
+        "officeCode",
+        "city",
+        "phone",
+        "addressLine1",
+        "addressLine2",
+        "state",
+        "country",
+        "postalCode",
+        "territory",
+        "officeLocation"
+      ],
+      "primary_keys": [
+        "officeCode"
+      ],
+      "weak": false
+    },
+    "Employees": {
+      "attributes": [
+        "employeeNumber",
+        "lastName",
+        "firstName",
+        "extension",
+        "email",
+        "reportsTo",
+        "jobTitle",
+        "officeCode"
+      ],
+      "primary_keys": [
+        "employeeNumber"
+      ],
+      "weak": false
+    },
+    "Customers": {
+      "attributes": [
+        "customerNumber",
+        "customerName",
+        "contactLastName",
+        "contactFirstName",
+        "phone",
+        "addressLine1",
+        "addressLine2",
+        "city",
+        "state",
+        "postalCode",
+        "country",
+        "salesRepEmployeeNumber",
+        "creditLimit",
+        "customerLocation"
+      ],
+      "primary_keys": [
+        "customerNumber"
+      ],
+      "weak": false
+    },
+    "ProductLines": {
+      "attributes": [
+        "productLine",
+        "textDescription",
+        "htmlDescription",
+        "image"
+      ],
+      "primary_keys": [
+        "productLine"
+      ],
+      "weak": false
+    },
+    "Products": {
+      "attributes": [
+        "productCode",
+        "productName",
+        "productScale",
+        "productVendor",
+        "productDescription",
+        "quantityInStock",
+        "buyPrice",
+        "MSRP",
+        "productLine"
+      ],
+      "primary_keys": [
+        "productCode"
+      ],
+      "weak": false
+    },
+    "Orders": {
+      "attributes": [
+        "orderNumber",
+        "orderDate",
+        "requiredDate",
+        "shippedDate",
+        "status",
+        "comments",
+        "customerNumber"
+      ],
+      "primary_keys": [
+        "orderNumber"
+      ],
+      "weak": false
+    },
+    "OrderDetails": {
+      "attributes": [
+        "orderNumber",
+        "productCode",
+        "quantityOrdered",
+        "priceEach",
+        "orderLineNumber"
+      ],
+      "primary_keys": [
+        "orderNumber",
+        "productCode"
+      ],
+      "weak": false
+    },
+    "Payments": {
+      "attributes": [
+        "checkNumber",
+        "paymentDate",
+        "amount",
+        "customerNumber"
+      ],
+      "primary_keys": [
+        "checkNumber"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employees",
+        "Employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "reportsTo",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employees",
+        "Offices"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "officeCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customers",
+        "Employees"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "salesRepEmployeeNumber",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Products",
+        "ProductLines"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "productLine",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Orders",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customerNumber",
+      "weak": false
+    },
+    {
+      "entities": [
+        "OrderDetails",
+        "Products"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "productCode",
+      "weak": false
+    },
+    {
+      "entities": [
+        "OrderDetails",
+        "Orders"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "orderNumber",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Payments",
+        "Customers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customerNumber_2",
+      "weak": false
+    }
+  ]
+}

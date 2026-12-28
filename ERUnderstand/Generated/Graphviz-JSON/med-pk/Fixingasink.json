@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "Homeowner": {
+      "attributes": [
+        "homeownerNo",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "homeownerNo"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Plumber": {
+      "attributes": [
+        "plumberID",
+        "name",
+        "hourly_rate"
+      ],
+      "primary_keys": [
+        "plumberID"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Sink": {
+      "attributes": [
+        "sink_no",
+        "brand",
+        "model",
+        "installation_date"
+      ],
+      "primary_keys": [
+        "sink_no"
+      ],
+      "weak": false
+    },
+    "Problem": {
+      "attributes": [
+        "problem_no",
+        "description",
+        "date_reported"
+      ],
+      "primary_keys": [
+        "problem_no"
+      ],
+      "weak": true
+    },
+    "Part": {
+      "attributes": [
+        "partID",
+        "name",
+        "cost"
+      ],
+      "primary_keys": [
+        "partID"
+      ],
+      "weak": false
+    },
+    "Repair": {
+      "attributes": [
+        "repairNo",
+        "date_performed",
+        "duration"
+      ],
+      "primary_keys": [
+        "repairNo"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Homeowner",
+        "Sink"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Sink",
+        "Problem"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "experiences",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Repair",
+        "Plumber",
+        "Problem"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "resolves",
+      "weak": false,
+      "ternary": true
+    },
+    {
+      "entities": [
+        "Repair",
+        "Part"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Repair",
+        "Sink"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "fixes",
+      "weak": false
+    }
+  ]
+}

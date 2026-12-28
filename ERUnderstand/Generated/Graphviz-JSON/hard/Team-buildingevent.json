@@ -1,0 +1,201 @@
+{
+    "entities": {
+        "Participant": {
+            "attributes": [
+                "participant_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "participant_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "score"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Activity": {
+            "attributes": [
+                "activity_id",
+                "activity_name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "activity_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "address",
+                "capacity"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "Event": {
+            "attributes": [
+                "event_id",
+                "event_date",
+                "theme",
+                "total_cost"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "derived": [
+                "total_cost"
+            ],
+            "weak": false
+        },
+        "Supplier": {
+            "attributes": [
+                "supplier_id",
+                "supplier_name",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "supplier_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "sponsor_name",
+                "contribution_amount"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Award": {
+            "attributes": [
+                "award_id",
+                "award_name",
+                "description"
+            ],
+            "primary_keys": [
+                "award_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Participant",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Activity"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Activity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Takes_place_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Supplier"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Event",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Receives_funding_from",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Award",
+                "Event"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Wins",
+            "weak": true
+        }
+    ]
+}

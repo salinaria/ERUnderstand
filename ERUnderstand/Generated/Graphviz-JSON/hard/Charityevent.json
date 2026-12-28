@@ -1,0 +1,194 @@
+{
+    "entities": {
+        "CharityEvent": {
+            "attributes": [
+                "event_id",
+                "event_name",
+                "event_date",
+                "location",
+                "goal_amount"
+            ],
+            "primary_keys": [
+                "event_id"
+            ],
+            "derived": [
+                "total_raised"
+            ],
+            "weak": false
+        },
+        "Donor": {
+            "attributes": [
+                "donor_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "donor_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [
+                "volunteer_id",
+                "name",
+                "email",
+                "phone_number",
+                "availability"
+            ],
+            "primary_keys": [
+                "volunteer_id"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "company_name",
+                "contact_person",
+                "contact_email",
+                "contribution_type"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "item_description",
+                "estimated_value",
+                "donation_date"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": true
+        },
+        "Auction": {
+            "attributes": [
+                "auction_id",
+                "start_time",
+                "end_time",
+                "location"
+            ],
+            "primary_keys": [
+                "auction_id"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "task_description",
+                "assigned_date",
+                "due_date",
+                "status"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "CharityEvent",
+                "Donor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives_donations_from",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CharityEvent",
+                "Volunteer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CharityEvent",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Donor",
+                "Item",
+                "CharityEvent"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "donates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Auction",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "features",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Volunteer",
+                "Task"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "completes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CharityEvent",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        }
+    ]
+}

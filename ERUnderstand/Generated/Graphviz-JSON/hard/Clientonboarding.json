@@ -1,0 +1,189 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "client_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "address"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "upload_date",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "OnboardingTask": {
+            "attributes": [
+                "task_id",
+                "task_name",
+                "description",
+                "due_date",
+                "status"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "derived": [
+                "completion_percentage"
+            ],
+            "weak": false
+        },
+        "Account": {
+            "attributes": [
+                "account_id",
+                "account_type",
+                "account_number",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "account_id"
+            ],
+            "weak": false
+        },
+        "RiskAssessment": {
+            "attributes": [
+                "assessment_id",
+                "assessment_date",
+                "risk_score",
+                "risk_level"
+            ],
+            "primary_keys": [
+                "assessment_id"
+            ],
+            "weak": true
+        },
+        "ComplianceCheck": {
+            "attributes": [
+                "check_id",
+                "check_date",
+                "checked_by",
+                "result"
+            ],
+            "primary_keys": [
+                "check_id"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "employee_name",
+                "department"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Account"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "OnboardingTask"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "ComplianceCheck"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "RiskAssessment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has_risk",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "OnboardingTask",
+                "Client"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "ComplianceCheck"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        }
+    ]
+}

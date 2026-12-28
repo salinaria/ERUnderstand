@@ -1,0 +1,304 @@
+{
+  "entities": [
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "line_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "line_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "zip_postcode",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state_province_county",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "People",
+      "attributes": [
+        {
+          "name": "person_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "middle_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "cell_mobile_number",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "login_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "password",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "student_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "attributes": [
+        {
+          "name": "course_id",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "course_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "course_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "other_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "People_Addresses",
+      "attributes": [
+        {
+          "name": "person_address_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "person_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "address_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_from",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_to",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Student_Course_Registrations",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "course_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "registration_date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Student_Course_Attendance",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "course_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "date_of_attendance",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Candidates",
+      "attributes": [
+        {
+          "name": "candidate_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "candidate_details",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Candidate_Assessments",
+      "attributes": [
+        {
+          "name": "candidate_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "qualification",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "assessment_date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "asessment_outcome_code",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Students",
+      "source_key": "student_id",
+      "target_entity": "People",
+      "target_key": "person_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "People_Addresses",
+      "source_key": "address_id",
+      "target_entity": "Addresses",
+      "target_key": "address_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "People_Addresses",
+      "source_key": "person_id",
+      "target_entity": "People",
+      "target_key": "person_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Course_Registrations",
+      "source_key": "course_id",
+      "target_entity": "Courses",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Course_Registrations",
+      "source_key": "student_id",
+      "target_entity": "Students",
+      "target_key": "student_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Course_Attendance",
+      "source_key": "student_id",
+      "target_entity": "Student_Course_Registrations",
+      "target_key": "student_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Student_Course_Attendance",
+      "source_key": "course_id",
+      "target_entity": "Student_Course_Registrations",
+      "target_key": "course_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Candidates",
+      "source_key": "candidate_id",
+      "target_entity": "People",
+      "target_key": "person_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Candidate_Assessments",
+      "source_key": "candidate_id",
+      "target_entity": "Candidates",
+      "target_key": "candidate_id",
+      "type": "foreign_key"
+    }
+  ]
+}

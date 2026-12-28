@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "data_înregistrare"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "adresa_email"
+            ],
+            "weak": false
+        },
+        "Postare": {
+            "attributes": [
+                "id_postare",
+                "continut",
+                "marca_temporală"
+            ],
+            "primary_keys": [
+                "id_postare"
+            ],
+            "weak": false
+        },
+        "Comentariu": {
+            "attributes": [
+                "id_comentariu",
+                "text",
+                "data_comentariu",
+                "id_postare",
+                "id_utilizator"
+            ],
+            "primary_keys": [
+                "id_comentariu"
+            ],
+            "weak": true
+        },
+        "Etichetă": {
+            "attributes": [
+                "id_etichetă",
+                "nume_etichetă"
+            ],
+            "primary_keys": [
+                "id_etichetă"
+            ],
+            "weak": false,
+            "derived": [
+                "scor_tendință"
+            ]
+        },
+        "Reacție": {
+            "attributes": [
+                "id_reacție",
+                "tip",
+                "data_reacție",
+                "id_utilizator",
+                "id_postare"
+            ],
+            "primary_keys": [
+                "id_reacție"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Utilizator",
+                "Postare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Postare",
+                "Etichetă"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "include",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Comentariu",
+                "Postare"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "scrie",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Reacție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "oferă",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Postare",
+                "Comentariu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": true
+        }
+    ]
+}

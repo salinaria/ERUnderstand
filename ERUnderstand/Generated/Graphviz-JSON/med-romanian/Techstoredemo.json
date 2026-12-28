@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "prenume",
+                "nume_de_familie",
+                "adresă",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ],
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume",
+                "descriere",
+                "preț",
+                "producător"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "weak": false
+        },
+        "Comandă": {
+            "attributes": [
+                "id_comandă",
+                "dată_comandă",
+                "adresă_livrare"
+            ],
+            "primary_keys": [
+                "id_comandă"
+            ],
+            "derived": [
+                "sumă_totală"
+            ],
+            "weak": true
+        },
+        "Plată": {
+            "attributes": [
+                "id_plată",
+                "dată_plată",
+                "metodă_plată",
+                "sumă"
+            ],
+            "primary_keys": [
+                "id_plată"
+            ],
+            "weak": false
+        },
+        "Livrare": {
+            "attributes": [
+                "id_livrare",
+                "dată_livrare",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_livrare"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Comandă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plasează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Plată"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "efectuată_cu",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Livrare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "asociată_cu",
+            "weak": false
+        }
+    ]
+}

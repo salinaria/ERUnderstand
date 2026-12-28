@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "Activity": {
+      "attributes": [
+        "actid",
+        "activity_name"
+      ],
+      "primary_keys": [
+        "actid"
+      ],
+      "weak": false
+    },
+    "Participates_in": {
+      "attributes": [
+        "stuid",
+        "actid"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Faculty_Participates_in": {
+      "attributes": [
+        "FacID",
+        "actid"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Student": {
+      "attributes": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "primary_keys": [
+        "StuID"
+      ],
+      "weak": false
+    },
+    "Faculty": {
+      "attributes": [
+        "FacID",
+        "Lname",
+        "Fname",
+        "Rank",
+        "Sex",
+        "Phone",
+        "Room",
+        "Building"
+      ],
+      "primary_keys": [
+        "FacID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Participates_in",
+        "Activity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "actid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participates_in",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "stuid",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Faculty_Participates_in",
+        "Activity"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "actid_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Faculty_Participates_in",
+        "Faculty"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "FacID",
+      "weak": false
+    }
+  ]
+}

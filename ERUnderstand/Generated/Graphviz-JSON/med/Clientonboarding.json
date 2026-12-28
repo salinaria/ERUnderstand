@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "client_id",
+                "name",
+                "address",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "upload_date"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "description",
+                "due_date",
+                "status"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "role"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "weak": false
+        },
+        "Verification": {
+            "attributes": [
+                "verification_id",
+                "result",
+                "notes",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "verification_id"
+            ],
+            "weak": true,
+            "derived": [
+                "risk_score"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Task",
+                "Client",
+                "User"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "assigns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Document",
+                "Verification"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "undergoes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Task",
+                "Verification"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "triggers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "User"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "managed_by",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+    "entities": {
+        "Employees": {
+            "attributes": [
+                "ssn",
+                "name",
+                "lot"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ssn"
+            ]
+        },
+        "Departments": {
+            "attributes": [
+                "did",
+                "dname",
+                "budget"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "did"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Works_In4",
+            "entities": [
+                "Employees",
+                "Departments"
+            ],
+            "attributes": [
+                "from",
+                "to"
+            ],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

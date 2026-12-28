@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "Employees": {
+      "attributes": [
+        "ssn"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Projects": {
+      "attributes": [
+        "pid",
+        "started_on"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "pid"
+      ]
+    },
+    "Departments": {
+      "attributes": [
+        "did",
+        "dname"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "did"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Monitors",
+      "entities": [
+        "Employees",
+        "Projects",
+        "Departments"
+      ],
+      "attributes": [
+        "until"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Sponsors",
+      "entities": [
+        "Projects",
+        "Departments"
+      ],
+      "attributes": [
+        "since"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

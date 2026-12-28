@@ -1,0 +1,108 @@
+{
+    "entities": {
+        "Team": {
+            "attributes": [
+                "team_id",
+                "team_name",
+                "location",
+                "wins",
+                "losses"
+            ],
+            "primary_keys": [
+                "team_id"
+            ],
+            "weak": false
+        },
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "position",
+                "birthdate",
+                "batting_average"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "nickname"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Game": {
+            "attributes": [
+                "game_id",
+                "date",
+                "location",
+                "attendance"
+            ],
+            "primary_keys": [
+                "game_id"
+            ],
+            "weak": false
+        },
+        "AtBat": {
+            "attributes": [
+                "game_id",
+                "player_id",
+                "at_bat_number",
+                "result"
+            ],
+            "primary_keys": [
+                "game_id",
+                "player_id",
+                "at_bat_number"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Team"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plays_for",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Team",
+                "Game"
+            ],
+            "cardinality": [
+                "2",
+                "1"
+            ],
+            "name": "competes_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Game",
+                "Player",
+                "AtBat"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        }
+    ]
+}

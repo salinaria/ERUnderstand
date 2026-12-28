@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Passport": {
+            "attributes": [
+                "passport_number",
+                "issue_date",
+                "expiry_date",
+                "nationality"
+            ],
+            "primary_keys": [
+                "passport_number"
+            ],
+            "weak": false
+        },
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "multivalued": [
+                "other_nationality"
+            ],
+            "weak": false
+        },
+        "Flight": {
+            "attributes": [
+                "flight_number",
+                "departure_airport",
+                "arrival_airport",
+                "departure_time",
+                "arrival_time"
+            ],
+            "primary_keys": [
+                "flight_number"
+            ],
+            "weak": false
+        },
+        "Country": {
+            "attributes": [
+                "country_code",
+                "country_name",
+                "visa_required"
+            ],
+            "primary_keys": [
+                "country_code"
+            ],
+            "weak": false
+        },
+        "Border_Crossing": {
+            "attributes": [
+                "crossing_id",
+                "date",
+                "time",
+                "purpose"
+            ],
+            "primary_keys": [
+                "crossing_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Passport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "possesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Flight"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "boards",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passport",
+                "Country"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "issued_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "Country",
+                "Border_Crossing"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "crosses",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Passport",
+                "Border_Crossing"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "used_in",
+            "weak": true
+        }
+    ]
+}

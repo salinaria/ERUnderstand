@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Thesis": {
+            "attributes": [
+                "thesis_id",
+                "title",
+                "submission_date"
+            ],
+            "primary_keys": [
+                "thesis_id"
+            ],
+            "derived": [
+                "approval_status"
+            ],
+            "weak": false
+        },
+        "Professor": {
+            "attributes": [
+                "professor_id",
+                "name",
+                "department"
+            ],
+            "primary_keys": [
+                "professor_id"
+            ],
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            },
+            "weak": false
+        },
+        "Defense": {
+            "attributes": [
+                "defense_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "defense_id"
+            ],
+            "weak": false
+        },
+        "Evaluation": {
+            "attributes": [
+                "evaluation_id",
+                "grade",
+                "comments"
+            ],
+            "primary_keys": [
+                "evaluation_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Thesis"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Professor",
+                "Thesis"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "supervises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Thesis",
+                "Defense"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_presented_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Professor",
+                "Defense"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defense",
+                "Evaluation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "results_in",
+            "weak": true
+        }
+    ]
+}

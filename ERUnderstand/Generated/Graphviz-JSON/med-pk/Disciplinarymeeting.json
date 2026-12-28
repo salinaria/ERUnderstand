@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "student_no",
+        "name",
+        "major",
+        "email"
+      ],
+      "primary_keys": [
+        "student_no"
+      ],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Meeting": {
+      "attributes": [
+        "meeting_no",
+        "date",
+        "time",
+        "location"
+      ],
+      "primary_keys": [
+        "meeting_no"
+      ],
+      "weak": false
+    },
+    "Violation": {
+      "attributes": [
+        "violationNo",
+        "description",
+        "severity"
+      ],
+      "primary_keys": [
+        "violationNo"
+      ],
+      "weak": false
+    },
+    "Staff": {
+      "attributes": [
+        "staffID",
+        "name",
+        "title"
+      ],
+      "primary_keys": [
+        "staffID"
+      ],
+      "weak": false
+    },
+    "IncidentReport": {
+      "attributes": [
+        "report#",
+        "date_reported",
+        "description",
+        "student_id"
+      ],
+      "primary_keys": [
+        "report#"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "IncidentReport"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "files",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Student",
+        "Meeting"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Violation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "addresses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Meeting",
+        "Staff"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "conducts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Violation",
+        "IncidentReport"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "relates",
+      "weak": false
+    }
+  ]
+}

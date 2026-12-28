@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "person_no",
+        "name",
+        "location"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "location": [
+          "street",
+          "city",
+          "zip"
+        ]
+      },
+      "weak": false
+    },
+    "TV": {
+      "attributes": [
+        "tv#",
+        "brand",
+        "model",
+        "size"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Remote": {
+      "attributes": [
+        "remote#",
+        "type",
+        "battery_level"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "signal_strength"
+      ]
+    },
+    "Channel": {
+      "attributes": [
+        "channel_number",
+        "name",
+        "genre"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Program": {
+      "attributes": [
+        "programID",
+        "title",
+        "duration"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "LivingRoom": {
+      "attributes": [
+        "roomNo",
+        "area",
+        "color"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "ViewingSession": {
+      "attributes": [
+        "session_no",
+        "start_time",
+        "end_time"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "TV",
+        "Remote"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "Uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "TV",
+        "Channel"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Broadcasts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Channel",
+        "Program"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Shows",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Program",
+        "ViewingSession"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "Watches",
+      "weak": true
+    }
+  ]
+}

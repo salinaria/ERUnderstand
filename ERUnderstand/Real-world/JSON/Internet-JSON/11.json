@@ -1,0 +1,91 @@
+{
+    "entities": {
+        "Vehicle": {
+            "attributes": [
+                "VIN",
+                "Price",
+                "Model"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "VIN"
+            ]
+        },
+        "Car": {
+            "attributes": [
+                "Engine_size"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Truck": {
+            "attributes": [
+                "Tonnage"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "SUV": {
+            "attributes": [
+                "No_seats"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Salesperson": {
+            "attributes": [
+                "Sid",
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Sid"
+            ]
+        },
+        "Customer": {
+            "attributes": [
+                "SSN",
+                "Name"
+            ],
+            "composite": {
+                "address": [
+                    "City",
+                    "Street",
+                    "State"
+                ]
+            },
+            "weak": false,
+            "primary_keys": [
+                "SSN"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Sale",
+            "entities": [
+                "Salesperson",
+                "Customer",
+                "Vehicle"
+            ],
+            "attributes": [
+                "Date"
+            ],
+            "cardinality": [
+                "one",
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Car",
+            "subclasses": [
+                "Truck",
+                "SUV",
+                "Vehicle"
+            ]
+        }
+    ]
+}

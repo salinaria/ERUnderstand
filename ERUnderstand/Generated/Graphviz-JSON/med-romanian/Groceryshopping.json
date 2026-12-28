@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Produs": {
+            "attributes": [
+                "id_produs",
+                "nume_produs",
+                "preț",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_produs"
+            ],
+            "derived": [
+                "preț_redus"
+            ],
+            "weak": false
+        },
+        "Comandă": {
+            "attributes": [
+                "id_comandă",
+                "dată_comandă",
+                "sumă_totală"
+            ],
+            "primary_keys": [
+                "id_comandă"
+            ],
+            "weak": false
+        },
+        "Plată": {
+            "attributes": [
+                "id_plată",
+                "dată_plată",
+                "metodă_plată",
+                "sumă"
+            ],
+            "primary_keys": [
+                "id_plată"
+            ],
+            "weak": true
+        },
+        "Magazin": {
+            "attributes": [
+                "id_magazin",
+                "nume_magazin",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_magazin"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Comandă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "plasare",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Produs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Comandă",
+                "Plată"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "include",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Produs",
+                "Magazin"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "stocat_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Produs",
+                "Magazin"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "cumpărat_de_la",
+            "weak": false,
+            "ternary": true
+        }
+    ]
+}

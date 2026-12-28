@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "person_no",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "person_no"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "FoodItem": {
+      "attributes": [
+        "item_no",
+        "name",
+        "quantity"
+      ],
+      "primary_keys": [
+        "item_no"
+      ],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location#",
+        "name",
+        "address"
+      ],
+      "primary_keys": [
+        "location#"
+      ],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Game": {
+      "attributes": [
+        "gameID",
+        "name",
+        "rules"
+      ],
+      "primary_keys": [
+        "gameID"
+      ],
+      "weak": false
+    },
+    "Contribution": {
+      "attributes": [
+        "contributionID",
+        "description",
+        "cost"
+      ],
+      "primary_keys": [
+        "contributionID"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Person",
+        "FoodItem"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "brings",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Location"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "attends_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Game"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "plays",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Person",
+        "Contribution"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Person",
+        "FoodItem",
+        "Location"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "organizes_with",
+      "weak": false
+    }
+  ]
+}

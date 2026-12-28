@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Shopper": {
+            "attributes": [
+                "shopper_id",
+                "name",
+                "budget"
+            ],
+            "primary_keys": [
+                "shopper_id"
+            ],
+            "weak": false
+        },
+        "Store": {
+            "attributes": [
+                "store_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "store_id"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "name",
+                "price",
+                "description"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Wishlist": {
+            "attributes": [
+                "wishlist_id",
+                "date_created"
+            ],
+            "primary_keys": [
+                "wishlist_id"
+            ],
+            "weak": true,
+            "dependent_entity": "Shopper"
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Shopper",
+                "Store"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Shopper",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Adds_to_Wishlist",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Store",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Sells",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Shopper",
+                "Wishlist"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Owns",
+            "weak": true
+        }
+    ]
+}

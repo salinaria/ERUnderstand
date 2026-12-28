@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "player": {
+      "attributes": [
+        "Player_ID",
+        "Sponsor_name",
+        "Player_name",
+        "Gender",
+        "Residence",
+        "Occupation",
+        "Votes",
+        "Rank"
+      ],
+      "primary_keys": [
+        "Player_ID"
+      ],
+      "weak": false
+    },
+    "club": {
+      "attributes": [
+        "Club_ID",
+        "Club_name",
+        "Region",
+        "Start_year"
+      ],
+      "primary_keys": [
+        "Club_ID"
+      ],
+      "weak": false
+    },
+    "coach": {
+      "attributes": [
+        "Coach_ID",
+        "Coach_name",
+        "Gender",
+        "Club_ID",
+        "Rank"
+      ],
+      "primary_keys": [
+        "Coach_ID"
+      ],
+      "weak": false
+    },
+    "player_coach": {
+      "attributes": [
+        "Player_ID",
+        "Coach_ID",
+        "Starting_year"
+      ],
+      "primary_keys": [
+        "Player_ID"
+      ],
+      "weak": false
+    },
+    "match_result": {
+      "attributes": [
+        "Rank",
+        "Club_ID",
+        "Gold",
+        "Big_Silver",
+        "Small_Silver",
+        "Bronze",
+        "Points"
+      ],
+      "primary_keys": [
+        "Rank"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "coach",
+        "club"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Club_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "player_coach",
+        "coach"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Coach_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "player_coach",
+        "player"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Player_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "match_result",
+        "club"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Club_ID_2",
+      "weak": false
+    }
+  ]
+}

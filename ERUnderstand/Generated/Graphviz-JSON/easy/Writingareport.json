@@ -1,0 +1,99 @@
+{
+    "entities": {
+        "Report": {
+            "attributes": [
+                "report_id",
+                "title",
+                "date"
+            ],
+            "primary_keys": [
+                "report_id"
+            ],
+            "weak": false
+        },
+        "Section": {
+            "attributes": [
+                "section_id",
+                "content",
+                "order"
+            ],
+            "primary_keys": [
+                "section_id"
+            ],
+            "weak": true
+        },
+        "Author": {
+            "attributes": [
+                "author_id",
+                "name",
+                "affiliation"
+            ],
+            "primary_keys": [
+                "author_id"
+            ],
+            "weak": false
+        },
+        "Citation": {
+            "attributes": [
+                "citation_id",
+                "reference_text"
+            ],
+            "primary_keys": [
+                "citation_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Report",
+                "Author"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "written_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Report",
+                "Section"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Section",
+                "Citation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "cites",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Report",
+                "Citation",
+                "Author"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "influenced_by",
+            "weak": true
+        }
+    ]
+}

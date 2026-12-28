@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "employee_no",
+        "first_name",
+        "last_name",
+        "job_title"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "OrientationSession": {
+      "attributes": [
+        "sessionNo",
+        "date",
+        "time",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Topic": {
+      "attributes": [
+        "topic_no",
+        "title",
+        "duration"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Department": {
+      "attributes": [
+        "departmentID",
+        "department_name",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Benefit": {
+      "attributes": [
+        "benefit#",
+        "benefit_name",
+        "description"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "eligibility_criteria"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Employee",
+        "Department"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "works_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "OrientationSession"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "OrientationSession",
+        "Topic"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "covers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Benefit",
+        "OrientationSession"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "N"
+      ],
+      "name": "learns_about",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Department",
+        "Benefit"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "offers",
+      "weak": false
+    }
+  ]
+}

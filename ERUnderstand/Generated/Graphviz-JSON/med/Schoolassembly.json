@@ -1,0 +1,123 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "name",
+                "grade_level"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "extracurricular_activities"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "name",
+                "subject_taught"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Assembly": {
+            "attributes": [
+                "assembly_id",
+                "date",
+                "topic"
+            ],
+            "primary_keys": [
+                "assembly_id"
+            ],
+            "weak": false
+        },
+        "Performance": {
+            "attributes": [
+                "performance_id",
+                "type",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "performance_id"
+            ],
+            "weak": false
+        },
+        "Attendance": {
+            "attributes": [
+                "assembly_id",
+                "student_id",
+                "attendance_status"
+            ],
+            "primary_keys": [
+                "assembly_id",
+                "student_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Attendance",
+                "Assembly"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Assembly"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Performance",
+                "Assembly"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "featured_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Performance"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        }
+    ]
+}

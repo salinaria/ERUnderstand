@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "PERSON": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "EMPLOYEE": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "STUDENT": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "PROFESSOR": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "ADMINISTRATOR": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    },
+    "UNDERGRADUATE": {
+      "attributes": [
+        "pilot_attr_143_1"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "GRADUATE": {
+      "attributes": [],
+      "weak": false,
+      "primary_keys": []
+    }
+  },
+  "relationships": [
+    {
+      "rel_name": "IsA",
+      "superclass": "EMPLOYEE",
+      "subclasses": [
+        "PROFESSOR",
+        "ADMINISTRATOR"
+      ]
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "PERSON",
+      "subclasses": [
+        "EMPLOYEE",
+        "STUDENT"
+      ]
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "EMPLOYEE",
+      "subclasses": [
+        "PROFESSOR",
+        "ADMINISTRATOR"
+      ]
+    },
+    {
+      "rel_name": "IsA",
+      "superclass": "STUDENT",
+      "subclasses": [
+        "UNDERGRADUATE",
+        "GRADUATE"
+      ]
+    }
+  ]
+}

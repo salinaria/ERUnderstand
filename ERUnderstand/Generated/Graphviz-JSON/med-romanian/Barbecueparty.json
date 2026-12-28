@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Invitat": {
+            "attributes": [
+                "id_invitat",
+                "nume",
+                "stare_rsvp"
+            ],
+            "primary_keys": [
+                "id_invitat"
+            ],
+            "multivalued": [
+                "alergii"
+            ],
+            "weak": false
+        },
+        "Articol": {
+            "attributes": [
+                "id_articol",
+                "nume",
+                "cantitate",
+                "cost_per_unitate"
+            ],
+            "primary_keys": [
+                "id_articol"
+            ],
+            "derived": [
+                "cost_total"
+            ],
+            "weak": false
+        },
+        "Sarcină": {
+            "attributes": [
+                "id_sarcină",
+                "descriere",
+                "stare",
+                "data_scadentă"
+            ],
+            "primary_keys": [
+                "id_sarcină"
+            ],
+            "weak": false
+        },
+        "Rețetă": {
+            "attributes": [
+                "id_rețetă",
+                "nume",
+                "instrucțiuni"
+            ],
+            "primary_keys": [
+                "id_rețetă"
+            ],
+            "weak": false
+        },
+        "Ingredient": {
+            "attributes": [
+                "id_ingredient",
+                "nume",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_ingredient"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Invitat",
+                "Sarcină"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "atribuit_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Invitat",
+                "Articol"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "aduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rețetă",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "necesită",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Articol",
+                "Rețetă"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "cuprinde",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sarcină",
+                "Invitat",
+                "Articol"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "legat_de",
+            "weak": true
+        }
+    ]
+}

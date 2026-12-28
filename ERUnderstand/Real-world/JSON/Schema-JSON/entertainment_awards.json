@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "festival_detail": {
+      "attributes": [
+        "Festival_ID",
+        "Festival_Name",
+        "Chair_Name",
+        "Location",
+        "Year",
+        "Num_of_Audience"
+      ],
+      "primary_keys": [
+        "Festival_ID"
+      ],
+      "weak": false
+    },
+    "artwork": {
+      "attributes": [
+        "Artwork_ID",
+        "Type",
+        "Name"
+      ],
+      "primary_keys": [
+        "Artwork_ID"
+      ],
+      "weak": false
+    },
+    "nomination": {
+      "attributes": [
+        "Artwork_ID",
+        "Festival_ID",
+        "Result"
+      ],
+      "primary_keys": [
+        "Artwork_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "nomination",
+        "festival_detail"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Festival_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "nomination",
+        "artwork"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Artwork_ID",
+      "weak": false
+    }
+  ]
+}

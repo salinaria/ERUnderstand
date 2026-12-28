@@ -1,0 +1,95 @@
+{
+  "entities": [
+    {
+      "name": "manufacturer",
+      "attributes": [
+        {
+          "name": "Manufacturer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Open_Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_Factories",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_Shops",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "furniture",
+      "attributes": [
+        {
+          "name": "Furniture_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Num_of_Component",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Market_Rate",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "furniture_manufacte",
+      "attributes": [
+        {
+          "name": "Manufacturer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Furniture_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Price_in_Dollar",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "furniture_manufacte",
+      "source_key": "Furniture_ID",
+      "target_entity": "furniture",
+      "target_key": "Furniture_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "furniture_manufacte",
+      "source_key": "Manufacturer_ID",
+      "target_entity": "manufacturer",
+      "target_key": "Manufacturer_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

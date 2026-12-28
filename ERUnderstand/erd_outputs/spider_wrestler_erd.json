@@ -1,0 +1,83 @@
+{
+  "entities": [
+    {
+      "name": "wrestler",
+      "attributes": [
+        {
+          "name": "Wrestler_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Reign",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Days_held",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Event",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Elimination",
+      "attributes": [
+        {
+          "name": "Elimination_ID",
+          "type": "text",
+          "primary_key": true
+        },
+        {
+          "name": "Wrestler_ID",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Team",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Eliminated_By",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Elimination_Move",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Time",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Elimination",
+      "source_key": "Wrestler_ID",
+      "target_entity": "wrestler",
+      "target_key": "Wrestler_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

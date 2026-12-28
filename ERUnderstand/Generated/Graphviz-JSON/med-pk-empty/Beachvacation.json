@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Vacationer": {
+      "attributes": [
+        "vacationerNo",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Accommodation": {
+      "attributes": [
+        "accommodationNo",
+        "type",
+        "address",
+        "price_per_night"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "total_price"
+      ],
+      "weak": false
+    },
+    "Activity": {
+      "attributes": [
+        "activityID",
+        "name",
+        "description",
+        "cost"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Booking": {
+      "attributes": [
+        "booking_no",
+        "check_in_date",
+        "check_out_date",
+        "number_of_guests"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "dates": [
+          "check_in_date",
+          "check_out_date"
+        ]
+      },
+      "weak": true
+    },
+    "Review": {
+      "attributes": [
+        "review_no",
+        "rating",
+        "comment",
+        "review_date"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Vacationer",
+        "Booking"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "books",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Accommodation",
+        "Booking"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "reserved_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Vacationer",
+        "Accommodation",
+        "Review"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "writes_review",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Vacationer",
+        "Activity"
+      ],
+      "cardinality": [
+        "N",
+        "M"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Booking",
+        "Review"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "concerns",
+      "weak": true
+    }
+  ]
+}

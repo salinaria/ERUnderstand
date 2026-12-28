@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "C.id",
+                "User name",
+                "Password",
+                "Mobile number",
+                "Email address",
+                "Country",
+                "District",
+                "Adress"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "C.id"
+            ]
+        },
+        "Admin": {
+            "attributes": [
+                "A.id",
+                "Attribute",
+                "Password"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "A.id"
+            ]
+        },
+        "Products": {
+            "attributes": [
+                "Product.id",
+                "P_availability",
+                "P_price",
+                "P_category",
+                "P_name"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Product.id"
+            ]
+        },
+        "Shopping cart": {
+            "attributes": [
+                "Product.id",
+                "Product_name",
+                "Total price",
+                "Billing products"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Product id"
+            ]
+        },
+        "Website/mobile application": {
+            "attributes": [
+                "Domain name / App name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Registration or log in": {
+            "attributes": [
+                "User.id",
+                "User name",
+                "Password",
+                "Forget Password",
+                "Signup"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "User.id"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Purchase",
+            "entities": [
+                "Registration or log in",
+                "Shopping cart"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Manages",
+            "entities": [
+                "Admin",
+                "Website/mobile application"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Managers",
+            "entities": [
+                "Admin",
+                "Products"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Delivers",
+            "entities": [
+                "Customer",
+                "Products"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Reserve products in",
+            "entities": [
+                "Customer",
+                "Shopping cart"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "To buy",
+            "entities": [
+                "Registration or log in",
+                "products"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

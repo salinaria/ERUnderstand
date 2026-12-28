@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Homeowner": {
+            "attributes": [
+                "homeowner_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "homeowner_id"
+            ],
+            "weak": false
+        },
+        "Contractor": {
+            "attributes": [
+                "contractor_id",
+                "company_name",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "contractor_id"
+            ],
+            "weak": false
+        },
+        "Project": {
+            "attributes": [
+                "project_id",
+                "description",
+                "start_date",
+                "end_date",
+                "budget"
+            ],
+            "primary_keys": [
+                "project_id"
+            ],
+            "weak": false
+        },
+        "Material": {
+            "attributes": [
+                "material_id",
+                "name",
+                "cost_per_unit",
+                "unit"
+            ],
+            "primary_keys": [
+                "material_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Homeowner",
+                "Project"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Contractor",
+                "Project"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "WorksOn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Project",
+                "Material"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Contractor",
+                "Project",
+                "Material"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "Utilizes",
+            "weak": false
+        }
+    ]
+}

@@ -1,0 +1,126 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "department"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "Drill": {
+            "attributes": [
+                "drill_id",
+                "date",
+                "type"
+            ],
+            "primary_keys": [
+                "drill_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "AssemblyPoint": {
+            "attributes": [
+                "point_id",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "point_id"
+            ],
+            "weak": false
+        },
+        "Role": {
+            "attributes": [
+                "role_id",
+                "role_name"
+            ],
+            "primary_keys": [
+                "role_id"
+            ],
+            "weak": false
+        },
+        "Participation": {
+            "attributes": [
+                "employee_id",
+                "drill_id",
+                "role_id",
+                "time_taken"
+            ],
+            "primary_keys": [
+                "employee_id",
+                "drill_id",
+                "role_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Drill",
+                "Role",
+                "Participation"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "AssemblyPoint"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "reports_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Drill",
+                "AssemblyPoint"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Role"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_role",
+            "weak": false
+        }
+    ]
+}

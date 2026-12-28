@@ -1,0 +1,206 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "judge_id",
+                "court_name"
+            ],
+            "primary_keys": [
+                "judge_id"
+            ],
+            "weak": false
+        },
+        "Lawyer": {
+            "attributes": [
+                "lawyer_id",
+                "bar_number",
+                "firm_name"
+            ],
+            "primary_keys": [
+                "lawyer_id"
+            ],
+            "weak": false
+        },
+        "Client": {
+            "attributes": [
+                "client_id",
+                "date_of_birth",
+                "employment_status"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Child": {
+            "attributes": [
+                "child_id",
+                "name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "child_id"
+            ],
+            "weak": true
+        },
+        "Hearing": {
+            "attributes": [
+                "hearing_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "hearing_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "type",
+                "date_filed",
+                "description"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Asset": {
+            "attributes": [
+                "asset_id",
+                "description",
+                "estimated_value"
+            ],
+            "primary_keys": [
+                "asset_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Judge",
+                "Hearing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "presides_over",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Lawyer",
+                "Client",
+                "Hearing"
+            ],
+            "cardinality": [
+                "M",
+                "N",
+                "1"
+            ],
+            "name": "represents_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Asset"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Client",
+                "Hearing"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "divorces_at",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Hearing",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Child"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Hearing",
+                "Asset"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "determines_distribution_of",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Lawyer",
+                "Client"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        }
+    ]
+}

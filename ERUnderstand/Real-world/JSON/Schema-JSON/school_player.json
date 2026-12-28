@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "school": {
+      "attributes": [
+        "School_ID",
+        "School",
+        "Location",
+        "Enrollment",
+        "Founded",
+        "Denomination",
+        "Boys_or_Girls",
+        "Day_or_Boarding",
+        "Year_Entered_Competition",
+        "School_Colors"
+      ],
+      "primary_keys": [
+        "School_ID"
+      ],
+      "weak": false
+    },
+    "school_details": {
+      "attributes": [
+        "School_ID",
+        "Nickname",
+        "Colors",
+        "League",
+        "Class",
+        "Division"
+      ],
+      "primary_keys": [
+        "School_ID"
+      ],
+      "weak": false
+    },
+    "school_performance": {
+      "attributes": [
+        "School_Id",
+        "School_Year",
+        "Class_A",
+        "Class_AA"
+      ],
+      "primary_keys": [
+        "School_Id"
+      ],
+      "weak": false
+    },
+    "player": {
+      "attributes": [
+        "Player_ID",
+        "Player",
+        "Team",
+        "Age",
+        "Position",
+        "School_ID"
+      ],
+      "primary_keys": [
+        "Player_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "school_details",
+        "school"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "School_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "school_performance",
+        "school"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "School_Id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "player",
+        "school"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "School_ID_2",
+      "weak": false
+    }
+  ]
+}

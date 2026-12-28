@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customerNo",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Pet": {
+      "attributes": [
+        "petNo",
+        "name",
+        "species",
+        "breed",
+        "birthdate"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "age"
+      ],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "product#",
+        "name",
+        "description",
+        "price"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Transaction": {
+      "attributes": [
+        "transaction#",
+        "date",
+        "total_amount"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Visit": {
+      "attributes": [
+        "visit_no",
+        "date",
+        "reason",
+        "pet_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Pet"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transaction",
+        "Customer"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Places",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transaction",
+        "Product"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Pet",
+        "Visit"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Undergoes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Pet",
+        "Product",
+        "Transaction"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "Involves",
+      "weak": false
+    }
+  ]
+}

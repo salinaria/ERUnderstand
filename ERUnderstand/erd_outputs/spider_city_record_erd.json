@@ -1,0 +1,182 @@
+{
+  "entities": [
+    {
+      "name": "city",
+      "attributes": [
+        {
+          "name": "City_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "City",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Hanzi",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Hanyu_Pinyin",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Regional_Population",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "GDP",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "match",
+      "attributes": [
+        {
+          "name": "Match_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Venue",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Score",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Competition",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "temperature",
+      "attributes": [
+        {
+          "name": "City_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Jan",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Feb",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Mar",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Apr",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Jun",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Jul",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Aug",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Sep",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Oct",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Nov",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Dec",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "hosting_city",
+      "attributes": [
+        {
+          "name": "Year",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Match_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Host_City",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "temperature",
+      "source_key": "City_ID",
+      "target_entity": "city",
+      "target_key": "City_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "hosting_city",
+      "source_key": "Match_ID",
+      "target_entity": "match",
+      "target_key": "Match_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "hosting_city",
+      "source_key": "Host_City",
+      "target_entity": "city",
+      "target_key": "City_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

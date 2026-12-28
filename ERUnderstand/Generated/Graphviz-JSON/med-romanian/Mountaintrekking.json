@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Călător": {
+            "attributes": [
+                "id_călător",
+                "nume",
+                "număr_de_telefon"
+            ],
+            "primary_keys": [
+                "id_călător"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Expediție": {
+            "attributes": [
+                "id_expediție",
+                "nume",
+                "locație",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_expediție"
+            ],
+            "weak": false
+        },
+        "Ghid": {
+            "attributes": [
+                "id_ghid",
+                "nume",
+                "experiență"
+            ],
+            "primary_keys": [
+                "id_ghid"
+            ],
+            "weak": false,
+            "derived": [
+                "tarif_orar"
+            ]
+        },
+        "Echipament": {
+            "attributes": [
+                "id_echipament",
+                "nume",
+                "tip",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_echipament"
+            ],
+            "weak": true
+        },
+        "Regiune": {
+            "attributes": [
+                "id_regiune",
+                "nume",
+                "altitudine"
+            ],
+            "primary_keys": [
+                "id_regiune"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Călător",
+                "Expediție"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Participă în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Ghid",
+                "Expediție"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Conduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Călător",
+                "Echipament",
+                "Expediție"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "Folosește în timpul",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Expediție",
+                "Regiune"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "Situat în",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Ghid"
+            ],
+            "rel_name": "Este un",
+            "superclass": "Călător"
+        }
+    ]
+}

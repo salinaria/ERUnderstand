@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "patient#",
+        "name",
+        "date_of_birth",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "patient#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Delivery": {
+      "attributes": [
+        "deliveryNo",
+        "date_time",
+        "delivery_type",
+        "duration"
+      ],
+      "primary_keys": [
+        "deliveryNo"
+      ],
+      "derived": [
+        "total_cost"
+      ],
+      "weak": false
+    },
+    "Baby": {
+      "attributes": [
+        "baby#",
+        "birth_weight",
+        "apgar_score"
+      ],
+      "primary_keys": [
+        "baby#"
+      ],
+      "weak": true
+    },
+    "Doctor": {
+      "attributes": [
+        "doctorNo",
+        "name",
+        "specialization"
+      ],
+      "primary_keys": [
+        "doctorNo"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Medication": {
+      "attributes": [
+        "medicationNo",
+        "name",
+        "dosage"
+      ],
+      "primary_keys": [
+        "medicationNo"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patient",
+        "Delivery"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "undergoes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Delivery",
+        "Baby"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "results_in",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Doctor",
+        "Delivery"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Delivery",
+        "Medication",
+        "Doctor"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "prescribes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Baby",
+        "Patient"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "is_child_of",
+      "weak": false
+    }
+  ]
+}

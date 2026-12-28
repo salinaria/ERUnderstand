@@ -1,0 +1,179 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Room": {
+            "attributes": [
+                "room_id",
+                "room_type",
+                "size"
+            ],
+            "primary_keys": [
+                "room_id"
+            ],
+            "weak": false
+        },
+        "CleaningTask": {
+            "attributes": [
+                "task_id",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "derived": [
+                "cost"
+            ],
+            "weak": false
+        },
+        "CleaningSupply": {
+            "attributes": [
+                "supply_id",
+                "supply_name",
+                "quantity"
+            ],
+            "primary_keys": [
+                "supply_id"
+            ],
+            "weak": false
+        },
+        "Appliance": {
+            "attributes": [
+                "appliance_id",
+                "appliance_type",
+                "model"
+            ],
+            "primary_keys": [
+                "appliance_id"
+            ],
+            "weak": false
+        },
+        "Schedule": {
+            "attributes": [
+                "schedule_id",
+                "day",
+                "time"
+            ],
+            "primary_keys": [
+                "schedule_id"
+            ],
+            "weak": false
+        },
+        "Chore": {
+            "attributes": [
+                "chore_id",
+                "priority",
+                "status"
+            ],
+            "primary_keys": [
+                "chore_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "CleaningTask"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Room",
+                "CleaningTask"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CleaningTask",
+                "CleaningSupply"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CleaningTask",
+                "Appliance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Schedule",
+                "Room",
+                "CleaningTask"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "plans",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CleaningTask",
+                "Chore"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "includes",
+            "weak": true
+        }
+    ]
+}

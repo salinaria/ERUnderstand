@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Elev": {
+            "attributes": [
+                "id_elev",
+                "nume",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_elev"
+            ],
+            "multivalued": [
+                "numere_telefon"
+            ],
+            "derived": [
+                "vârstă"
+            ],
+            "weak": false
+        },
+        "Profesor": {
+            "attributes": [
+                "id_profesor",
+                "nume",
+                "expertiză"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "composite": {
+                "adresa": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Curs": {
+            "attributes": [
+                "id_curs",
+                "nume_curs",
+                "credite"
+            ],
+            "primary_keys": [
+                "id_curs"
+            ],
+            "weak": false
+        },
+        "Sală": {
+            "attributes": [
+                "numar_sală",
+                "capacitate"
+            ],
+            "primary_keys": [
+                "numar_sală"
+            ],
+            "weak": false
+        },
+        "Manual": {
+            "attributes": [
+                "ISBN",
+                "titlu",
+                "autor",
+                "ediție"
+            ],
+            "primary_keys": [
+                "ISBN"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "Curs"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "înscrie_in",
+            "weak": false,
+            "attributes": [
+                "notă"
+            ]
+        },
+        {
+            "entities": [
+                "Profesor",
+                "Curs"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "predă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Curs",
+                "Manual"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Curs",
+                "Sală"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ținut_în",
+            "weak": false,
+            "attributes": [
+                "program"
+            ]
+        },
+        {
+            "entities": [
+                "Elev",
+                "Profesor",
+                "Curs"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "mentorează",
+            "weak": true
+        }
+    ]
+}

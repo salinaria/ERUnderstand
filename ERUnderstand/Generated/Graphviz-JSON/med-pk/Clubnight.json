@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personNo",
+        "name",
+        "age"
+      ],
+      "primary_keys": [
+        "personNo"
+      ],
+      "multivalued": [
+        "phone_numbers"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Member": {
+      "attributes": [
+        "memberNo",
+        "membership_type",
+        "join_date"
+      ],
+      "primary_keys": [
+        "memberNo"
+      ],
+      "derived": [
+        "membership_expiry_date"
+      ],
+      "weak": true
+    },
+    "Guest": {
+      "attributes": [
+        "guestID",
+        "entry_time"
+      ],
+      "primary_keys": [
+        "guestID"
+      ],
+      "weak": true
+    },
+    "Event": {
+      "attributes": [
+        "event_no",
+        "event_name",
+        "date",
+        "time"
+      ],
+      "primary_keys": [
+        "event_no"
+      ],
+      "weak": false
+    },
+    "Drink": {
+      "attributes": [
+        "drink#",
+        "drink_name",
+        "price",
+        "volume"
+      ],
+      "primary_keys": [
+        "drink#"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Member",
+        "Event"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Guest",
+        "Event"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Event",
+        "Drink",
+        "Person"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "provides",
+      "weak": false,
+      "ternary": true
+    },
+    {
+      "subclasses": [
+        "Member",
+        "Guest"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Person"
+    },
+    {
+      "entities": [
+        "Drink",
+        "Person"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "serves",
+      "weak": false
+    }
+  ]
+}

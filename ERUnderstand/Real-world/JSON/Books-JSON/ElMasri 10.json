@@ -1,0 +1,104 @@
+{
+    "entities": {
+        "Actor": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Movie": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Producer": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Director": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Performs_in",
+            "entities": [
+                "Actor",
+                "Movie"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Lead_Role",
+            "entities": [
+                "Actor",
+                "Movie"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "two",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Directs",
+            "entities": [
+                "Director",
+                "Movie"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Produces",
+            "entities": [
+                "Producer",
+                "Movie"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Actor_Producer",
+            "entities": [
+                "Actor",
+                "Producer"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Also_A_Director",
+            "entities": [
+                "Actor",
+                "Director"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

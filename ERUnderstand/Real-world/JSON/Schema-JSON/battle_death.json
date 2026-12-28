@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "battle": {
+      "attributes": [
+        "id",
+        "name",
+        "date",
+        "bulgarian_commander",
+        "latin_commander",
+        "result"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "ship": {
+      "attributes": [
+        "lost_in_battle",
+        "id",
+        "name",
+        "tonnage",
+        "ship_type",
+        "location",
+        "disposition_of_ship"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "death": {
+      "attributes": [
+        "caused_by_ship_id",
+        "id",
+        "note",
+        "killed",
+        "injured"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "ship",
+        "battle"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "lost_in_battle",
+      "weak": false
+    },
+    {
+      "entities": [
+        "death",
+        "ship"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "caused_by_ship_id",
+      "weak": false
+    }
+  ]
+}

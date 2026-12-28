@@ -1,0 +1,134 @@
+{
+    "entities": {
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "prenume",
+                "nume_de_familie",
+                "titlu_job"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "SesiuneDeOrientare": {
+            "attributes": [
+                "id_sesiune",
+                "dată",
+                "oră",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "weak": false
+        },
+        "Temă": {
+            "attributes": [
+                "id_tematic",
+                "titlu",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_tematic"
+            ],
+            "weak": false
+        },
+        "Departament": {
+            "attributes": [
+                "id_departament",
+                "nume_departament",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_departament"
+            ],
+            "weak": false
+        },
+        "Beneficiu": {
+            "attributes": [
+                "id_beneficiu",
+                "nume_beneficiu",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_beneficiu"
+            ],
+            "multivalued": [
+                "criterii_de_eligibilitate"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Angajat",
+                "Departament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "lucrează_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "SesiuneDeOrientare"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "SesiuneDeOrientare",
+                "Temă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "acoperă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "Beneficiu",
+                "SesiuneDeOrientare"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "învață_despre",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Departament",
+                "Beneficiu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "oferă",
+            "weak": false
+        }
+    ]
+}

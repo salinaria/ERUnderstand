@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "primary_keys": [
+        "StuID"
+      ],
+      "weak": false
+    },
+    "Voting_record": {
+      "attributes": [
+        "StuID",
+        "Registration_Date",
+        "Election_Cycle",
+        "President_Vote",
+        "Vice_President_Vote",
+        "Secretary_Vote",
+        "Treasurer_Vote",
+        "Class_President_Vote",
+        "Class_Senator_Vote"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Voting_record",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Class_Senator_Vote",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Voting_record",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Class_President_Vote",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Voting_record",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Treasurer_Vote",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Voting_record",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Secretary_Vote",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Voting_record",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Vice_President_Vote",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Voting_record",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "President_Vote",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Voting_record",
+        "Student"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "StuID",
+      "weak": false
+    }
+  ]
+}

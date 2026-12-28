@@ -1,0 +1,132 @@
+{
+    "entities": {
+        "Schior": {
+            "attributes": [
+                "id_schior",
+                "nume",
+                "data_nașterii"
+            ],
+            "primary_keys": [
+                "id_schior"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "weak": false
+        },
+        "Eveniment": {
+            "attributes": [
+                "id_eveniment",
+                "nume",
+                "dată",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_eveniment"
+            ],
+            "derived": [
+                "durată"
+            ],
+            "weak": false
+        },
+        "Curs": {
+            "attributes": [
+                "id_curs",
+                "nume",
+                "dificultate"
+            ],
+            "primary_keys": [
+                "id_curs"
+            ],
+            "weak": false
+        },
+        "Sponsor": {
+            "attributes": [
+                "id_sponsor",
+                "nume",
+                "persoană_de_contact"
+            ],
+            "primary_keys": [
+                "id_sponsor"
+            ],
+            "weak": false
+        },
+        "Înregistrare": {
+            "attributes": [
+                "id_schior",
+                "id_eveniment",
+                "data_înregistrării",
+                "clasament"
+            ],
+            "primary_keys": [
+                "id_schior",
+                "id_eveniment"
+            ],
+            "weak": true
+        },
+        "Echipă": {
+            "attributes": [
+                "id_echipă",
+                "nume_echipă",
+                "antrenor"
+            ],
+            "primary_keys": [
+                "id_echipă"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Schior",
+                "Eveniment",
+                "Curs"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "participă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Schior",
+                "Echipă"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "membru_al",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Eveniment",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsorizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Schior",
+                "Eveniment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "înregistrează",
+            "weak": true,
+            "identifying_entity": "Înregistrare"
+        }
+    ]
+}

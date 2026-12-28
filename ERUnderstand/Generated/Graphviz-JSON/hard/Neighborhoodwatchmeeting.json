@@ -1,0 +1,182 @@
+{
+    "entities": {
+        "Resident": {
+            "attributes": [
+                "resident_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "resident_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Volunteer": {
+            "attributes": [
+                "volunteer_id",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "volunteer_id"
+            ],
+            "derived": [
+                "years_of_service"
+            ],
+            "weak": false
+        },
+        "BlockCaptain": {
+            "attributes": [
+                "block_captain_id",
+                "block_number"
+            ],
+            "primary_keys": [
+                "block_captain_id"
+            ],
+            "weak": false
+        },
+        "Incident": {
+            "attributes": [
+                "incident_id",
+                "date",
+                "time",
+                "description"
+            ],
+            "primary_keys": [
+                "incident_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time",
+                "location"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "topic_name",
+                "description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "PoliceOfficer": {
+            "attributes": [
+                "officer_id",
+                "badge_number",
+                "precinct"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Volunteer",
+                "BlockCaptain"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Resident",
+                "Incident"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "reports",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Incident",
+                "PoliceOfficer"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "investigated_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Resident"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "PoliceOfficer",
+                "Meeting"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "BlockCaptain",
+                "Resident"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Volunteer",
+                "BlockCaptain"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Resident"
+        }
+    ]
+}

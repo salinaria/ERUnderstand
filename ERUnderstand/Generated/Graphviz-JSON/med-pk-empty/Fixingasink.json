@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "Homeowner": {
+      "attributes": [
+        "homeownerID",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Plumber": {
+      "attributes": [
+        "plumber#",
+        "name",
+        "hourly_rate"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Sink": {
+      "attributes": [
+        "sink#",
+        "brand",
+        "model",
+        "installation_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Problem": {
+      "attributes": [
+        "problem#",
+        "description",
+        "date_reported"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Part": {
+      "attributes": [
+        "part_no",
+        "name",
+        "cost"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Repair": {
+      "attributes": [
+        "repairNo",
+        "date_performed",
+        "duration"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Homeowner",
+        "Sink"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Sink",
+        "Problem"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "experiences",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Repair",
+        "Plumber",
+        "Problem"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "resolves",
+      "weak": false,
+      "ternary": true
+    },
+    {
+      "entities": [
+        "Repair",
+        "Part"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Repair",
+        "Sink"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "fixes",
+      "weak": false
+    }
+  ]
+}

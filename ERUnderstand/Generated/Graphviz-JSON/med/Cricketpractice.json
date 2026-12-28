@@ -1,0 +1,145 @@
+{
+    "entities": {
+        "Player": {
+            "attributes": [
+                "player_id",
+                "name",
+                "date_of_birth",
+                "batting_style",
+                "bowling_style"
+            ],
+            "primary_keys": [
+                "player_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            }
+        },
+        "Session": {
+            "attributes": [
+                "session_id",
+                "date",
+                "start_time",
+                "end_time",
+                "type"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "weak": false
+        },
+        "Drill": {
+            "attributes": [
+                "drill_id",
+                "name",
+                "description",
+                "duration"
+            ],
+            "primary_keys": [
+                "drill_id"
+            ],
+            "weak": false
+        },
+        "Coach": {
+            "attributes": [
+                "coach_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "coach_id"
+            ],
+            "weak": false
+        },
+        "Equipment": {
+            "attributes": [
+                "equipment_id",
+                "type",
+                "condition",
+                "quantity"
+            ],
+            "primary_keys": [
+                "equipment_id"
+            ],
+            "weak": true
+        },
+        "Performance": {
+            "attributes": [
+                "performance_id",
+                "session_id",
+                "player_id",
+                "drill_id",
+                "metrics"
+            ],
+            "primary_keys": [
+                "performance_id"
+            ],
+            "weak": true,
+            "derived": [
+                "score"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Player",
+                "Session"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Session",
+                "Drill",
+                "Coach"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "includes",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Session",
+                "Equipment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Player",
+                "Performance"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "achieves",
+            "identifying": true,
+            "weak": true
+        }
+    ]
+}

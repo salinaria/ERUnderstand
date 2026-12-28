@@ -1,0 +1,223 @@
+{
+    "entities": {
+        "Immigrant": {
+            "attributes": [
+                "immigrant_id",
+                "given_name",
+                "family_name",
+                "date_of_birth",
+                "country_of_origin"
+            ],
+            "primary_keys": [
+                "immigrant_id"
+            ],
+            "composite": {
+                "name": [
+                    "given_name",
+                    "family_name"
+                ]
+            },
+            "multivalued": [
+                "previous_nationalities"
+            ],
+            "weak": false
+        },
+        "Interview": {
+            "attributes": [
+                "interview_id",
+                "date",
+                "time",
+                "location",
+                "notes"
+            ],
+            "primary_keys": [
+                "interview_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Officer": {
+            "attributes": [
+                "officer_id",
+                "badge_number",
+                "rank"
+            ],
+            "primary_keys": [
+                "officer_id"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "issue_date",
+                "expiry_date"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": false
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "topic"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": false
+        },
+        "Answer": {
+            "attributes": [
+                "answer_id",
+                "text"
+            ],
+            "primary_keys": [
+                "answer_id"
+            ],
+            "weak": true
+        },
+        "Interpreter": {
+            "attributes": [
+                "interpreter_id",
+                "name",
+                "language_spoken"
+            ],
+            "primary_keys": [
+                "interpreter_id"
+            ],
+            "weak": false
+        },
+        "Address": {
+            "attributes": [
+                "address_id",
+                "street",
+                "city",
+                "state",
+                "zip_code",
+                "country"
+            ],
+            "primary_keys": [
+                "address_id"
+            ],
+            "weak": true
+        },
+        "Case": {
+            "attributes": [
+                "case_number",
+                "application_type",
+                "filing_date",
+                "status"
+            ],
+            "primary_keys": [
+                "case_number"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Immigrant",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Officer",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Immigrant",
+                "Address"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "resides_at",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Immigrant",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Question",
+                "Answer",
+                "Interview"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "is_answered_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Interview",
+                "Interpreter"
+            ],
+            "cardinality": [
+                "0..1",
+                "0..1"
+            ],
+            "name": "utilizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Immigrant",
+                "Case"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Immigrant",
+                "Address"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "lived_at",
+            "weak": false
+        }
+    ]
+}

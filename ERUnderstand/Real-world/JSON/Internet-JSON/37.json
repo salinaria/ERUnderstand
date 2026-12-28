@@ -1,0 +1,294 @@
+{
+    "entities": {
+        "Categ": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Community": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "User": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Actor": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Learning category": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Sub_LC": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Medium": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Process": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "M_Type": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "P_Type": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "A_Type": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "belong",
+            "entities": [
+                "Categ",
+                "Community"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "belong",
+            "entities": [
+                "Community",
+                "User"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "belong",
+            "entities": [
+                "Community",
+                "Actor"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "consist",
+            "entities": [
+                "Learning category",
+                "Sub_LC"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "consist",
+            "entities": [
+                "Medium",
+                "Medium"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "rank",
+            "entities": [
+                "Community",
+                "User"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "belong",
+            "entities": [
+                "Medium",
+                "Process"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Medium",
+                "M_Type"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Process",
+                "P_Type"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "perform",
+            "entities": [
+                "Actor",
+                "Process"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Actor",
+                "A_Type"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "affected by",
+            "entities": [
+                "Process",
+                "Actor"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "address",
+            "entities": [
+                "Actor",
+                "monitoring"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "consist",
+            "entities": [
+                "process",
+                "process"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "P_Type",
+            "subclasses": [
+                "acquisition",
+                "search",
+                "transcription",
+                "retrieval",
+                "monitoring"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Learning category",
+            "subclasses": [
+                "Categ"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "A_Type",
+            "subclasses": [
+                "consumer",
+                "producer",
+                "admin",
+                "viewer"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "P_Type",
+            "subclasses": [
+                "acquisition",
+                "search",
+                "transcription",
+                "retrieval",
+                "monitoring"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "M_Type",
+            "subclasses": [
+                "digital",
+                "non-digital"
+            ]
+        },
+        {
+            "rel_name": "IsA",
+            "superclass": "Learning category",
+            "subclasses": [
+                "Categ"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,213 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            }
+        },
+        "Therapist": {
+            "attributes": [
+                "therapist_id",
+                "license_number",
+                "specialization"
+            ],
+            "primary_keys": [
+                "therapist_id"
+            ],
+            "weak": false
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date_time",
+                "duration",
+                "notes"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": true
+        },
+        "Diagnosis": {
+            "attributes": [
+                "diagnosis_code",
+                "diagnosis_name",
+                "description"
+            ],
+            "primary_keys": [
+                "diagnosis_code"
+            ],
+            "weak": false
+        },
+        "Medication": {
+            "attributes": [
+                "medication_id",
+                "medication_name",
+                "dosage",
+                "route"
+            ],
+            "primary_keys": [
+                "medication_id"
+            ],
+            "weak": false
+        },
+        "Insurance": {
+            "attributes": [
+                "policy_number",
+                "company_name",
+                "coverage_details"
+            ],
+            "primary_keys": [
+                "policy_number"
+            ],
+            "weak": false
+        },
+        "SessionNote": {
+            "attributes": [
+                "note_id",
+                "date",
+                "content"
+            ],
+            "primary_keys": [
+                "note_id"
+            ],
+            "derived": [
+                "summary"
+            ],
+            "weak": true
+        },
+        "Billing": {
+            "attributes": [
+                "bill_id",
+                "amount_due",
+                "date_issued",
+                "date_paid"
+            ],
+            "primary_keys": [
+                "bill_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Therapist",
+                "Appointment"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "N"
+            ],
+            "name": "scheduled_for",
+            "weak": true,
+            "identifying": [
+                "Appointment"
+            ]
+        },
+        {
+            "entities": [
+                "Patient",
+                "Diagnosis"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "diagnosed_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Medication"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "prescribed",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Insurance"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "covered_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Therapist",
+                "SessionNote"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "writes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Billing"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "Billing"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "associated_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "SessionNote"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "related_to",
+            "weak": false
+        }
+    ]
+}

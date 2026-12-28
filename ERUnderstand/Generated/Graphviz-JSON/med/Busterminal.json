@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Bus": {
+            "attributes": [
+                "bus_id",
+                "model",
+                "capacity"
+            ],
+            "primary_keys": [
+                "bus_id"
+            ],
+            "weak": false
+        },
+        "Route": {
+            "attributes": [
+                "route_id",
+                "start_location",
+                "end_location",
+                "distance"
+            ],
+            "primary_keys": [
+                "route_id"
+            ],
+            "weak": false
+        },
+        "Trip": {
+            "attributes": [
+                "trip_id",
+                "departure_time",
+                "arrival_time",
+                "price"
+            ],
+            "primary_keys": [
+                "trip_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "position",
+                "salary"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zipcode"
+                ]
+            },
+            "weak": false
+        },
+        "MaintenanceLog": {
+            "attributes": [
+                "log_id",
+                "date",
+                "description",
+                "cost",
+                "bus_id"
+            ],
+            "primary_keys": [
+                "log_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Bus",
+                "Route"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Bus"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "operates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Route"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "follows",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Bus"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "maintains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "MaintenanceLog",
+                "Bus"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "recorded_for",
+            "weak": false
+        }
+    ]
+}

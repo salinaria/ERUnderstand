@@ -1,0 +1,136 @@
+{
+    "entities": {
+        "Database": {
+            "attributes": [
+                "db_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "db_id"
+            ],
+            "weak": false
+        },
+        "Table": {
+            "attributes": [
+                "table_id",
+                "table_name",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "table_id"
+            ],
+            "weak": true
+        },
+        "Column": {
+            "attributes": [
+                "column_id",
+                "column_name",
+                "data_type",
+                "constraints"
+            ],
+            "primary_keys": [
+                "column_id"
+            ],
+            "weak": true
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zipcode",
+                    "country"
+                ]
+            },
+            "weak": false
+        },
+        "Privilege": {
+            "attributes": [
+                "privilege_id",
+                "privilege_name",
+                "description"
+            ],
+            "primary_keys": [
+                "privilege_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Database",
+                "Table"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Table",
+                "Column"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "comprises",
+            "weak": true
+        },
+        {
+            "entities": [
+                "User",
+                "Database"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "accesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Privilege",
+                "Database"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "has_privilege_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Table",
+                "User"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "audits",
+            "weak": false
+        }
+    ]
+}

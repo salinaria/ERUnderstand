@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Instructor": {
+      "attributes": [
+        "LName"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "LName"
+      ]
+    },
+    "Semester": {
+      "composite": {
+        "Sem_year": [
+          "Semester",
+          "Year"
+        ]
+      },
+      "weak": false,
+      "primary_keys": [
+        "Sem_year"
+      ]
+    },
+    "Course": {
+      "attributes": [
+        "Cnumber"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Cnumber"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Taught_during",
+      "entities": [
+        "Instructor",
+        "Semester"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Offers",
+      "entities": [
+        "Instructor",
+        "Course",
+        "Semester"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Can_teach",
+      "entities": [
+        "Instructor",
+        "Course"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Offered_during",
+      "entities": [
+        "Course",
+        "Semester"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+    "entities": {
+        "Ticket": {
+            "attributes": [
+                "t.id",
+                "T_date",
+                "t_amount",
+                "tnumber"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Passenger": {
+            "attributes": [
+                "pname",
+                "p_id",
+                "P_no",
+                "P_age",
+                "p_sitenumber"
+            ],
+            "multivalued": [
+                "P_no"
+            ],
+            "derived": [
+                "P_age"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Conductor": {
+            "attributes": [
+                "C_id",
+                "C_name",
+                "C_address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Bus": {
+            "attributes": [
+                "B_time",
+                "B_route",
+                "B.site",
+                "B_windows",
+                "B_number"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Buy",
+            "entities": [
+                "Passenger",
+                "Ticket"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Check",
+            "entities": [
+                "Conductor",
+                "Ticket"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Travel",
+            "entities": [
+                "Passenger",
+                "Bus"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Have",
+            "entities": [
+                "Conductor",
+                "Bus"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

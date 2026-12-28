@@ -1,0 +1,121 @@
+{
+    "entities": {
+        "Dispozitiv": {
+            "attributes": [
+                "id_dispozitiv",
+                "tip_dispozitiv",
+                "adresa_MAC"
+            ],
+            "primary_keys": [
+                "id_dispozitiv"
+            ],
+            "weak": false
+        },
+        "Rețea": {
+            "attributes": [
+                "id_rețea",
+                "nume_rețea",
+                "interval_adresă_IP"
+            ],
+            "primary_keys": [
+                "id_rețea"
+            ],
+            "weak": false
+        },
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Zid de foc": {
+            "attributes": [
+                "id_zid_de_foc",
+                "furnizor",
+                "model"
+            ],
+            "primary_keys": [
+                "id_zid_de_foc"
+            ],
+            "weak": false
+        },
+        "Jurnal": {
+            "attributes": [
+                "id_jurnal",
+                "marca_temporală",
+                "tip_eveniment",
+                "ip_sursă",
+                "ip_destinație",
+                "id_utilizator"
+            ],
+            "primary_keys": [
+                "id_jurnal"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Dispozitiv",
+                "Rețea"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "conectează_la",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Dispozitiv"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Rețea",
+                "Zid de foc"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "protejat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dispozitiv",
+                "Jurnal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generează",
+            "weak": true
+        }
+    ]
+}

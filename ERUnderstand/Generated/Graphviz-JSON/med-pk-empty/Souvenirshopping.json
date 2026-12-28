@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customerID",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Souvenir": {
+      "attributes": [
+        "souvenir_no",
+        "name",
+        "description",
+        "price"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "discounted_price"
+      ],
+      "weak": false
+    },
+    "Category": {
+      "attributes": [
+        "categoryNo",
+        "category_name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Purchase": {
+      "attributes": [
+        "purchase#",
+        "purchase_date",
+        "total_amount"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PurchaseLine": {
+      "attributes": [
+        "purchase_line_no",
+        "quantity",
+        "line_total"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "composite": {
+        "discount": [
+          "percentage",
+          "amount"
+        ]
+      }
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Purchase"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Purchase",
+        "PurchaseLine"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "PurchaseLine",
+        "Souvenir"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "represents",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Souvenir",
+        "Category"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Purchase",
+        "Customer",
+        "Souvenir"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "N"
+      ],
+      "name": "involves",
+      "weak": false
+    }
+  ]
+}

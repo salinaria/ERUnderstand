@@ -1,0 +1,225 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "student_id",
+                "grade_level",
+                "allergies"
+            ],
+            "primary_keys": [
+                "student_id"
+            ],
+            "multivalued": [
+                "emergency_contact"
+            ],
+            "derived": [
+                "age"
+            ],
+            "weak": false
+        },
+        "Teacher": {
+            "attributes": [
+                "teacher_id",
+                "subject_taught",
+                "certification_expiry"
+            ],
+            "primary_keys": [
+                "teacher_id"
+            ],
+            "composite": {
+                "address": [
+                    "street_number",
+                    "street_name",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Trip": {
+            "attributes": [
+                "trip_id",
+                "destination",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "trip_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Chaperone": {
+            "attributes": [
+                "chaperone_id",
+                "name",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "chaperone_id"
+            ],
+            "weak": false
+        },
+        "PermissionSlip": {
+            "attributes": [
+                "slip_id",
+                "date_signed",
+                "guardian_signature"
+            ],
+            "primary_keys": [
+                "slip_id"
+            ],
+            "weak": true
+        },
+        "MedicalInformation": {
+            "attributes": [
+                "info_id",
+                "conditions",
+                "medications"
+            ],
+            "primary_keys": [
+                "info_id"
+            ],
+            "weak": true
+        },
+        "Person": {
+            "attributes": [
+                "person_id",
+                "first_name",
+                "last_name"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "weak": false
+        },
+        "Transportation": {
+            "attributes": [
+                "vehicle_id",
+                "type",
+                "capacity"
+            ],
+            "primary_keys": [
+                "vehicle_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Student",
+                "Trip"
+            ],
+            "cardinality": [
+                "N",
+                "M"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Teacher",
+                "Trip"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "organizes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trip",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "visits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chaperone",
+                "Trip"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "supervises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "PermissionSlip"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Student",
+                "MedicalInformation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Trip",
+                "Transportation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "subclasses": [
+                "Student",
+                "Teacher"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Person"
+        },
+        {
+            "entities": [
+                "Chaperone",
+                "Trip"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        }
+    ]
+}

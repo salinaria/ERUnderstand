@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "train": {
+      "attributes": [
+        "id",
+        "train_number",
+        "name",
+        "origin",
+        "destination",
+        "time",
+        "interval"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "station": {
+      "attributes": [
+        "id",
+        "network_name",
+        "services",
+        "local_authority"
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "weak": false
+    },
+    "route": {
+      "attributes": [
+        "train_id",
+        "station_id"
+      ],
+      "primary_keys": [
+        "train_id"
+      ],
+      "weak": false
+    },
+    "weekly_weather": {
+      "attributes": [
+        "station_id",
+        "day_of_week",
+        "high_temperature",
+        "low_temperature",
+        "precipitation",
+        "wind_speed_mph"
+      ],
+      "primary_keys": [
+        "station_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "route",
+        "station"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "station_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "route",
+        "train"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "train_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "weekly_weather",
+        "station"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "station_id_2",
+      "weak": false
+    }
+  ]
+}

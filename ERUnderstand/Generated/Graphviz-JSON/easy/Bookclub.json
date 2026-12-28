@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Member": {
+            "attributes": [
+                "member_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [
+                "book_id",
+                "title",
+                "author",
+                "genre"
+            ],
+            "primary_keys": [
+                "book_id"
+            ],
+            "weak": false
+        },
+        "Meeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "location",
+                "topic"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Discussion": {
+            "attributes": [
+                "discussion_id",
+                "meeting_id",
+                "book_id",
+                "summary"
+            ],
+            "primary_keys": [
+                "discussion_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Member",
+                "Meeting"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Member",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Suggests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Meeting",
+                "Book",
+                "Discussion"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Features",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Book",
+                "Discussion"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": true
+        }
+    ]
+}

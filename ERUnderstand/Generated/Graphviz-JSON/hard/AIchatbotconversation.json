@@ -1,0 +1,183 @@
+{
+    "entities": {
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "registration_date"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "derived": [
+                "last_login"
+            ],
+            "weak": false
+        },
+        "Chatbot": {
+            "attributes": [
+                "chatbot_id",
+                "name",
+                "version"
+            ],
+            "primary_keys": [
+                "chatbot_id"
+            ],
+            "weak": false
+        },
+        "Message": {
+            "attributes": [
+                "message_id",
+                "text",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "message_id"
+            ],
+            "weak": true
+        },
+        "Intent": {
+            "attributes": [
+                "intent_id",
+                "intent_name",
+                "description"
+            ],
+            "primary_keys": [
+                "intent_id"
+            ],
+            "multivalued": [
+                "example_phrases"
+            ],
+            "weak": false
+        },
+        "Entity": {
+            "attributes": [
+                "entity_id",
+                "entity_name",
+                "entity_type"
+            ],
+            "primary_keys": [
+                "entity_id"
+            ],
+            "weak": false
+        },
+        "Response": {
+            "attributes": [
+                "response_id",
+                "response_text"
+            ],
+            "primary_keys": [
+                "response_id"
+            ],
+            "weak": true
+        },
+        "Rating": {
+            "attributes": [
+                "rating_id",
+                "rating_value",
+                "comment"
+            ],
+            "primary_keys": [
+                "rating_id"
+            ],
+            "composite": {
+                "rating_date": [
+                    "year",
+                    "month",
+                    "day"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Chatbot",
+                "Message"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "interacts_with",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Message",
+                "Intent"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "triggers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Intent",
+                "Entity"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Intent",
+                "Response"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "provides",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chatbot",
+                "Intent"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Rating",
+                "Chatbot"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "rates",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Message",
+                "Rating"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_based_on",
+            "weak": true
+        }
+    ]
+}

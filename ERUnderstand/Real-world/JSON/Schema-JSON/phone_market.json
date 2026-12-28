@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "phone": {
+      "attributes": [
+        "Name",
+        "Phone_ID",
+        "Memory_in_G",
+        "Carrier",
+        "Price"
+      ],
+      "primary_keys": [
+        "Phone_ID"
+      ],
+      "weak": false
+    },
+    "market": {
+      "attributes": [
+        "Market_ID",
+        "District",
+        "Num_of_employees",
+        "Num_of_shops",
+        "Ranking"
+      ],
+      "primary_keys": [
+        "Market_ID"
+      ],
+      "weak": false
+    },
+    "phone_market": {
+      "attributes": [
+        "Market_ID",
+        "Phone_ID",
+        "Num_of_stock"
+      ],
+      "primary_keys": [
+        "Market_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "phone_market",
+        "phone"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Phone_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "phone_market",
+        "market"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Market_ID",
+      "weak": false
+    }
+  ]
+}

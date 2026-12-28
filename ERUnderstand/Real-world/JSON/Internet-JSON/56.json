@@ -1,0 +1,131 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "MR No",
+                "Name",
+                "Gender",
+                "Age",
+                "Notes"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Doctor": {
+            "attributes": [
+                "Employee",
+                "Names",
+                "Gender",
+                "Age",
+                "Specialist"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Registration": {
+            "attributes": [
+                "MR No",
+                "Date",
+                "Poly",
+                "Assurance",
+                "Age"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Medical Record": {
+            "attributes": [
+                "MR No",
+                "Date",
+                "Reference",
+                "Diagnos",
+                "Drugs"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Administration": {
+            "attributes": [
+                "Letter No",
+                "Endorsem",
+                "Input"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Health Office": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Reception": {
+            "attributes": [
+                "Reception"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Check",
+            "entities": [
+                "Patient",
+                "Doctor"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Registrate",
+            "entities": [
+                "Patient",
+                "Registration"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Fill in",
+            "entities": [
+                "Doctor",
+                "Medical Record"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Set up",
+            "entities": [
+                "Registration",
+                "Medical Record"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Recap",
+            "entities": [
+                "Medical Record",
+                "Administration"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Report",
+            "entities": [
+                "Administration",
+                "Health Office"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

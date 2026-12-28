@@ -1,0 +1,130 @@
+{
+    "entities": {
+        "Deposition": {
+            "attributes": [
+                "deposition_id",
+                "date",
+                "location",
+                "case_name"
+            ],
+            "primary_keys": [
+                "deposition_id"
+            ],
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [
+                "witness_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "witness_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Attorney": {
+            "attributes": [
+                "attorney_id",
+                "name",
+                "bar_number",
+                "firm_name"
+            ],
+            "primary_keys": [
+                "attorney_id"
+            ],
+            "weak": false
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "topic"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": true
+        },
+        "Answer": {
+            "attributes": [
+                "answer_id",
+                "text"
+            ],
+            "primary_keys": [
+                "answer_id"
+            ],
+            "derived": [
+                "sentiment"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Deposition",
+                "Witness"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Deposition",
+                "Attorney"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conducts",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Witness",
+                "Question",
+                "Answer"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "responds_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Deposition",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Question",
+                "Answer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        }
+    ]
+}

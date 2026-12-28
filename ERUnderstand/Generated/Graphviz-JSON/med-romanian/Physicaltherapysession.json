@@ -1,0 +1,143 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "adresa"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Terapeut": {
+            "attributes": [
+                "id_terapeut",
+                "nume",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_terapeut"
+            ],
+            "composite": {
+                "adresa": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "data",
+                "timp",
+                "durata"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "weak": false
+        },
+        "Exercitiu": {
+            "attributes": [
+                "id_exercitiu",
+                "nume",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_exercitiu"
+            ],
+            "weak": false
+        },
+        "RaportProgres": {
+            "attributes": [
+                "id_raport",
+                "data",
+                "note",
+                "id_sesiune"
+            ],
+            "primary_keys": [
+                "id_raport"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Terapeut",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conduce",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Exercitiu"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "include",
+            "attributes": [
+                "repetari",
+                "seturi"
+            ],
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "RaportProgres"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "genereaza",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Terapeut",
+                "Exercitiu"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "prescrie",
+            "weak": true,
+            "attributes": [
+                "doza"
+            ]
+        }
+    ]
+}

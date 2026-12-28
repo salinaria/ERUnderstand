@@ -1,0 +1,162 @@
+{
+  "entities": [
+    {
+      "name": "conductor",
+      "attributes": [
+        {
+          "name": "Conductor_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year_of_Work",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "orchestra",
+      "attributes": [
+        {
+          "name": "Orchestra_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Orchestra",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Conductor_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Record_Company",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Year_of_Founded",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Major_Record_Format",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "performance",
+      "attributes": [
+        {
+          "name": "Performance_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Orchestra_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Official_ratings_(millions)",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Weekly_rank",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Share",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "show",
+      "attributes": [
+        {
+          "name": "Show_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Performance_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "If_first_show",
+          "type": "others",
+          "primary_key": false
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Attendance",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "orchestra",
+      "source_key": "Conductor_ID",
+      "target_entity": "conductor",
+      "target_key": "Conductor_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "performance",
+      "source_key": "Orchestra_ID",
+      "target_entity": "orchestra",
+      "target_key": "Orchestra_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "show",
+      "source_key": "Performance_ID",
+      "target_entity": "performance",
+      "target_key": "Performance_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

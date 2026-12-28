@@ -1,0 +1,148 @@
+{
+    "entities": {
+        "Elev": {
+            "attributes": [
+                "id_elev",
+                "data_nasterii",
+                "nivel_centura"
+            ],
+            "primary_keys": [
+                "id_elev"
+            ],
+            "derived": [
+                "varsta"
+            ],
+            "weak": false
+        },
+        "Antrenor": {
+            "attributes": [
+                "id_antrenor",
+                "rang",
+                "ani_de_experienta"
+            ],
+            "primary_keys": [
+                "id_antrenor"
+            ],
+            "composite": {
+                "adresa": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Dojo": {
+            "attributes": [
+                "id_dojo",
+                "nume",
+                "locație"
+            ],
+            "primary_keys": [
+                "id_dojo"
+            ],
+            "weak": false
+        },
+        "Clasă": {
+            "attributes": [
+                "id_clasă",
+                "program",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_clasă"
+            ],
+            "weak": false
+        },
+        "Prezență": {
+            "attributes": [
+                "id_elev",
+                "id_clasă",
+                "data"
+            ],
+            "primary_keys": [
+                "id_elev",
+                "id_clasă",
+                "data"
+            ],
+            "weak": true
+        },
+        "Tehnica": {
+            "attributes": [
+                "id_tehnica",
+                "nume",
+                "descriere"
+            ],
+            "primary_keys": [
+                "id_tehnica"
+            ],
+            "multivalued": [
+                "nume_kata"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Elev",
+                "Clasă"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Antrenor",
+                "Clasă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Predă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dojo",
+                "Clasă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Găzduiește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Antrenor",
+                "Tehnica"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Se specializează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Clasă",
+                "Tehnica"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Practică",
+            "weak": false
+        }
+    ]
+}

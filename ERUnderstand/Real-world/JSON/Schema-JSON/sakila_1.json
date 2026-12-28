@@ -1,0 +1,475 @@
+{
+  "entities": {
+    "actor": {
+      "attributes": [
+        "actor_id",
+        "first_name",
+        "last_name",
+        "last_update"
+      ],
+      "primary_keys": [
+        "actor_id"
+      ],
+      "weak": false
+    },
+    "address": {
+      "attributes": [
+        "address_id",
+        "address",
+        "address2",
+        "district",
+        "city_id",
+        "postal_code",
+        "phone",
+        "last_update"
+      ],
+      "primary_keys": [
+        "address_id"
+      ],
+      "weak": false
+    },
+    "category": {
+      "attributes": [
+        "category_id",
+        "name",
+        "last_update"
+      ],
+      "primary_keys": [
+        "category_id"
+      ],
+      "weak": false
+    },
+    "city": {
+      "attributes": [
+        "city_id",
+        "city",
+        "country_id",
+        "last_update"
+      ],
+      "primary_keys": [
+        "city_id"
+      ],
+      "weak": false
+    },
+    "country": {
+      "attributes": [
+        "country_id",
+        "country",
+        "last_update"
+      ],
+      "primary_keys": [
+        "country_id"
+      ],
+      "weak": false
+    },
+    "customer": {
+      "attributes": [
+        "customer_id",
+        "store_id",
+        "first_name",
+        "last_name",
+        "email",
+        "address_id",
+        "active",
+        "create_date",
+        "last_update"
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "weak": false
+    },
+    "film": {
+      "attributes": [
+        "film_id",
+        "title",
+        "description",
+        "release_year",
+        "language_id",
+        "original_language_id",
+        "rental_duration",
+        "rental_rate",
+        "length",
+        "replacement_cost",
+        "rating",
+        "special_features",
+        "last_update"
+      ],
+      "primary_keys": [
+        "film_id"
+      ],
+      "weak": false
+    },
+    "film_actor": {
+      "attributes": [
+        "actor_id",
+        "film_id",
+        "last_update"
+      ],
+      "primary_keys": [
+        "actor_id"
+      ],
+      "weak": false
+    },
+    "film_category": {
+      "attributes": [
+        "film_id",
+        "category_id",
+        "last_update"
+      ],
+      "primary_keys": [
+        "film_id"
+      ],
+      "weak": false
+    },
+    "film_text": {
+      "attributes": [
+        "film_id",
+        "title",
+        "description"
+      ],
+      "primary_keys": [
+        "film_id"
+      ],
+      "weak": false
+    },
+    "inventory": {
+      "attributes": [
+        "inventory_id",
+        "film_id",
+        "store_id",
+        "last_update"
+      ],
+      "primary_keys": [
+        "inventory_id"
+      ],
+      "weak": false
+    },
+    "language": {
+      "attributes": [
+        "language_id",
+        "name",
+        "last_update"
+      ],
+      "primary_keys": [
+        "language_id"
+      ],
+      "weak": false
+    },
+    "payment": {
+      "attributes": [
+        "payment_id",
+        "customer_id",
+        "staff_id",
+        "rental_id",
+        "amount",
+        "payment_date",
+        "last_update"
+      ],
+      "primary_keys": [
+        "payment_id"
+      ],
+      "weak": false
+    },
+    "rental": {
+      "attributes": [
+        "rental_id",
+        "rental_date",
+        "inventory_id",
+        "customer_id",
+        "return_date",
+        "staff_id",
+        "last_update"
+      ],
+      "primary_keys": [
+        "rental_id"
+      ],
+      "weak": false
+    },
+    "staff": {
+      "attributes": [
+        "staff_id",
+        "first_name",
+        "last_name",
+        "address_id",
+        "picture",
+        "email",
+        "store_id",
+        "active",
+        "username",
+        "password",
+        "last_update"
+      ],
+      "primary_keys": [
+        "staff_id"
+      ],
+      "weak": false
+    },
+    "store": {
+      "attributes": [
+        "store_id",
+        "manager_staff_id",
+        "address_id",
+        "last_update"
+      ],
+      "primary_keys": [
+        "store_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "address",
+        "city"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "city_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "city",
+        "country"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "country_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "customer",
+        "store"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "store_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "customer",
+        "address"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "film",
+        "language"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "original_language_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "film",
+        "language"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "language_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "film_actor",
+        "film"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "film_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "film_actor",
+        "actor"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "actor_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "film_category",
+        "category"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "category_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "film_category",
+        "film"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "film_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "inventory",
+        "film"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "film_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "inventory",
+        "store"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "store_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "payment",
+        "staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "staff_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "payment",
+        "customer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "payment",
+        "rental"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "rental_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "rental",
+        "customer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "customer_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "rental",
+        "inventory"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "inventory_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "rental",
+        "staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "staff_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "staff",
+        "address"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "store",
+        "address"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "store",
+        "staff"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "manager_staff_id",
+      "weak": false
+    }
+  ]
+}

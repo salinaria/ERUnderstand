@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Musician": {
+      "attributes": [
+        "musician#",
+        "name",
+        "instrument"
+      ],
+      "primary_keys": [
+        "musician#"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "RehearsalSpace": {
+      "attributes": [
+        "spaceID",
+        "address",
+        "capacity"
+      ],
+      "primary_keys": [
+        "spaceID"
+      ],
+      "weak": false
+    },
+    "Song": {
+      "attributes": [
+        "songID",
+        "title",
+        "composer"
+      ],
+      "primary_keys": [
+        "songID"
+      ],
+      "weak": false
+    },
+    "Section": {
+      "attributes": [
+        "section_no",
+        "name",
+        "start_time",
+        "end_time"
+      ],
+      "primary_keys": [
+        "section_no"
+      ],
+      "composite": {
+        "time": [
+          "start_time",
+          "end_time"
+        ]
+      },
+      "weak": true
+    },
+    "Attendance": {
+      "attributes": [
+        "attendanceNo",
+        "date"
+      ],
+      "primary_keys": [
+        "attendanceNo"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Musician",
+        "RehearsalSpace"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Musician",
+        "Song"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Song",
+        "Section"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "RehearsalSpace",
+        "Section"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "occurs_at",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Attendance",
+        "Section",
+        "Musician"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "records",
+      "weak": true
+    }
+  ]
+}

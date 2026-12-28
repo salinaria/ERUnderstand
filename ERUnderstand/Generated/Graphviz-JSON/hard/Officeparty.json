@@ -1,0 +1,208 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "job_title",
+                "salary"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Department": {
+            "attributes": [
+                "department_id",
+                "department_name",
+                "location"
+            ],
+            "primary_keys": [
+                "department_id"
+            ],
+            "weak": false
+        },
+        "Party": {
+            "attributes": [
+                "party_id",
+                "party_date",
+                "theme"
+            ],
+            "primary_keys": [
+                "party_id"
+            ],
+            "derived": [
+                "total_cost"
+            ],
+            "weak": false
+        },
+        "Food": {
+            "attributes": [
+                "food_id",
+                "food_name",
+                "description"
+            ],
+            "primary_keys": [
+                "food_id"
+            ],
+            "weak": false
+        },
+        "Drink": {
+            "attributes": [
+                "drink_id",
+                "drink_name",
+                "type"
+            ],
+            "primary_keys": [
+                "drink_id"
+            ],
+            "weak": false
+        },
+        "Vendor": {
+            "attributes": [
+                "vendor_id",
+                "vendor_name",
+                "contact_person"
+            ],
+            "primary_keys": [
+                "vendor_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "guest_name",
+                "affiliation"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": true
+        },
+        "Attendance": {
+            "attributes": [
+                "attendance_id",
+                "rsvp_status"
+            ],
+            "primary_keys": [
+                "attendance_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "works_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Department"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "hosted_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Food"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "offers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Drink"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "serves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Party",
+                "Vendor"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "organized_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Guest",
+                "Party"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "invites",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Guest",
+                "Attendance",
+                "Party"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "attends",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Employee",
+                "Attendance"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "creates",
+            "weak": true
+        }
+    ]
+}

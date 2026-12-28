@@ -1,0 +1,145 @@
+{
+    "entities": {
+        "Jucător": {
+            "attributes": [
+                "id_jucător",
+                "nume",
+                "data_nașterii",
+                "stil_batai",
+                "stil_bowling"
+            ],
+            "primary_keys": [
+                "id_jucător"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "dată",
+                "timp_început",
+                "timp_sfârșit",
+                "tip"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "weak": false
+        },
+        "Exercițiu": {
+            "attributes": [
+                "id_exercițiu",
+                "nume",
+                "descriere",
+                "durată"
+            ],
+            "primary_keys": [
+                "id_exercițiu"
+            ],
+            "weak": false
+        },
+        "Antrenor": {
+            "attributes": [
+                "id_antrenor",
+                "nume",
+                "specializare"
+            ],
+            "primary_keys": [
+                "id_antrenor"
+            ],
+            "weak": false
+        },
+        "Echipament": {
+            "attributes": [
+                "id_echipament",
+                "tip",
+                "stare",
+                "cantitate"
+            ],
+            "primary_keys": [
+                "id_echipament"
+            ],
+            "weak": true
+        },
+        "Performanță": {
+            "attributes": [
+                "id_performanță",
+                "id_sesiune",
+                "id_jucător",
+                "id_exercițiu",
+                "metrici"
+            ],
+            "primary_keys": [
+                "id_performanță"
+            ],
+            "weak": true,
+            "derived": [
+                "scor"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Jucător",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Exercițiu",
+                "Antrenor"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "include",
+            "weak": false,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Echipament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "folosește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Jucător",
+                "Performanță"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "realizează",
+            "identifying": true,
+            "weak": true
+        }
+    ]
+}

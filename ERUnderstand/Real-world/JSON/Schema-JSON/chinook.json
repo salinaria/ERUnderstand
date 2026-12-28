@@ -1,0 +1,268 @@
+{
+  "entities": {
+    "Album": {
+      "attributes": [
+        "AlbumId",
+        "Title",
+        "ArtistId"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Artist": {
+      "attributes": [
+        "ArtistId",
+        "Name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Customer": {
+      "attributes": [
+        "CustomerId",
+        "FirstName",
+        "LastName",
+        "Company",
+        "Address",
+        "City",
+        "State",
+        "Country",
+        "PostalCode",
+        "Phone",
+        "Fax",
+        "Email",
+        "SupportRepId"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Employee": {
+      "attributes": [
+        "EmployeeId",
+        "LastName",
+        "FirstName",
+        "Title",
+        "ReportsTo",
+        "BirthDate",
+        "HireDate",
+        "Address",
+        "City",
+        "State",
+        "Country",
+        "PostalCode",
+        "Phone",
+        "Fax",
+        "Email"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Genre": {
+      "attributes": [
+        "GenreId",
+        "Name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Invoice": {
+      "attributes": [
+        "InvoiceId",
+        "CustomerId",
+        "InvoiceDate",
+        "BillingAddress",
+        "BillingCity",
+        "BillingState",
+        "BillingCountry",
+        "BillingPostalCode",
+        "Total"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "InvoiceLine": {
+      "attributes": [
+        "InvoiceLineId",
+        "InvoiceId",
+        "TrackId",
+        "UnitPrice",
+        "Quantity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "MediaType": {
+      "attributes": [
+        "MediaTypeId",
+        "Name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Playlist": {
+      "attributes": [
+        "PlaylistId",
+        "Name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "PlaylistTrack": {
+      "attributes": [
+        "PlaylistId",
+        "TrackId"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Track": {
+      "attributes": [
+        "TrackId",
+        "Name",
+        "AlbumId",
+        "MediaTypeId",
+        "GenreId",
+        "Composer",
+        "Milliseconds",
+        "Bytes",
+        "UnitPrice"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Album",
+        "Artist"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ArtistId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Customer",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "SupportRepId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Employee",
+        "Employee"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "ReportsTo",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Invoice",
+        "Customer"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CustomerId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "InvoiceLine",
+        "Invoice"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "InvoiceId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "InvoiceLine",
+        "Track"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "TrackId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PlaylistTrack",
+        "Playlist"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "PlaylistId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "PlaylistTrack",
+        "Track"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "TrackId_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Track",
+        "Album"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "AlbumId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Track",
+        "Genre"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "GenreId",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Track",
+        "MediaType"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "MediaTypeId",
+      "weak": false
+    }
+  ]
+}

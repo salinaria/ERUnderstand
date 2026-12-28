@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Computer": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Software": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Operating_system": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Component": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Memory": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Sound_Card": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Video_Card": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Laptop": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Desktop": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Accessory": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Monitor": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Keyboard": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Mouse": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "Installed",
+            "entities": [
+                "Computer",
+                "Software"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Installed_OS",
+            "entities": [
+                "Computer",
+                "Operating_system"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Supports",
+            "entities": [
+                "Software",
+                "Component"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Options",
+            "entities": [
+                "Desktop",
+                "Component"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Sold_With",
+            "entities": [
+                "Computer",
+                "Accessory"
+            ],
+            "attributes": [],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Mem_Options",
+            "entities": [],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "rel_name": "IsA-Computer",
+            "subclasses": null,
+            "superclass": "Computer"
+        },
+        {
+            "rel_name": "IsA-Component",
+            "subclasses": null,
+            "superclass": "Component"
+        }
+    ]
+}

@@ -1,0 +1,152 @@
+{
+  "entities": [
+    {
+      "name": "country",
+      "attributes": [
+        {
+          "name": "Country_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Country_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Capital",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Official_native_language",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "attributes": [
+        {
+          "name": "Team_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "match_season",
+      "attributes": [
+        {
+          "name": "Season",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Player",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Position",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Team",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Draft_Pick_Number",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Draft_Class",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "College",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "player",
+      "attributes": [
+        {
+          "name": "Player_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Player",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Years_Played",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Total_WL",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Singles_WL",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Doubles_WL",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Team",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "match_season",
+      "source_key": "Team",
+      "target_entity": "team",
+      "target_key": "Team_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "match_season",
+      "source_key": "Country",
+      "target_entity": "country",
+      "target_key": "Country_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "player",
+      "source_key": "Team",
+      "target_entity": "team",
+      "target_key": "Team_id",
+      "type": "foreign_key"
+    }
+  ]
+}

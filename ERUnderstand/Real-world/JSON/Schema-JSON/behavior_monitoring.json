@@ -1,0 +1,308 @@
+{
+  "entities": {
+    "Ref_Address_Types": {
+      "attributes": [
+        "address_type_code",
+        "address_type_description"
+      ],
+      "primary_keys": [
+        "address_type_code"
+      ],
+      "weak": false
+    },
+    "Ref_Detention_Type": {
+      "attributes": [
+        "detention_type_code",
+        "detention_type_description"
+      ],
+      "primary_keys": [
+        "detention_type_code"
+      ],
+      "weak": false
+    },
+    "Ref_Incident_Type": {
+      "attributes": [
+        "incident_type_code",
+        "incident_type_description"
+      ],
+      "primary_keys": [
+        "incident_type_code"
+      ],
+      "weak": false
+    },
+    "Addresses": {
+      "attributes": [
+        "address_id",
+        "line_1",
+        "line_2",
+        "line_3",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country",
+        "other_address_details"
+      ],
+      "primary_keys": [
+        "address_id"
+      ],
+      "weak": false
+    },
+    "Students": {
+      "attributes": [
+        "student_id",
+        "address_id",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "cell_mobile_number",
+        "email_address",
+        "date_first_rental",
+        "date_left_university",
+        "other_student_details"
+      ],
+      "primary_keys": [
+        "student_id"
+      ],
+      "weak": false
+    },
+    "Teachers": {
+      "attributes": [
+        "teacher_id",
+        "address_id",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "gender",
+        "cell_mobile_number",
+        "email_address",
+        "other_details"
+      ],
+      "primary_keys": [
+        "teacher_id"
+      ],
+      "weak": false
+    },
+    "Assessment_Notes": {
+      "attributes": [
+        "notes_id",
+        "student_id",
+        "teacher_id",
+        "date_of_notes",
+        "text_of_notes",
+        "other_details"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Behavior_Incident": {
+      "attributes": [
+        "incident_id",
+        "incident_type_code",
+        "student_id",
+        "date_incident_start",
+        "date_incident_end",
+        "incident_summary",
+        "recommendations",
+        "other_details"
+      ],
+      "primary_keys": [
+        "incident_id"
+      ],
+      "weak": false
+    },
+    "Detention": {
+      "attributes": [
+        "detention_id",
+        "detention_type_code",
+        "teacher_id",
+        "datetime_detention_start",
+        "datetime_detention_end",
+        "detention_summary",
+        "other_details"
+      ],
+      "primary_keys": [
+        "detention_id"
+      ],
+      "weak": false
+    },
+    "Student_Addresses": {
+      "attributes": [
+        "student_id",
+        "address_id",
+        "date_address_from",
+        "date_address_to",
+        "monthly_rental",
+        "other_details"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Students_in_Detention": {
+      "attributes": [
+        "student_id",
+        "detention_id",
+        "incident_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Students",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Teachers",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Assessment_Notes",
+        "Teachers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "teacher_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Assessment_Notes",
+        "Students"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Behavior_Incident",
+        "Students"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Behavior_Incident",
+        "Ref_Incident_Type"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "incident_type_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Detention",
+        "Teachers"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "teacher_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Detention",
+        "Ref_Detention_Type"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "detention_type_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student_Addresses",
+        "Students"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student_Addresses",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Students_in_Detention",
+        "Students"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Students_in_Detention",
+        "Detention"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "detention_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Students_in_Detention",
+        "Behavior_Incident"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "incident_id",
+      "weak": false
+    }
+  ]
+}

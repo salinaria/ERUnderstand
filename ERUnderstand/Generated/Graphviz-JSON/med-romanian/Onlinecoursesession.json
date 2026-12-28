@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Curs": {
+            "attributes": [
+                "id_curs",
+                "titlu",
+                "descriere",
+                "credite"
+            ],
+            "primary_keys": [
+                "id_curs"
+            ],
+            "weak": false
+        },
+        "Sesiune": {
+            "attributes": [
+                "id_sesiune",
+                "data_ora",
+                "locatie"
+            ],
+            "primary_keys": [
+                "id_sesiune"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": true
+        },
+        "Profesor": {
+            "attributes": [
+                "id_profesor",
+                "nume",
+                "email"
+            ],
+            "primary_keys": [
+                "id_profesor"
+            ],
+            "composite": {
+                "address": [
+                    "strada",
+                    "oras",
+                    "cod_postal"
+                ]
+            },
+            "weak": false
+        },
+        "Student": {
+            "attributes": [
+                "id_student",
+                "nume",
+                "specialitate"
+            ],
+            "primary_keys": [
+                "id_student"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Temă": {
+            "attributes": [
+                "id_temă",
+                "titlu",
+                "data_limita",
+                "puncte"
+            ],
+            "primary_keys": [
+                "id_temă"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Sesiune",
+                "Curs"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "parte_din",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Sesiune",
+                "Profesor"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "predat_de",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participa",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Curs",
+                "Temă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contine",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Student",
+                "Temă",
+                "Sesiune"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "depune",
+            "weak": true
+        }
+    ]
+}

@@ -1,0 +1,137 @@
+{
+    "entities": {
+        "Persoană": {
+            "attributes": [
+                "id_persoană",
+                "prenume",
+                "nume_de_familie",
+                "adresă"
+            ],
+            "primary_keys": [
+                "id_persoană"
+            ],
+            "composite": {
+                "name": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "weak": false
+        },
+        "Audiere": {
+            "attributes": [
+                "id_audiere",
+                "dată",
+                "locație",
+                "nume_judecător"
+            ],
+            "primary_keys": [
+                "id_audiere"
+            ],
+            "weak": false
+        },
+        "Copil": {
+            "attributes": [
+                "id_copil",
+                "nume",
+                "dată_naștere"
+            ],
+            "primary_keys": [
+                "id_copil"
+            ],
+            "derived": [
+                "vârstă"
+            ],
+            "weak": true
+        },
+        "Activ": {
+            "attributes": [
+                "id_activ",
+                "descriere",
+                "valoare_estimată"
+            ],
+            "primary_keys": [
+                "id_activ"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "id_document",
+                "tip_document",
+                "cale_fișier"
+            ],
+            "primary_keys": [
+                "id_document"
+            ],
+            "multivalued": [
+                "cuvinte_cheie"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Persoană",
+                "Audiere"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Participă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Copil",
+                "Persoană"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "PărinteAl",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Audiere",
+                "Activ",
+                "Persoană"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "Abordează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Persoană",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Depune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Copil",
+                "Audiere"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "SeReferăLa",
+            "weak": false
+        }
+    ]
+}

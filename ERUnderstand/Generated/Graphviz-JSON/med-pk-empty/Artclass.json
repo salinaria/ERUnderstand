@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "studentID",
+        "name",
+        "major"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "age"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Instructor": {
+      "attributes": [
+        "instructorID",
+        "name",
+        "expertise"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      },
+      "weak": false
+    },
+    "Artwork": {
+      "attributes": [
+        "artwork_no",
+        "title",
+        "medium",
+        "creation_date"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Class": {
+      "attributes": [
+        "classNo",
+        "name",
+        "room_number",
+        "schedule"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Critique": {
+      "attributes": [
+        "critique_no",
+        "date",
+        "feedback"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Class"
+      ],
+      "cardinality": [
+        "M",
+        "N"
+      ],
+      "name": "Attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Instructor",
+        "Class"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student",
+        "Artwork"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Artwork",
+        "Class",
+        "Critique"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "Part_of",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Student",
+        "Artwork"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Critiques",
+      "weak": false
+    }
+  ]
+}

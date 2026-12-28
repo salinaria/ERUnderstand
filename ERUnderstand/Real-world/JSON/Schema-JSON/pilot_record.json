@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "aircraft": {
+      "attributes": [
+        "Aircraft_ID",
+        "Order_Year",
+        "Manufacturer",
+        "Model",
+        "Fleet_Series",
+        "Powertrain",
+        "Fuel_Propulsion"
+      ],
+      "primary_keys": [
+        "Aircraft_ID"
+      ],
+      "weak": false
+    },
+    "pilot": {
+      "attributes": [
+        "Pilot_ID",
+        "Pilot_name",
+        "Rank",
+        "Age",
+        "Nationality",
+        "Position",
+        "Join_Year",
+        "Team"
+      ],
+      "primary_keys": [
+        "Pilot_ID"
+      ],
+      "weak": false
+    },
+    "pilot_record": {
+      "attributes": [
+        "Record_ID",
+        "Pilot_ID",
+        "Aircraft_ID",
+        "Date"
+      ],
+      "primary_keys": [
+        "Pilot_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "pilot_record",
+        "aircraft"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Aircraft_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "pilot_record",
+        "pilot"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Pilot_ID",
+      "weak": false
+    }
+  ]
+}

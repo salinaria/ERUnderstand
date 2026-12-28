@@ -1,0 +1,103 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "client_id",
+                "name",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "client_id"
+            ],
+            "weak": false
+        },
+        "OnboardingTask": {
+            "attributes": [
+                "task_id",
+                "description",
+                "due_date",
+                "status"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "upload_date",
+                "client_id"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": true,
+            "relationship": "Requires"
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "employee_name",
+                "department"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "OnboardingTask"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Undergoes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "OnboardingTask",
+                "Employee"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "AssignedTo",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Employee",
+                "OnboardingTask"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "ManagedBy",
+            "weak": true
+        }
+    ]
+}

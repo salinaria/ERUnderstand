@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "Passenger": {
+      "attributes": [
+        "passenger_no",
+        "first_name",
+        "last_name",
+        "seat_number"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Flight": {
+      "attributes": [
+        "flight_number",
+        "departure_airport",
+        "arrival_airport",
+        "scheduled_departure_time"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "BoardingPass": {
+      "attributes": [
+        "boarding_pass_number",
+        "boarding_time",
+        "gate_number"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Airplane": {
+      "attributes": [
+        "airplaneNo",
+        "model",
+        "capacity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Luggage": {
+      "attributes": [
+        "luggageNo",
+        "weight",
+        "dimensions"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Passenger",
+        "Flight"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "books",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Passenger",
+        "BoardingPass"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "issues",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Flight",
+        "Airplane"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Passenger",
+        "Luggage",
+        "Flight"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "checks_in",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Luggage",
+        "Flight"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "loaded_on",
+      "weak": false
+    }
+  ]
+}

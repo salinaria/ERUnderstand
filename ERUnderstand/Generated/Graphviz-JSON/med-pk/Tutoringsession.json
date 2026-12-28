@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "studentID",
+        "name",
+        "major",
+        "email"
+      ],
+      "primary_keys": [
+        "studentID"
+      ],
+      "multivalued": [
+        "email"
+      ],
+      "derived": [],
+      "weak": false
+    },
+    "Tutor": {
+      "attributes": [
+        "tutorNo",
+        "name",
+        "expertise"
+      ],
+      "primary_keys": [
+        "tutorNo"
+      ],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": false
+    },
+    "Session": {
+      "attributes": [
+        "sessionID",
+        "date",
+        "duration",
+        "location"
+      ],
+      "primary_keys": [
+        "sessionID"
+      ],
+      "derived": [],
+      "weak": false
+    },
+    "Topic": {
+      "attributes": [
+        "topicID",
+        "topic_name",
+        "difficulty"
+      ],
+      "primary_keys": [
+        "topicID"
+      ],
+      "derived": [],
+      "weak": false
+    },
+    "Payment": {
+      "attributes": [
+        "paymentNo",
+        "amount",
+        "payment_date"
+      ],
+      "primary_keys": [
+        "paymentNo"
+      ],
+      "weak": true,
+      "derived": []
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Session"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Tutor",
+        "Session"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "conducts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Session",
+        "Topic"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "covers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Session",
+        "Payment"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Student",
+        "Tutor",
+        "Topic"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "N"
+      ],
+      "name": "seeks_help",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+    "entities": {
+        "Trial": {
+            "attributes": [
+                "trial_id",
+                "case_number",
+                "start_date",
+                "end_date",
+                "description"
+            ],
+            "primary_keys": [
+                "trial_id"
+            ],
+            "weak": false
+        },
+        "Judge": {
+            "attributes": [
+                "judge_id",
+                "name",
+                "title",
+                "department"
+            ],
+            "primary_keys": [
+                "judge_id"
+            ],
+            "weak": false
+        },
+        "Defendant": {
+            "attributes": [
+                "defendant_id",
+                "name",
+                "address",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "defendant_id"
+            ],
+            "multivalued": [
+                "alias"
+            ],
+            "weak": false
+        },
+        "Plaintiff": {
+            "attributes": [
+                "plaintiff_id",
+                "name",
+                "address",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "plaintiff_id"
+            ],
+            "weak": false
+        },
+        "Lawyer": {
+            "attributes": [
+                "lawyer_id",
+                "name",
+                "bar_number",
+                "firm"
+            ],
+            "primary_keys": [
+                "lawyer_id"
+            ],
+            "weak": false
+        },
+        "Witness": {
+            "attributes": [
+                "witness_id",
+                "name",
+                "address",
+                "expertise"
+            ],
+            "primary_keys": [
+                "witness_id"
+            ],
+            "weak": false
+        },
+        "Evidence": {
+            "attributes": [
+                "evidence_id",
+                "description",
+                "type",
+                "date_submitted"
+            ],
+            "primary_keys": [
+                "evidence_id"
+            ],
+            "weak": false
+        },
+        "Charge": {
+            "attributes": [
+                "charge_id",
+                "description",
+                "severity",
+                "statute"
+            ],
+            "primary_keys": [
+                "charge_id"
+            ],
+            "weak": false
+        },
+        "Verdict": {
+            "attributes": [
+                "verdict_id",
+                "date_rendered",
+                "outcome"
+            ],
+            "primary_keys": [
+                "verdict_id"
+            ],
+            "weak": true
+        },
+        "Courtroom": {
+            "attributes": [
+                "room_number",
+                "capacity",
+                "location"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Bailiff": {
+            "attributes": [
+                "bailiff_id",
+                "name",
+                "badge_number"
+            ],
+            "primary_keys": [
+                "bailiff_id"
+            ],
+            "weak": false
+        },
+        "Jury": {
+            "attributes": [
+                "jury_id",
+                "size"
+            ],
+            "primary_keys": [
+                "jury_id"
+            ],
+            "weak": false
+        },
+        "Juror": {
+            "attributes": [
+                "juror_id",
+                "name",
+                "address"
+            ],
+            "primary_keys": [
+                "juror_id"
+            ],
+            "weak": true
+        },
+        "Plea": {
+            "attributes": [
+                "plea_id",
+                "type",
+                "date_entered"
+            ],
+            "primary_keys": [
+                "plea_id"
+            ],
+            "weak": true
+        },
+        "Testimony": {
+            "attributes": [
+                "testimony_id",
+                "statement",
+                "date_given"
+            ],
+            "primary_keys": [
+                "testimony_id"
+            ],
+            "weak": false
+        },
+        "Motion": {
+            "attributes": [
+                "motion_id",
+                "type",
+                "date_filed",
+                "outcome"
+            ],
+            "primary_keys": [
+                "motion_id"
+            ],
+            "weak": false
+        },
+        "Appeal": {
+            "attributes": [
+                "appeal_id",
+                "date_filed",
+                "grounds",
+                "outcome"
+            ],
+            "primary_keys": [
+                "appeal_id"
+            ],
+            "weak": true
+        },
+        "Sentence": {
+            "attributes": [
+                "sentence_id",
+                "type",
+                "length"
+            ],
+            "primary_keys": [
+                "sentence_id"
+            ],
+            "weak": true
+        },
+        "CourtReporter": {
+            "attributes": [
+                "reporter_id",
+                "name",
+                "certification"
+            ],
+            "primary_keys": [
+                "reporter_id"
+            ],
+            "weak": false
+        },
+        "Recording": {
+            "attributes": [
+                "recording_id",
+                "date",
+                "format"
+            ],
+            "primary_keys": [
+                "recording_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Trial",
+                "Judge"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "presides_over",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Defendant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involves_defendant",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Plaintiff"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "involves_plaintiff",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Lawyer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_represented_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plaintiff",
+                "Lawyer"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_represented_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Lawyer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_lawyer",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Witness"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "calls_witness",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Evidence"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses_evidence",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Charge"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "is_charged_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Verdict"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "results_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Trial",
+                "Courtroom"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "takes_place_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Bailiff"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "overseen_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Jury"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Jury",
+                "Juror"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "consists_of",
+            "weak": true,
+            "identifying": [
+                "Jury"
+            ]
+        },
+        {
+            "entities": [
+                "Defendant",
+                "Plea",
+                "Charge"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "enters_plea_for",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Witness",
+                "Testimony",
+                "Trial"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "gives_testimony_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Motion"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has_motion",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Appeal"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "results_in_appeal",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Verdict",
+                "Sentence"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "leads_to",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Trial",
+                "CourtReporter"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Recording"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes_recording",
+            "weak": false
+        }
+    ]
+}

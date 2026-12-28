@@ -1,0 +1,202 @@
+{
+  "entities": [
+    {
+      "name": "Staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "phone_number",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "customer_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "address_line_1",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "address_line_2",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "town_city",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "email_address",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "phone_number",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "parent_product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_category_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_product_first_available",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_product_discontinued",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_description",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "product_price",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Complaints",
+      "attributes": [
+        {
+          "name": "complaint_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "product_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "complaint_outcome_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "complaint_status_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "complaint_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "date_complaint_raised",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "date_complaint_closed",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "staff_id",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Complaints",
+      "source_key": "customer_id",
+      "target_entity": "Customers",
+      "target_key": "customer_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Complaints",
+      "source_key": "product_id",
+      "target_entity": "Products",
+      "target_key": "product_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Complaints",
+      "source_key": "staff_id",
+      "target_entity": "Staff",
+      "target_key": "staff_id",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "Employees": {
+      "attributes": [
+        "Name",
+        "Lot"
+      ],
+      "weak": false,
+      "primary_keys": []
+    },
+    "Dependents": {
+      "attributes": [
+        "Age",
+        "Pname"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "Pname"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Policy",
+      "entities": [
+        "Employees",
+        "Dependents"
+      ],
+      "attributes": [
+        "cost"
+      ],
+      "cardinality": [
+        "one",
+        "many"
+      ],
+      "weak": true
+    }
+  ]
+}

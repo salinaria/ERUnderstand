@@ -1,0 +1,184 @@
+{
+    "entities": {
+        "Gardener": {
+            "attributes": [
+                "gardener_id",
+                "name",
+                "experience_years"
+            ],
+            "primary_keys": [
+                "gardener_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Plant": {
+            "attributes": [
+                "plant_id",
+                "species",
+                "light_requirement",
+                "water_frequency",
+                "last_watered"
+            ],
+            "primary_keys": [
+                "plant_id"
+            ],
+            "derived": [
+                "next_watering_date"
+            ],
+            "weak": false
+        },
+        "WateringCan": {
+            "attributes": [
+                "can_id",
+                "capacity",
+                "material"
+            ],
+            "primary_keys": [
+                "can_id"
+            ],
+            "weak": false
+        },
+        "WaterSource": {
+            "attributes": [
+                "source_id",
+                "type",
+                "location"
+            ],
+            "primary_keys": [
+                "source_id"
+            ],
+            "weak": false
+        },
+        "Fertilizer": {
+            "attributes": [
+                "fertilizer_id",
+                "name",
+                "npk_ratio"
+            ],
+            "primary_keys": [
+                "fertilizer_id"
+            ],
+            "weak": false
+        },
+        "Soil": {
+            "attributes": [
+                "soil_id",
+                "type",
+                "ph_level"
+            ],
+            "primary_keys": [
+                "soil_id"
+            ],
+            "weak": false
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "name",
+                "environment"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Gardener",
+                "Plant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "tends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Gardener",
+                "WateringCan"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "WateringCan",
+                "WaterSource"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "fills_from",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plant",
+                "Soil"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "grown_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plant",
+                "Fertilizer"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "applied_with",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plant",
+                "Location"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "located_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Gardener",
+                "Plant",
+                "Date"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "waters_on",
+            "attributes": [
+                "water_amount"
+            ],
+            "weak": false
+        }
+    ]
+}

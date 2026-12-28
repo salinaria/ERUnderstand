@@ -1,0 +1,130 @@
+{
+  "entities": [
+    {
+      "name": "aircraft",
+      "attributes": [
+        {
+          "name": "Aircraft_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Order_Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Model",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fleet_Series",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Powertrain",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Fuel_Propulsion",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "pilot",
+      "attributes": [
+        {
+          "name": "Pilot_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Pilot_name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Rank",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Position",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Join_Year",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Team",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "pilot_record",
+      "attributes": [
+        {
+          "name": "Record_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Pilot_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Aircraft_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "pilot_record",
+      "source_key": "Aircraft_ID",
+      "target_entity": "aircraft",
+      "target_key": "Aircraft_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "pilot_record",
+      "source_key": "Pilot_ID",
+      "target_entity": "pilot",
+      "target_key": "Pilot_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

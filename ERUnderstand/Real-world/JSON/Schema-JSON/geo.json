@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "state": {
+      "attributes": [
+        "state_name",
+        "population",
+        "area",
+        "country_name",
+        "capital",
+        "density"
+      ],
+      "primary_keys": [
+        "state_name"
+      ],
+      "weak": false
+    },
+    "city": {
+      "attributes": [
+        "city_name",
+        "population",
+        "country_name",
+        "state_name"
+      ],
+      "primary_keys": [
+        "city_name"
+      ],
+      "weak": false
+    },
+    "border_info": {
+      "attributes": [
+        "state_name",
+        "border"
+      ],
+      "primary_keys": [
+        "border"
+      ],
+      "weak": false
+    },
+    "highlow": {
+      "attributes": [
+        "state_name",
+        "highest_elevation",
+        "lowest_point",
+        "highest_point",
+        "lowest_elevation"
+      ],
+      "primary_keys": [
+        "state_name"
+      ],
+      "weak": false
+    },
+    "lake": {
+      "attributes": [
+        "lake_name",
+        "area",
+        "country_name",
+        "state_name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "mountain": {
+      "attributes": [
+        "mountain_name",
+        "mountain_altitude",
+        "country_name",
+        "state_name"
+      ],
+      "primary_keys": [
+        "mountain_name"
+      ],
+      "weak": false
+    },
+    "river": {
+      "attributes": [
+        "river_name",
+        "length",
+        "country_name",
+        "traverse"
+      ],
+      "primary_keys": [
+        "river_name"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "city",
+        "state"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "state_name",
+      "weak": false
+    },
+    {
+      "entities": [
+        "border_info",
+        "state"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "border",
+      "weak": false
+    },
+    {
+      "entities": [
+        "border_info",
+        "state"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "state_name_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "highlow",
+        "state"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "state_name_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "mountain",
+        "state"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "state_name_4",
+      "weak": false
+    },
+    {
+      "entities": [
+        "river",
+        "state"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "traverse",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "entities": [
+    {
+      "name": "railway",
+      "attributes": [
+        {
+          "name": "Railway_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Railway",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Builder",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Built",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Wheels",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "ObjectNumber",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "train",
+      "attributes": [
+        {
+          "name": "Train_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Train_Num",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "From",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Arrival",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Railway_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "manager",
+      "attributes": [
+        {
+          "name": "Manager_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Working_year_starts",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Age",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Level",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "railway_manage",
+      "attributes": [
+        {
+          "name": "Railway_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Manager_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "From_Year",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "train",
+      "source_key": "Railway_ID",
+      "target_entity": "railway",
+      "target_key": "Railway_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "railway_manage",
+      "source_key": "Railway_ID",
+      "target_entity": "railway",
+      "target_key": "Railway_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "railway_manage",
+      "source_key": "Manager_ID",
+      "target_entity": "manager",
+      "target_key": "Manager_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

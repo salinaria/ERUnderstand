@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "Client": {
+      "attributes": [
+        "client_no",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Stylist": {
+      "attributes": [
+        "stylistID",
+        "name",
+        "specialty"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Appointment": {
+      "attributes": [
+        "appointment#",
+        "date",
+        "time",
+        "price"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Service": {
+      "attributes": [
+        "serviceNo",
+        "name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Product": {
+      "attributes": [
+        "product#",
+        "name",
+        "brand",
+        "quantity"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Client",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "books",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Stylist",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "performs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Service"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Appointment",
+        "Product"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Stylist",
+        "Client",
+        "Appointment"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "schedules",
+      "weak": false
+    }
+  ]
+}

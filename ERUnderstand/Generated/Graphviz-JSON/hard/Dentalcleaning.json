@@ -1,0 +1,204 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "birthdate",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Appointment": {
+            "attributes": [
+                "appointment_id",
+                "date",
+                "time",
+                "duration"
+            ],
+            "primary_keys": [
+                "appointment_id"
+            ],
+            "weak": false
+        },
+        "Dentist": {
+            "attributes": [
+                "dentist_id",
+                "name",
+                "specialization"
+            ],
+            "primary_keys": [
+                "dentist_id"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Procedure": {
+            "attributes": [
+                "procedure_code",
+                "name",
+                "description",
+                "cost"
+            ],
+            "primary_keys": [
+                "procedure_code"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "amount",
+                "payment_date",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "TreatmentPlan": {
+            "attributes": [
+                "plan_id",
+                "creation_date",
+                "description",
+                "estimated_cost"
+            ],
+            "primary_keys": [
+                "plan_id"
+            ],
+            "derived": [
+                "estimated_cost"
+            ],
+            "weak": false
+        },
+        "MedicalHistory": {
+            "attributes": [
+                "record_id",
+                "allergies",
+                "medications",
+                "conditions"
+            ],
+            "primary_keys": [
+                "record_id"
+            ],
+            "weak": false
+        },
+        "Tooth": {
+            "attributes": [
+                "tooth_number",
+                "surface"
+            ],
+            "primary_keys": [
+                "tooth_number",
+                "surface"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "schedules",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dentist",
+                "Appointment"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "performs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Procedure"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "involves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "TreatmentPlan"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Patient",
+                "MedicalHistory"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has_history",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Appointment",
+                "Procedure",
+                "Tooth"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "works_on",
+            "weak": true
+        }
+    ]
+}

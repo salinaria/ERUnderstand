@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Licență": {
+            "attributes": [
+                "număr_de_licență",
+                "dată_de_emis",
+                "dată_de_expirare",
+                "tip_de_licență"
+            ],
+            "primary_keys": [
+                "număr_de_licență"
+            ],
+            "derived": [
+                "ani_valizi"
+            ],
+            "weak": false
+        },
+        "Solicitant": {
+            "attributes": [
+                "id_solicitant",
+                "nume",
+                "adresă",
+                "dată_de_naștere"
+            ],
+            "primary_keys": [
+                "id_solicitant"
+            ],
+            "multivalued": [
+                "număr_de_telefon"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "stat",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "AplicațieDeReînnoire": {
+            "attributes": [
+                "id_aplicație",
+                "dată_de_depunere",
+                "stare",
+                "sumă_de_plată"
+            ],
+            "primary_keys": [
+                "id_aplicație"
+            ],
+            "weak": true
+        },
+        "Cerință": {
+            "attributes": [
+                "id_cerință",
+                "descriere",
+                "este_obligatoriu"
+            ],
+            "primary_keys": [
+                "id_cerință"
+            ],
+            "weak": false
+        },
+        "Document": {
+            "attributes": [
+                "id_document",
+                "tip_document",
+                "dată_de_încărcare",
+                "locație_fișier"
+            ],
+            "primary_keys": [
+                "id_document"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Licență",
+                "Solicitant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Deține",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Solicitant",
+                "AplicațieDeReînnoire"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Depune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AplicațieDeReînnoire",
+                "Cerință"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Necesită",
+            "weak": false
+        },
+        {
+            "entities": [
+                "AplicațieDeReînnoire",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Incluză",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Licență",
+                "AplicațieDeReînnoire"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "ReînnoieșteCu",
+            "weak": true
+        }
+    ]
+}

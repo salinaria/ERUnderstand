@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "student#",
+        "name",
+        "major"
+      ],
+      "primary_keys": [
+        "student#"
+      ],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Exam": {
+      "attributes": [
+        "examID",
+        "exam_date",
+        "total_marks"
+      ],
+      "primary_keys": [
+        "examID"
+      ],
+      "weak": false
+    },
+    "Question": {
+      "attributes": [
+        "question#",
+        "question_text",
+        "marks"
+      ],
+      "primary_keys": [
+        "question#"
+      ],
+      "weak": false
+    },
+    "Answer": {
+      "attributes": [
+        "answerNo",
+        "answer_text",
+        "score"
+      ],
+      "primary_keys": [
+        "answerNo"
+      ],
+      "weak": true
+    },
+    "Course": {
+      "attributes": [
+        "courseID",
+        "course_name",
+        "credits"
+      ],
+      "primary_keys": [
+        "courseID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Exam"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Takes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Exam",
+        "Question"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "ConsistsOf",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student",
+        "Answer",
+        "Question"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "N"
+      ],
+      "name": "Answers",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Answer",
+        "Question"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Addresses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Course",
+        "Exam"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Includes",
+      "weak": false
+    }
+  ]
+}

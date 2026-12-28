@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Patient": {
+            "attributes": [
+                "patient_id",
+                "name",
+                "date_of_birth"
+            ],
+            "primary_keys": [
+                "patient_id"
+            ],
+            "weak": false
+        },
+        "Image": {
+            "attributes": [
+                "image_id",
+                "acquisition_date",
+                "modality"
+            ],
+            "primary_keys": [
+                "image_id"
+            ],
+            "weak": false
+        },
+        "Study": {
+            "attributes": [
+                "study_id",
+                "study_date",
+                "description"
+            ],
+            "primary_keys": [
+                "study_id"
+            ],
+            "weak": false
+        },
+        "Finding": {
+            "attributes": [
+                "finding_id",
+                "description",
+                "severity",
+                "image_id"
+            ],
+            "primary_keys": [
+                "finding_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Patient",
+                "Study"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Study",
+                "Image"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Image",
+                "Finding"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Reveals",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Image",
+                "Patient",
+                "Study"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "Performs",
+            "weak": false,
+            "ternary": true
+        }
+    ]
+}

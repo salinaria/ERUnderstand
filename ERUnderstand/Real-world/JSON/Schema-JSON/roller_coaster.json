@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "roller_coaster": {
+      "attributes": [
+        "Roller_Coaster_ID",
+        "Name",
+        "Park",
+        "Country_ID",
+        "Length",
+        "Height",
+        "Speed",
+        "Opened",
+        "Status"
+      ],
+      "primary_keys": [
+        "Roller_Coaster_ID"
+      ],
+      "weak": false
+    },
+    "country": {
+      "attributes": [
+        "Country_ID",
+        "Name",
+        "Population",
+        "Area",
+        "Languages"
+      ],
+      "primary_keys": [
+        "Country_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "roller_coaster",
+        "country"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Country_ID",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "first_name",
+                "last_name",
+                "phone_number",
+                "address"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false,
+            "composite": {
+                "name": [
+                    "first_name",
+                    "last_name"
+                ]
+            }
+        },
+        "Room": {
+            "attributes": [
+                "room_number",
+                "room_type",
+                "price_per_night",
+                "availability"
+            ],
+            "primary_keys": [
+                "room_number"
+            ],
+            "weak": false
+        },
+        "Reservation": {
+            "attributes": [
+                "reservation_id",
+                "check_in_date",
+                "check_out_date",
+                "number_of_guests",
+                "total_cost"
+            ],
+            "primary_keys": [
+                "reservation_id"
+            ],
+            "derived": [
+                "total_cost"
+            ],
+            "weak": false
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_method",
+                "amount"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        },
+        "Service": {
+            "attributes": [
+                "service_id",
+                "service_name",
+                "service_cost"
+            ],
+            "primary_keys": [
+                "service_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Reservation"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reservation",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Reserves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Payment",
+                "Reservation"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "Associated_with",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Reservation",
+                "Service"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Reservation",
+                "Guest",
+                "Room"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Books",
+            "weak": false
+        }
+    ]
+}

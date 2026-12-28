@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "people": {
+      "attributes": [
+        "People_ID",
+        "Age",
+        "Name",
+        "Nationality",
+        "Graduation_College"
+      ],
+      "primary_keys": [
+        "People_ID"
+      ],
+      "weak": false
+    },
+    "company": {
+      "attributes": [
+        "Company_ID",
+        "Name",
+        "Headquarters",
+        "Industry",
+        "Sales_in_Billion",
+        "Profits_in_Billion",
+        "Assets_in_Billion",
+        "Market_Value_in_Billion"
+      ],
+      "primary_keys": [
+        "Company_ID"
+      ],
+      "weak": false
+    },
+    "employment": {
+      "attributes": [
+        "Company_ID",
+        "People_ID",
+        "Year_working"
+      ],
+      "primary_keys": [
+        "Company_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "employment",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "People_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "employment",
+        "company"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Company_ID",
+      "weak": false
+    }
+  ]
+}

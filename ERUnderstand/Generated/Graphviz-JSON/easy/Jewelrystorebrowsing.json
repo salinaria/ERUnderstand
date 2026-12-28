@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "phone_number",
+                "email"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Jewelry": {
+            "attributes": [
+                "jewelry_id",
+                "name",
+                "description",
+                "price"
+            ],
+            "primary_keys": [
+                "jewelry_id"
+            ],
+            "weak": false
+        },
+        "Order": {
+            "attributes": [
+                "order_id",
+                "order_date",
+                "total_amount",
+                "customer_id"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "weak": true
+        },
+        "Wishlist": {
+            "attributes": [
+                "wishlist_id",
+                "name"
+            ],
+            "primary_keys": [
+                "wishlist_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Order"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "places",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Order",
+                "Jewelry"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Customer",
+                "Wishlist"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Wishlist",
+                "Jewelry"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        }
+    ]
+}

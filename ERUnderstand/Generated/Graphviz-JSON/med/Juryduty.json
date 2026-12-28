@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Citizen": {
+            "attributes": [
+                "citizen_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "citizen_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Summons": {
+            "attributes": [
+                "summons_id",
+                "date_issued",
+                "reporting_date",
+                "status"
+            ],
+            "primary_keys": [
+                "summons_id"
+            ],
+            "derived": [
+                "days_until_reporting"
+            ],
+            "weak": false
+        },
+        "Courtroom": {
+            "attributes": [
+                "courtroom_id",
+                "location",
+                "capacity"
+            ],
+            "primary_keys": [
+                "courtroom_id"
+            ],
+            "weak": false
+        },
+        "Trial": {
+            "attributes": [
+                "trial_id",
+                "case_name",
+                "start_date",
+                "end_date"
+            ],
+            "primary_keys": [
+                "trial_id"
+            ],
+            "weak": false
+        },
+        "Exemption": {
+            "attributes": [
+                "exemption_id",
+                "reason",
+                "date_requested",
+                "date_approved"
+            ],
+            "primary_keys": [
+                "exemption_id"
+            ],
+            "weak": true,
+            "composite": {
+                "exemption_period": [
+                    "start_date",
+                    "end_date"
+                ]
+            }
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Citizen",
+                "Summons"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "receives",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Summons",
+                "Exemption"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "requests",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Citizen",
+                "Trial"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "serves_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Courtroom"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "held_in",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Trial",
+                "Citizen",
+                "Summons"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "involves",
+            "weak": false
+        }
+    ]
+}

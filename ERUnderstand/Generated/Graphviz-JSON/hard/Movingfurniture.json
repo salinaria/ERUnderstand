@@ -1,0 +1,192 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Move": {
+            "attributes": [
+                "move_id",
+                "move_date",
+                "start_address",
+                "end_address",
+                "estimated_cost"
+            ],
+            "primary_keys": [
+                "move_id"
+            ],
+            "derived": [
+                "actual_cost"
+            ],
+            "weak": false
+        },
+        "Item": {
+            "attributes": [
+                "item_id",
+                "description",
+                "weight",
+                "value"
+            ],
+            "primary_keys": [
+                "item_id"
+            ],
+            "weak": false
+        },
+        "Truck": {
+            "attributes": [
+                "truck_id",
+                "license_plate",
+                "capacity"
+            ],
+            "primary_keys": [
+                "truck_id"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "title",
+                "hourly_rate"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "FurniturePiece": {
+            "attributes": [
+                "furniture_piece_id",
+                "type",
+                "material",
+                "dimensions"
+            ],
+            "primary_keys": [
+                "furniture_piece_id"
+            ],
+            "weak": true
+        },
+        "PackingMaterial": {
+            "attributes": [
+                "material_id",
+                "type",
+                "quantity_used",
+                "cost_per_unit"
+            ],
+            "primary_keys": [
+                "material_id"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Move"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requests",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Move",
+                "Truck"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Move",
+                "Employee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Move",
+                "Item"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Item",
+                "FurniturePiece"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "IsA",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Item",
+                "PackingMaterial"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "wrapped_with",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Move",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generates",
+            "weak": true
+        }
+    ]
+}

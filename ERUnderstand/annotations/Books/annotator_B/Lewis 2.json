@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Professor": {
+      "attributes": [
+        "ID"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ID"
+      ]
+    },
+    "Department": {
+      "attributes": [
+        "DeptId"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "DeptId"
+      ]
+    },
+    "Student": {
+      "attributes": [
+        "Id"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Id"
+      ]
+    },
+    "Semester": {
+      "attributes": [
+        "Semcode",
+        "pilot_attr_813_1"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Semcode"
+      ]
+    },
+    "Course": {
+      "attributes": [
+        "CrsCode"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "CrsCode"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "WorksIn",
+      "entities": [
+        "Professor",
+        "Department"
+      ],
+      "attributes": [
+        "Since"
+      ],
+      "cardinality": [
+        "1",
+        "many"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Transcript",
+      "entities": [
+        "Student",
+        "Semester",
+        "Course"
+      ],
+      "attributes": [
+        "Grade"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "many"
+      ],
+      "weak": false
+    }
+  ]
+}

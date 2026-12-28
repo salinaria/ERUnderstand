@@ -1,0 +1,94 @@
+{
+    "entities": {
+        "Student": {
+            "attributes": [
+                "MIS",
+                "First name",
+                "Last name",
+                "Address",
+                "Bdate"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Admission": {
+            "attributes": [
+                "Student_Num",
+                "Date of enrollment",
+                "Course name"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Time table": {
+            "attributes": [
+                "Time",
+                "Date"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Lecturer": {
+            "attributes": [
+                "First name",
+                "Last name",
+                "Address"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Subjects": {
+            "attributes": [
+                "Subject unit",
+                "Subject"
+            ],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "name": "Take admission",
+            "entities": [
+                "Student",
+                "Admission",
+                "Time Table"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..N",
+                "one",
+                "1..N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "record",
+            "entities": [
+                "Admission",
+                "Subjects"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Lectures",
+            "entities": [
+                "Lecturer",
+                "Subjects",
+                "Time table"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1",
+                "N",
+                "1..N"
+            ],
+            "weak": false
+        }
+    ]
+}

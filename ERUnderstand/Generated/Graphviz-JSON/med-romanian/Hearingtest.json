@@ -1,0 +1,124 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "gen"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            },
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Audiolog": {
+            "attributes": [
+                "id_audiolog",
+                "numar_licenta",
+                "nume_clinica"
+            ],
+            "primary_keys": [
+                "id_audiolog"
+            ],
+            "weak": false
+        },
+        "TestAudiativ": {
+            "attributes": [
+                "id_test",
+                "data_test",
+                "tip_test",
+                "rezultat"
+            ],
+            "primary_keys": [
+                "id_test"
+            ],
+            "derived": [
+                "varsta_la_test"
+            ],
+            "weak": false
+        },
+        "Frecvență": {
+            "attributes": [
+                "valoare_frecventa",
+                "unitate"
+            ],
+            "primary_keys": [
+                "valoare_frecventa"
+            ],
+            "weak": false
+        },
+        "Prag": {
+            "attributes": [
+                "valoare_prag",
+                "ureche"
+            ],
+            "primary_keys": [
+                "valoare_prag",
+                "ureche"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "TestAudiativ"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "sufera",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Audiolog",
+                "TestAudiativ"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TestAudiativ",
+                "Frecvență",
+                "Prag"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "masoara",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TestAudiativ",
+                "Prag"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "are",
+            "weak": false
+        }
+    ]
+}

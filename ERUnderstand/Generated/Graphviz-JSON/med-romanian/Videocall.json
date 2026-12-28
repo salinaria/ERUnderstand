@@ -1,0 +1,138 @@
+{
+    "entities": {
+        "Utilizator": {
+            "attributes": [
+                "id_utilizator",
+                "nume_utilizator",
+                "hash_parolă",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_utilizator"
+            ],
+            "multivalued": [
+                "adresa_email"
+            ],
+            "weak": false
+        },
+        "Apel": {
+            "attributes": [
+                "id_apel",
+                "timp_incepere",
+                "timp_sfarsit",
+                "tip_apel"
+            ],
+            "primary_keys": [
+                "id_apel"
+            ],
+            "derived": [
+                "durata"
+            ],
+            "weak": false
+        },
+        "Mesaj": {
+            "attributes": [
+                "id_mesaj",
+                "marca_temporală",
+                "conținut"
+            ],
+            "primary_keys": [
+                "id_mesaj"
+            ],
+            "weak": true
+        },
+        "Dispozitiv": {
+            "attributes": [
+                "id_dispozitiv",
+                "tip_dispozitiv",
+                "model",
+                "lokație"
+            ],
+            "primary_keys": [
+                "id_dispozitiv"
+            ],
+            "weak": false
+        },
+        "Înregistrare": {
+            "attributes": [
+                "id_înregistrare",
+                "cale_fișier",
+                "rezoluție"
+            ],
+            "primary_keys": [
+                "id_înregistrare"
+            ],
+            "composite": {
+                "rezoluție": [
+                    "lățime",
+                    "înălțime"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Utilizator",
+                "Apel"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "participă_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Apel",
+                "Mesaj"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "conține",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Dispozitiv"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "utilizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Apel",
+                "Înregistrare"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "generează",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Utilizator",
+                "Apel",
+                "Dispozitiv"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "N"
+            ],
+            "name": "are_loc_cu",
+            "weak": true
+        }
+    ]
+}

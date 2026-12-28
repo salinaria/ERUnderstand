@@ -1,0 +1,119 @@
+{
+    "entities": {
+        "DIVISION": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "EMPLOYEE": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "PROJECT": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "ASSIGN": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "DEPENDENT": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "TRAINING": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        },
+        "SKILL": {
+            "attributes": [],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "manages",
+            "entities": [
+                "EMPLOYEE",
+                "DIVISION"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "employs",
+            "entities": [
+                "DIVISION",
+                "EMPLOYEE"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "operates",
+            "entities": [
+                "DIVISION",
+                "PROJECT"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "ASSIGN",
+            "entities": [
+                "EMPLOYEE",
+                "PROJECT"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "EMPLOYEE",
+                "DEPENDENT"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "TRAINING",
+            "entities": [
+                "EMPLOYEE",
+                "SKILL"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}

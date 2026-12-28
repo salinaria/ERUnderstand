@@ -1,0 +1,190 @@
+{
+    "entities": {
+        "Presentation": {
+            "attributes": [
+                "presentation_id",
+                "title",
+                "date",
+                "duration"
+            ],
+            "primary_keys": [
+                "presentation_id"
+            ],
+            "derived": [
+                "end_time"
+            ],
+            "weak": false
+        },
+        "Presenter": {
+            "attributes": [
+                "presenter_id",
+                "name",
+                "title",
+                "affiliation"
+            ],
+            "primary_keys": [
+                "presenter_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip"
+                ]
+            },
+            "weak": false
+        },
+        "AudienceMember": {
+            "attributes": [
+                "member_id",
+                "name",
+                "email"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "multivalued": [
+                "interests"
+            ],
+            "weak": false
+        },
+        "Topic": {
+            "attributes": [
+                "topic_id",
+                "name",
+                "description"
+            ],
+            "primary_keys": [
+                "topic_id"
+            ],
+            "weak": false
+        },
+        "Slide": {
+            "attributes": [
+                "slide_number",
+                "content",
+                "media_type",
+                "presentation_id"
+            ],
+            "primary_keys": [
+                "slide_number",
+                "presentation_id"
+            ],
+            "weak": true
+        },
+        "Question": {
+            "attributes": [
+                "question_id",
+                "text",
+                "time_asked",
+                "presentation_id",
+                "member_id"
+            ],
+            "primary_keys": [
+                "question_id"
+            ],
+            "weak": true
+        },
+        "Sponsor": {
+            "attributes": [
+                "sponsor_id",
+                "name",
+                "contact_person",
+                "contact_email"
+            ],
+            "primary_keys": [
+                "sponsor_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Presentation",
+                "Presenter"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "presented_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Presentation",
+                "AudienceMember"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attended_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Presentation",
+                "Sponsor"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "sponsored_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Presentation",
+                "Topic"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "covers",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Slide",
+                "Presentation"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "belongs_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Question",
+                "Presentation",
+                "AudienceMember"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "asked_during_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Presentation",
+                "Question"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "generated",
+            "weak": false
+        }
+    ]
+}

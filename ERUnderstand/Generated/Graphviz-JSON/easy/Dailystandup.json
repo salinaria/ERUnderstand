@@ -1,0 +1,100 @@
+{
+    "entities": {
+        "TeamMember": {
+            "attributes": [
+                "member_id",
+                "name",
+                "role"
+            ],
+            "primary_keys": [
+                "member_id"
+            ],
+            "weak": false
+        },
+        "StandupMeeting": {
+            "attributes": [
+                "meeting_id",
+                "date",
+                "time"
+            ],
+            "primary_keys": [
+                "meeting_id"
+            ],
+            "weak": false
+        },
+        "Update": {
+            "attributes": [
+                "update_id",
+                "progress",
+                "blockers"
+            ],
+            "primary_keys": [
+                "update_id"
+            ],
+            "weak": true
+        },
+        "Task": {
+            "attributes": [
+                "task_id",
+                "description",
+                "priority"
+            ],
+            "primary_keys": [
+                "task_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "TeamMember",
+                "StandupMeeting"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "attends",
+            "weak": false
+        },
+        {
+            "entities": [
+                "TeamMember",
+                "StandupMeeting",
+                "Update"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "gives",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Update",
+                "Task"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "related_to",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Task",
+                "TeamMember"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "assigned_to",
+            "weak": false
+        }
+    ]
+}

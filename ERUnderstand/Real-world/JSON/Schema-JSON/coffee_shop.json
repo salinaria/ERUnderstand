@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "shop": {
+      "attributes": [
+        "Shop_ID",
+        "Address",
+        "Num_of_staff",
+        "Score",
+        "Open_Year"
+      ],
+      "primary_keys": [
+        "Shop_ID"
+      ],
+      "weak": false
+    },
+    "member": {
+      "attributes": [
+        "Member_ID",
+        "Name",
+        "Membership_card",
+        "Age",
+        "Time_of_purchase",
+        "Level_of_membership",
+        "Address"
+      ],
+      "primary_keys": [
+        "Member_ID"
+      ],
+      "weak": false
+    },
+    "happy_hour": {
+      "attributes": [
+        "HH_ID",
+        "Shop_ID",
+        "Month",
+        "Num_of_shaff_in_charge"
+      ],
+      "primary_keys": [
+        "HH_ID"
+      ],
+      "weak": false
+    },
+    "happy_hour_member": {
+      "attributes": [
+        "HH_ID",
+        "Member_ID",
+        "Total_amount"
+      ],
+      "primary_keys": [
+        "HH_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "happy_hour",
+        "shop"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Shop_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "happy_hour_member",
+        "member"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Member_ID",
+      "weak": false
+    }
+  ]
+}

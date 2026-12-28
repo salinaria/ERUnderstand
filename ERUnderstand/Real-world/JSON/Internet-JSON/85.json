@@ -1,0 +1,63 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "SS#",
+                "Name",
+                "Address"
+            ],
+            "primary_keys": [],
+            "weak": false
+        },
+        "Branch": {
+            "attributes": [
+                "Name",
+                "Affiliation",
+                "Address"
+            ],
+            "primary_keys": [],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "name": "Deposit",
+            "entities": [
+                "Customer",
+                "Branch"
+            ],
+            "attributes": [
+                "Account#",
+                "Balance"
+            ],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Withdrawal",
+            "entities": [
+                "Customer",
+                "Branch"
+            ],
+            "attributes": [
+                "Account#",
+                "Balance"
+            ],
+            "cardinality": [],
+            "weak": false
+        },
+        {
+            "name": "Loan",
+            "entities": [
+                "Customer",
+                "Branch"
+            ],
+            "attributes": [
+                "Account#",
+                "Balance"
+            ],
+            "cardinality": [],
+            "weak": false
+        }
+    ]
+}

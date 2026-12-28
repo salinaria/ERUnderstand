@@ -1,0 +1,135 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "person_id",
+                "name",
+                "bedtime"
+            ],
+            "primary_keys": [
+                "person_id"
+            ],
+            "multivalued": [
+                "favorite_genre"
+            ],
+            "weak": false
+        },
+        "Book": {
+            "attributes": [
+                "book_id",
+                "title",
+                "author",
+                "publication_year"
+            ],
+            "primary_keys": [
+                "book_id"
+            ],
+            "weak": false
+        },
+        "ReadingSession": {
+            "attributes": [
+                "session_id",
+                "start_time",
+                "end_time",
+                "date",
+                "pages_read"
+            ],
+            "primary_keys": [
+                "session_id"
+            ],
+            "derived": [
+                "duration"
+            ],
+            "weak": true
+        },
+        "Location": {
+            "attributes": [
+                "location_id",
+                "description"
+            ],
+            "primary_keys": [
+                "location_id"
+            ],
+            "weak": false
+        },
+        "Bookmark": {
+            "attributes": [
+                "bookmark_id",
+                "page_number",
+                "notes"
+            ],
+            "primary_keys": [
+                "bookmark_id"
+            ],
+            "composite": {
+                "position": [
+                    "x",
+                    "y"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Person",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "reads",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Person",
+                "ReadingSession"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "participates_in",
+            "weak": true
+        },
+        {
+            "entities": [
+                "ReadingSession",
+                "Book"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "is_about",
+            "weak": true
+        },
+        {
+            "entities": [
+                "ReadingSession",
+                "Location"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "occurs_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Book",
+                "Bookmark"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": true
+        }
+    ]
+}

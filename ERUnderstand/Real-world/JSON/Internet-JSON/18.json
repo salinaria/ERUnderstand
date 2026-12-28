@@ -1,0 +1,105 @@
+{
+    "entities": {
+        "Person": {
+            "attributes": [
+                "SSN",
+                "Name",
+                "Sex",
+                "Address",
+                "Birth_date"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Employee": {
+            "attributes": [
+                "Salary"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Alumns": {
+            "attributes": [],
+            "composite": {
+                "Degrees": [
+                    "Year",
+                    "Degree",
+                    "Major"
+                ]
+            },
+            "multivalued": [
+                "Degrees"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student": {
+            "attributes": [
+                "Major_dept"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Staff": {
+            "attributes": [
+                "Position"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Faculty": {
+            "attributes": [
+                "Rank"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Student_Assistant": {
+            "attributes": [
+                "Percent_time"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Research_Assistant": {
+            "attributes": [
+                "Project"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Teaching_Assistant": {
+            "attributes": [
+                "Course"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Graduate_Student": {
+            "attributes": [
+                "Degree_program"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Undergraduate_Student": {
+            "attributes": [
+                "Class"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "rel_name": "IsA-Employee",
+            "subclasses": null,
+            "superclass": "Employee"
+        },
+        {
+            "rel_name": "IsA-Student_Assistant",
+            "subclasses": null,
+            "superclass": "Student_Assistant"
+        }
+    ]
+}

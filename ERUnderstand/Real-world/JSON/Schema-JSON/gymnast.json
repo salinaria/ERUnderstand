@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "gymnast": {
+      "attributes": [
+        "Gymnast_ID",
+        "Floor_Exercise_Points",
+        "Pommel_Horse_Points",
+        "Rings_Points",
+        "Vault_Points",
+        "Parallel_Bars_Points",
+        "Horizontal_Bar_Points",
+        "Total_Points"
+      ],
+      "primary_keys": [
+        "Gymnast_ID"
+      ],
+      "weak": false
+    },
+    "people": {
+      "attributes": [
+        "People_ID",
+        "Name",
+        "Age",
+        "Height",
+        "Hometown"
+      ],
+      "primary_keys": [
+        "People_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "gymnast",
+        "people"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Gymnast_ID",
+      "weak": false
+    }
+  ]
+}

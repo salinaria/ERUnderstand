@@ -1,0 +1,407 @@
+{
+  "entities": [
+    {
+      "name": "Offices",
+      "attributes": [
+        {
+          "name": "officeCode",
+          "type": "VARCHAR(10)",
+          "primary_key": true
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "addressLine1",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "addressLine2",
+          "type": "VARCHAR(50) NULL",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR(50) NULL",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "postalCode",
+          "type": "VARCHAR(15)",
+          "primary_key": false
+        },
+        {
+          "name": "territory",
+          "type": "VARCHAR(10)",
+          "primary_key": false
+        },
+        {
+          "name": "officeLocation",
+          "type": "POINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "attributes": [
+        {
+          "name": "employeeNumber",
+          "type": "INT(11)",
+          "primary_key": true
+        },
+        {
+          "name": "lastName",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "firstName",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "extension",
+          "type": "VARCHAR(10)",
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "primary_key": false
+        },
+        {
+          "name": "reportsTo",
+          "type": "INT(11)",
+          "primary_key": false
+        },
+        {
+          "name": "jobTitle",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "officeCode",
+          "type": "VARCHAR(10)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customerNumber",
+          "type": "INT(11)",
+          "primary_key": true
+        },
+        {
+          "name": "customerName",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "contactLastName",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "contactFirstName",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "addressLine1",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "addressLine2",
+          "type": "VARCHAR(50) NULL",
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR(50) NULL",
+          "primary_key": false
+        },
+        {
+          "name": "postalCode",
+          "type": "VARCHAR(15) NULL",
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "salesRepEmployeeNumber",
+          "type": "INT(11)",
+          "primary_key": false
+        },
+        {
+          "name": "creditLimit",
+          "type": "DOUBLE NULL",
+          "primary_key": false
+        },
+        {
+          "name": "customerLocation",
+          "type": "POINT",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "ProductLines",
+      "attributes": [
+        {
+          "name": "productLine",
+          "type": "VARCHAR(50)",
+          "primary_key": true
+        },
+        {
+          "name": "textDescription",
+          "type": "VARCHAR(4000) NULL",
+          "primary_key": false
+        },
+        {
+          "name": "htmlDescription",
+          "type": "MEDIUMTEXT NULL",
+          "primary_key": false
+        },
+        {
+          "name": "image",
+          "type": "MEDIUMBLOB NULL",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "productCode",
+          "type": "VARCHAR(15)",
+          "primary_key": true
+        },
+        {
+          "name": "productName",
+          "type": "VARCHAR(70)",
+          "primary_key": false
+        },
+        {
+          "name": "productScale",
+          "type": "VARCHAR(10)",
+          "primary_key": false
+        },
+        {
+          "name": "productVendor",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        },
+        {
+          "name": "productDescription",
+          "type": "TEXT",
+          "primary_key": false
+        },
+        {
+          "name": "quantityInStock",
+          "type": "SMALLINT(6)",
+          "primary_key": false
+        },
+        {
+          "name": "buyPrice",
+          "type": "DOUBLE",
+          "primary_key": false
+        },
+        {
+          "name": "MSRP",
+          "type": "DOUBLE",
+          "primary_key": false
+        },
+        {
+          "name": "productLine",
+          "type": "VARCHAR(50)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "attributes": [
+        {
+          "name": "orderNumber",
+          "type": "INT(11)",
+          "primary_key": true
+        },
+        {
+          "name": "orderDate",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "requiredDate",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "shippedDate",
+          "type": "DATETIME NULL",
+          "primary_key": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(15)",
+          "primary_key": false
+        },
+        {
+          "name": "comments",
+          "type": "TEXT NULL",
+          "primary_key": false
+        },
+        {
+          "name": "customerNumber",
+          "type": "INT(11)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "OrderDetails",
+      "attributes": [
+        {
+          "name": "orderNumber",
+          "type": "INT(11)",
+          "primary_key": true
+        },
+        {
+          "name": "productCode",
+          "type": "VARCHAR(15)",
+          "primary_key": true
+        },
+        {
+          "name": "quantityOrdered",
+          "type": "INT(11)",
+          "primary_key": false
+        },
+        {
+          "name": "priceEach",
+          "type": "DOUBLE",
+          "primary_key": false
+        },
+        {
+          "name": "orderLineNumber",
+          "type": "SMALLINT(6)",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "attributes": [
+        {
+          "name": "checkNumber",
+          "type": "VARCHAR(50)",
+          "primary_key": true
+        },
+        {
+          "name": "paymentDate",
+          "type": "DATETIME",
+          "primary_key": false
+        },
+        {
+          "name": "amount",
+          "type": "DOUBLE",
+          "primary_key": false
+        },
+        {
+          "name": "customerNumber",
+          "type": "INT(11)",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Employees",
+      "source_key": "reportsTo",
+      "target_entity": "Employees",
+      "target_key": "employeeNumber",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Employees",
+      "source_key": "officeCode",
+      "target_entity": "Offices",
+      "target_key": "officeCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customers",
+      "source_key": "salesRepEmployeeNumber",
+      "target_entity": "Employees",
+      "target_key": "employeeNumber",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Products",
+      "source_key": "productLine",
+      "target_entity": "ProductLines",
+      "target_key": "productLine",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Orders",
+      "source_key": "customerNumber",
+      "target_entity": "Customers",
+      "target_key": "customerNumber",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "OrderDetails",
+      "source_key": "productCode",
+      "target_entity": "Products",
+      "target_key": "productCode",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "OrderDetails",
+      "source_key": "orderNumber",
+      "target_entity": "Orders",
+      "target_key": "orderNumber",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Payments",
+      "source_key": "customerNumber",
+      "target_entity": "Customers",
+      "target_key": "customerNumber",
+      "type": "foreign_key"
+    }
+  ]
+}

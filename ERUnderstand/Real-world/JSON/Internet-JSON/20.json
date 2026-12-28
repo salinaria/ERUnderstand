@@ -1,0 +1,54 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "ID",
+                "Name",
+                "Position",
+                "Pay rate",
+                "Pay type"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "ID"
+            ]
+        },
+        "Factory": {
+            "attributes": [
+                "City"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "City"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Works at",
+            "entities": [
+                "Employee",
+                "Factory"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Manages",
+            "entities": [
+                "Employee",
+                "Factory"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1..1"
+            ],
+            "weak": false
+        }
+    ]
+}

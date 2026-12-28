@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Attendee": {
+      "attributes": [
+        "attendee#",
+        "first_name",
+        "last_name",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Event": {
+      "attributes": [
+        "event_no",
+        "event_name",
+        "event_date",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "days_until_event"
+      ]
+    },
+    "Batch": {
+      "attributes": [
+        "batch_year",
+        "department"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Donation": {
+      "attributes": [
+        "donationNo",
+        "donation_amount",
+        "donation_date"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Activity": {
+      "attributes": [
+        "activityID",
+        "activity_name",
+        "description"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Attendee",
+        "Batch"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belongs_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Attendee",
+        "Event"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Attendee",
+        "Donation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Event",
+        "Activity"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Attendee",
+        "Event",
+        "Activity"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "participates_in",
+      "weak": false
+    }
+  ]
+}

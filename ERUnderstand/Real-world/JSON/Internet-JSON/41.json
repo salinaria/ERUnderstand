@@ -1,0 +1,270 @@
+{
+    "entities": {
+        "Ticket_reservation": {
+            "attributes": [
+                "PNR_no",
+                "To_date",
+                "From_date",
+                "to_KM",
+                "From_KM",
+                "Train_code",
+                "From_station",
+                "To_station"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Pax_Info": {
+            "attributes": [
+                "Passenger_id",
+                "SRL_No",
+                "Pax_name",
+                "PAX_age",
+                "PAX_sex",
+                "Fare",
+                "Seat_no"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Refund_rule": {
+            "attributes": [
+                "From_time",
+                "To_time",
+                "Refundable_amt"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Login_credential": {
+            "attributes": [
+                "login_id",
+                "password"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Pay_info": {
+            "attributes": [
+                "Inst_type",
+                "Inst_amt",
+                "Payment_id",
+                "Pay_mode",
+                "Pay_date",
+                "amount",
+                "SRL_no",
+                "PNR_no"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Zone": {
+            "attributes": [
+                "Zone_id",
+                "Zone_name",
+                "Zone_code"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Station": {
+            "attributes": [
+                "Station_id",
+                "Station_code",
+                "Station_name",
+                "Zone_id"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Class": {
+            "attributes": [
+                "Class_id",
+                "Class_code",
+                "Class_name",
+                "Seat_per_coach"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Train": {
+            "attributes": [
+                "Train_code",
+                "Distance",
+                "Train_name",
+                "Start_time",
+                "End_time",
+                "Start_station_code",
+                "End_station_code",
+                "Frequency"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Seat_availability": {
+            "attributes": [
+                "Train_code",
+                "Details_id",
+                "No_of_seats"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Via_details": {
+            "attributes": [
+                "Details_id",
+                "Train_code",
+                "Via_station_code",
+                "Via_station_name",
+                "Km_from_origin",
+                "Reach_time"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Train_fare": {
+            "attributes": [
+                "Class_id",
+                "From_Km",
+                "To_Km",
+                "From_date",
+                "To_date",
+                "Fare"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "banks",
+            "entities": [
+                "Ticket_reservation",
+                "Pax_Info"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "gets_refund",
+            "entities": [
+                "Pax_Info",
+                "Refund_rule"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Pax_Info",
+                "Login_credential"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "gets_pay_info",
+            "entities": [
+                "Pax_Info",
+                "Pay_info"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Zone",
+                "Station"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "stops",
+            "entities": [
+                "Train",
+                "Station"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Class",
+                "Train"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Class",
+                "Seat_availability"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "has",
+            "entities": [
+                "Train",
+                "Via_details"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "determines",
+            "entities": [
+                "Train_fare",
+                "Class"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

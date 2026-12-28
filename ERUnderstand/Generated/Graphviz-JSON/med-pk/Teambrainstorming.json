@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Team": {
+      "attributes": [
+        "team_no",
+        "name",
+        "creation_date"
+      ],
+      "primary_keys": [
+        "team_no"
+      ],
+      "weak": false
+    },
+    "BrainstormingSession": {
+      "attributes": [
+        "sessionNo",
+        "date",
+        "duration",
+        "objective"
+      ],
+      "primary_keys": [
+        "sessionNo"
+      ],
+      "composite": {
+        "date": [
+          "year",
+          "month",
+          "day"
+        ]
+      },
+      "weak": false
+    },
+    "Participant": {
+      "attributes": [
+        "participant_no",
+        "name",
+        "role"
+      ],
+      "primary_keys": [
+        "participant_no"
+      ],
+      "multivalued": [
+        "skill"
+      ],
+      "weak": false
+    },
+    "Idea": {
+      "attributes": [
+        "idea#",
+        "description",
+        "creation_time"
+      ],
+      "primary_keys": [
+        "idea#"
+      ],
+      "derived": [
+        "popularity"
+      ],
+      "weak": true
+    },
+    "VotingRound": {
+      "attributes": [
+        "roundNo",
+        "start_time",
+        "end_time"
+      ],
+      "primary_keys": [
+        "roundNo"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Team",
+        "BrainstormingSession"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "organizes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participant",
+        "BrainstormingSession"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Participant",
+        "Idea"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "suggests",
+      "weak": false
+    },
+    {
+      "entities": [
+        "BrainstormingSession",
+        "Idea",
+        "VotingRound"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "VotingRound",
+        "Idea"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "voted_on",
+      "weak": false
+    }
+  ]
+}

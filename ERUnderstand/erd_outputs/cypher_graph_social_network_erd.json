@@ -1,0 +1,89 @@
+{
+  "entities": [
+    {
+      "name": "Person",
+      "attributes": [
+        {
+          "name": "personId",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "primary_key": false
+        },
+        {
+          "name": "joinedAt",
+          "type": "DATETIME",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Post",
+      "attributes": [
+        {
+          "name": "postId",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "content",
+          "type": "STRING",
+          "primary_key": false
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Group",
+      "attributes": [
+        {
+          "name": "groupId",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Person",
+      "source_key": "personId",
+      "target_entity": "Person",
+      "target_key": "personId",
+      "type": "FOLLOWS_RELATIONSHIP"
+    },
+    {
+      "source_entity": "Person",
+      "source_key": "personId",
+      "target_entity": "Post",
+      "target_key": "postId",
+      "type": "AUTHORED_RELATIONSHIP"
+    },
+    {
+      "source_entity": "Person",
+      "source_key": "personId",
+      "target_entity": "Post",
+      "target_key": "postId",
+      "type": "LIKED_RELATIONSHIP"
+    },
+    {
+      "source_entity": "Person",
+      "source_key": "personId",
+      "target_entity": "Group",
+      "target_key": "groupId",
+      "type": "MEMBER_OF_RELATIONSHIP"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "member": {
+      "attributes": [
+        "Member_ID",
+        "Card_Number",
+        "Name",
+        "Hometown",
+        "Level"
+      ],
+      "primary_keys": [
+        "Member_ID"
+      ],
+      "weak": false
+    },
+    "branch": {
+      "attributes": [
+        "Branch_ID",
+        "Name",
+        "Open_year",
+        "Address_road",
+        "City",
+        "membership_amount"
+      ],
+      "primary_keys": [
+        "Branch_ID"
+      ],
+      "weak": false
+    },
+    "membership_register_branch": {
+      "attributes": [
+        "Member_ID",
+        "Branch_ID",
+        "Register_Year"
+      ],
+      "primary_keys": [
+        "Member_ID"
+      ],
+      "weak": false
+    },
+    "purchase": {
+      "attributes": [
+        "Member_ID",
+        "Branch_ID",
+        "Year",
+        "Total_pounds"
+      ],
+      "primary_keys": [
+        "Member_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "membership_register_branch",
+        "branch"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Branch_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "membership_register_branch",
+        "member"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Member_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "purchase",
+        "branch"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Branch_ID_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "purchase",
+        "member"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Member_ID_2",
+      "weak": false
+    }
+  ]
+}

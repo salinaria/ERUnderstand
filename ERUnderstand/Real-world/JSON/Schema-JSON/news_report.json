@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "event": {
+      "attributes": [
+        "Event_ID",
+        "Date",
+        "Venue",
+        "Name",
+        "Event_Attendance"
+      ],
+      "primary_keys": [
+        "Event_ID"
+      ],
+      "weak": false
+    },
+    "journalist": {
+      "attributes": [
+        "journalist_ID",
+        "Name",
+        "Nationality",
+        "Age",
+        "Years_working"
+      ],
+      "primary_keys": [
+        "journalist_ID"
+      ],
+      "weak": false
+    },
+    "news_report": {
+      "attributes": [
+        "journalist_ID",
+        "Event_ID",
+        "Work_Type"
+      ],
+      "primary_keys": [
+        "journalist_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "news_report",
+        "event"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Event_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "news_report",
+        "journalist"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "journalist_ID",
+      "weak": false
+    }
+  ]
+}

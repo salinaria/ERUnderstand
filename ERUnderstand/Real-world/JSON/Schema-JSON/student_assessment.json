@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "Addresses": {
+      "attributes": [
+        "address_id",
+        "line_1",
+        "line_2",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country"
+      ],
+      "primary_keys": [
+        "address_id"
+      ],
+      "weak": false
+    },
+    "People": {
+      "attributes": [
+        "person_id",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "cell_mobile_number",
+        "email_address",
+        "login_name",
+        "password"
+      ],
+      "primary_keys": [
+        "person_id"
+      ],
+      "weak": false
+    },
+    "Students": {
+      "attributes": [
+        "student_id",
+        "student_details"
+      ],
+      "primary_keys": [
+        "student_id"
+      ],
+      "weak": false
+    },
+    "Courses": {
+      "attributes": [
+        "course_id",
+        "course_name",
+        "course_description",
+        "other_details"
+      ],
+      "primary_keys": [
+        "course_id"
+      ],
+      "weak": false
+    },
+    "People_Addresses": {
+      "attributes": [
+        "person_address_id",
+        "person_id",
+        "address_id",
+        "date_from",
+        "date_to"
+      ],
+      "primary_keys": [
+        "person_address_id"
+      ],
+      "weak": false
+    },
+    "Student_Course_Registrations": {
+      "attributes": [
+        "student_id",
+        "course_id",
+        "registration_date"
+      ],
+      "primary_keys": [
+        "student_id"
+      ],
+      "weak": false
+    },
+    "Student_Course_Attendance": {
+      "attributes": [
+        "student_id",
+        "course_id",
+        "date_of_attendance"
+      ],
+      "primary_keys": [
+        "student_id"
+      ],
+      "weak": false
+    },
+    "Candidates": {
+      "attributes": [
+        "candidate_id",
+        "candidate_details"
+      ],
+      "primary_keys": [
+        "candidate_id"
+      ],
+      "weak": false
+    },
+    "Candidate_Assessments": {
+      "attributes": [
+        "candidate_id",
+        "qualification",
+        "assessment_date",
+        "asessment_outcome_code"
+      ],
+      "primary_keys": [
+        "candidate_id"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Students",
+        "People"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "People_Addresses",
+        "Addresses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "address_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "People_Addresses",
+        "People"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "person_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student_Course_Registrations",
+        "Courses"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "course_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student_Course_Registrations",
+        "Students"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student_Course_Attendance",
+        "Student_Course_Registrations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "student_id_3",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Student_Course_Attendance",
+        "Student_Course_Registrations"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "course_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Candidates",
+        "People"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "candidate_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Candidate_Assessments",
+        "Candidates"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "candidate_id_2",
+      "weak": false
+    }
+  ]
+}

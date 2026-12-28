@@ -1,0 +1,127 @@
+{
+    "entities": {
+        "Grădinar": {
+            "attributes": [
+                "id_grădinar",
+                "nume",
+                "experiență_grădinărit"
+            ],
+            "primary_keys": [
+                "id_grădinar"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false,
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            }
+        },
+        "Plantă": {
+            "attributes": [
+                "id_plantă",
+                "specie",
+                "varietate",
+                "frecvență_udare"
+            ],
+            "primary_keys": [
+                "id_plantă"
+            ],
+            "derived": [
+                "zile_până_la_recoltă"
+            ],
+            "weak": false
+        },
+        "Pat_de_grădină": {
+            "attributes": [
+                "id_pat",
+                "locație",
+                "tip_sol",
+                "expunere_soare"
+            ],
+            "primary_keys": [
+                "id_pat"
+            ],
+            "weak": false
+        },
+        "Unealtă": {
+            "attributes": [
+                "id_unealtă",
+                "tip_unealtă",
+                "stare"
+            ],
+            "primary_keys": [
+                "id_unealtă"
+            ],
+            "weak": false
+        },
+        "Jurnal_de_udare": {
+            "attributes": [
+                "id_jurnal",
+                "dată",
+                "cantitate",
+                "id_plantă"
+            ],
+            "primary_keys": [
+                "id_jurnal"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Grădinar",
+                "Pat_de_grădină"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "gestionează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plantă",
+                "Pat_de_grădină"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "plantat_în",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Grădinar",
+                "Plantă",
+                "Unealtă"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "folosește",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Plantă",
+                "Jurnal_de_udare"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "udat",
+            "weak": true
+        }
+    ]
+}

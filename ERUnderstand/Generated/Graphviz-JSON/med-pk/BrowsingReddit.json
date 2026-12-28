@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "userNo",
+        "username",
+        "karma"
+      ],
+      "primary_keys": [
+        "userNo"
+      ],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "Subreddit": {
+      "attributes": [
+        "subreddit#",
+        "name",
+        "description",
+        "creation_date"
+      ],
+      "primary_keys": [
+        "subreddit#"
+      ],
+      "derived": [
+        "member_count"
+      ],
+      "weak": false
+    },
+    "Post": {
+      "attributes": [
+        "postID",
+        "title",
+        "content",
+        "timestamp",
+        "score"
+      ],
+      "primary_keys": [
+        "postID"
+      ],
+      "weak": true
+    },
+    "Comment": {
+      "attributes": [
+        "commentNo",
+        "text",
+        "timestamp",
+        "score",
+        "post_id"
+      ],
+      "primary_keys": [
+        "commentNo"
+      ],
+      "weak": true,
+      "composite": {
+        "upvotes_downvotes": [
+          "upvotes",
+          "downvotes"
+        ]
+      }
+    },
+    "Moderator": {
+      "attributes": [
+        "moderator#",
+        "start_date",
+        "end_date"
+      ],
+      "primary_keys": [
+        "moderator#"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Subreddit"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "subscribes_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Post"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "creates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Comment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "writes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Post",
+        "Comment"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": true
+    },
+    {
+      "entities": [
+        "User",
+        "Subreddit",
+        "Moderator"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "moderates",
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "Patron": {
+      "attributes": [
+        "patron_no",
+        "name",
+        "address"
+      ],
+      "primary_keys": [
+        "patron_no"
+      ],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Book": {
+      "attributes": [
+        "bookNo",
+        "title",
+        "author",
+        "ISBN"
+      ],
+      "primary_keys": [
+        "bookNo"
+      ],
+      "derived": [
+        "publication_year"
+      ],
+      "weak": false
+    },
+    "Library": {
+      "attributes": [
+        "libraryNo",
+        "name",
+        "location"
+      ],
+      "primary_keys": [
+        "libraryNo"
+      ],
+      "weak": false
+    },
+    "Desk": {
+      "attributes": [
+        "desk_no",
+        "desk_number"
+      ],
+      "primary_keys": [
+        "desk_no"
+      ],
+      "composite": {
+        "dimension": [
+          "width",
+          "height"
+        ]
+      },
+      "weak": true
+    },
+    "Reservation": {
+      "attributes": [
+        "reservation_no",
+        "date"
+      ],
+      "primary_keys": [
+        "reservation_no"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Patron",
+        "Book"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "borrows",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Patron",
+        "Reservation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Library",
+        "Book"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Library",
+        "Desk"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "has",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Reservation",
+        "Desk",
+        "Patron"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "reserves",
+      "weak": true
+    }
+  ]
+}

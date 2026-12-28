@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "frpm": {
+      "attributes": [
+        "CDSCode",
+        "AcademicYear",
+        "FreeMealCount"
+      ],
+      "primary_keys": [
+        "CDSCode"
+      ],
+      "weak": false
+    },
+    "schools": {
+      "attributes": [
+        "CDSCode",
+        "SchoolName",
+        "County"
+      ],
+      "primary_keys": [
+        "CDSCode"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "frpm",
+        "schools"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "CDSCode",
+      "weak": false
+    }
+  ]
+}

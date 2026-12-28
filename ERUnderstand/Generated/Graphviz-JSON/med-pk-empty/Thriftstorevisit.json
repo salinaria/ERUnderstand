@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer#",
+        "name",
+        "address",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "state",
+          "zip_code"
+        ]
+      }
+    },
+    "Donation": {
+      "attributes": [
+        "donation#",
+        "date_received",
+        "donor_name",
+        "estimated_value"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "estimated_value"
+      ],
+      "weak": false
+    },
+    "Item": {
+      "attributes": [
+        "itemNo",
+        "description",
+        "category",
+        "condition",
+        "price"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Purchase": {
+      "attributes": [
+        "purchase_no",
+        "purchase_date",
+        "total_amount"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Employee": {
+      "attributes": [
+        "employeeNo",
+        "name",
+        "position",
+        "hourly_wage",
+        "hours_worked"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "weekly_salary"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Customer",
+        "Purchase"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "makes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Purchase",
+        "Item"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Donation",
+        "Item"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Item",
+        "Employee",
+        "Purchase"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "1"
+      ],
+      "name": "processes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Employee",
+        "Donation"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "records",
+      "weak": false
+    }
+  ]
+}

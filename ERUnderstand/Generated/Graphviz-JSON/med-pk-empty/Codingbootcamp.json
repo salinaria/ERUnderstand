@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personID",
+        "name",
+        "address"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Student": {
+      "attributes": [
+        "studentNo",
+        "enrollment_date"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "age"
+      ],
+      "weak": true
+    },
+    "Instructor": {
+      "attributes": [
+        "instructorNo",
+        "expertise"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      },
+      "weak": true
+    },
+    "Course": {
+      "attributes": [
+        "course_code",
+        "title",
+        "credits"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Assignment": {
+      "attributes": [
+        "assignmentNo",
+        "title",
+        "due_date",
+        "course_code"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "Course"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "enrolls_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Instructor",
+        "Course"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "teaches",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Assignment",
+        "Course"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "belong_to",
+      "weak": true
+    },
+    {
+      "subclasses": [
+        "Student",
+        "Instructor"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Person"
+    }
+  ]
+}

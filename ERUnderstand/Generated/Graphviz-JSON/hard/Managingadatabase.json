@@ -1,0 +1,186 @@
+{
+    "entities": {
+        "Database": {
+            "attributes": [
+                "db_id",
+                "db_name",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "db_id"
+            ],
+            "weak": false
+        },
+        "User": {
+            "attributes": [
+                "user_id",
+                "username",
+                "password",
+                "access_level"
+            ],
+            "primary_keys": [
+                "user_id"
+            ],
+            "multivalued": [
+                "email"
+            ],
+            "weak": false
+        },
+        "Administrator": {
+            "attributes": [
+                "admin_id",
+                "security_clearance"
+            ],
+            "primary_keys": [
+                "admin_id"
+            ],
+            "weak": true
+        },
+        "Table": {
+            "attributes": [
+                "table_id",
+                "table_name",
+                "creation_date"
+            ],
+            "primary_keys": [
+                "table_id"
+            ],
+            "weak": false
+        },
+        "Column": {
+            "attributes": [
+                "column_id",
+                "column_name",
+                "data_type",
+                "is_nullable"
+            ],
+            "primary_keys": [
+                "column_id"
+            ],
+            "weak": false
+        },
+        "Index": {
+            "attributes": [
+                "index_id",
+                "index_name",
+                "index_type"
+            ],
+            "primary_keys": [
+                "index_id"
+            ],
+            "weak": false
+        },
+        "Permission": {
+            "attributes": [
+                "permission_id",
+                "permission_type",
+                "grant_date"
+            ],
+            "primary_keys": [
+                "permission_id"
+            ],
+            "composite": {
+                "permission_details": [
+                    "privilege",
+                    "object_type"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "User",
+                "Database"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "creates",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Administrator",
+                "Database"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "manages",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Database",
+                "Table"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Table",
+                "Column"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "comprises",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Table",
+                "Index"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "User",
+                "Table",
+                "Permission"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "grants",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Administrator"
+            ],
+            "rel_name": "IsA",
+            "superclass": "User"
+        },
+        {
+            "entities": [
+                "Administrator",
+                "Table"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "optimizes",
+            "weak": false
+        }
+    ]
+}

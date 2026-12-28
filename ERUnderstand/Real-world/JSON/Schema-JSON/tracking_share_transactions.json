@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "Investors": {
+      "attributes": [
+        "investor_id",
+        "Investor_details"
+      ],
+      "primary_keys": [
+        "investor_id"
+      ],
+      "weak": false
+    },
+    "Lots": {
+      "attributes": [
+        "lot_id",
+        "investor_id",
+        "lot_details"
+      ],
+      "primary_keys": [
+        "lot_id"
+      ],
+      "weak": false
+    },
+    "Ref_Transaction_Types": {
+      "attributes": [
+        "transaction_type_code",
+        "transaction_type_description"
+      ],
+      "primary_keys": [
+        "transaction_type_code"
+      ],
+      "weak": false
+    },
+    "Transactions": {
+      "attributes": [
+        "transaction_id",
+        "investor_id",
+        "transaction_type_code",
+        "date_of_transaction",
+        "amount_of_transaction",
+        "share_count",
+        "other_details"
+      ],
+      "primary_keys": [
+        "transaction_id"
+      ],
+      "weak": false
+    },
+    "Sales": {
+      "attributes": [
+        "sales_transaction_id",
+        "sales_details"
+      ],
+      "primary_keys": [
+        "sales_transaction_id"
+      ],
+      "weak": false
+    },
+    "Purchases": {
+      "attributes": [
+        "purchase_transaction_id",
+        "purchase_details"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Transactions_Lots": {
+      "attributes": [
+        "transaction_id",
+        "lot_id"
+      ],
+      "primary_keys": [],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Lots",
+        "Investors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "investor_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transactions",
+        "Ref_Transaction_Types"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "transaction_type_code",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transactions",
+        "Investors"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "investor_id_2",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Sales",
+        "Transactions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "sales_transaction_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Purchases",
+        "Transactions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "purchase_transaction_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transactions_Lots",
+        "Transactions"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "transaction_id",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Transactions_Lots",
+        "Lots"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "lot_id",
+      "weak": false
+    }
+  ]
+}

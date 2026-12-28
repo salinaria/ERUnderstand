@@ -1,0 +1,128 @@
+{
+    "entities": {
+        "Plant": {
+            "attributes": [
+                "plant_id",
+                "species",
+                "location"
+            ],
+            "primary_keys": [
+                "plant_id"
+            ],
+            "weak": false
+        },
+        "WateringCan": {
+            "attributes": [
+                "can_id",
+                "capacity"
+            ],
+            "primary_keys": [
+                "can_id"
+            ],
+            "weak": false
+        },
+        "WaterSource": {
+            "attributes": [
+                "source_id",
+                "type",
+                "location"
+            ],
+            "primary_keys": [
+                "source_id"
+            ],
+            "weak": false
+        },
+        "Gardener": {
+            "attributes": [
+                "gardener_id",
+                "name"
+            ],
+            "primary_keys": [
+                "gardener_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "WateringSchedule": {
+            "attributes": [
+                "schedule_id",
+                "frequency",
+                "amount"
+            ],
+            "primary_keys": [
+                "schedule_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Gardener",
+                "Plant"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "owns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Gardener",
+                "WateringCan"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "WateringCan",
+                "WaterSource"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "fills_from",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Gardener",
+                "Plant",
+                "WateringSchedule"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "maintains",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Plant",
+                "WateringSchedule"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "has",
+            "weak": true
+        }
+    ]
+}

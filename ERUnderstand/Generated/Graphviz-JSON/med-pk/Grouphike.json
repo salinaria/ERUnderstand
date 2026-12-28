@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Hiker": {
+      "attributes": [
+        "hikerID",
+        "name",
+        "phone_number"
+      ],
+      "primary_keys": [
+        "hikerID"
+      ],
+      "multivalued": [
+        "emergency_contact"
+      ],
+      "weak": false,
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "zip_code"
+        ]
+      }
+    },
+    "Hike": {
+      "attributes": [
+        "hike_no",
+        "name",
+        "date",
+        "difficulty"
+      ],
+      "primary_keys": [
+        "hike_no"
+      ],
+      "derived": [
+        "distance"
+      ],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "locationNo",
+        "latitude",
+        "longitude",
+        "altitude"
+      ],
+      "primary_keys": [
+        "locationNo"
+      ],
+      "weak": false
+    },
+    "Gear": {
+      "attributes": [
+        "gear_no",
+        "item_name",
+        "quantity"
+      ],
+      "primary_keys": [
+        "gear_no"
+      ],
+      "weak": true
+    },
+    "Leader": {
+      "attributes": [
+        "leaderNo",
+        "certification"
+      ],
+      "primary_keys": [
+        "leaderNo"
+      ],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Hiker",
+        "Hike"
+      ],
+      "cardinality": [
+        "M",
+        "N"
+      ],
+      "name": "participates_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Hike",
+        "Location"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Hiker",
+        "Gear",
+        "Hike"
+      ],
+      "cardinality": [
+        "1",
+        "N",
+        "1"
+      ],
+      "name": "brings",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Leader",
+        "Hike"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "leads",
+      "weak": false
+    },
+    {
+      "subclasses": [
+        "Leader"
+      ],
+      "rel_name": "IsA",
+      "superclass": "Hiker"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+    "entities": {
+        "Subjects": {
+            "attributes": [
+                "Name"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Teachers": {
+            "attributes": [
+                "First Name",
+                "Last Name",
+                "Phone Number",
+                "Email Address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Students": {
+            "attributes": [
+                "First Name",
+                "Last Name",
+                "Phone Number",
+                "Email Address"
+            ],
+            "weak": false,
+            "primary_keys": []
+        },
+        "Grades": {
+            "attributes": [
+                "Letter"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "teach",
+            "entities": [
+                "Subjects",
+                "Teachers"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..1",
+                "0..1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "have",
+            "entities": [
+                "Teachers",
+                "Students"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1..*",
+                "1..*"
+            ],
+            "weak": false
+        },
+        {
+            "name": "receive",
+            "entities": [
+                "Students",
+                "Grades"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "0..*",
+                "1..1"
+            ],
+            "weak": false
+        }
+    ]
+}

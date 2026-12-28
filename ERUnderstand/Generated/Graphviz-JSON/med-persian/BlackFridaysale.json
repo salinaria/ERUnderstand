@@ -1,0 +1,140 @@
+{
+    "entities": {
+        "مشتری": {
+            "attributes": [
+                "شناسه_مشتری",
+                "نام_اول",
+                "نام_خانوادگی",
+                "آدرس"
+            ],
+            "primary_keys": [
+                "شناسه_مشتری"
+            ],
+            "composite": {
+                "name": [
+                    "نام_اول",
+                    "نام_خانوادگی"
+                ]
+            },
+            "multivalued": [
+                "شماره_تلفن"
+            ],
+            "weak": false
+        },
+        "محصول": {
+            "attributes": [
+                "شناسه_محصول",
+                "نام",
+                "توصیف",
+                "قیمت_اصلی"
+            ],
+            "primary_keys": [
+                "شناسه_محصول"
+            ],
+            "derived": [
+                "قیمت_تخفیف_داده_شده"
+            ],
+            "weak": false
+        },
+        "دسته": {
+            "attributes": [
+                "شناسه_دسته",
+                "نام_دسته"
+            ],
+            "primary_keys": [
+                "شناسه_دسته"
+            ],
+            "weak": false
+        },
+        "فروش": {
+            "attributes": [
+                "شناسه_فروش",
+                "تاریخ",
+                "مبلغ_کل"
+            ],
+            "primary_keys": [
+                "شناسه_فروش"
+            ],
+            "weak": false
+        },
+        "کوپن": {
+            "attributes": [
+                "کد_کوپن",
+                "درصد_تخفیف",
+                "تاریخ_انقضا"
+            ],
+            "primary_keys": [
+                "کد_کوپن"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "مشتری",
+                "فروش"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "انجام",
+            "weak": false
+        },
+        {
+            "entities": [
+                "فروش",
+                "محصول"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        },
+        {
+            "entities": [
+                "محصول",
+                "دسته"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "متعلق_به",
+            "weak": false
+        },
+        {
+            "entities": [
+                "فروش",
+                "کوپن",
+                "مشتری"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "اعمال",
+            "weak": true,
+            "ternary": true
+        },
+        {
+            "entities": [
+                "فروش",
+                "محصول"
+            ],
+            "attributes": [
+                "مقدار"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شامل",
+            "weak": false
+        }
+    ]
+}

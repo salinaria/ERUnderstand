@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "Guest": {
+            "attributes": [
+                "guest_id",
+                "name",
+                "phone_number",
+                "dietary_restrictions"
+            ],
+            "primary_keys": [
+                "guest_id"
+            ],
+            "weak": false
+        },
+        "Dish": {
+            "attributes": [
+                "dish_id",
+                "name",
+                "description",
+                "cuisine"
+            ],
+            "primary_keys": [
+                "dish_id"
+            ],
+            "weak": false
+        },
+        "Ingredient": {
+            "attributes": [
+                "ingredient_id",
+                "name",
+                "quantity",
+                "unit"
+            ],
+            "primary_keys": [
+                "ingredient_id"
+            ],
+            "weak": false
+        },
+        "Recipe": {
+            "attributes": [
+                "recipe_id",
+                "instructions"
+            ],
+            "primary_keys": [
+                "recipe_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Guest",
+                "Dish"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "Brings",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Dish",
+                "Recipe"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "needs",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Recipe",
+                "Ingredient"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Uses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Guest",
+                "Dish",
+                "Rating"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "rates",
+            "weak": false
+        }
+    ]
+}

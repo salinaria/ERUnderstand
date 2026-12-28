@@ -1,0 +1,224 @@
+{
+    "entities": {
+        "Passenger": {
+            "attributes": [
+                "passenger_id",
+                "name",
+                "loyalty_points"
+            ],
+            "primary_keys": [
+                "passenger_id"
+            ],
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "position",
+                "start_date"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "zip_code"
+                ]
+            },
+            "weak": false
+        },
+        "Train": {
+            "attributes": [
+                "train_id",
+                "model",
+                "capacity"
+            ],
+            "primary_keys": [
+                "train_id"
+            ],
+            "weak": false
+        },
+        "Platform": {
+            "attributes": [
+                "platform_number",
+                "length",
+                "is_covered"
+            ],
+            "primary_keys": [
+                "platform_number"
+            ],
+            "weak": false
+        },
+        "Station": {
+            "attributes": [
+                "station_id",
+                "name",
+                "location"
+            ],
+            "primary_keys": [
+                "station_id"
+            ],
+            "weak": false
+        },
+        "Ticket": {
+            "attributes": [
+                "ticket_number",
+                "seat_number",
+                "departure_time",
+                "price"
+            ],
+            "primary_keys": [
+                "ticket_number"
+            ],
+            "derived": [
+                "arrival_time"
+            ],
+            "weak": true
+        },
+        "Announcement": {
+            "attributes": [
+                "announcement_id",
+                "text",
+                "timestamp"
+            ],
+            "primary_keys": [
+                "announcement_id"
+            ],
+            "weak": false
+        },
+        "WaitingArea": {
+            "attributes": [
+                "area_id",
+                "capacity",
+                "is_smoking_allowed"
+            ],
+            "primary_keys": [
+                "area_id"
+            ],
+            "weak": false
+        },
+        "SpecialAssistance": {
+            "attributes": [
+                "request_id",
+                "type",
+                "description"
+            ],
+            "primary_keys": [
+                "request_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Train",
+                "Platform"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "arrives_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Train",
+                "Station"
+            ],
+            "cardinality": [
+                "N",
+                "1"
+            ],
+            "name": "stops_at",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Station",
+                "Platform"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "contains",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Ticket"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "purchases",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "Train",
+                "Ticket"
+            ],
+            "cardinality": [
+                "N",
+                "1",
+                "1"
+            ],
+            "name": "travels_on",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Station",
+                "Employee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "employs",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Platform",
+                "Announcement"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "displays",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passenger",
+                "SpecialAssistance"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "subclasses": [
+                "Employee"
+            ],
+            "rel_name": "IsA",
+            "superclass": "Passenger"
+        }
+    ]
+}

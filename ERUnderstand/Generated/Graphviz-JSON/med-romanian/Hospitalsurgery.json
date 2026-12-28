@@ -1,0 +1,142 @@
+{
+    "entities": {
+        "Pacient": {
+            "attributes": [
+                "id_pacient",
+                "nume",
+                "data_nasterii",
+                "adresa",
+                "furnizor_asigurari"
+            ],
+            "primary_keys": [
+                "id_pacient"
+            ],
+            "multivalued": [
+                "numar_telefon"
+            ],
+            "weak": false
+        },
+        "Chirurg": {
+            "attributes": [
+                "id_chirurg",
+                "nume",
+                "specialitate",
+                "ani_de_experienta"
+            ],
+            "primary_keys": [
+                "id_chirurg"
+            ],
+            "weak": false,
+            "composite": {
+                "nume": [
+                    "prenume",
+                    "nume_de_familie"
+                ]
+            }
+        },
+        "Operatie": {
+            "attributes": [
+                "id_operatie",
+                "data_operatie",
+                "tip_operatie",
+                "numar_camera",
+                "durata"
+            ],
+            "primary_keys": [
+                "id_operatie"
+            ],
+            "weak": false
+        },
+        "Raport_Operatie": {
+            "attributes": [
+                "id_raport",
+                "data_raport",
+                "descriere",
+                "concluzie"
+            ],
+            "primary_keys": [
+                "id_raport"
+            ],
+            "derived": [
+                "status_post_operatie"
+            ],
+            "weak": true
+        },
+        "Medicament": {
+            "attributes": [
+                "id_medicament",
+                "nume_medicament",
+                "doza",
+                "ruta"
+            ],
+            "primary_keys": [
+                "id_medicament"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Pacient",
+                "Operatie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "se supune",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Chirurg",
+                "Operatie"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "efectueaza",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Operatie",
+                "Raport_Operatie"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "genereaza",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Pacient",
+                "Operatie",
+                "Medicament"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "N"
+            ],
+            "name": "este prescris",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Operatie",
+                "Medicament"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "necesita",
+            "weak": false
+        }
+    ]
+}

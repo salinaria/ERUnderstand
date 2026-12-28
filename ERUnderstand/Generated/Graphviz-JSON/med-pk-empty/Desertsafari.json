@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "Tourist": {
+      "attributes": [
+        "tourist_no",
+        "name",
+        "nationality"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Safari": {
+      "attributes": [
+        "safari#",
+        "date",
+        "time",
+        "location"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "duration"
+      ],
+      "weak": false
+    },
+    "Vehicle": {
+      "attributes": [
+        "vehicle#",
+        "type",
+        "capacity",
+        "license_plate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Guide": {
+      "attributes": [
+        "guide#",
+        "name",
+        "language_spoken",
+        "experience"
+      ],
+      "primary_keys": [],
+      "composite": {
+        "address": [
+          "street",
+          "city",
+          "country"
+        ]
+      },
+      "weak": false
+    },
+    "Booking": {
+      "attributes": [
+        "booking_no",
+        "safari_id",
+        "tourist_id",
+        "booking_date",
+        "num_of_people"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Tourist",
+        "Safari"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "books",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Safari",
+        "Vehicle"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Safari",
+        "Guide"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "assigned_to",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Booking",
+        "Safari"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "created_for",
+      "weak": true
+    }
+  ]
+}

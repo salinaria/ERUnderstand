@@ -1,0 +1,190 @@
+{
+    "entities": {
+        "Applicant": {
+            "attributes": [
+                "application_id",
+                "first_name",
+                "last_name",
+                "date_of_birth",
+                "gender",
+                "address",
+                "phone_number"
+            ],
+            "primary_keys": [
+                "application_id"
+            ],
+            "composite": {
+                "address": [
+                    "street",
+                    "city",
+                    "state",
+                    "zip_code"
+                ]
+            },
+            "multivalued": [
+                "phone_number"
+            ],
+            "weak": false
+        },
+        "Passport": {
+            "attributes": [
+                "passport_number",
+                "issue_date",
+                "expiry_date",
+                "place_of_issue"
+            ],
+            "primary_keys": [
+                "passport_number"
+            ],
+            "derived": [
+                "validity_period"
+            ],
+            "weak": false
+        },
+        "ApplicationForm": {
+            "attributes": [
+                "form_id",
+                "submission_date",
+                "status"
+            ],
+            "primary_keys": [
+                "form_id"
+            ],
+            "weak": true
+        },
+        "Document": {
+            "attributes": [
+                "document_id",
+                "document_type",
+                "upload_date"
+            ],
+            "primary_keys": [
+                "document_id"
+            ],
+            "weak": true
+        },
+        "Country": {
+            "attributes": [
+                "country_code",
+                "country_name"
+            ],
+            "primary_keys": [
+                "country_code"
+            ],
+            "weak": false
+        },
+        "EmergencyContact": {
+            "attributes": [
+                "contact_id",
+                "contact_name",
+                "relationship",
+                "contact_phone"
+            ],
+            "primary_keys": [
+                "contact_id"
+            ],
+            "weak": true
+        },
+        "Payment": {
+            "attributes": [
+                "payment_id",
+                "payment_date",
+                "payment_amount",
+                "payment_method"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Applicant",
+                "ApplicationForm"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "submits",
+            "weak": false
+        },
+        {
+            "entities": [
+                "ApplicationForm",
+                "Document"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "requires",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Applicant",
+                "Passport"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "possesses",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "EmergencyContact"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "has",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Passport",
+                "Country"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "issued_by",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Applicant",
+                "Payment"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "makes",
+            "weak": true
+        },
+        {
+            "entities": [
+                "Applicant",
+                "Country",
+                "ApplicationForm"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "applies_from",
+            "weak": true,
+            "ternary": true
+        }
+    ]
+}

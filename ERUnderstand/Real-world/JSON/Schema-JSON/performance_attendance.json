@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "member": {
+      "attributes": [
+        "Member_ID",
+        "Name",
+        "Nationality",
+        "Role"
+      ],
+      "primary_keys": [
+        "Member_ID"
+      ],
+      "weak": false
+    },
+    "performance": {
+      "attributes": [
+        "Performance_ID",
+        "Date",
+        "Host",
+        "Location",
+        "Attendance"
+      ],
+      "primary_keys": [
+        "Performance_ID"
+      ],
+      "weak": false
+    },
+    "member_attendance": {
+      "attributes": [
+        "Member_ID",
+        "Performance_ID",
+        "Num_of_Pieces"
+      ],
+      "primary_keys": [
+        "Member_ID"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "member_attendance",
+        "performance"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Performance_ID",
+      "weak": false
+    },
+    {
+      "entities": [
+        "member_attendance",
+        "member"
+      ],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "name": "Member_ID",
+      "weak": false
+    }
+  ]
+}

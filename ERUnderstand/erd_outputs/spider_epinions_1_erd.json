@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "name": "item",
+      "attributes": [
+        {
+          "name": "i_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "review",
+      "attributes": [
+        {
+          "name": "a_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "u_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "i_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "rank",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "useracct",
+      "attributes": [
+        {
+          "name": "u_id",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "trust",
+      "attributes": [
+        {
+          "name": "source_u_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "target_u_id",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "trust",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "review",
+      "source_key": "i_id",
+      "target_entity": "item",
+      "target_key": "i_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "review",
+      "source_key": "u_id",
+      "target_entity": "useracct",
+      "target_key": "u_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "trust",
+      "source_key": "target_u_id",
+      "target_entity": "useracct",
+      "target_key": "u_id",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "trust",
+      "source_key": "source_u_id",
+      "target_entity": "useracct",
+      "target_key": "u_id",
+      "type": "foreign_key"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Customer": {
+            "attributes": [
+                "customer_id",
+                "name",
+                "loyalty_points"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "weak": false
+        },
+        "Discount": {
+            "attributes": [
+                "discount_id",
+                "percentage",
+                "reason"
+            ],
+            "primary_keys": [
+                "discount_id"
+            ],
+            "weak": false
+        },
+        "Product": {
+            "attributes": [
+                "product_id",
+                "name",
+                "price"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "weak": false
+        },
+        "Request": {
+            "attributes": [
+                "request_id",
+                "date",
+                "status",
+                "customer_id"
+            ],
+            "primary_keys": [
+                "request_id"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Customer",
+                "Request"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "makes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Request",
+                "Discount"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "granted",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Request",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "concerns",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Customer",
+                "Discount",
+                "Product"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "N"
+            ],
+            "name": "applies_to",
+            "weak": true
+        }
+    ]
+}

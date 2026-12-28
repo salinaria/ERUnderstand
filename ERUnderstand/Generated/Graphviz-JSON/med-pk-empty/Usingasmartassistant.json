@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "userNo",
+        "name",
+        "date_joined"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email",
+        "phone_number"
+      ],
+      "weak": false
+    },
+    "Device": {
+      "attributes": [
+        "device_no",
+        "device_name",
+        "operating_system",
+        "location"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Command": {
+      "attributes": [
+        "command#",
+        "command_text",
+        "execution_time"
+      ],
+      "primary_keys": [],
+      "weak": false,
+      "derived": [
+        "date"
+      ]
+    },
+    "Service": {
+      "attributes": [
+        "service#",
+        "service_name",
+        "api_endpoint",
+        "service_category"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Log": {
+      "attributes": [
+        "log#",
+        "timestamp",
+        "status",
+        "error_message",
+        "command_id"
+      ],
+      "primary_keys": [],
+      "weak": true
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "User",
+        "Device"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "owns",
+      "weak": false
+    },
+    {
+      "entities": [
+        "User",
+        "Command"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "issues",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Command",
+        "Service"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "uses",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Command",
+        "Log"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "generates",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Device",
+        "Service",
+        "User"
+      ],
+      "cardinality": [
+        "N",
+        "N",
+        "1"
+      ],
+      "name": "manages",
+      "weak": false
+    }
+  ]
+}

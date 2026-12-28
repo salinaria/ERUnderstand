@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "student_no",
+        "name",
+        "grade_level",
+        "email"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "email"
+      ],
+      "weak": false
+    },
+    "College": {
+      "attributes": [
+        "collegeID",
+        "name",
+        "location",
+        "acceptance_rate"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Representative": {
+      "attributes": [
+        "repNo",
+        "name",
+        "title",
+        "phone_number"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Booth": {
+      "attributes": [
+        "booth_number",
+        "location",
+        "size"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "InformationSession": {
+      "attributes": [
+        "sessionID",
+        "start_time",
+        "duration",
+        "topic"
+      ],
+      "primary_keys": [],
+      "derived": [
+        "end_time"
+      ],
+      "weak": false
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Student",
+        "InformationSession"
+      ],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "name": "Attends",
+      "weak": false
+    },
+    {
+      "entities": [
+        "College",
+        "Representative"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Employs",
+      "weak": false
+    },
+    {
+      "entities": [
+        "College",
+        "Booth"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "name": "Has",
+      "weak": true
+    },
+    {
+      "entities": [
+        "College",
+        "InformationSession"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "Hosts",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Representative",
+        "Booth",
+        "InformationSession"
+      ],
+      "cardinality": [
+        "N",
+        "1",
+        "N"
+      ],
+      "name": "Oversees",
+      "weak": true
+    }
+  ]
+}

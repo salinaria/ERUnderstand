@@ -1,0 +1,206 @@
+{
+    "entities": {
+        "Shot_Dispersion": {
+            "attributes": [
+                "Pid"
+            ],
+            "multivalued": [
+                "Disperse"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Pid"
+            ]
+        },
+        "Glossary": {
+            "attributes": [
+                "Gid"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Gid"
+            ]
+        },
+        "Referee": {
+            "attributes": [
+                "#"
+            ],
+            "multivalued": [
+                "R_inf"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "#"
+            ]
+        },
+        "Player": {
+            "attributes": [
+                "Pid"
+            ],
+            "multivalued": [
+                "Basic_inf",
+                "Tech_inf"
+            ],
+            "weak": true,
+            "primary_keys": [
+                "Pid"
+            ]
+        },
+        "Team": {
+            "attributes": [
+                "Tid",
+                "Pid"
+            ],
+            "multivalued": [
+                "T_inf"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Tid"
+            ]
+        },
+        "Game": {
+            "attributes": [
+                "Game_id"
+            ],
+            "multivalued": [
+                "G_inf"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Game_id"
+            ]
+        },
+        "Picture": {
+            "attributes": [
+                "Pic_id",
+                "Pid",
+                "Tid",
+                "Pic"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "Pic_id"
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "name": "Use",
+            "entities": [
+                "Shot_Dispersion",
+                "Glossary"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,1",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Used",
+            "entities": [
+                "Glossary",
+                "Team"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "1,1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Guide",
+            "entities": [
+                "Referee",
+                "Game"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "0,3",
+                "1,N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Of",
+            "entities": [
+                "Shot_Dispersion",
+                "Player"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,1",
+                "1,1"
+            ],
+            "weak": true
+        },
+        {
+            "name": "In",
+            "entities": [
+                "Player",
+                "Team"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,N",
+                "1,1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Participate",
+            "entities": [
+                "Team",
+                "Game"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,2",
+                "1,N"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Use",
+            "entities": [
+                "Player",
+                "Picture"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "1,1",
+                "one"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Use",
+            "entities": [
+                "Team",
+                "Picture"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "1,1"
+            ],
+            "weak": false
+        },
+        {
+            "name": "Oppose",
+            "entities": [
+                "Player",
+                "Player"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "many"
+            ],
+            "weak": false
+        }
+    ]
+}

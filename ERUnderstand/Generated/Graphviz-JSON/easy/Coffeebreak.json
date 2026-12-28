@@ -1,0 +1,101 @@
+{
+    "entities": {
+        "Employee": {
+            "attributes": [
+                "employee_id",
+                "name",
+                "position"
+            ],
+            "primary_keys": [
+                "employee_id"
+            ],
+            "weak": false
+        },
+        "CoffeeBreak": {
+            "attributes": [
+                "break_id",
+                "start_time",
+                "duration"
+            ],
+            "primary_keys": [
+                "break_id"
+            ],
+            "weak": false
+        },
+        "Coffee": {
+            "attributes": [
+                "coffee_id",
+                "name",
+                "type",
+                "size"
+            ],
+            "primary_keys": [
+                "coffee_id"
+            ],
+            "weak": false
+        },
+        "Pastry": {
+            "attributes": [
+                "pastry_id",
+                "name",
+                "type"
+            ],
+            "primary_keys": [
+                "pastry_id"
+            ],
+            "weak": false
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Employee",
+                "CoffeeBreak"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "takes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CoffeeBreak",
+                "Coffee"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "includes",
+            "weak": false
+        },
+        {
+            "entities": [
+                "CoffeeBreak",
+                "Pastry"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "serves",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Employee",
+                "Coffee",
+                "CoffeeBreak"
+            ],
+            "cardinality": [
+                "N",
+                "N",
+                "1"
+            ],
+            "name": "enjoys",
+            "weak": false
+        }
+    ]
+}

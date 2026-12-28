@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "عضو": {
+            "attributes": [
+                "شناسه_عضو",
+                "تاریخ_پیوستن",
+                "آدرس"
+            ],
+            "primary_keys": [
+                "شناسه_عضو"
+            ],
+            "multivalued": [
+                "شماره_تلفن"
+            ],
+            "weak": false
+        },
+        "کتاب": {
+            "attributes": [
+                "شابک",
+                "عنوان",
+                "نویسنده",
+                "سال_انتشار"
+            ],
+            "primary_keys": [
+                "شابک"
+            ],
+            "derived": [
+                "سن"
+            ],
+            "weak": false
+        },
+        "جلسه": {
+            "attributes": [
+                "شناسه_جلسه",
+                "تاریخ",
+                "زمان",
+                "مکان"
+            ],
+            "primary_keys": [
+                "شناسه_جلسه"
+            ],
+            "weak": false
+        },
+        "بحث": {
+            "attributes": [
+                "شناسه_بحث",
+                "موضوع",
+                "خلاصه"
+            ],
+            "primary_keys": [
+                "شناسه_بحث"
+            ],
+            "weak": true
+        },
+        "بررسی": {
+            "attributes": [
+                "شناسه_بررسی",
+                "امتیاز",
+                "نظر"
+            ],
+            "primary_keys": [
+                "شناسه_بررسی"
+            ],
+            "composite": {
+                "امتیاز": [
+                    "ستاره‌ها",
+                    "لایک"
+                ]
+            },
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "عضو",
+                "کتاب"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "خواندن",
+            "weak": false
+        },
+        {
+            "entities": [
+                "جلسه",
+                "کتاب"
+            ],
+            "cardinality": [
+                "1",
+                "1"
+            ],
+            "name": "برجسته",
+            "weak": false
+        },
+        {
+            "entities": [
+                "جلسه",
+                "بحث",
+                "کتاب"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "شامل",
+            "weak": true
+        },
+        {
+            "entities": [
+                "عضو",
+                "بررسی",
+                "کتاب"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "نوشتن",
+            "weak": true
+        },
+        {
+            "entities": [
+                "جلسه",
+                "عضو"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "شرکت",
+            "weak": false
+        }
+    ]
+}

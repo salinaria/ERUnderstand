@@ -1,0 +1,200 @@
+{
+  "entities": [
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "Customer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Customer_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "attributes": [
+        {
+          "name": "Service_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Service_name",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Available_Policies",
+      "attributes": [
+        {
+          "name": "Policy_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "policy_type_code",
+          "type": "text",
+          "primary_key": false
+        },
+        {
+          "name": "Customer_Phone",
+          "type": "text",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Customers_Policies",
+      "attributes": [
+        {
+          "name": "Customer_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Policy_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Date_Opened",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Date_Closed",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "First_Notification_of_Loss",
+      "attributes": [
+        {
+          "name": "FNOL_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Customer_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Policy_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Service_ID",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Claims",
+      "attributes": [
+        {
+          "name": "Claim_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "FNOL_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Effective_Date",
+          "type": "time",
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "Settlements",
+      "attributes": [
+        {
+          "name": "Settlement_ID",
+          "type": "number",
+          "primary_key": true
+        },
+        {
+          "name": "Claim_ID",
+          "type": "number",
+          "primary_key": false
+        },
+        {
+          "name": "Effective_Date",
+          "type": "time",
+          "primary_key": false
+        },
+        {
+          "name": "Settlement_Amount",
+          "type": "number",
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source_entity": "Customers_Policies",
+      "source_key": "Policy_ID",
+      "target_entity": "Available_Policies",
+      "target_key": "Policy_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Customers_Policies",
+      "source_key": "Customer_ID",
+      "target_entity": "Customers",
+      "target_key": "Customer_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "First_Notification_of_Loss",
+      "source_key": "Customer_ID",
+      "target_entity": "Customers_Policies",
+      "target_key": "Customer_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "First_Notification_of_Loss",
+      "source_key": "Policy_ID",
+      "target_entity": "Customers_Policies",
+      "target_key": "Policy_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "First_Notification_of_Loss",
+      "source_key": "Service_ID",
+      "target_entity": "Services",
+      "target_key": "Service_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Claims",
+      "source_key": "FNOL_ID",
+      "target_entity": "First_Notification_of_Loss",
+      "target_key": "FNOL_ID",
+      "type": "foreign_key"
+    },
+    {
+      "source_entity": "Settlements",
+      "source_key": "Claim_ID",
+      "target_entity": "Claims",
+      "target_key": "Claim_ID",
+      "type": "foreign_key"
+    }
+  ]
+}

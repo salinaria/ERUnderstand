@@ -1,0 +1,139 @@
+{
+    "entities": {
+        "Client": {
+            "attributes": [
+                "id_client",
+                "nume",
+                "înălțime"
+            ],
+            "primary_keys": [
+                "id_client"
+            ],
+            "multivalued": [
+                "număr_telefon"
+            ],
+            "weak": false
+        },
+        "Haină": {
+            "attributes": [
+                "id_haină",
+                "descriere",
+                "mărime",
+                "preț"
+            ],
+            "primary_keys": [
+                "id_haină"
+            ],
+            "derived": [
+                "preț_reducere"
+            ],
+            "weak": false
+        },
+        "CamerăDeProbă": {
+            "attributes": [
+                "număr_camera",
+                "locație"
+            ],
+            "primary_keys": [
+                "număr_camera"
+            ],
+            "weak": false
+        },
+        "Angajat": {
+            "attributes": [
+                "id_angajat",
+                "poziție",
+                "rată_orară"
+            ],
+            "primary_keys": [
+                "id_angajat"
+            ],
+            "composite": {
+                "adresă": [
+                    "stradă",
+                    "oraș",
+                    "cod_poștal"
+                ]
+            },
+            "weak": false
+        },
+        "Feedback": {
+            "attributes": [
+                "id_feedback",
+                "rating",
+                "comentariu",
+                "dată"
+            ],
+            "primary_keys": [
+                "id_feedback"
+            ],
+            "weak": true
+        }
+    },
+    "relationships": [
+        {
+            "entities": [
+                "Client",
+                "Haină",
+                "CamerăDeProbă"
+            ],
+            "cardinality": [
+                "1",
+                "N",
+                "1"
+            ],
+            "name": "Încercă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Angajat",
+                "CamerăDeProbă"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Monitorizează",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Client",
+                "Feedback",
+                "Haină"
+            ],
+            "cardinality": [
+                "1",
+                "1",
+                "1"
+            ],
+            "name": "Dă",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Haină",
+                "CamerăDeProbă"
+            ],
+            "cardinality": [
+                "N",
+                "N"
+            ],
+            "name": "DisponibilÎn",
+            "weak": false
+        },
+        {
+            "entities": [
+                "Haină",
+                "Feedback"
+            ],
+            "cardinality": [
+                "1",
+                "N"
+            ],
+            "name": "Primește",
+            "weak": true
+        }
+    ]
+}

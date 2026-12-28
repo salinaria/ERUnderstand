@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Player": {
+      "attributes": [
+        "player_no",
+        "first_name",
+        "last_name",
+        "date_of_birth",
+        "country"
+      ],
+      "primary_keys": [],
+      "multivalued": [
+        "handedness"
+      ],
+      "weak": false,
+      "composite": {
+        "name": [
+          "first_name",
+          "last_name"
+        ]
+      }
+    },
+    "Match": {
+      "attributes": [
+        "matchNo",
+        "date",
+        "location",
+        "tournament_name"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Set": {
+      "attributes": [
+        "set_number",
+        "player1_score",
+        "player2_score"
+      ],
+      "primary_keys": [],
+      "weak": true
+    },
+    "Umpire": {
+      "attributes": [
+        "umpire#",
+        "umpire_name",
+        "experience_years"
+      ],
+      "primary_keys": [],
+      "weak": false
+    },
+    "Point": {
+      "attributes": [
+        "point_number",
+        "serving_player",
+        "winner"
+      ],
+      "primary_keys": [],
+      "weak": true,
+      "derived": [
+        "match_duration"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "entities": [
+        "Player",
+        "Match"
+      ],
+      "cardinality": [
+        "2",
+        "N"
+      ],
+      "name": "plays_in",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Match",
+        "Set"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "contains",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Umpire",
+        "Match"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "officiates",
+      "weak": false
+    },
+    {
+      "entities": [
+        "Set",
+        "Point"
+      ],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "name": "includes",
+      "weak": true
+    },
+    {
+      "entities": [
+        "Match",
+        "Set",
+        "Point"
+      ],
+      "cardinality": [
+        "1",
+        "1",
+        "N"
+      ],
+      "name": "describes",
+      "weak": true,
+      "ternary": true
+    }
+  ]
+}

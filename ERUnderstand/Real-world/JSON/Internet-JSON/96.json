@@ -1,0 +1,102 @@
+{
+    "entities": {
+        "COACH": {
+            "attributes": [
+                "COACH_ID",
+                "COACH_NAME",
+                "COACH_AGE",
+                "EXPERIENCE",
+                "Attribute"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "COACH_ID"
+            ]
+        },
+        "TEAMS": {
+            "attributes": [
+                "TEAM_ID",
+                "TEAM_NAME",
+                "COACH_NAME",
+                "HOME_GROUND"
+            ],
+            "multivalued": [
+                "COACH_NAME"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "TEAM_ID"
+            ]
+        },
+        "MATCHS": {
+            "attributes": [
+                "MATCH_ID",
+                "GROUND",
+                "DATE",
+                "HOME_TEAM_ID",
+                "AWAY_TEAM_ID"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "MATCH_ID"
+            ]
+        },
+        "PLAYERS": {
+            "attributes": [
+                "PLY_ID",
+                "PLY_NAME",
+                "POSITION",
+                "TEAM_ID"
+            ],
+            "multivalued": [
+                "POSITION"
+            ],
+            "weak": false,
+            "primary_keys": [
+                "PLY_ID"
+            ]
+        },
+        "SCORE": {
+            "attributes": [
+                "MATCH_ID",
+                "HOME_SCORE",
+                "AWAY_SCORE",
+                "WIN_TEAM"
+            ],
+            "weak": false,
+            "primary_keys": []
+        }
+    },
+    "relationships": [
+        {
+            "name": "HAS",
+            "entities": [
+                "COACH",
+                "TEAMS",
+                "MATCHS",
+                "PLAYERS"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "many",
+                "one",
+                "many",
+                "many"
+            ],
+            "weak": false
+        },
+        {
+            "name": "HAS",
+            "entities": [
+                "MATCHS",
+                "SCORE"
+            ],
+            "attributes": [],
+            "cardinality": [
+                "one",
+                "one"
+            ],
+            "weak": false
+        }
+    ]
+}
